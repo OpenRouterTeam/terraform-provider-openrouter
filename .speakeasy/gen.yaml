@@ -33,7 +33,7 @@ generation:
     generateNewTests: true
     skipResponseBodyAssertions: false
 terraform:
-  version: 0.3.309
+  version: 0.3.310
   additionalActions: []
   additionalDataSources: []
   additionalDependencies:
@@ -61,6 +61,8 @@ terraform:
     - resource: NewGuardrailPolicyAccountBudgetResource
     - resource: NewGuardrailPolicyAccountModelAvailabilityResource
     - resource: NewGuardrailPolicyAccountModerationResource
+    - resource: NewGuardrailPolicyAPIKeyAssignmentResource
+    - resource: NewGuardrailPolicyMemberAssignmentResource
   author: OpenRouterTeam
   baseErrorName: OpenRouterError
   debugLogging: {}
