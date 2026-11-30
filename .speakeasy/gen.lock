@@ -6,16 +6,16 @@ management:
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
   releaseVersion: 0.3.308
-  configChecksum: ded039b0f70ddc7992b885ec451d5723
+  configChecksum: 7fa65b1d43936940c109fa9f143d2233
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: a0a0128b-2832-4673-9f0c-831637f8041f
-  pristine_commit_hash: 69396b36213f27d6a825b027f272f4f3ec7aa1e2
-  pristine_tree_hash: da82948e65db080bb2761489ece2da6954b0bf2b
+  generation_id: 3ef9ab74-c173-4fa0-bb50-07553717a2c4
+  pristine_commit_hash: c63d2130c3601339ec95904a9fbc2bdf4862c4ad
+  pristine_tree_hash: 691e1d23b5acfcf9db0d72007d733cbd8beb8f6a
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -690,7 +690,7 @@ trackedFiles:
   internal/provider/provider.go:
     id: 1e7e86841cf3
     last_write_checksum: sha1:0c08a0bf5b1da3199fa6a24b3aee44fa94f1a7c3
-    pristine_git_object: f31c28240d96bc621ab409f5199a882065022ed9
+    pristine_git_object: e865adb41950a07238ea29e1165709ab18df4b2f
   internal/provider/providers_data_source.go:
     id: f86d43a8ffda
     last_write_checksum: sha1:00b9bb6e34baf05a222898a7c4d6cb52ff5f938b
