@@ -578,38 +578,37 @@ func TestStubGuardrailPolicyAssignmentInheritedPolicyIsNotAnAssignment(t *testin
 func TestStubGuardrailPolicyAssignmentDestroyOfANonMemberIssuesNoWrite(t *testing.T) {
 	t.Setenv("TF_ACC", "1")
 
-	srv, stub := newGuardrailPolicyAssignmentStub(t)
-	cfg := apiKeyAssignmentConfig(srv.URL, fmt.Sprintf(`
-  key_hash     = %q
-  policy_type  = "moderation"
-  policy_id    = %q
-  workspace_id = %q
-`, stubAssignmentKeyHash, stubAssignmentPolicyID, stubWorkspaceID))
+	for _, kind := range assignmentSubjectKinds {
+		t.Run(kind.name, func(t *testing.T) {
+			srv, stub := newGuardrailPolicyAssignmentStub(t)
+			cfg := kind.config(srv.URL, fmt.Sprintf(kind.attrs, kind.subject, stubAssignmentPolicyID, stubWorkspaceID))
 
-	resource.Test(t, resource.TestCase{
-		ProtoV6ProviderFactories: protoV6ProviderFactories(),
-		Steps: []resource.TestStep{
-			{Config: cfg},
-			{
-				// The assignment is removed out of band, so the destroy's
-				// pre-read finds the subject holding nothing.
-				PreConfig: func() {
-					stub.hold("api-keys", stubAssignmentKeyHash, "moderation", stubWorkspaceID, nil)
+			resource.Test(t, resource.TestCase{
+				ProtoV6ProviderFactories: protoV6ProviderFactories(),
+				Steps: []resource.TestStep{
+					{Config: cfg},
+					{
+						// The assignment is removed out of band, so the
+						// destroy's pre-read finds the subject holding nothing.
+						PreConfig: func() {
+							stub.hold(kind.segment, kind.subject, "moderation", stubWorkspaceID, nil)
+						},
+						Config: stubProviderBlock(srv.URL),
+					},
 				},
-				Config: stubProviderBlock(srv.URL),
-			},
-		},
-	})
+			})
 
-	assigned, removed := assignmentWrites(stub)
-	if len(assigned) != 1 {
-		t.Errorf("want one assigning write (the create), got %d", len(assigned))
-	}
-	// The assertion this test exists for: the closing destroy is the only
-	// removal in play, and it must not have written, because its pre-read found
-	// the subject holding nothing.
-	if len(removed) != 0 {
-		t.Errorf("want no removing write, got %d: a destroy whose pre-read found no assignment must not write", len(removed))
+			assigned, removed := assignmentWrites(stub)
+			if len(assigned) != 1 {
+				t.Errorf("want one assigning write (the create), got %d", len(assigned))
+			}
+			// The assertion this test exists for: the closing destroy is the
+			// only removal in play, and it must not have written, because its
+			// pre-read found the subject holding nothing.
+			if len(removed) != 0 {
+				t.Errorf("want no removing write, got %d: a destroy whose pre-read found no assignment must not write", len(removed))
+			}
+		})
 	}
 }
 
@@ -656,34 +655,37 @@ func TestStubGuardrailPolicyAssignmentRetriesOnceAfterAConflict(t *testing.T) {
 func TestStubGuardrailPolicyAssignmentDriftLeavesState(t *testing.T) {
 	t.Setenv("TF_ACC", "1")
 
-	srv, stub := newGuardrailPolicyAssignmentStub(t)
-	cfg := apiKeyAssignmentConfig(srv.URL, fmt.Sprintf(`
-  key_hash     = %q
-  policy_type  = "moderation"
-  policy_id    = %q
-  workspace_id = %q
-`, stubAssignmentKeyHash, stubAssignmentPolicyID, stubWorkspaceID))
+	for _, kind := range assignmentSubjectKinds {
+		t.Run(kind.name, func(t *testing.T) {
+			srv, stub := newGuardrailPolicyAssignmentStub(t)
+			cfg := kind.config(srv.URL, fmt.Sprintf(kind.attrs, kind.subject, stubAssignmentPolicyID, stubWorkspaceID))
 
-	resource.Test(t, resource.TestCase{
-		ProtoV6ProviderFactories: protoV6ProviderFactories(),
-		Steps: []resource.TestStep{
-			{Config: cfg},
-			{
-				PreConfig: func() {
-					stub.hold("api-keys", stubAssignmentKeyHash, "moderation", stubWorkspaceID, nil)
-				},
-				// No Config here on purpose: RefreshState works against the
-				// config from the previous step, and a step cannot carry both.
-				RefreshState:       true,
-				ExpectNonEmptyPlan: true,
-				RefreshPlanChecks: resource.RefreshPlanChecks{
-					PostRefresh: []plancheck.PlanCheck{
-						plancheck.ExpectResourceAction(assignmentTestResource, plancheck.ResourceActionCreate),
+			resource.Test(t, resource.TestCase{
+				ProtoV6ProviderFactories: protoV6ProviderFactories(),
+				Steps: []resource.TestStep{
+					{Config: cfg},
+					{
+						// The assignment is removed out of band, so the read
+						// that refreshes state finds the subject holding
+						// nothing.
+						PreConfig: func() {
+							stub.hold(kind.segment, kind.subject, "moderation", stubWorkspaceID, nil)
+						},
+						// No Config here on purpose: RefreshState works against
+						// the config from the previous step, and a step cannot
+						// carry both.
+						RefreshState:       true,
+						ExpectNonEmptyPlan: true,
+						RefreshPlanChecks: resource.RefreshPlanChecks{
+							PostRefresh: []plancheck.PlanCheck{
+								plancheck.ExpectResourceAction(kind.resource, plancheck.ResourceActionCreate),
+							},
+						},
 					},
 				},
-			},
-		},
-	})
+			})
+		})
+	}
 }
 
 // TestStubGuardrailPolicyAssignmentImportForms covers both import identifiers.
@@ -692,38 +694,38 @@ func TestStubGuardrailPolicyAssignmentDriftLeavesState(t *testing.T) {
 func TestStubGuardrailPolicyAssignmentImportForms(t *testing.T) {
 	t.Setenv("TF_ACC", "1")
 
-	srv, _ := newGuardrailPolicyAssignmentStub(t)
-	cfg := apiKeyAssignmentConfig(srv.URL, fmt.Sprintf(`
-  key_hash     = %q
-  policy_type  = "moderation"
-  policy_id    = %q
-  workspace_id = %q
-`, stubAssignmentKeyHash, stubAssignmentPolicyID, stubWorkspaceID))
+	for _, kind := range assignmentSubjectKinds {
+		t.Run(kind.name, func(t *testing.T) {
+			srv, _ := newGuardrailPolicyAssignmentStub(t)
+			cfg := kind.config(srv.URL, fmt.Sprintf(kind.attrs, kind.subject, stubAssignmentPolicyID, stubWorkspaceID))
 
-	resource.Test(t, resource.TestCase{
-		ProtoV6ProviderFactories: protoV6ProviderFactories(),
-		Steps: []resource.TestStep{
-			{Config: cfg},
-			{
-				ResourceName:      assignmentTestResource,
-				ImportState:       true,
-				ImportStateVerify: true,
-				ImportStateId:     stubWorkspaceID + "/" + stubAssignmentKeyHash + "/moderation/" + stubAssignmentPolicyID,
-			},
-			{
-				ResourceName:      assignmentTestResource,
-				ImportState:       true,
-				ImportStateVerify: true,
-				// The bare form has no workspace to recover and no response
-				// model carries one, so the attribute is absent afterwards. The
-				// identifier itself is the same in both forms, which is why it
-				// is not ignored: the workspace is an attribute, not part of
-				// the assignment's identity.
-				ImportStateVerifyIgnore: []string{"workspace_id"},
-				ImportStateId:           stubAssignmentKeyHash + "/moderation/" + stubAssignmentPolicyID,
-			},
-		},
-	})
+			resource.Test(t, resource.TestCase{
+				ProtoV6ProviderFactories: protoV6ProviderFactories(),
+				Steps: []resource.TestStep{
+					{Config: cfg},
+					{
+						ResourceName:      kind.resource,
+						ImportState:       true,
+						ImportStateVerify: true,
+						ImportStateId:     stubWorkspaceID + "/" + kind.subject + "/moderation/" + stubAssignmentPolicyID,
+					},
+					{
+						ResourceName:      kind.resource,
+						ImportState:       true,
+						ImportStateVerify: true,
+						// The bare form has no workspace to recover and no
+						// response model carries one, so the attribute is
+						// absent afterwards. The identifier itself is the same
+						// in both forms, which is why it is not ignored: the
+						// workspace is an attribute, not part of the
+						// assignment's identity.
+						ImportStateVerifyIgnore: []string{"workspace_id"},
+						ImportStateId:           kind.subject + "/moderation/" + stubAssignmentPolicyID,
+					},
+				},
+			})
+		})
+	}
 }
 
 // TestStubGuardrailPolicyAssignmentReplacesOnPolicyChange covers the replacement:
@@ -835,22 +837,22 @@ func TestStubGuardrailPolicyAssignmentMemberRoutes(t *testing.T) {
 func TestStubGuardrailPolicyAssignmentOrgKeyNeedsAScope(t *testing.T) {
 	t.Setenv("TF_ACC", "1")
 
-	srv, stub := newGuardrailPolicyAssignmentStub(t)
-	stub.orgKey = true
+	for _, kind := range assignmentSubjectKinds {
+		t.Run(kind.name, func(t *testing.T) {
+			srv, stub := newGuardrailPolicyAssignmentStub(t)
+			stub.orgKey = true
 
-	resource.Test(t, resource.TestCase{
-		ProtoV6ProviderFactories: protoV6ProviderFactories(),
-		Steps: []resource.TestStep{
-			{
-				Config: apiKeyAssignmentConfig(srv.URL, fmt.Sprintf(`
-  key_hash    = %q
-  policy_type = "moderation"
-  policy_id   = %q
-`, stubAssignmentKeyHash, stubAssignmentPolicyID)),
-				ExpectError: regexp.MustCompile(`400`),
-			},
-		},
-	})
+			resource.Test(t, resource.TestCase{
+				ProtoV6ProviderFactories: protoV6ProviderFactories(),
+				Steps: []resource.TestStep{
+					{
+						Config:      kind.config(srv.URL, fmt.Sprintf(kind.attrsNoWorkspace, kind.subject, stubAssignmentPolicyID)),
+						ExpectError: regexp.MustCompile(`400`),
+					},
+				},
+			})
+		})
+	}
 }
 
 // TestStubGuardrailPolicyAssignmentDeletedSubjectIsNotABlockedApply covers the
@@ -863,29 +865,30 @@ func TestStubGuardrailPolicyAssignmentOrgKeyNeedsAScope(t *testing.T) {
 func TestStubGuardrailPolicyAssignmentDeletedSubjectIsNotABlockedApply(t *testing.T) {
 	t.Setenv("TF_ACC", "1")
 
-	srv, stub := newGuardrailPolicyAssignmentStub(t)
-	cfg := apiKeyAssignmentConfig(srv.URL, fmt.Sprintf(`
-  key_hash     = %q
-  policy_type  = "moderation"
-  policy_id    = %q
-  workspace_id = %q
-`, stubAssignmentKeyHash, stubAssignmentPolicyID, stubWorkspaceID))
+	for _, kind := range assignmentSubjectKinds {
+		t.Run(kind.name, func(t *testing.T) {
+			srv, stub := newGuardrailPolicyAssignmentStub(t)
+			cfg := kind.config(srv.URL, fmt.Sprintf(kind.attrs, kind.subject, stubAssignmentPolicyID, stubWorkspaceID))
 
-	resource.Test(t, resource.TestCase{
-		ProtoV6ProviderFactories: protoV6ProviderFactories(),
-		Steps: []resource.TestStep{
-			{Config: cfg},
-			{
-				// The API key is deleted out of band, so every read of this
-				// assignment now answers the subject 400.
-				PreConfig: func() { stub.forgetSubject(stubAssignmentKeyHash) },
-				Config:    stubProviderBlock(srv.URL),
-			},
-		},
-	})
+			resource.Test(t, resource.TestCase{
+				ProtoV6ProviderFactories: protoV6ProviderFactories(),
+				Steps: []resource.TestStep{
+					{Config: cfg},
+					{
+						// The subject is deleted out of band, so every read of
+						// this assignment now answers the subject 400. The two
+						// segments word that message differently, which is why
+						// both are covered here rather than assumed alike.
+						PreConfig: func() { stub.forgetSubject(kind.subject) },
+						Config:    stubProviderBlock(srv.URL),
+					},
+				},
+			})
 
-	if _, removed := assignmentWrites(stub); len(removed) != 0 {
-		t.Errorf("want no removing write, got %d: a subject that is gone leaves nothing to remove", len(removed))
+			if _, removed := assignmentWrites(stub); len(removed) != 0 {
+				t.Errorf("want no removing write, got %d: a subject that is gone leaves nothing to remove", len(removed))
+			}
+		})
 	}
 }
 
@@ -931,9 +934,12 @@ const memberAssignmentTestResource = "openrouter_guardrail_policy_member_assignm
 // resources share the helper but not the adapter or the schema, so a test that
 // exercised only one of them would pass with the other's fix reverted.
 var assignmentSubjectKinds = []struct {
-	name             string
-	config           func(serverURL, attrs string) string
-	resource         string
+	name     string
+	config   func(serverURL, attrs string) string
+	resource string
+	// segment is the route segment the stub serves this subject kind under,
+	// which the stub's out-of-band setters take.
+	segment          string
 	subject          string
 	attrs            string
 	attrsNoWorkspace string
@@ -942,6 +948,7 @@ var assignmentSubjectKinds = []struct {
 		name:             "api key",
 		config:           apiKeyAssignmentConfig,
 		resource:         assignmentTestResource,
+		segment:          "api-keys",
 		subject:          stubAssignmentKeyHash,
 		attrs:            "  key_hash     = %q\n  policy_type  = \"moderation\"\n  policy_id    = %q\n  workspace_id = %q\n",
 		attrsNoWorkspace: "  key_hash     = %q\n  policy_type  = \"moderation\"\n  policy_id    = %q\n",
@@ -950,6 +957,7 @@ var assignmentSubjectKinds = []struct {
 		name:             "member",
 		config:           memberAssignmentConfig,
 		resource:         memberAssignmentTestResource,
+		segment:          "members",
 		subject:          stubAssignmentMemberID,
 		attrs:            "  member_id    = %q\n  policy_type  = \"moderation\"\n  policy_id    = %q\n  workspace_id = %q\n",
 		attrsNoWorkspace: "  member_id    = %q\n  policy_type  = \"moderation\"\n  policy_id    = %q\n",
