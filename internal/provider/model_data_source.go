@@ -388,7 +388,7 @@ func (r *ModelDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 							},
 							"request": schema.StringAttribute{
 								Computed:    true,
-								Description: `Price in USD per request`,
+								Description: `Price in USD per request. For rerank models, price in USD per search unit: one query over up to 100 documents, so a call with more documents costs a multiple of this rate`,
 							},
 							"web_search": schema.StringAttribute{
 								Computed:    true,
