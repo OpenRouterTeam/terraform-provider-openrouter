@@ -6,6 +6,7 @@ package shared
 import (
 	"encoding/json"
 	"fmt"
+	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/internal/utils"
 )
 
 type SpeechOutputModalityType string
@@ -32,8 +33,28 @@ func (e *SpeechOutputModalityType) UnmarshalJSON(data []byte) error {
 }
 
 type SpeechOutputModality struct {
+	// BCP 47 tags of the languages the provider documents for this output, for example `en`, `hi` or `pt-BR`. How the language is chosen (from the text, the voice, or a provider option) varies by provider. Absent: not described.
+	Languages           []string                  `json:"languages,omitzero"`
 	SupportedParameters SpeechSupportedParameters `json:"supported_parameters"`
 	Type                SpeechOutputModalityType  `json:"type"`
+}
+
+func (s SpeechOutputModality) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *SpeechOutputModality) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *SpeechOutputModality) GetLanguages() []string {
+	if s == nil {
+		return nil
+	}
+	return s.Languages
 }
 
 func (s *SpeechOutputModality) GetSupportedParameters() SpeechSupportedParameters {
