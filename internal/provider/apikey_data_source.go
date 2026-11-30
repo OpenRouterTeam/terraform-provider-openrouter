@@ -67,7 +67,7 @@ func (r *APIKeyDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 		Attributes: map[string]schema.Attribute{
 			"byok_usage": schema.Float64Attribute{
 				Computed:    true,
-				Description: `Total external BYOK usage (in USD) for the API key`,
+				Description: `Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the ` + "`" + `usage*` + "`" + ` fields.`,
 			},
 			"byok_usage_daily": schema.Float64Attribute{
 				Computed:    true,
@@ -75,7 +75,7 @@ func (r *APIKeyDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 			},
 			"byok_usage_monthly": schema.Float64Attribute{
 				Computed:    true,
-				Description: `External BYOK usage (in USD) for current UTC month`,
+				Description: `External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.`,
 			},
 			"byok_usage_weekly": schema.Float64Attribute{
 				Computed:    true,
@@ -107,7 +107,7 @@ func (r *APIKeyDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 			},
 			"include_byok_in_limit": schema.BoolAttribute{
 				Computed:    true,
-				Description: `Whether to include external BYOK usage in the credit limit`,
+				Description: `Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against ` + "`" + `limit` + "`" + `.`,
 			},
 			"label": schema.StringAttribute{
 				Computed:    true,
@@ -123,7 +123,7 @@ func (r *APIKeyDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 			},
 			"limit_remaining": schema.Float64Attribute{
 				Computed:    true,
-				Description: `Remaining spending limit in USD`,
+				Description: `Remaining spending limit in USD. Credit usage always counts toward ` + "`" + `limit` + "`" + `; BYOK usage counts only when ` + "`" + `include_byok_in_limit` + "`" + ` is true.`,
 			},
 			"limit_reset": schema.StringAttribute{
 				Computed:    true,
@@ -139,19 +139,19 @@ func (r *APIKeyDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 			},
 			"usage": schema.Float64Attribute{
 				Computed:    true,
-				Description: `Total OpenRouter credit usage (in USD) for the API key`,
+				Description: `Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in ` + "`" + `byok_usage` + "`" + `, but a BYOK platform fee, where charged, is credit spend and is included here.`,
 			},
 			"usage_daily": schema.Float64Attribute{
 				Computed:    true,
-				Description: `OpenRouter credit usage (in USD) for the current UTC day`,
+				Description: `OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.`,
 			},
 			"usage_monthly": schema.Float64Attribute{
 				Computed:    true,
-				Description: `OpenRouter credit usage (in USD) for the current UTC month`,
+				Description: `OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.`,
 			},
 			"usage_weekly": schema.Float64Attribute{
 				Computed:    true,
-				Description: `OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)`,
+				Description: `OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.`,
 			},
 			"workspace_id": schema.StringAttribute{
 				Computed:    true,
