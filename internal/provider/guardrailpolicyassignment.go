@@ -68,6 +68,27 @@ type guardrailPolicyAssignmentRead struct {
 	NotFound bool
 }
 
+// guardrailPolicyAssignmentChange is what one write answered.
+//
+// The route answers one status per case rather than one shape, so a single field
+// cannot carry the result. A 409 means the state moved under the write and is
+// settled by reading again. A 400 naming the subject on a removal, and a 404
+// naming the policy as absent from the workspace, already establish the wanted
+// end state and need no read. A 200 carries its own answer in `data`, which the
+// response schema requires, so it is read rather than assumed.
+type guardrailPolicyAssignmentChange struct {
+	// Conflict is a 409, whose meaning the caller settles by reading again.
+	Conflict bool
+	// ConflictMessage is the API's own explanation of a 409, quoted by the
+	// failure that ends a run of them.
+	ConflictMessage string
+	// Changed is the 200 body's `data`.
+	Changed bool
+	// Confirmed marks a status that already establishes the wanted end state
+	// without a 200.
+	Confirmed bool
+}
+
 // guardrailPolicyAssignmentAPI is the pair of SDK calls one subject kind needs.
 // The two subject kinds are different routes with their subject in a different
 // field, so the shared read-modify-write below is written against these two
@@ -79,11 +100,11 @@ type guardrailPolicyAssignmentAPI struct {
 	// assignments report a subject failure the same way.
 	subjectPath path.Path
 	read        func(ctx context.Context, a guardrailPolicyAssignment, workspaceID string) (guardrailPolicyAssignmentRead, diag.Diagnostics)
-	// change assigns or removes one policy, reporting whether the API answered
-	// 409 and what it said. That status covers both a stale expected_assignment
-	// and a removal of a policy the subject does not hold, so it is never
-	// interpreted; the message is carried for the report a failure ends with.
-	change func(ctx context.Context, a guardrailPolicyAssignment, workspaceID string, assigned bool, expected shared.GuardrailPolicyAssignmentState) (conflict bool, conflictMessage string, diags diag.Diagnostics)
+	// change assigns or removes one policy and reports what the write answered.
+	// A 409 covers both a stale expected_assignment and a removal of a policy the
+	// subject does not hold, so it is never interpreted; the message is carried
+	// for the report a failure ends with.
+	change func(ctx context.Context, a guardrailPolicyAssignment, workspaceID string, assigned bool, expected shared.GuardrailPolicyAssignmentState) (guardrailPolicyAssignmentChange, diag.Diagnostics)
 }
 
 // assignmentHolds reports whether the subject holds the policy directly.
@@ -141,18 +162,25 @@ func reconcileGuardrailPolicyAssignment(ctx context.Context, api guardrailPolicy
 			return diags
 		}
 
-		conflict, conflictMessage, changeDiags := api.change(ctx, a, workspaceID, want, *got.State)
+		outcome, changeDiags := api.change(ctx, a, workspaceID, want, *got.State)
 		diags.Append(changeDiags...)
 		if diags.HasError() {
 			return diags
 		}
-		if !conflict {
+		if !outcome.Conflict {
+			if !outcome.Changed && !outcome.Confirmed {
+				// The API answered 200 and reported the assignment did not
+				// change. Neither success nor failure is read into that: the
+				// read in front of this write is what makes a no-change answer
+				// possible, so the state on the server settles it.
+				return guardrailPolicyAssignmentConfirmChange(ctx, api, a, workspaceID, want, diags)
+			}
 			return diags
 		}
 		if attempt+1 >= maxGuardrailPolicyAssignmentAttempts {
 			detail := "The API returned no explanation."
-			if conflictMessage != "" {
-				detail = fmt.Sprintf("The API said: %s.", conflictMessage)
+			if outcome.ConflictMessage != "" {
+				detail = fmt.Sprintf("The API said: %s.", outcome.ConflictMessage)
 			}
 			diags.AddError(
 				fmt.Sprintf("assignments changed while %s policy %q", assignmentVerb(want), a.PolicyID),
@@ -161,6 +189,51 @@ func reconcileGuardrailPolicyAssignment(ctx context.Context, api guardrailPolicy
 			return diags
 		}
 	}
+}
+
+// guardrailPolicyAssignmentConfirmChange settles a 200 whose body reported that
+// the assignment did not change.
+//
+// That answer is not read as success, because the write was issued against a
+// read that showed the subject in the other state, and it is not read as failure
+// either, because the API is entitled to report a write that it stored without
+// the assignment moving (a removal of a policy another writer had already
+// removed, for one). One read of the state settles it, and only this answer pays
+// for that read: the ordinary answer is `data: true`.
+func guardrailPolicyAssignmentConfirmChange(ctx context.Context, api guardrailPolicyAssignmentAPI, a guardrailPolicyAssignment, workspaceID string, want bool, diags diag.Diagnostics) diag.Diagnostics {
+	got, readDiags := api.read(ctx, a, workspaceID)
+	diags.Append(readDiags...)
+	if diags.HasError() {
+		return diags
+	}
+
+	if got.NotFound {
+		if !want {
+			// The subject went away, so there is nothing left to remove.
+			return diags
+		}
+		diags.AddAttributeError(
+			api.subjectPath,
+			"subject not found",
+			fmt.Sprintf("The API answered the request to assign policy %q without recording a change, and does not know this subject in this workspace. Nothing was assigned. The API key or the member may have been deleted, or the workspace scope may not be the one that holds it.", a.PolicyID),
+		)
+		return diags
+	}
+
+	if assignmentHolds(*got.State, a.PolicyID) == want {
+		return diags
+	}
+
+	state := "still does not hold it"
+	if !want {
+		state = "still holds it"
+	}
+	diags.AddAttributeError(
+		api.subjectPath,
+		"assignment did not change",
+		fmt.Sprintf("The API accepted the request to %s policy %q, answered that the assignment did not change, and reading the state back shows the subject %s. Nothing is assumed either way: the assignment is in the state this message reports, so a re-run decides from a fresh read.", assignmentVerb(want), a.PolicyID, state),
+	)
+	return diags
 }
 
 // guardrailPolicyAssignmentRemovalAlreadyDone reports whether a write that

@@ -152,6 +152,9 @@ type fakeGuardrailPolicyAssignmentAPI struct {
 	reads []guardrailPolicyAssignmentRead
 	// conflicts is whether each write answers 409, in order, last repeating.
 	conflicts []bool
+	// changes is what each 200 reports in its body's `data`, in order, last
+	// repeating; empty means every write reports that the assignment moved.
+	changes []bool
 
 	readCalls      int
 	changeCalls    int
@@ -167,13 +170,21 @@ func (f *fakeGuardrailPolicyAssignmentAPI) api() guardrailPolicyAssignmentAPI {
 			f.readCalls++
 			return f.reads[at], nil
 		},
-		change: func(_ context.Context, _ guardrailPolicyAssignment, _ string, assigned bool, expected shared.GuardrailPolicyAssignmentState) (bool, string, diag.Diagnostics) {
+		change: func(_ context.Context, _ guardrailPolicyAssignment, _ string, assigned bool, expected shared.GuardrailPolicyAssignmentState) (guardrailPolicyAssignmentChange, diag.Diagnostics) {
 			at := min(f.changeCalls, len(f.conflicts)-1)
 			conflict := f.conflicts[at]
+			changed := true
+			if len(f.changes) > 0 {
+				changed = f.changes[min(f.changeCalls, len(f.changes)-1)]
+			}
 			f.changeCalls++
 			f.changeAssigned = append(f.changeAssigned, assigned)
 			f.changeExpected = append(f.changeExpected, expected)
-			return conflict, "Assignments changed; review the current assignments before trying again", nil
+			return guardrailPolicyAssignmentChange{
+				Conflict:        conflict,
+				ConflictMessage: "Assignments changed; review the current assignments before trying again",
+				Changed:         changed,
+			}, nil
 		},
 	}
 }
@@ -317,4 +328,84 @@ func TestReconcileGuardrailPolicyAssignmentOnAMissingSubject(t *testing.T) {
 			t.Errorf("the report is not about the subject: %q", diags[0].Summary())
 		}
 	})
+}
+
+// TestReconcileGuardrailPolicyAssignmentConfirmsAWriteThatReportedNoChange
+// covers the body's `data` field, which the route sends on every 200. A write
+// that reports no change is neither taken as success nor treated as failure: the
+// state on the server decides, and the test asserts that the deciding read
+// happens once and only for that answer.
+func TestReconcileGuardrailPolicyAssignmentConfirmsAWriteThatReportedNoChange(t *testing.T) {
+	t.Run("the state moved anyway", func(t *testing.T) {
+		fake := &fakeGuardrailPolicyAssignmentAPI{
+			reads:     []guardrailPolicyAssignmentRead{assignmentState(), assignmentState("policy")},
+			conflicts: []bool{false},
+			changes:   []bool{false},
+		}
+
+		if diags := reconcileGuardrailPolicyAssignment(context.Background(), fake.api(), testAssignment(), "workspace", true); diags.HasError() {
+			t.Fatalf("reconcile returned %v", diags)
+		}
+		if fake.readCalls != 2 {
+			t.Errorf("read %d times, want 2: a no-change answer is settled by reading the state back", fake.readCalls)
+		}
+		if fake.changeCalls != 1 {
+			t.Errorf("wrote %d times, want 1", fake.changeCalls)
+		}
+	})
+
+	t.Run("the write did not take", func(t *testing.T) {
+		fake := &fakeGuardrailPolicyAssignmentAPI{
+			reads:     []guardrailPolicyAssignmentRead{assignmentState(), assignmentState()},
+			conflicts: []bool{false},
+			changes:   []bool{false},
+		}
+
+		diags := reconcileGuardrailPolicyAssignment(context.Background(), fake.api(), testAssignment(), "workspace", true)
+		if !diags.HasError() {
+			t.Fatal("reconcile reported success for a write the route answered without changing anything")
+		}
+		if !strings.Contains(diags[0].Detail(), "assignment did not change") {
+			t.Errorf("the report does not name the answer: %q", diags[0].Detail())
+		}
+		if fake.readCalls != 2 {
+			t.Errorf("read %d times, want 2", fake.readCalls)
+		}
+	})
+
+	t.Run("the removal did not take", func(t *testing.T) {
+		fake := &fakeGuardrailPolicyAssignmentAPI{
+			reads:     []guardrailPolicyAssignmentRead{assignmentState("policy"), assignmentState("policy")},
+			conflicts: []bool{false},
+			changes:   []bool{false},
+		}
+
+		diags := reconcileGuardrailPolicyAssignment(context.Background(), fake.api(), testAssignment(), "workspace", false)
+		if !diags.HasError() {
+			t.Fatal("reconcile reported success for a removal the route answered without changing anything")
+		}
+		if !strings.Contains(diags[0].Detail(), "still holds it") {
+			t.Errorf("the report does not name the state it read back: %q", diags[0].Detail())
+		}
+	})
+}
+
+// TestReconcileGuardrailPolicyAssignmentVerifiesOnlyWhenTheBodyIsSilent keeps the
+// ordinary path at one read and one write: the read-back the no-change answer
+// pays for must not become a read-back every apply pays for.
+func TestReconcileGuardrailPolicyAssignmentVerifiesOnlyWhenTheBodyIsSilent(t *testing.T) {
+	fake := &fakeGuardrailPolicyAssignmentAPI{
+		reads:     []guardrailPolicyAssignmentRead{assignmentState()},
+		conflicts: []bool{false},
+	}
+
+	if diags := reconcileGuardrailPolicyAssignment(context.Background(), fake.api(), testAssignment(), "workspace", true); diags.HasError() {
+		t.Fatalf("reconcile returned %v", diags)
+	}
+	if fake.readCalls != 1 {
+		t.Errorf("read %d times, want 1: a write that reports a change needs no read back", fake.readCalls)
+	}
+	if fake.changeCalls != 1 {
+		t.Errorf("wrote %d times, want 1", fake.changeCalls)
+	}
 }

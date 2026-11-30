@@ -263,7 +263,7 @@ func guardrailPolicyMemberAssignmentAPI(client *sdk.OpenRouter) guardrailPolicyA
 			state := res.GuardrailPolicyAssignmentResponse.Data
 			return guardrailPolicyAssignmentRead{State: &state}, diags
 		},
-		change: func(ctx context.Context, a guardrailPolicyAssignment, workspaceID string, assigned bool, expected shared.GuardrailPolicyAssignmentState) (bool, string, diag.Diagnostics) {
+		change: func(ctx context.Context, a guardrailPolicyAssignment, workspaceID string, assigned bool, expected shared.GuardrailPolicyAssignmentState) (guardrailPolicyAssignmentChange, diag.Diagnostics) {
 			var diags diag.Diagnostics
 
 			res, err := client.GuardrailPolicies.ChangeMemberPolicyAssignment(ctx, operations.ChangeMemberPolicyAssignmentRequest{
@@ -278,20 +278,23 @@ func guardrailPolicyMemberAssignmentAPI(client *sdk.OpenRouter) guardrailPolicyA
 			})
 			if err != nil {
 				diags.AddError("failure to invoke API", err.Error())
-				return false, "", diags
+				return guardrailPolicyAssignmentChange{}, diags
 			}
 			if res == nil {
 				diags.AddError("unexpected response from API", "nil response")
-				return false, "", diags
+				return guardrailPolicyAssignmentChange{}, diags
 			}
 			if guardrailPolicyAssignmentRemovalAlreadyDone(res.StatusCode, assigned, res.BadRequestResponse) {
-				return false, "", diags
+				// A removal the API answered 400 "subject gone" for is the
+				// removal the pre-read confirmed, so the end state is known
+				// without a further read.
+				return guardrailPolicyAssignmentChange{Confirmed: true}, diags
 			}
 			if res.StatusCode == 409 {
 				// Both a stale expected_assignment and a removal that was
 				// already done arrive here, so the caller re-reads rather than
 				// deciding from the status.
-				return true, guardrailPolicyAssignmentConflictMessage(res.ConflictResponse), diags
+				return guardrailPolicyAssignmentChange{Conflict: true, ConflictMessage: guardrailPolicyAssignmentConflictMessage(res.ConflictResponse)}, diags
 			}
 			if res.StatusCode == 404 {
 				// Measured: this status is about the policy, not the subject — a
@@ -308,12 +311,13 @@ func guardrailPolicyMemberAssignmentAPI(client *sdk.OpenRouter) guardrailPolicyA
 							"policy not found in this workspace",
 							fmt.Sprintf("The API answered 404: policy %q is not in this workspace, so it cannot be assigned. Nothing was assigned.", a.PolicyID),
 						)
-						return false, "", diags
+						return guardrailPolicyAssignmentChange{}, diags
 					}
-					// The assignment names a policy that is not in this
-					// workspace, so it went with the policy and the removal is
-					// complete rather than failed.
-					return false, "", diags
+					// The 404 body names the policy as absent from this
+					// workspace, so the assignment went with the policy and
+					// the removal is complete rather than failed: the end
+					// state is established without a further read.
+					return guardrailPolicyAssignmentChange{Confirmed: true}, diags
 				}
 			}
 			if res.StatusCode != 200 || res.ChangeGuardrailPolicyAssignmentResponse == nil {
@@ -321,10 +325,13 @@ func guardrailPolicyMemberAssignmentAPI(client *sdk.OpenRouter) guardrailPolicyA
 					fmt.Sprintf("failed to change the %s assignment of member %q", a.PolicyType, a.SubjectID),
 					fmt.Sprintf("API returned status %d: %s", res.StatusCode, apiErrorMessageWithForbidden(res.RawResponse, res.BadRequestResponse, res.ForbiddenResponse, res.NotFoundResponse, res.UnauthorizedResponse, res.InternalServerResponse)),
 				)
-				return false, "", diags
+				return guardrailPolicyAssignmentChange{}, diags
 			}
 
-			return false, "", diags
+			// The body reports whether the assignment moved. A 200 that says
+			// it did not is settled by the caller reading the state back
+			// rather than taken as success.
+			return guardrailPolicyAssignmentChange{Changed: res.ChangeGuardrailPolicyAssignmentResponse.Data}, diags
 		},
 	}
 }
