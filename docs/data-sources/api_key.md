@@ -27,25 +27,25 @@ data "openrouter_api_key" "my_apikey" {
 
 ### Read-Only
 
-- `byok_usage` (Number) Total external BYOK usage (in USD) for the API key
+- `byok_usage` (Number) Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
 - `byok_usage_daily` (Number) External BYOK usage (in USD) for the current UTC day
-- `byok_usage_monthly` (Number) External BYOK usage (in USD) for current UTC month
+- `byok_usage_monthly` (Number) External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
 - `byok_usage_weekly` (Number) External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
 - `created_at` (String) ISO 8601 timestamp of when the API key was created
 - `creator_user_id` (String) The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.
 - `disabled` (Boolean) Whether the API key is disabled
 - `expires_at` (String) ISO 8601 UTC timestamp when the API key expires, or null if no expiration
 - `external_user` (String) Partner's end-user identifier used for attribution.
-- `include_byok_in_limit` (Boolean) Whether to include external BYOK usage in the credit limit
+- `include_byok_in_limit` (Boolean) Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 - `label` (String) Human-readable label for the API key
 - `last_used_at` (String) ISO 8601 UTC timestamp of the most recent usage recorded for the API key, or null if no usage has been recorded since the end of 2025
 - `limit` (Number) Spending limit for the API key in USD
-- `limit_remaining` (Number) Remaining spending limit in USD
+- `limit_remaining` (Number) Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
 - `limit_reset` (String) Type of limit reset for the API key
 - `name` (String) Name of the API key
 - `updated_at` (String) ISO 8601 timestamp of when the API key was last updated
-- `usage` (Number) Total OpenRouter credit usage (in USD) for the API key
-- `usage_daily` (Number) OpenRouter credit usage (in USD) for the current UTC day
-- `usage_monthly` (Number) OpenRouter credit usage (in USD) for the current UTC month
-- `usage_weekly` (Number) OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+- `usage` (Number) Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
+- `usage_daily` (Number) OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
+- `usage_monthly` (Number) OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
+- `usage_weekly` (Number) OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
 - `workspace_id` (String) The workspace ID this API key belongs to.
