@@ -42,16 +42,16 @@ resource "openrouter_api_key" "my_apikey" {
 - `disabled` (Boolean) Whether to disable the API key
 - `expires_at` (String) Optional ISO 8601 UTC expiration timestamp. Must include seconds (YYYY-MM-DDTHH:MM:SSZ; fractional seconds allowed); minute-precision timestamps are rejected. Requires replacement if changed.
 - `external` (Attributes) Optional partner-defined identity associated with the created API key. Requires replacement if changed. (see [below for nested schema](#nestedatt--external))
-- `include_byok_in_limit` (Boolean) Whether to include BYOK usage in the limit
+- `include_byok_in_limit` (Boolean) Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 - `limit` (Number) New spending limit for the API key in USD
 - `limit_reset` (String) New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
 - `workspace_id` (String) Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
 
 ### Read-Only
 
-- `byok_usage` (Number) Total external BYOK usage (in USD) for the API key
+- `byok_usage` (Number) Total external BYOK usage (in USD) for the API key. This is the inference cost OpenRouter records for requests served through your own provider keys, computed from token counts and configured prices, not the amount your provider invoices you. It is not included in the `usage*` fields.
 - `byok_usage_daily` (Number) External BYOK usage (in USD) for the current UTC day
-- `byok_usage_monthly` (Number) External BYOK usage (in USD) for current UTC month
+- `byok_usage_monthly` (Number) External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
 - `byok_usage_weekly` (Number) External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
 - `created_at` (String) ISO 8601 timestamp of when the API key was created
 - `external_user` (String) Partner's end-user identifier used for attribution.
@@ -59,12 +59,12 @@ resource "openrouter_api_key" "my_apikey" {
 - `key` (String, Sensitive) The actual API key string (only shown once)
 - `label` (String) Human-readable label for the API key
 - `last_used_at` (String) ISO 8601 UTC timestamp of the most recent usage recorded for the API key, or null if no usage has been recorded since the end of 2025
-- `limit_remaining` (Number) Remaining spending limit in USD
+- `limit_remaining` (Number) Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
 - `updated_at` (String) ISO 8601 timestamp of when the API key was last updated
-- `usage` (Number) Total OpenRouter credit usage (in USD) for the API key
-- `usage_daily` (Number) OpenRouter credit usage (in USD) for the current UTC day
-- `usage_monthly` (Number) OpenRouter credit usage (in USD) for the current UTC month
-- `usage_weekly` (Number) OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday)
+- `usage` (Number) Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
+- `usage_daily` (Number) OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
+- `usage_monthly` (Number) OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
+- `usage_weekly` (Number) OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
 
 <a id="nestedatt--external"></a>
 ### Nested Schema for `external`
