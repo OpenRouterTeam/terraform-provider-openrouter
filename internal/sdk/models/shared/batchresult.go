@@ -2244,19 +2244,21 @@ func (b *BodyChatCompletion) GetUsage() *BatchResultUsage1 {
 type BodyType string
 
 const (
-	BodyTypeBodyChatCompletion  BodyType = "body_ChatCompletion"
-	BodyTypeOpenResponsesResult BodyType = "OpenResponsesResult"
-	BodyTypeBodyMessage         BodyType = "body_Message"
-	BodyTypeBodyList            BodyType = "body_List"
-	BodyTypeBodyAudioSpeech     BodyType = "body_AudioSpeech"
+	BodyTypeBodyChatCompletion           BodyType = "body_ChatCompletion"
+	BodyTypeOpenResponsesResult          BodyType = "OpenResponsesResult"
+	BodyTypeBodyMessage                  BodyType = "body_Message"
+	BodyTypeBodyList                     BodyType = "body_List"
+	BodyTypeBodyAudioSpeech              BodyType = "body_AudioSpeech"
+	BodyTypeBatchImageGenerationResponse BodyType = "BatchImageGenerationResponse"
 )
 
 type Body struct {
-	BodyChatCompletion  *BodyChatCompletion  `queryParam:"inline" union:"member"`
-	OpenResponsesResult *OpenResponsesResult `queryParam:"inline" union:"member"`
-	BodyMessage         *BodyMessage         `queryParam:"inline" union:"member"`
-	BodyList            *BodyList            `queryParam:"inline" union:"member"`
-	BodyAudioSpeech     *BodyAudioSpeech     `queryParam:"inline" union:"member"`
+	BodyChatCompletion           *BodyChatCompletion           `queryParam:"inline" union:"member"`
+	OpenResponsesResult          *OpenResponsesResult          `queryParam:"inline" union:"member"`
+	BodyMessage                  *BodyMessage                  `queryParam:"inline" union:"member"`
+	BodyList                     *BodyList                     `queryParam:"inline" union:"member"`
+	BodyAudioSpeech              *BodyAudioSpeech              `queryParam:"inline" union:"member"`
+	BatchImageGenerationResponse *BatchImageGenerationResponse `queryParam:"inline" union:"member"`
 
 	Type BodyType
 }
@@ -2303,6 +2305,15 @@ func CreateBodyBodyAudioSpeech(bodyAudioSpeech BodyAudioSpeech) Body {
 	return Body{
 		BodyAudioSpeech: &bodyAudioSpeech,
 		Type:            typ,
+	}
+}
+
+func CreateBodyBatchImageGenerationResponse(batchImageGenerationResponse BatchImageGenerationResponse) Body {
+	typ := BodyTypeBatchImageGenerationResponse
+
+	return Body{
+		BatchImageGenerationResponse: &batchImageGenerationResponse,
+		Type:                         typ,
 	}
 }
 
@@ -2358,6 +2369,14 @@ func (u *Body) UnmarshalJSON(data []byte) (err error) {
 		})
 	}
 
+	var batchImageGenerationResponse BatchImageGenerationResponse = BatchImageGenerationResponse{}
+	if err := utils.UnmarshalJSON(data, &batchImageGenerationResponse, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  BodyTypeBatchImageGenerationResponse,
+			Value: &batchImageGenerationResponse,
+		})
+	}
+
 	if len(candidates) == 0 {
 		return fmt.Errorf("could not unmarshal `%s` into any supported union types for Body", string(data))
 	}
@@ -2386,6 +2405,9 @@ func (u *Body) UnmarshalJSON(data []byte) (err error) {
 	case BodyTypeBodyAudioSpeech:
 		u.BodyAudioSpeech = best.Value.(*BodyAudioSpeech)
 		return nil
+	case BodyTypeBatchImageGenerationResponse:
+		u.BatchImageGenerationResponse = best.Value.(*BatchImageGenerationResponse)
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for Body", string(data))
@@ -2410,6 +2432,10 @@ func (u Body) MarshalJSON() ([]byte, error) {
 
 	if u.BodyAudioSpeech != nil {
 		return utils.MarshalJSON(u.BodyAudioSpeech, "", true)
+	}
+
+	if u.BatchImageGenerationResponse != nil {
+		return utils.MarshalJSON(u.BatchImageGenerationResponse, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type Body: all fields are null")

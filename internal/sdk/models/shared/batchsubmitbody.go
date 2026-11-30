@@ -35,11 +35,12 @@ func (e *BatchSubmitBodyCompletionWindow) UnmarshalJSON(data []byte) error {
 type Endpoint string
 
 const (
-	EndpointRootV1ChatCompletions Endpoint = "/v1/chat/completions"
-	EndpointRootV1Responses       Endpoint = "/v1/responses"
-	EndpointRootV1Messages        Endpoint = "/v1/messages"
-	EndpointRootV1Embeddings      Endpoint = "/v1/embeddings"
-	EndpointRootV1AudioSpeech     Endpoint = "/v1/audio/speech"
+	EndpointRootV1ChatCompletions   Endpoint = "/v1/chat/completions"
+	EndpointRootV1Responses         Endpoint = "/v1/responses"
+	EndpointRootV1Messages          Endpoint = "/v1/messages"
+	EndpointRootV1Embeddings        Endpoint = "/v1/embeddings"
+	EndpointRootV1AudioSpeech       Endpoint = "/v1/audio/speech"
+	EndpointRootV1ImagesGenerations Endpoint = "/v1/images/generations"
 )
 
 func (e Endpoint) ToPointer() *Endpoint {
@@ -60,6 +61,8 @@ func (e *Endpoint) UnmarshalJSON(data []byte) error {
 	case "/v1/embeddings":
 		fallthrough
 	case "/v1/audio/speech":
+		fallthrough
+	case "/v1/images/generations":
 		*e = Endpoint(v)
 		return nil
 	default:
