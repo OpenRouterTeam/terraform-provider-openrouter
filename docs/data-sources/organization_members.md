@@ -31,6 +31,7 @@ data "openrouter_organization_members" "my_organizationmembers" {
 Read-Only:
 
 - `email` (String) Email address of the member
+- `external_id` (String) The member's SCIM user ID, which your identity provider stores for their OpenRouter account (Okta shows it as External ID); not the SCIM `externalId` attribute. Set when your organization's SCIM directory provisions, updates or syncs the member. Null when this organization's directory did not provision the member (for example, they were invited, signed up directly, or provisioned by another organization's directory) or has not synced them yet. Members can keep their last synced value after the directory is removed.
 - `first_name` (String) First name of the member
 - `id` (String) User ID of the organization member
 - `last_name` (String) Last name of the member
