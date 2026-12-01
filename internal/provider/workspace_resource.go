@@ -102,7 +102,7 @@ func (r *WorkspaceResource) Schema(ctx context.Context, req resource.SchemaReque
 			"description": schema.StringAttribute{
 				Computed:    true,
 				Optional:    true,
-				Description: `Description of the workspace`,
+				Description: `New description for the workspace`,
 				Validators: []validator.String{
 					stringvalidator.UTF8LengthAtMost(500),
 				},
@@ -125,17 +125,17 @@ func (r *WorkspaceResource) Schema(ctx context.Context, req resource.SchemaReque
 				Computed:    true,
 				Optional:    true,
 				ElementType: types.Int64Type,
-				Description: `Optional array of API key IDs to filter I/O logging. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.`,
+				Description: `Optional array of API key IDs to filter I/O logging. Read-only for management keys: any value other than the stored one returns 403. Change it in the OpenRouter dashboard.`,
 			},
 			"io_logging_sampling_rate": schema.Float64Attribute{
 				Computed:    true,
 				Optional:    true,
-				Description: `Sampling rate for I/O logging (0.0001-1). Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.`,
+				Description: `Sampling rate for I/O logging (0.0001-1). Read-only for management keys: any value other than the stored one returns 403. Change it in the OpenRouter dashboard.`,
 			},
 			"is_data_discount_logging_enabled": schema.BoolAttribute{
 				Computed:    true,
 				Optional:    true,
-				Description: `Whether data discount logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.`,
+				Description: `Whether data discount logging is enabled. Read-only for management keys: any value other than the stored one returns 403. Change it in the OpenRouter dashboard.`,
 			},
 			"is_observability_broadcast_enabled": schema.BoolAttribute{
 				Computed:    true,
@@ -145,18 +145,18 @@ func (r *WorkspaceResource) Schema(ctx context.Context, req resource.SchemaReque
 			"is_observability_io_logging_enabled": schema.BoolAttribute{
 				Computed:    true,
 				Optional:    true,
-				Description: `Whether private logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.`,
+				Description: `Whether private logging is enabled. Read-only for management keys: any value other than the stored one returns 403. Change it in the OpenRouter dashboard.`,
 			},
 			"name": schema.StringAttribute{
 				Required:    true,
-				Description: `Name for the new workspace`,
+				Description: `New name for the workspace`,
 				Validators: []validator.String{
 					stringvalidator.UTF8LengthBetween(1, 100),
 				},
 			},
 			"slug": schema.StringAttribute{
 				Required:    true,
-				Description: `URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)`,
+				Description: `New URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)`,
 				Validators: []validator.String{
 					stringvalidator.UTF8LengthBetween(1, 50),
 					stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]+(?:-[a-z0-9]+)*$`), "must match pattern "+regexp.MustCompile(`^[a-z0-9]+(?:-[a-z0-9]+)*$`).String()),
@@ -235,6 +235,43 @@ func (r *WorkspaceResource) Create(ctx context.Context, req resource.CreateReque
 		return
 	}
 	resp.Diagnostics.Append(data.RefreshFromSharedCreateWorkspaceResponse(ctx, res.CreateWorkspaceResponse)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+
+	resp.Diagnostics.Append(refreshPlan(ctx, plan, &data)...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	request1, request1Diags := data.ToOperationsUpdateWorkspaceRequest(ctx)
+	resp.Diagnostics.Append(request1Diags...)
+
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	res1, err := r.client.Workspaces.Update(ctx, *request1)
+	if err != nil {
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
+		if res1 != nil && res1.RawResponse != nil {
+			resp.Diagnostics.AddError("unexpected http request/response", debugResponse(res1.RawResponse))
+		}
+		return
+	}
+	if res1 == nil {
+		resp.Diagnostics.AddError("unexpected response from API", fmt.Sprintf("%v", res1))
+		return
+	}
+	if res1.StatusCode != 200 {
+		resp.Diagnostics.AddError(fmt.Sprintf("unexpected response from API. Got an unexpected response code %v", res1.StatusCode), debugResponse(res1.RawResponse))
+		return
+	}
+	if !(res1.UpdateWorkspaceResponse != nil) {
+		resp.Diagnostics.AddError("unexpected response from API. Got an unexpected response body", debugResponse(res1.RawResponse))
+		return
+	}
+	resp.Diagnostics.Append(data.RefreshFromSharedUpdateWorkspaceResponse(ctx, res1.UpdateWorkspaceResponse)...)
 
 	if resp.Diagnostics.HasError() {
 		return
