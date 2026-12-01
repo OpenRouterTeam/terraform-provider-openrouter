@@ -8,9 +8,10 @@ import (
 )
 
 type ListOrganizationMembersData struct {
-	Email     types.String `tfsdk:"email"`
-	FirstName types.String `tfsdk:"first_name"`
-	ID        types.String `tfsdk:"id"`
-	LastName  types.String `tfsdk:"last_name"`
-	Role      types.String `tfsdk:"role"`
+	Email      types.String `tfsdk:"email"`
+	ExternalID types.String `tfsdk:"external_id"`
+	FirstName  types.String `tfsdk:"first_name"`
+	ID         types.String `tfsdk:"id"`
+	LastName   types.String `tfsdk:"last_name"`
+	Role       types.String `tfsdk:"role"`
 }

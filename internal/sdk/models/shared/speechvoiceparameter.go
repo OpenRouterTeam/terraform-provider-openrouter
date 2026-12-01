@@ -9,27 +9,27 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/internal/utils"
 )
 
-// References - `excluded`: `voice` is rejected when the request also sends a nonempty `input_references`. Absent: they can be combined.
-type References string
+// ReferencesEnum - `excluded`: `voice` is rejected when the request also sends a nonempty `input_references`. Absent: they can be combined.
+type ReferencesEnum string
 
 const (
-	ReferencesExcluded References = "excluded"
+	ReferencesEnumExcluded ReferencesEnum = "excluded"
 )
 
-func (e References) ToPointer() *References {
+func (e ReferencesEnum) ToPointer() *ReferencesEnum {
 	return &e
 }
-func (e *References) UnmarshalJSON(data []byte) error {
+func (e *ReferencesEnum) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
 	}
 	switch v {
 	case "excluded":
-		*e = References(v)
+		*e = ReferencesEnum(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for References: %v", v)
+		return fmt.Errorf("invalid value for ReferencesEnum: %v", v)
 	}
 }
 
@@ -62,7 +62,7 @@ func (e *SpeechVoiceParameterType) UnmarshalJSON(data []byte) error {
 // SpeechVoiceParameter - `enum` lists the documented voices in `values`; some providers also accept voice IDs not listed there (custom or cloned voices). `unknown` means the field is accepted but no voices are listed.
 type SpeechVoiceParameter struct {
 	// `excluded`: `voice` is rejected when the request also sends a nonempty `input_references`. Absent: they can be combined.
-	References *References              `json:"references,omitzero"`
+	References *ReferencesEnum          `json:"references,omitzero"`
 	Type       SpeechVoiceParameterType `json:"type"`
 	Values     []string                 `json:"values,omitzero"`
 }
@@ -78,7 +78,7 @@ func (s *SpeechVoiceParameter) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (s *SpeechVoiceParameter) GetReferences() *References {
+func (s *SpeechVoiceParameter) GetReferences() *ReferencesEnum {
 	if s == nil {
 		return nil
 	}
