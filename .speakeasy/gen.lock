@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: 3a888adb6db25599dcc7e9c9ead25a73
+  docChecksum: edeb4c96d736a44d641798aac8e87165
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.325
-  configChecksum: 060e2a355b080f0d94c76f61cfe5b3d3
+  releaseVersion: 0.3.326
+  configChecksum: 84f17454502ffaf45548ab80b102a0c5
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: 797042c5-3f2e-4e0d-be9f-974e06d58f6a
-  pristine_commit_hash: d97bc2d9b98d997982aa060023d143e832d73cec
-  pristine_tree_hash: 02bccec5deeba51369297b894b4e3e72d9df6073
+  generation_id: e24a1527-e7fa-4845-bc58-1177329de4bc
+  pristine_commit_hash: 63efab9ddfd2671bdd7cc0b834aae5edc8630ca9
+  pristine_tree_hash: 10f99a20247407e682150a6b8c22eb9182641fac
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -165,8 +165,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:2950b7b7f55153f4fc54b6a32888df63b2ca81a2
-    pristine_git_object: f89904eb7e82799703d1957e193e8a589482fb41
+    last_write_checksum: sha1:f0bb89ddc341d391739d9ee3eea6b1c51db73c7b
+    pristine_git_object: caf2b9f2b5b748728fe3543d6aac819de1021750
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -1469,8 +1469,8 @@ trackedFiles:
     pristine_git_object: 63cd63a6752ddc5a1476fd01b643723d3b05f8d4
   internal/sdk/embeddings.go:
     id: 301e958cb606
-    last_write_checksum: sha1:e35e253d01a52a1996ff5a299af5103a1fdd0096
-    pristine_git_object: 7dbb71a5b410df4b28ae1dac2e6f46cd79503a1e
+    last_write_checksum: sha1:a67915ed2e008683411e385318ad9e5c1d8dd376
+    pristine_git_object: 2b6541e9e1bf2d352e6329e0f8949231ff53432f
   internal/sdk/endpoints.go:
     id: cd3622951e47
     last_write_checksum: sha1:d960d4aedddf21ca7a5fee54a9dadbcb408f9646
@@ -1963,6 +1963,10 @@ trackedFiles:
     id: 506137bb157a
     last_write_checksum: sha1:ee70f8614123d2970a196d69303319ac56e8b719
     pristine_git_object: f29120e6b8890b6b973ef3641eff9e0a4b8cbd31
+  internal/sdk/models/operations/gettranscriptionmodel.go:
+    id: 8bf38496a225
+    last_write_checksum: sha1:ecb59c5b528f416fd835bb8f769a3891af3983ec
+    pristine_git_object: 10b5053b9328100872a778e5a77e1ff4297d6076
   internal/sdk/models/operations/getuseractivity.go:
     id: 8a8e9bb5aa84
     last_write_checksum: sha1:e96129fe74fcd49985a1c2427abdae8b6d84aaca
@@ -2005,8 +2009,8 @@ trackedFiles:
     pristine_git_object: 0318e217754067bde415eec6c80393a279ec3695
   internal/sdk/models/operations/listembeddingsmodels.go:
     id: 16455d611795
-    last_write_checksum: sha1:e2d28ffb0139db97c0f004b993e42c38793b350d
-    pristine_git_object: 721e53ade303214a57da6e1cca6d816512cf2132
+    last_write_checksum: sha1:577ba80a3232ac2ec6832b834117fd34d672b7ea
+    pristine_git_object: c64130ae52ea88cff695f058baee0338d44a67b5
   internal/sdk/models/operations/listendpoints.go:
     id: ecc735aa4bd6
     last_write_checksum: sha1:b1b134bc4ab5ef280a77fb8ddda5cded6e4cd01b
@@ -2115,6 +2119,10 @@ trackedFiles:
     id: b665031c7add
     last_write_checksum: sha1:d83baf28a87c7f225f4c6f2984ac8c6b4be9da93
     pristine_git_object: cdb91c2addfaa1dc3e8fd7e5fff7cad9d9f19d15
+  internal/sdk/models/operations/listrerankmodels.go:
+    id: 640bcad92fe7
+    last_write_checksum: sha1:a5fcef2319f8a64f9a155793c7837d6b898511f4
+    pristine_git_object: 72ebbaab0840e298106dbbfe1c29f5162f8d266f
   internal/sdk/models/operations/listscimgroupmappings.go:
     id: 938629ad98bf
     last_write_checksum: sha1:543db2e06857a20ae5bd3223f274f46e80ca1277
@@ -2131,6 +2139,10 @@ trackedFiles:
     id: 208e5c15e83c
     last_write_checksum: sha1:b8d966c23e0828111df9aa3146caab370632d6df
     pristine_git_object: 9727a043e21f105f02cfc6b8278f320886ee529e
+  internal/sdk/models/operations/listtranscriptionmodels.go:
+    id: 4610cbb4d9c4
+    last_write_checksum: sha1:e613aa984ee9f681132004675c790e9be7763dcc
+    pristine_git_object: e61756ab3166f0ca863426b088ce5d90e40ba1d7
   internal/sdk/models/operations/listvaultsecrets.go:
     id: 909c957c1fb6
     last_write_checksum: sha1:98839bf737c269584f96c75b9c2dd997d995fd92
@@ -3615,6 +3627,14 @@ trackedFiles:
     id: 95a7e2af5a18
     last_write_checksum: sha1:ccc75432285c312e11ee2701d9ead60ac7eb9213
     pristine_git_object: 42329f1454265406b79da44568b768caf8752ab2
+  internal/sdk/models/shared/embeddingsmodel.go:
+    id: 9dd94bfce2fa
+    last_write_checksum: sha1:083eb8782a0b827345aa8bd3cec195f1fae893f9
+    pristine_git_object: a0c6cf571e8064e76a2cdbf2f42ac19637e8b3d3
+  internal/sdk/models/shared/embeddingsmodelslistresponse.go:
+    id: 6d1e8058745a
+    last_write_checksum: sha1:d89c8792b433b251bec492930ae034eaa4126e64
+    pristine_git_object: 0a5a5c4055c3082ce5a8707f02a1fffb9e2781dd
   internal/sdk/models/shared/endpointinfo.go:
     id: f500ed9db090
     last_write_checksum: sha1:aaaa3e6839ce7b1f0f253430e0692b9f249e8b5e
@@ -5045,8 +5065,8 @@ trackedFiles:
     pristine_git_object: 5a5fb7cbb6954da86ea4679f31d08d7ece080357
   internal/sdk/models/shared/providerpreferences.go:
     id: 01761c3ef447
-    last_write_checksum: sha1:f67f6a9e872c9c898a6b6ec0c06abc5f41748c99
-    pristine_git_object: 65b881163ed235e3da37dbe9e611bdf8ea6ca806
+    last_write_checksum: sha1:15141cca4423af65abdb1e461a33d2790a502db2
+    pristine_git_object: 90951216f384334e777b1b0a3ee6b5d329cf1cbb
   internal/sdk/models/shared/providerresponse.go:
     id: c31039ddf051
     last_write_checksum: sha1:a6d10a5c2de3832fbac83ce003aa35ac865f3f4d
@@ -5159,6 +5179,14 @@ trackedFiles:
     id: 571f085a2975
     last_write_checksum: sha1:721a33e02bef152d9d7f7a1ad6edb931594d7a70
     pristine_git_object: 7a9572643673a0ec637b09380c4182535eff7a4b
+  internal/sdk/models/shared/rerankmodel.go:
+    id: b31021f78148
+    last_write_checksum: sha1:bc172f3617edc22ad30021cc121e183b7330aa12
+    pristine_git_object: e0af2c7308c8a7866facbca67699fc807f43d9f1
+  internal/sdk/models/shared/rerankmodelslistresponse.go:
+    id: f9737d3a15a0
+    last_write_checksum: sha1:fe88a0090e011ed7b5fc79b5a6072f3156735fea
+    pristine_git_object: e75262346093dce7520e0774797dc3493c977d51
   internal/sdk/models/shared/responsehealingplugin.go:
     id: e92eb43086ec
     last_write_checksum: sha1:4fe3d03b2bc6c7fbfaba0735a08d0839254b4229
@@ -5599,6 +5627,18 @@ trackedFiles:
     id: 3964392a795a
     last_write_checksum: sha1:22260708a8328975961f454b281b16d2f7a91231
     pristine_git_object: f1b69ecb525160cb67be92669aff21bc2fa6c56f
+  internal/sdk/models/shared/transcriptionmodel.go:
+    id: ff105b539722
+    last_write_checksum: sha1:8fe002007f70170fecbd4954b166e5d17d69ad88
+    pristine_git_object: 57c15ca66552014f324e7c794ae96775b95b4193
+  internal/sdk/models/shared/transcriptionmodelendpoint.go:
+    id: e72cd3fb2416
+    last_write_checksum: sha1:044736554212a7681742b6dc150a49a8a113efef
+    pristine_git_object: ceb2fece2f52383da714f5a262969ae541b8503a
+  internal/sdk/models/shared/transcriptionmodelslistresponse.go:
+    id: 5951ecdedcdc
+    last_write_checksum: sha1:6642d09eadb8ebf5dbe4c0dc004598d44f500301
+    pristine_git_object: 6c0334eb4a3bf0e95309d7e73c6ba19e4a2f2aa1
   internal/sdk/models/shared/truncation.go:
     id: a2723a8f8fe1
     last_write_checksum: sha1:6ecda2403f8880056d71cf1b468636ea0adf2ca0
@@ -5913,8 +5953,8 @@ trackedFiles:
     pristine_git_object: d5e110a581a84c107105ec37cc1b9ddbd6a86e5f
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:29075b865b88929c2ffa44d753036a7f134f831d
-    pristine_git_object: 90f2aecaf2ac8a79617ce10ac3fa8ac7a915a738
+    last_write_checksum: sha1:4b10e926e5e9b25182b86f54d3f87d73855ac045
+    pristine_git_object: f4e12c00ecfabc70c884047392e57567797069ec
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
@@ -5949,8 +5989,8 @@ trackedFiles:
     pristine_git_object: cf4c7b2a71a6bfb7c0f3729426dfb7c81fc5a364
   internal/sdk/rerank.go:
     id: 7f549128d634
-    last_write_checksum: sha1:6e80418f03fbdd43460c493749e11ffe0c76ddee
-    pristine_git_object: 8027b26834f968d9aa96e78d05914cf4d57ae974
+    last_write_checksum: sha1:3701b13af395b91ba4dcc35710e7dcef39e849dd
+    pristine_git_object: d8c544e0a6e8cd257ee7ad18135b7a3ded8a1643
   internal/sdk/retry/config.go:
     id: 7ea5fa9128b6
     last_write_checksum: sha1:22068a7fd6e154053ff85678a7fdb6a0d02ac790
@@ -5961,8 +6001,8 @@ trackedFiles:
     pristine_git_object: 0c7e51b91704cbb8e454a5b9019d6d2160026827
   internal/sdk/stt.go:
     id: 85bb5759fa65
-    last_write_checksum: sha1:27286c52cefd64cb0301b0eebe4f1ba9e4e7d337
-    pristine_git_object: cf2468a88e566c2d624fbb7b500d0d4ea5e3c085
+    last_write_checksum: sha1:2f2f33fe798d4531fbbc4999bc58434510c4829c
+    pristine_git_object: c5cdc8c92917ad4a8301f21f2cbd0e3f57b44f81
   internal/sdk/systemone.go:
     id: 98f48d18c2e3
     last_write_checksum: sha1:77c5038b26074f5b88c0ae94fb029eb5fbf3b8c4
@@ -6487,7 +6527,7 @@ examples:
           limit: 500
       responses:
         "200":
-          application/json: {"data": [{"architecture": {"input_modalities": ["text"], "instruct_type": "chatml", "modality": "text->text", "output_modalities": ["text"], "tokenizer": "GPT"}, "canonical_slug": "openai/gpt-4", "context_length": 8192, "created": 1692901234, "default_parameters": null, "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.", "endpoints": ["/api/v1/chat/completions", "/api/v1/completions", "/api/v1/messages", "/api/v1/responses"], "expiration_date": null, "id": "openai/gpt-4", "knowledge_cutoff": null, "links": {"details": "/api/v1/models/openai/gpt-4/endpoints"}, "name": "GPT-4", "per_request_limits": null, "pricing": {"completion": "0.00006", "image": "0", "prompt": "0.00003", "request": "0"}, "supported_parameters": ["temperature", "top_p", "max_tokens", "frequency_penalty", "presence_penalty"], "supported_voices": null, "top_provider": {"context_length": 8192, "is_moderated": true, "max_completion_tokens": 4096}}], "links": {"next": "/api/v1/models?offset=500&limit=500"}, "total_count": 150}
+          application/json: {"data": [{"architecture": {"input_modalities": ["text"], "instruct_type": null, "modality": "text->embeddings", "output_modalities": ["embeddings"], "tokenizer": "GPT"}, "canonical_slug": "openai/text-embedding-3-small", "context_length": 8192, "created": 1692901234, "default_parameters": null, "description": "OpenAI text embedding model optimized for performance.", "endpoints": ["/api/v1/embeddings"], "expiration_date": null, "id": "openai/text-embedding-3-small", "knowledge_cutoff": null, "links": {"details": "/api/v1/models/openai/text-embedding-3-small/endpoints"}, "name": "Text Embedding 3 Small", "per_request_limits": null, "pricing": {"completion": "0", "image": "0", "prompt": "0.00000002", "request": "0"}, "supported_parameters": [], "supported_voices": null, "top_provider": {"context_length": 8192, "is_moderated": false, "max_completion_tokens": null}, "input_modalities": [{"supported_inputs": {"max_context_length": {"unit": "token", "value": 8192}}, "type": "text"}], "output_modalities": [{"supported_parameters": {"encoding_format": {"type": "enum", "values": ["float", "base64"]}}, "type": "embeddings"}]}], "links": {"next": null}, "total_count": 1}
         "400":
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
         "500":
@@ -11202,4 +11242,45 @@ examples:
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
         "500":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
+  listTranscriptionModels:
+    speakeasy-default-list-transcription-models:
+      responses:
+        "200":
+          application/json: {"data": []}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
+  getTranscriptionModel:
+    speakeasy-default-get-transcription-model:
+      parameters:
+        path:
+          author: "openai"
+          slug: "whisper-1"
+      responses:
+        "200":
+          application/json: {"created": 101159, "description": "pro about coincide ick blissfully gosh mmm kiddingly ack marimba", "endpoints": [{"input_modalities": [{"type": "text"}], "output_modalities": [{"supported_parameters": {}, "type": "audio"}], "provider_name": "OpenAI", "provider_slug": "openai"}], "id": "openai/whisper-1", "input_modalities": [], "name": "OpenAI: Whisper", "output_modalities": [{"supported_parameters": {}, "type": "decisions"}]}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
+  listRerankModels:
+    speakeasy-default-list-rerank-models:
+      parameters:
+        query:
+          offset: 0
+          limit: 500
+      responses:
+        "200":
+          application/json: {"data": [{"architecture": {"input_modalities": ["text"], "instruct_type": "chatml", "modality": "text->text", "output_modalities": ["text"], "tokenizer": "GPT"}, "canonical_slug": "openai/gpt-4", "context_length": 8192, "created": 1692901234, "default_parameters": null, "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.", "endpoints": ["/api/v1/chat/completions", "/api/v1/completions", "/api/v1/messages", "/api/v1/responses"], "expiration_date": null, "id": "openai/gpt-4", "knowledge_cutoff": null, "links": {"details": "/api/v1/models/openai/gpt-4/endpoints"}, "name": "GPT-4", "per_request_limits": null, "pricing": {"completion": "0.00006", "image": "0", "prompt": "0.00003", "request": "0"}, "supported_parameters": ["temperature", "top_p", "max_tokens", "frequency_penalty", "presence_penalty"], "supported_voices": null, "top_provider": {"context_length": 8192, "is_moderated": true, "max_completion_tokens": 4096}}], "links": {"next": "/api/v1/models?offset=500&limit=500"}, "total_count": 150}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
