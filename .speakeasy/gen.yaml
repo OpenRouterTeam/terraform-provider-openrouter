@@ -33,7 +33,7 @@ generation:
     generateNewTests: true
     skipResponseBodyAssertions: false
 terraform:
-  version: 0.3.322
+  version: 0.3.323
   additionalActions: []
   additionalDataSources: []
   additionalDependencies:
