@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: f496cf4f669bf66012831f7a90365c03
+  docChecksum: 4cafacc4a6b1ce586b862579af30060d
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
@@ -5113,8 +5113,8 @@ trackedFiles:
     pristine_git_object: 3ddbee4e9dc78aa66fb8efa2bc3bc81e39ad3076
   internal/sdk/models/shared/reasoningformat.go:
     id: 1037984f167d
-    last_write_checksum: sha1:52ab2608ce8e21cfd9e885fc976427355ff890cf
-    pristine_git_object: 05e5a435b44a5aa4b91026f2f213ab3b609e559a
+    last_write_checksum: sha1:a378f86025a665d07aad2f6994d05c8f533b8f0a
+    pristine_git_object: 5e8bf9d9f71878a2c48fb1ac3d5d5727194883ef
   internal/sdk/models/shared/reasoningitem.go:
     id: dc1ae8ed5fe1
     last_write_checksum: sha1:213ec58ce7206ce8bc5ce299611ebade3c91d357
