@@ -63,6 +63,7 @@ type OpenRouter struct {
 	Alpha     *Alpha
 	// Text-to-speech endpoints
 	Tts *Tts
+	// Speech-to-text endpoints
 	Stt *Stt
 	// OAuth authentication endpoints
 	OAuth *OAuth1
