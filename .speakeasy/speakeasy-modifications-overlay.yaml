@@ -92,7 +92,8 @@
 # guardrail policy request (both confirmed against the live API on 2026-12-01). The generated
 # builder cannot express that on its own, because merge fills an Optional+Computed list from state,
 # so the list the plan read still travels and re-assigns a subject whose assignment was destroyed
-# earlier in the same apply. A regenerated commit should show no diff for those three files.
+# earlier in the same apply. Regeneration re-emits those three files from the corrected entity
+# description and must keep the call site.
 #
 overlay: 1.0.0
 x-speakeasy-jsonpath: rfc9535

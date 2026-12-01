@@ -1025,29 +1025,16 @@ func TestStubGuardrailPolicyModerationRemovingArmorClearsIt(t *testing.T) {
 	}
 }
 
-// TestStubGuardrailPolicyOmittedSubjectListsAreNotResent covers the three
-// workspace policy resources together, because the rule is the route's and not
-// one resource's: a step that names neither `member_ids` nor `api_key_hashes`
-// has to send neither of them.
-//
-// The route keeps the stored assignments for a body that omits both lists and
-// refuses a body that names only one with 400 `Invalid guardrail policy
-// request`; both were confirmed against the live API on 2026-12-01. So the
-// failing shape is the one the generated request builder produces on its own:
-// an Optional+Computed list plans as the state snapshot taken before the apply,
-// the update carries that snapshot, and a subject whose assignment was
-// destroyed earlier in the same apply is assigned again.
-func TestStubGuardrailPolicyOmittedSubjectListsAreNotResent(t *testing.T) {
-	t.Setenv("TF_ACC", "1")
-
-	const (
-		memberID = "user_2abcDEFghiJKLmnoPQRstu"
-		keyHash  = "c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"
-	)
-
-	// resource is the HCL type suffix and route is the stub's type slug: the
-	// route is hyphenated where the resource name and policy type are not.
-	for _, tc := range []struct {
+// stubPolicyFamilies lists the three workspace policy resources with their
+// route slugs, so a rule that belongs to the route runs over the whole family
+// rather than one member of it.
+func stubPolicyFamilies() []struct {
+	resource   string
+	policyType string
+	route      string
+	config     string
+} {
+	return []struct {
 		resource   string
 		policyType string
 		route      string
@@ -1063,7 +1050,30 @@ func TestStubGuardrailPolicyOmittedSubjectListsAreNotResent(t *testing.T) {
   config = {}`},
 		{"model_availability", "model_availability", "model-availability", `
   config = {}`},
-	} {
+	}
+}
+
+// TestStubGuardrailPolicyOmittedSubjectListsAreNotResent covers the three
+// workspace policy resources together, because the rule is the route's and not
+// one resource's: a step that names neither `member_ids` nor `api_key_hashes`
+// has to send neither of them.
+//
+// The route keeps the stored assignments for a body that omits both lists and
+// refuses a body that names only one with 400 `Invalid guardrail policy
+// request`; both were confirmed against the live API on 2026-12-01. So the
+// failing shape is the one the generated request builder produces on its own:
+// merge fills an Optional+Computed list from state before the write, the update
+// carries that stored list, and a subject whose assignment was destroyed earlier
+// in the same apply is assigned again.
+func TestStubGuardrailPolicyOmittedSubjectListsAreNotResent(t *testing.T) {
+	t.Setenv("TF_ACC", "1")
+
+	const (
+		memberID = "user_2abcDEFghiJKLmnoPQRstu"
+		keyHash  = "c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"
+	)
+
+	for _, tc := range stubPolicyFamilies() {
 		t.Run(tc.resource, func(t *testing.T) {
 			srv, stub := newGuardrailPolicyStub(t)
 
@@ -1084,7 +1094,7 @@ func TestStubGuardrailPolicyOmittedSubjectListsAreNotResent(t *testing.T) {
 				Steps: []resource.TestStep{
 					{Config: config("stub policy with assignments", true)},
 					// Step two names neither list. The route keeps what it holds,
-					// so the update has to carry neither key: sending the plan's
+					// so the update has to carry neither key: sending the stored
 					// copy is what re-assigns a subject an assignment destroy
 					// removed earlier in the same apply.
 					{Config: config("stub policy renamed", false)},
@@ -1104,45 +1114,48 @@ func TestStubGuardrailPolicyOmittedSubjectListsAreNotResent(t *testing.T) {
 	}
 }
 
-// TestStubGuardrailPolicyConfiguredSubjectListsStillTravel is the other half:
-// naming both lists has to keep sending both, because the route replaces the
-// stored assignments with what it is handed.
+// TestStubGuardrailPolicyConfiguredSubjectListsStillTravel is the other half,
+// over the same family: naming both lists has to keep sending both, because the
+// route replaces the stored assignments with what it is handed.
 func TestStubGuardrailPolicyConfiguredSubjectListsStillTravel(t *testing.T) {
 	t.Setenv("TF_ACC", "1")
-
-	srv, stub := newGuardrailPolicyStub(t)
 
 	const (
 		memberID = "user_2abcDEFghiJKLmnoPQRstu"
 		keyHash  = "c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"
 	)
 
-	config := func(name string) string {
-		return guardrailPolicyStubConfig(srv.URL, "moderation", "moderation", fmt.Sprintf(`
-  config = {}
+	for _, tc := range stubPolicyFamilies() {
+		t.Run(tc.resource, func(t *testing.T) {
+			srv, stub := newGuardrailPolicyStub(t)
+
+			config := func(name string) string {
+				return guardrailPolicyStubConfig(srv.URL, tc.resource, tc.policyType, fmt.Sprintf(`%s
   api_key_hashes = [%q]
   member_ids     = [%q]
   name = %q
-`, keyHash, memberID, name))
-	}
+`, tc.config, keyHash, memberID, name))
+			}
 
-	resource.Test(t, resource.TestCase{
-		ProtoV6ProviderFactories: protoV6ProviderFactories(),
-		Steps: []resource.TestStep{
-			{Config: config("stub policy with assignments")},
-			{Config: config("stub policy renamed")},
-		},
-	})
+			resource.Test(t, resource.TestCase{
+				ProtoV6ProviderFactories: protoV6ProviderFactories(),
+				Steps: []resource.TestStep{
+					{Config: config("stub policy with assignments")},
+					{Config: config("stub policy renamed")},
+				},
+			})
 
-	body := stub.lastUpdate(t, "moderation")
-	for key, want := range map[string]string{"member_ids": memberID, "api_key_hashes": keyHash} {
-		got, ok := body[key].([]any)
-		if !ok {
-			t.Fatalf("update sent %s as %T, want the configured list", key, body[key])
-		}
-		if len(got) != 1 || got[0] != want {
-			t.Errorf("update sent %s=%v, want exactly [%q]", key, got, want)
-		}
+			body := stub.lastUpdate(t, tc.route)
+			for key, want := range map[string]string{"member_ids": memberID, "api_key_hashes": keyHash} {
+				got, ok := body[key].([]any)
+				if !ok {
+					t.Fatalf("update sent %s as %T, want the configured list", key, body[key])
+				}
+				if len(got) != 1 || got[0] != want {
+					t.Errorf("update sent %s=%v, want exactly [%q]", key, got, want)
+				}
+			}
+		})
 	}
 }
 

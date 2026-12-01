@@ -18,8 +18,8 @@ import (
 // 2026-12-01: a body naming neither list keeps the stored assignments, a body
 // naming both replaces them, and a body naming exactly one is refused with 400
 // `Invalid guardrail policy request`. The provider gets the first case wrong by
-// default, because an Optional+Computed list plans as the state snapshot taken
-// before the apply, so a list the configuration never named still travels. That
+// default, because merge fills an Optional+Computed list from state before the
+// write, so a list the configuration never named still travels. That
 // is what re-assigns a subject in an apply that also removed the assignment:
 // Terraform destroys the assignment first, and the update that follows carries
 // the list the plan read.
