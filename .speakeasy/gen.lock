@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: 1779a7a6220521f7f03fcd08fd51b12e
+  docChecksum: f496cf4f669bf66012831f7a90365c03
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
@@ -13,9 +13,9 @@ management:
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: 3b176a72-2e4b-4755-9a6c-f53e01d0a0c6
-  pristine_commit_hash: 2c7520b6bc1b68e1c982fe43de339350886fa237
-  pristine_tree_hash: 696a0c27e8a046c1ab7ad6b796d6c0ffc75b486a
+  generation_id: e95da991-25ca-4764-8039-b1576ab142d7
+  pristine_commit_hash: c9b5678904870fe4f9bb02e2a3b208bf9fe823b5
+  pristine_tree_hash: 821aae82002eeb16dfb6f8661b09c20d34bde687
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -545,8 +545,8 @@ trackedFiles:
     pristine_git_object: 4d374303f70fcc93db53a9a52b29ad99fa6cfd62
   internal/provider/guardrailpolicybudget_resource.go:
     id: e7861a8be213
-    last_write_checksum: sha1:6ffedc1f936518ea6c2917fc564f42c05278cee1
-    pristine_git_object: 7efa3a76bf365f0516f0ea17250950db5d54da8e
+    last_write_checksum: sha1:196240e3e1726d8d88babaa1195d5465a0b0e2bf
+    pristine_git_object: aeb9d595d45a97d884e40719822bc9ce58cba89e
   internal/provider/guardrailpolicybudget_resource_sdk.go:
     id: d1f5f01f2cc6
     last_write_checksum: sha1:9fd0379acbdf0579f017928aab0381ac42af2b80
@@ -561,8 +561,8 @@ trackedFiles:
     pristine_git_object: 832e6818ba10f4601f9f873c9de156de3341128a
   internal/provider/guardrailpolicymodelavailability_resource.go:
     id: "816024722769"
-    last_write_checksum: sha1:d524a1330b0edca73dad8b0e6db3dd5fcd7b9061
-    pristine_git_object: 981eeb52d848c4894d9f1705d1a664d72cc6512e
+    last_write_checksum: sha1:fc5d600fb17e7b49885ac3c3dbee77337099782b
+    pristine_git_object: 4a736471dbe53f27c2df9d4c64f77ccb480f090b
   internal/provider/guardrailpolicymodelavailability_resource_sdk.go:
     id: 3345c4d6be03
     last_write_checksum: sha1:5854f8f094bcacae749ee37830d51769b011dea1
@@ -577,8 +577,8 @@ trackedFiles:
     pristine_git_object: c914f8ccc0c3421e0d533b9542b9fc8b6a4b2f5f
   internal/provider/guardrailpolicymoderation_resource.go:
     id: a0bcf529540f
-    last_write_checksum: sha1:e5b9edce2beb429339f6363c873586bea06c2045
-    pristine_git_object: 7a124a8602bc7bb6aaf1a19afc621306cd0e0278
+    last_write_checksum: sha1:1e6cb84d4211d04c6126ffe1190a53d1ce14c8a8
+    pristine_git_object: 1b31cceba519912aeea5e4c53a99651b79999c06
   internal/provider/guardrailpolicymoderation_resource_sdk.go:
     id: 69351af8dfa5
     last_write_checksum: sha1:ce77bf067c645c9600a888501d0acb2ba487c768
