@@ -40,8 +40,8 @@ resource "openrouter_workspace" "my_workspace" {
 
 ### Required
 
-- `name` (String) Name for the new workspace
-- `slug` (String) URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)
+- `name` (String) New name for the workspace
+- `slug` (String) New URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)
 
 ### Optional
 
@@ -49,13 +49,13 @@ resource "openrouter_workspace" "my_workspace" {
 - `default_image_model` (String) Default image model for this workspace
 - `default_provider_sort` (String) Default provider sort preference (price, throughput, latency, exacto)
 - `default_text_model` (String) Default text model for this workspace
-- `description` (String) Description of the workspace
+- `description` (String) New description for the workspace
 - `disabled_server_tools` (List of String) OpenRouter server tools that requests in this workspace may not invoke. Requests naming a disabled tool are rejected with 403. An empty array or null clears the list.
-- `io_logging_api_key_ids` (List of Number) Optional array of API key IDs to filter I/O logging. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
-- `io_logging_sampling_rate` (Number) Sampling rate for I/O logging (0.0001-1). Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
-- `is_data_discount_logging_enabled` (Boolean) Whether data discount logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+- `io_logging_api_key_ids` (List of Number) Optional array of API key IDs to filter I/O logging. Read-only for management keys: any value other than the stored one returns 403. Change it in the OpenRouter dashboard.
+- `io_logging_sampling_rate` (Number) Sampling rate for I/O logging (0.0001-1). Read-only for management keys: any value other than the stored one returns 403. Change it in the OpenRouter dashboard.
+- `is_data_discount_logging_enabled` (Boolean) Whether data discount logging is enabled. Read-only for management keys: any value other than the stored one returns 403. Change it in the OpenRouter dashboard.
 - `is_observability_broadcast_enabled` (Boolean) Whether broadcast is enabled
-- `is_observability_io_logging_enabled` (Boolean) Whether private logging is enabled. Read-only for management keys: any value other than the default returns 403. Change it in the OpenRouter dashboard.
+- `is_observability_io_logging_enabled` (Boolean) Whether private logging is enabled. Read-only for management keys: any value other than the stored one returns 403. Change it in the OpenRouter dashboard.
 
 ### Read-Only
 

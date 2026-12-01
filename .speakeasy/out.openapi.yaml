@@ -63362,7 +63362,9 @@ paths:
       tags:
         - 'Workspaces'
       x-speakeasy-name-override: 'update'
-      x-speakeasy-entity-operation: Workspace#update
+      x-speakeasy-entity-operation:
+        - Workspace#create#2
+        - Workspace#update
   /workspaces/{id}/members:
     get:
       description: 'List all members of a workspace. Returns paginated results. For the default workspace, returns all organization members (implicit membership). [Management key](/docs/guides/overview/auth/management-api-keys) required.'
