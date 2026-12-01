@@ -63,6 +63,7 @@ type OpenRouter struct {
 	Alpha     *Alpha
 	// Text-to-speech endpoints
 	Tts *Tts
+	// Speech-to-text endpoints
 	Stt *Stt
 	// OAuth authentication endpoints
 	OAuth *OAuth1
@@ -200,10 +201,10 @@ func WithTimeout(timeout time.Duration) SDKOption {
 // New creates a new instance of the SDK with the provided options
 func New(opts ...SDKOption) *OpenRouter {
 	sdk := &OpenRouter{
-		SDKVersion: "0.3.325",
+		SDKVersion: "0.3.326",
 		sdkConfiguration: config.SDKConfiguration{
-			UserAgent:         "speakeasy-sdk/terraform 0.3.325 2.950.2 1.0.0 github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk",
-			SDKVersion:        "0.3.325",
+			UserAgent:         "speakeasy-sdk/terraform 0.3.326 2.950.2 1.0.0 github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk",
+			SDKVersion:        "0.3.326",
 			GenVersion:        "2.950.2",
 			OpenAPIDocVersion: "1.0.0",
 			ServerList:        ServerList,
