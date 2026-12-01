@@ -457,6 +457,12 @@ func (r *GuardrailPolicyModelAvailabilityResource) Update(ctx context.Context, r
 	if resp.Diagnostics.HasError() {
 		return
 	}
+	// A configuration that names neither subject list must send neither of them,
+	// rather than the copy the plan read: see omitUnconfiguredSubjectLists.
+	resp.Diagnostics.Append(omitUnconfiguredSubjectLists(ctx, req.Config, &request.Body.MemberIds, &request.Body.APIKeyHashes)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
 	res, err := r.client.GuardrailPolicies.UpdateModelAvailabilityPolicy(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))

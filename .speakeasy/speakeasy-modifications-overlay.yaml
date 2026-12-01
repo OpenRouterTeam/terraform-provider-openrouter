@@ -84,6 +84,16 @@
 # inherited list and the opt-out flag as writable attributes it cannot write. The read-modify-write
 # they share lives in guardrailpolicyassignment.go. This comment is the declaration that makes
 # regenerate.yaml run on the PR that adds them.
+#
+# The three generated workspace policy resources call omitUnconfiguredSubjectLists from
+# internal/provider/guardrailpolicysubjectlists.go in their Update path: a configuration that names
+# neither member_ids nor api_key_hashes must send neither list. The route keeps the stored
+# assignments for a body that omits both and refuses a body that names only one with 400 Invalid
+# guardrail policy request (both confirmed against the live API on 2026-12-01). The generated
+# builder cannot express that on its own, because merge fills an Optional+Computed list from state,
+# so the list the plan read still travels and re-assigns a subject whose assignment was destroyed
+# earlier in the same apply. A regenerated commit should show no diff for those three files.
+#
 overlay: 1.0.0
 x-speakeasy-jsonpath: rfc9535
 info:
