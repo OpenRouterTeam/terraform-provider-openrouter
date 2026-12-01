@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: 3a888adb6db25599dcc7e9c9ead25a73
+  docChecksum: c3100e2d988785075fc3ca65a92d939f
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.324
-  configChecksum: 9473a92663854a9b39ba376505410378
+  releaseVersion: 0.3.325
+  configChecksum: 060e2a355b080f0d94c76f61cfe5b3d3
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: 9ccda110-1a26-4034-8768-722378e66aba
-  pristine_commit_hash: b38d12edd6c6fe224cb1965f94df1e70cd9ae669
-  pristine_tree_hash: f45ef6da54716963223f9a943b8e0374cc666b65
+  generation_id: dd156cbb-8b74-4362-b2eb-0d40029677da
+  pristine_commit_hash: a71f2eee1dca674296c965677b15313e53c1a22d
+  pristine_tree_hash: 4c2a4ccfb10956d1ce30f823eceef5ba206be74b
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -165,8 +165,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:fda040b47837639b5c21416f71a14f71a0f9e14e
-    pristine_git_object: 7c35808e2fef5ce2ccfb55ad5ea3c6aa89110a2a
+    last_write_checksum: sha1:2950b7b7f55153f4fc54b6a32888df63b2ca81a2
+    pristine_git_object: f89904eb7e82799703d1957e193e8a589482fb41
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -1469,8 +1469,8 @@ trackedFiles:
     pristine_git_object: 63cd63a6752ddc5a1476fd01b643723d3b05f8d4
   internal/sdk/embeddings.go:
     id: 301e958cb606
-    last_write_checksum: sha1:e35e253d01a52a1996ff5a299af5103a1fdd0096
-    pristine_git_object: 7dbb71a5b410df4b28ae1dac2e6f46cd79503a1e
+    last_write_checksum: sha1:a67915ed2e008683411e385318ad9e5c1d8dd376
+    pristine_git_object: 2b6541e9e1bf2d352e6329e0f8949231ff53432f
   internal/sdk/endpoints.go:
     id: cd3622951e47
     last_write_checksum: sha1:d960d4aedddf21ca7a5fee54a9dadbcb408f9646
@@ -2005,8 +2005,8 @@ trackedFiles:
     pristine_git_object: 0318e217754067bde415eec6c80393a279ec3695
   internal/sdk/models/operations/listembeddingsmodels.go:
     id: 16455d611795
-    last_write_checksum: sha1:e2d28ffb0139db97c0f004b993e42c38793b350d
-    pristine_git_object: 721e53ade303214a57da6e1cca6d816512cf2132
+    last_write_checksum: sha1:577ba80a3232ac2ec6832b834117fd34d672b7ea
+    pristine_git_object: c64130ae52ea88cff695f058baee0338d44a67b5
   internal/sdk/models/operations/listendpoints.go:
     id: ecc735aa4bd6
     last_write_checksum: sha1:b1b134bc4ab5ef280a77fb8ddda5cded6e4cd01b
@@ -3615,6 +3615,14 @@ trackedFiles:
     id: 95a7e2af5a18
     last_write_checksum: sha1:ccc75432285c312e11ee2701d9ead60ac7eb9213
     pristine_git_object: 42329f1454265406b79da44568b768caf8752ab2
+  internal/sdk/models/shared/embeddingsmodel.go:
+    id: 9dd94bfce2fa
+    last_write_checksum: sha1:083eb8782a0b827345aa8bd3cec195f1fae893f9
+    pristine_git_object: a0c6cf571e8064e76a2cdbf2f42ac19637e8b3d3
+  internal/sdk/models/shared/embeddingsmodelslistresponse.go:
+    id: 6d1e8058745a
+    last_write_checksum: sha1:d89c8792b433b251bec492930ae034eaa4126e64
+    pristine_git_object: 0a5a5c4055c3082ce5a8707f02a1fffb9e2781dd
   internal/sdk/models/shared/endpointinfo.go:
     id: f500ed9db090
     last_write_checksum: sha1:aaaa3e6839ce7b1f0f253430e0692b9f249e8b5e
@@ -5045,8 +5053,8 @@ trackedFiles:
     pristine_git_object: 5a5fb7cbb6954da86ea4679f31d08d7ece080357
   internal/sdk/models/shared/providerpreferences.go:
     id: 01761c3ef447
-    last_write_checksum: sha1:f67f6a9e872c9c898a6b6ec0c06abc5f41748c99
-    pristine_git_object: 65b881163ed235e3da37dbe9e611bdf8ea6ca806
+    last_write_checksum: sha1:15141cca4423af65abdb1e461a33d2790a502db2
+    pristine_git_object: 90951216f384334e777b1b0a3ee6b5d329cf1cbb
   internal/sdk/models/shared/providerresponse.go:
     id: c31039ddf051
     last_write_checksum: sha1:a6d10a5c2de3832fbac83ce003aa35ac865f3f4d
@@ -5913,8 +5921,8 @@ trackedFiles:
     pristine_git_object: d5e110a581a84c107105ec37cc1b9ddbd6a86e5f
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:d5f570206a8318bd59df5aba336304f76d7bd022
-    pristine_git_object: 998f1b765d48811307a1d73b6219eea4192d3f71
+    last_write_checksum: sha1:29075b865b88929c2ffa44d753036a7f134f831d
+    pristine_git_object: 90f2aecaf2ac8a79617ce10ac3fa8ac7a915a738
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
@@ -6487,7 +6495,7 @@ examples:
           limit: 500
       responses:
         "200":
-          application/json: {"data": [{"architecture": {"input_modalities": ["text"], "instruct_type": "chatml", "modality": "text->text", "output_modalities": ["text"], "tokenizer": "GPT"}, "canonical_slug": "openai/gpt-4", "context_length": 8192, "created": 1692901234, "default_parameters": null, "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.", "endpoints": ["/api/v1/chat/completions", "/api/v1/completions", "/api/v1/messages", "/api/v1/responses"], "expiration_date": null, "id": "openai/gpt-4", "knowledge_cutoff": null, "links": {"details": "/api/v1/models/openai/gpt-4/endpoints"}, "name": "GPT-4", "per_request_limits": null, "pricing": {"completion": "0.00006", "image": "0", "prompt": "0.00003", "request": "0"}, "supported_parameters": ["temperature", "top_p", "max_tokens", "frequency_penalty", "presence_penalty"], "supported_voices": null, "top_provider": {"context_length": 8192, "is_moderated": true, "max_completion_tokens": 4096}}], "links": {"next": "/api/v1/models?offset=500&limit=500"}, "total_count": 150}
+          application/json: {"data": [{"architecture": {"input_modalities": ["text"], "instruct_type": null, "modality": "text->embeddings", "output_modalities": ["embeddings"], "tokenizer": "GPT"}, "canonical_slug": "openai/text-embedding-3-small", "context_length": 8192, "created": 1692901234, "default_parameters": null, "description": "OpenAI text embedding model optimized for performance.", "endpoints": ["/api/v1/embeddings"], "expiration_date": null, "id": "openai/text-embedding-3-small", "knowledge_cutoff": null, "links": {"details": "/api/v1/models/openai/text-embedding-3-small/endpoints"}, "name": "Text Embedding 3 Small", "per_request_limits": null, "pricing": {"completion": "0", "image": "0", "prompt": "0.00000002", "request": "0"}, "supported_parameters": [], "supported_voices": null, "top_provider": {"context_length": 8192, "is_moderated": false, "max_completion_tokens": null}, "input_modalities": [{"supported_inputs": {"max_context_length": {"unit": "token", "value": 8192}}, "type": "text"}], "output_modalities": [{"supported_parameters": {"encoding_format": {"type": "enum", "values": ["float", "base64"]}}, "type": "embeddings"}]}], "links": {"next": null}, "total_count": 1}
         "400":
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
         "500":
