@@ -260,9 +260,15 @@ actions:
   - target: $["paths"]["/workspaces/{id}"]["get"]
     update:
       x-speakeasy-entity-operation: Workspace#read
+  # PATCH also runs as create step 2: `provider_routing` is only settable via
+  # PATCH, so a config that sets it must invoke update right after create.
+  # Unset attributes are omitted from that body, so a workspace without
+  # provider_routing sends nothing it would not have sent before.
   - target: $["paths"]["/workspaces/{id}"]["patch"]
     update:
-      x-speakeasy-entity-operation: Workspace#update
+      x-speakeasy-entity-operation:
+        - Workspace#create#2
+        - Workspace#update
   - target: $["paths"]["/workspaces/{id}"]["delete"]
     update:
       x-speakeasy-entity-operation: Workspace#delete
