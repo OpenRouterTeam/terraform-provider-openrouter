@@ -49,7 +49,7 @@ type ListEmbeddingsModelsResponse struct {
 	// Raw HTTP response; suitable for custom response parsing
 	RawResponse *http.Response
 	// Returns a list of embeddings models
-	ModelsListResponse *shared.ModelsListResponse
+	EmbeddingsModelsListResponse *shared.EmbeddingsModelsListResponse
 	// Bad Request - Invalid request parameters or malformed input
 	BadRequestResponse *shared.BadRequestResponse
 	// Internal Server Error - Unexpected server error
@@ -90,11 +90,11 @@ func (l *ListEmbeddingsModelsResponse) GetRawResponse() *http.Response {
 	return l.RawResponse
 }
 
-func (l *ListEmbeddingsModelsResponse) GetModelsListResponse() *shared.ModelsListResponse {
+func (l *ListEmbeddingsModelsResponse) GetEmbeddingsModelsListResponse() *shared.EmbeddingsModelsListResponse {
 	if l == nil {
 		return nil
 	}
-	return l.ModelsListResponse
+	return l.EmbeddingsModelsListResponse
 }
 
 func (l *ListEmbeddingsModelsResponse) GetBadRequestResponse() *shared.BadRequestResponse {

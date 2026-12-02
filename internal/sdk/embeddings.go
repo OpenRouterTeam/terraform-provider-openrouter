@@ -794,12 +794,12 @@ func (s *Embeddings) ListModels(ctx context.Context, request operations.ListEmbe
 				return nil, err
 			}
 
-			var out shared.ModelsListResponse
+			var out shared.EmbeddingsModelsListResponse
 			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
 				return nil, err
 			}
 
-			res.ModelsListResponse = &out
+			res.EmbeddingsModelsListResponse = &out
 		default:
 			rawBody, err := utils.ConsumeRawBody(httpRes)
 			if err != nil {
