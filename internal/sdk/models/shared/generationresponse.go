@@ -22,6 +22,7 @@ const (
 	APITypeStt         APIType = "stt"
 	APITypeImage       APIType = "image"
 	APITypeToolsInvoke APIType = "tools_invoke"
+	APITypeRealtime    APIType = "realtime"
 )
 
 func (e APIType) ToPointer() *APIType {
@@ -52,6 +53,8 @@ func (e *APIType) UnmarshalJSON(data []byte) error {
 	case "image":
 		fallthrough
 	case "tools_invoke":
+		fallthrough
+	case "realtime":
 		*e = APIType(v)
 		return nil
 	default:
