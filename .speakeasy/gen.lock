@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: d45165317c78df149f790b84891c2754
+  docChecksum: 53daa9c7cfa0da96f78326526bc66e52
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.331
-  configChecksum: 207b126a2716735ee5d2f13a52170a77
+  releaseVersion: 0.3.332
+  configChecksum: 92cdee6f42d926a89b19271850542308
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: 5149ba03-235d-4875-b5c3-10bc5f37272e
-  pristine_commit_hash: 3c6c5cacd38e5d5517f1f3d2af43dda62d20eb0d
-  pristine_tree_hash: 38caa3e48ea6fd4e16bf84ed47046ad47a6a0581
+  generation_id: 365f1eed-f30f-4423-a628-2076b07adf90
+  pristine_commit_hash: 5c3de5c98392a4a43e7440d02c6e9f810d9e7c4c
+  pristine_tree_hash: 46ab13aa301de335a666c3e2ceeca91878b99657
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -165,8 +165,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:7904a7a005719467e1acb0781c04533b68cb8643
-    pristine_git_object: e82b623bcbacdaf2af1a418da75e4b48a043ce8a
+    last_write_checksum: sha1:492804715f3e12567b2c1768cd75597fb966cc75
+    pristine_git_object: ec993c95a8edd502d7bc3826b0a923c2e5a22a2d
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -1497,8 +1497,8 @@ trackedFiles:
     pristine_git_object: 72440ec6e6daae2fa438cdeede939597c3dd1219
   internal/sdk/guardrails.go:
     id: 7acba59507ef
-    last_write_checksum: sha1:97e70602be307ab2aabebb6f4a5a98eab78dc4d1
-    pristine_git_object: 3343c84263212c9700b3acc56d5059dfb7a32c7d
+    last_write_checksum: sha1:af2a263101bb7fc8aa3573ae0e88e463261527a2
+    pristine_git_object: 8c8cd9f02318a2fcd84f15073c26ab745a5e95d5
   internal/sdk/images.go:
     id: 110b363483e3
     last_write_checksum: sha1:a04358d14e9e825ac528c121ecfe2c0f71fcee98
@@ -1761,8 +1761,8 @@ trackedFiles:
     pristine_git_object: 3a0583e8787d47082c14038cbe0a0c3d6aa555dc
   internal/sdk/models/operations/deleteguardrail.go:
     id: 1c1fe9640317
-    last_write_checksum: sha1:08ee52433eb67e4a9559ff7d59057d6fc2b213c3
-    pristine_git_object: 348879311979d593edd930423e8c10c5d097dd82
+    last_write_checksum: sha1:4b429076ec7732279e8aad096a096026e89c3d1a
+    pristine_git_object: e7e196013444815ed137554edc88116f15b93aff
   internal/sdk/models/operations/deleteinternvaultsecret.go:
     id: 5f734c67eb50
     last_write_checksum: sha1:b4b1439fde38418d0ac87088ecae92f79ecae990
@@ -1893,8 +1893,8 @@ trackedFiles:
     pristine_git_object: ff2ded92c53c2cd79b479c6e1465c9d1289a8a39
   internal/sdk/models/operations/getguardrail.go:
     id: 9875e3d32ba8
-    last_write_checksum: sha1:2a30ddeabd962345f8550d5b5b9757e7764d1256
-    pristine_git_object: 0d7989d0f25686d9bac9bb3da6daa67988bdf112
+    last_write_checksum: sha1:0738921ae6f5c8f67c426373fa8fd03501063bb4
+    pristine_git_object: ec04a06c4decf08956622191d160edc56810ee51
   internal/sdk/models/operations/getkey.go:
     id: 6cc585c52264
     last_write_checksum: sha1:5c2b34510afa36354a2a92db8b4c38abcfe8d335
@@ -5985,8 +5985,8 @@ trackedFiles:
     pristine_git_object: d5e110a581a84c107105ec37cc1b9ddbd6a86e5f
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:b5270decaa3d18ff8ac678d0408664a327e8f517
-    pristine_git_object: 43cefb05a66a9d192eebfddc5fe5741f9e4121c4
+    last_write_checksum: sha1:7cb2368f73574d9b09e76bc40982cd5a41682abd
+    pristine_git_object: 0cb29b01d34ee23f73dcd39569bfdd27ce2772da
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
@@ -6859,6 +6859,8 @@ examples:
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
         "403":
           application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
   getGuardrail:
     speakeasy-default-get-guardrail:
       parameters:
@@ -6875,6 +6877,8 @@ examples:
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
         "403":
           application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
   updateGuardrail:
     speakeasy-default-update-guardrail:
       parameters:
