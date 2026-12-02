@@ -23,6 +23,7 @@ func (r *OrganizationMembersDataSourceModel) RefreshFromOperationsListOrganizati
 			var data tfTypes.ListOrganizationMembersData
 
 			data.Email = types.StringValue(dataItem.Email)
+			data.ExternalID = types.StringPointerValue(dataItem.ExternalID)
 			data.FirstName = types.StringPointerValue(dataItem.FirstName)
 			data.ID = types.StringValue(dataItem.ID)
 			data.LastName = types.StringPointerValue(dataItem.LastName)

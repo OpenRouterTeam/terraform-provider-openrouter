@@ -508,6 +508,8 @@ type ProviderPreferences struct {
 	RequireParameters *bool `json:"require_parameters,omitzero"`
 	// The sorting strategy to use for this request, if "order" is not specified. When set, no load balancing is performed.
 	Sort *ProviderPreferencesSort `json:"sort,omitzero"`
+	// Whether to restrict routing to TEE endpoints, where the request is encrypted to a key held inside the provider enclave. When true, only TEE endpoints will be used.
+	Tee *bool `json:"tee,omitzero"`
 	// Whether to restrict routing to only ZDR (Zero Data Retention) endpoints. When true, only endpoints that do not retain prompts will be used.
 	Zdr *bool `json:"zdr,omitzero"`
 }
@@ -612,6 +614,13 @@ func (p *ProviderPreferences) GetSort() *ProviderPreferencesSort {
 		return nil
 	}
 	return p.Sort
+}
+
+func (p *ProviderPreferences) GetTee() *bool {
+	if p == nil {
+		return nil
+	}
+	return p.Tee
 }
 
 func (p *ProviderPreferences) GetZdr() *bool {

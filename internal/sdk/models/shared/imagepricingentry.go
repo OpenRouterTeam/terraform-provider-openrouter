@@ -43,19 +43,19 @@ func (e *Billable) UnmarshalJSON(data []byte) error {
 	}
 }
 
-type Unit string
+type ImagePricingEntryUnit string
 
 const (
-	UnitRequest   Unit = "request"
-	UnitImage     Unit = "image"
-	UnitMegapixel Unit = "megapixel"
-	UnitToken     Unit = "token"
+	ImagePricingEntryUnitRequest   ImagePricingEntryUnit = "request"
+	ImagePricingEntryUnitImage     ImagePricingEntryUnit = "image"
+	ImagePricingEntryUnitMegapixel ImagePricingEntryUnit = "megapixel"
+	ImagePricingEntryUnitToken     ImagePricingEntryUnit = "token"
 )
 
-func (e Unit) ToPointer() *Unit {
+func (e ImagePricingEntryUnit) ToPointer() *ImagePricingEntryUnit {
 	return &e
 }
-func (e *Unit) UnmarshalJSON(data []byte) error {
+func (e *ImagePricingEntryUnit) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
@@ -68,19 +68,19 @@ func (e *Unit) UnmarshalJSON(data []byte) error {
 	case "megapixel":
 		fallthrough
 	case "token":
-		*e = Unit(v)
+		*e = ImagePricingEntryUnit(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for Unit: %v", v)
+		return fmt.Errorf("invalid value for ImagePricingEntryUnit: %v", v)
 	}
 }
 
 // ImagePricingEntry - One billable pricing line for an image provider.
 type ImagePricingEntry struct {
-	Billable Billable `json:"billable"`
-	CostUsd  float64  `json:"cost_usd"`
-	Unit     Unit     `json:"unit"`
-	Variant  *string  `json:"variant,omitzero"`
+	Billable Billable              `json:"billable"`
+	CostUsd  float64               `json:"cost_usd"`
+	Unit     ImagePricingEntryUnit `json:"unit"`
+	Variant  *string               `json:"variant,omitzero"`
 }
 
 func (i *ImagePricingEntry) GetBillable() Billable {
@@ -97,9 +97,9 @@ func (i *ImagePricingEntry) GetCostUsd() float64 {
 	return i.CostUsd
 }
 
-func (i *ImagePricingEntry) GetUnit() Unit {
+func (i *ImagePricingEntry) GetUnit() ImagePricingEntryUnit {
 	if i == nil {
-		return Unit("")
+		return ImagePricingEntryUnit("")
 	}
 	return i.Unit
 }
