@@ -32,6 +32,7 @@ const (
 	BYOKProviderSlugBaseten                  BYOKProviderSlug = "baseten"
 	BYOKProviderSlugBlackForestLabs          BYOKProviderSlug = "black-forest-labs"
 	BYOKProviderSlugByteplus                 BYOKProviderSlug = "byteplus"
+	BYOKProviderSlugCeleris                  BYOKProviderSlug = "celeris"
 	BYOKProviderSlugCerebras                 BYOKProviderSlug = "cerebras"
 	BYOKProviderSlugChutes                   BYOKProviderSlug = "chutes"
 	BYOKProviderSlugCirrascale               BYOKProviderSlug = "cirrascale"
@@ -190,6 +191,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 	case "black-forest-labs":
 		fallthrough
 	case "byteplus":
+		fallthrough
+	case "celeris":
 		fallthrough
 	case "cerebras":
 		fallthrough
