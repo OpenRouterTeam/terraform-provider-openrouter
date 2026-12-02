@@ -35,6 +35,7 @@ const (
 	ProviderBaseten                  Provider = "baseten"
 	ProviderBlackForestLabs          Provider = "black-forest-labs"
 	ProviderByteplus                 Provider = "byteplus"
+	ProviderCeleris                  Provider = "celeris"
 	ProviderCerebras                 Provider = "cerebras"
 	ProviderChutes                   Provider = "chutes"
 	ProviderCirrascale               Provider = "cirrascale"
@@ -193,6 +194,8 @@ func (e *Provider) UnmarshalJSON(data []byte) error {
 	case "black-forest-labs":
 		fallthrough
 	case "byteplus":
+		fallthrough
+	case "celeris":
 		fallthrough
 	case "cerebras":
 		fallthrough
