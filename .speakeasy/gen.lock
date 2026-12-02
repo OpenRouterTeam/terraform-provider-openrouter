@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: 2cce6bc5d155e13a7b85ae6731e2281b
+  docChecksum: eca54b562f5bf61c85948b49dc1f0a7a
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.339
-  configChecksum: c4b1fe2e33c530968a0a80d095024d28
+  releaseVersion: 0.3.340
+  configChecksum: 7c4e6f91ff49b39e15de24ecc2a1105f
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: 8de6fc4f-f65f-4206-a535-5da6245575c6
-  pristine_commit_hash: 5a130ed38fc42349a7104af066c45e06f0112040
-  pristine_tree_hash: d3ab8ea475928021629a4caf657363baf122b769
+  generation_id: ea5ff962-4d4b-4f4f-b42a-deeb94aea719
+  pristine_commit_hash: a3f6a6941e70c9ae7b6b07eb032f647755f32135
+  pristine_tree_hash: 5ae25c5c67bf1090f77d5c414e1d8e94bb7cc002
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -165,8 +165,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:542f53f27fc0f31e85feff53c32b9f3c48fdeb05
-    pristine_git_object: b066dac3d9f680c0c77dbad4d27c9a4c1c32eaec
+    last_write_checksum: sha1:d7cc1aa69ec576e5362dac449182e15a0238377d
+    pristine_git_object: 33de570f85def054864a73cc3df25c162d047ccd
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -1433,8 +1433,8 @@ trackedFiles:
     pristine_git_object: 68b4a3eb7a02dff73013f69b00dd5acbdf5de9e2
   internal/sdk/batch.go:
     id: 58f39ecc28cc
-    last_write_checksum: sha1:31161e810d170e0f2111f58e73438827dc61c0f1
-    pristine_git_object: 1644bdc16dd3ea08b721e02639e037755443034e
+    last_write_checksum: sha1:4c04977278316269a75f575a512f890fbe318f5c
+    pristine_git_object: ac30b8c0138b125d33d1bcad054a7a9ea21f6551
   internal/sdk/benchmarks.go:
     id: 9f6912f01cd6
     last_write_checksum: sha1:428c0902fcb181de238efd45fd383bba7893ecdf
@@ -1565,8 +1565,8 @@ trackedFiles:
     pristine_git_object: f0902cafebecd2f6203e04efa7d05e55de85f3b8
   internal/sdk/models.go:
     id: 7b13b8162cf6
-    last_write_checksum: sha1:2fedc5bce6595380444983be6486e9ea245112c8
-    pristine_git_object: dfad7da00b0a2db3f3c5c665066a6b569cac8781
+    last_write_checksum: sha1:42b1024f8b581c199d93295f5a40d6acd480f227
+    pristine_git_object: 6c8b274e2bca2e6ea448cdc2c1e6563ebf9fd7be
   internal/sdk/models/errors/apierror.go:
     id: bf281d768352
     last_write_checksum: sha1:67ae9764cfe3c9906439edd4a56867f7a57d3cf6
@@ -1603,6 +1603,10 @@ trackedFiles:
     id: 251a5b79a86d
     last_write_checksum: sha1:1feff11460f374ae63cde49b40e8fc2a6b7f9c13
     pristine_git_object: bc5ea9f8d658c9744b5fd39a00de3640507cc32c
+  internal/sdk/models/operations/cancelbatch.go:
+    id: 316f608ff33e
+    last_write_checksum: sha1:2410865e625689d3a3696e175367b75304745c1f
+    pristine_git_object: 8925b4cf71c3fc81904e8a4367041b7a4eb9b391
   internal/sdk/models/operations/changeapikeypolicyassignment.go:
     id: 73567aa6bda5
     last_write_checksum: sha1:e1029e855c5ccb09ba6de9008cf70c0e00f815fc
@@ -5985,8 +5989,8 @@ trackedFiles:
     pristine_git_object: d5e110a581a84c107105ec37cc1b9ddbd6a86e5f
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:59407bd9bfaa3708f92a4ed6630bd08dabb6d739
-    pristine_git_object: 286cea98a9767ad5c12a1d05465f9ab0bfbba075
+    last_write_checksum: sha1:fb27e03c73d36f6e9865ab05d9e797e83472cd64
+    pristine_git_object: cbfaff5af7095a273a4a704043de5113df47427f
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
@@ -11371,4 +11375,16 @@ examples:
           application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  cancelBatch:
+    speakeasy-default-cancel-batch:
+      parameters:
+        path:
+          id: "batch_abc123"
+      responses:
+        "200":
+          application/json: {"completion_window": "24h", "created_at": 532952, "endpoint": "<value>", "error": {"message": "<value>"}, "expires_at": 340450, "finalized_at": 285267, "id": "<id>", "model": "Taurus", "object": "batch", "output": {"uri": "gs://my-bucket/openrouter-batch/output/org_abc/batch_123/batch_123/prediction-model-2026-01-01T00:00:00.000000Z"}, "provider": "<value>", "request_counts": {"completed": 228691, "failed": 283504, "total": 213468}, "results": [], "status": "expired", "usage": {"cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 100}, "completion_tokens": 41402, "cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008}, "iterations": [{"cache_creation": null, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "input_tokens": 100, "output_tokens": 50, "type": "message"}], "prompt_tokens": 34931, "speed": "standard", "total_tokens": 968854}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
+        "500":
+          application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
 examplesVersion: 1.0.2
