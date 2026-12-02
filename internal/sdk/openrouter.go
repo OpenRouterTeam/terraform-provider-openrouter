@@ -68,7 +68,7 @@ type OpenRouter struct {
 	// OAuth authentication endpoints
 	OAuth *OAuth1
 	Oauth *Oauth2
-	// Submit, list, poll, and delete asynchronous batches of inference requests. See https://openrouter.ai/docs/batch-quickstart.
+	// Submit, list, poll, cancel, and delete asynchronous batches of inference requests. See https://openrouter.ai/docs/batch-quickstart.
 	Batch *Batch
 	// Benchmarks endpoints
 	Benchmarks *Benchmarks
