@@ -71,6 +71,7 @@ const (
 	BYOKProviderSlugIonstream                BYOKProviderSlug = "ionstream"
 	BYOKProviderSlugKrea                     BYOKProviderSlug = "krea"
 	BYOKProviderSlugKt                       BYOKProviderSlug = "kt"
+	BYOKProviderSlugLangchain                BYOKProviderSlug = "langchain"
 	BYOKProviderSlugLiquid                   BYOKProviderSlug = "liquid"
 	BYOKProviderSlugMakora                   BYOKProviderSlug = "makora"
 	BYOKProviderSlugMancer                   BYOKProviderSlug = "mancer"
@@ -267,6 +268,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 	case "krea":
 		fallthrough
 	case "kt":
+		fallthrough
+	case "langchain":
 		fallthrough
 	case "liquid":
 		fallthrough
