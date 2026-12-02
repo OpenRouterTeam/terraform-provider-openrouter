@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: 1fd2736beb35b1752ba088c56d5539ea
+  docChecksum: 2cce6bc5d155e13a7b85ae6731e2281b
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.337
-  configChecksum: 9184a72ef0bd4065c595c68b92837779
+  releaseVersion: 0.3.338
+  configChecksum: 2ccde343acefc90a78456c5b48e49f35
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: 6aca98c8-bea8-4078-8014-3896b70957ff
-  pristine_commit_hash: af83cff126ddc954caad0c2665d3f0cb6dae61db
-  pristine_tree_hash: acecbca2759527b15398f841f178936a414b0d1b
+  generation_id: 803fa2a2-8e05-48c7-8639-3c9e2acda001
+  pristine_commit_hash: 3ec4f3ed99f4d965c5b6a2c18d425b719814d777
+  pristine_tree_hash: 6b0b1d7546567a20d3f11ae0c5652797b9b076d2
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -165,8 +165,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:8e42348ab8eccfba58343aebaf537b4c7b297a36
-    pristine_git_object: ecc7886bd78718e24ec2a18c9ac92dd48c4e791e
+    last_write_checksum: sha1:20466dd0e33d9587279506205cdd4aa8434b8015
+    pristine_git_object: b0a969b39cb1a21099ef3411afc5be17f3196e86
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -5869,8 +5869,8 @@ trackedFiles:
     pristine_git_object: 8f19dbb7845df331c5b703bd524099620b704bf9
   internal/sdk/models/shared/videogenerationresponse.go:
     id: 40b91adbdd71
-    last_write_checksum: sha1:66c4778b76d7c2315ebd19f3f54f3f6a7a252c96
-    pristine_git_object: ef3c22fb4c3196f875e81ede40fff0da65fa396d
+    last_write_checksum: sha1:4b5a68d1613bcc585439da2b3ce49d82f55a3d9a
+    pristine_git_object: f797c07ad2153eddbde72f195db4d94e09ec896b
   internal/sdk/models/shared/videogenerationusage.go:
     id: e3cd6881bbad
     last_write_checksum: sha1:11db8eca95a5baf37ee2c8fe5b2683f7b78ce9ab
@@ -5985,8 +5985,8 @@ trackedFiles:
     pristine_git_object: d5e110a581a84c107105ec37cc1b9ddbd6a86e5f
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:3eafa659bd57ba70a7224c747f0d50c5ebff402b
-    pristine_git_object: f2309c4bbe5a4e7d2c550cf7899f7ce01fb77fc7
+    last_write_checksum: sha1:c43d7acbb7d71db26a6b2a3011c63a262aedb954
+    pristine_git_object: b6b12996a74fe6154e1d75fc937d21e4f8abdc09
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
@@ -7656,7 +7656,7 @@ examples:
         application/json: {"aspect_ratio": "16:9", "duration": 8, "model": "google/veo-3.1", "prompt": "A serene mountain landscape at sunset", "resolution": "720p"}
       responses:
         "202":
-          application/json: {"generation_id": "gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "id": "gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "polling_url": "/api/v1/videos/gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "status": "pending", "status_detail": "queued_at_provider"}
+          application/json: {"generation_id": "gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "id": "gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "polling_url": "https://eu.openrouter.ai/api/v1/videos/gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "status": "pending", "status_detail": "queued_at_provider"}
         "400":
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
         "401":
@@ -7684,7 +7684,7 @@ examples:
           jobId: "job-abc123"
       responses:
         "200":
-          application/json: {"generation_id": "gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "id": "gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "polling_url": "/api/v1/videos/gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "status": "pending", "status_detail": "queued_at_provider"}
+          application/json: {"generation_id": "gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "id": "gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "polling_url": "https://eu.openrouter.ai/api/v1/videos/gen-vid-1789480874-Ab3dEf9hIjKlMnOpQrSt", "status": "pending", "status_detail": "queued_at_provider"}
         "401":
           application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
         "404":
