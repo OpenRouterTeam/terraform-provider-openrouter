@@ -313,6 +313,16 @@ func newGuardrailPolicyStub(t *testing.T) (*httptest.Server, *guardrailPolicyStu
 				badRequest(w, retiredModerationConfigMessage)
 				return
 			}
+			// The route takes the subject lists both or neither: a body naming
+			// none keeps the stored assignments, a body naming both replaces
+			// them, and a body naming one is the same 400 as any other malformed
+			// request (confirmed live 2026-12-01).
+			_, namesMembers := body["member_ids"]
+			_, namesKeys := body["api_key_hashes"]
+			if namesMembers != namesKeys {
+				badRequest(w, "Invalid guardrail policy request")
+				return
+			}
 			s.mu.Lock()
 			s.updateBodies[slug] = body
 			// The route replaces what it is given, so the stored policy is the
@@ -392,6 +402,25 @@ func (s *guardrailPolicyStub) seedRetiredModerationConfig() {
 	cfg["content_filter_patterns"] = []any{"legacy-pattern"}
 	cfg["pii_filters"] = []any{map[string]any{"action": "flag", "entity_type": "email"}}
 	p["config"] = cfg
+}
+
+// storedSubjects reports the subject lists the stub currently holds for a
+// policy, so a test can prove the route kept them rather than inferring it from
+// the provider's state.
+func (s *guardrailPolicyStub) storedSubjects(t *testing.T, slug string) map[string][]any {
+	t.Helper()
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	p, ok := s.policies[slug]
+	if !ok {
+		t.Fatalf("no stored %s policy", slug)
+	}
+	got := map[string][]any{}
+	for _, key := range []string{"member_ids", "api_key_hashes"} {
+		list, _ := p[key].([]any)
+		got[key] = list
+	}
+	return got
 }
 
 func (s *guardrailPolicyStub) lastUpdate(t *testing.T, slug string) map[string]any {
@@ -996,64 +1025,137 @@ func TestStubGuardrailPolicyModerationRemovingArmorClearsIt(t *testing.T) {
 	}
 }
 
-// TestStubGuardrailPolicyModerationNameOnlyUpdateKeepsAssignments covers the
-// other half of the same rule: the subject lists an update does not name are
-// re-sent from state rather than dropped, so a step that changes only the name
-// keeps the policy's members and keys.
-// TestStubGuardrailPolicyModerationOmittedAssignmentsComeFromState covers the
-// subject lists, which are Optional+Computed too: a step that names neither list
-// keeps the stored assignments, and the rule that matters is that they reach the
-// wire rather than being dropped by an update that replaces the config wholesale.
-func TestStubGuardrailPolicyModerationOmittedAssignmentsComeFromState(t *testing.T) {
+// stubPolicyFamilies lists the three workspace policy resources with their
+// route slugs, so a rule that belongs to the route runs over the whole family
+// rather than one member of it.
+func stubPolicyFamilies() []struct {
+	resource   string
+	policyType string
+	route      string
+	config     string
+} {
+	return []struct {
+		resource   string
+		policyType string
+		route      string
+		config     string
+	}{
+		{"budget", "budget", "budget", `
+  config = {
+    include_byok_in_budgets = true
+    limit_usd               = 50
+    reset_interval          = "monthly"
+  }`},
+		{"moderation", "moderation", "moderation", `
+  config = {}`},
+		{"model_availability", "model_availability", "model-availability", `
+  config = {}`},
+	}
+}
+
+// TestStubGuardrailPolicyOmittedSubjectListsAreNotResent covers the three
+// workspace policy resources together, because the rule is the route's and not
+// one resource's: a step that names neither `member_ids` nor `api_key_hashes`
+// has to send neither of them.
+//
+// The route keeps the stored assignments for a body that omits both lists and
+// refuses a body that names only one with 400 `Invalid guardrail policy
+// request`; both were confirmed against the live API on 2026-12-01. So the
+// failing shape is the one the generated request builder produces on its own:
+// merge fills an Optional+Computed list from state before the write, the update
+// carries that stored list, and a subject whose assignment was destroyed earlier
+// in the same apply is assigned again.
+func TestStubGuardrailPolicyOmittedSubjectListsAreNotResent(t *testing.T) {
 	t.Setenv("TF_ACC", "1")
 
-	srv, stub := newGuardrailPolicyStub(t)
+	const (
+		memberID = "user_2abcDEFghiJKLmnoPQRstu"
+		keyHash  = "c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"
+	)
 
-	const memberID = "user_2abcDEFghiJKLmnoPQRstu"
-	const keyHash = "c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"
+	for _, tc := range stubPolicyFamilies() {
+		t.Run(tc.resource, func(t *testing.T) {
+			srv, stub := newGuardrailPolicyStub(t)
 
-	config := func(name string, withAssignments bool) string {
-		assignments := ""
-		if withAssignments {
-			assignments = fmt.Sprintf(`
+			config := func(name string, withAssignments bool) string {
+				assignments := ""
+				if withAssignments {
+					assignments = fmt.Sprintf(`
   api_key_hashes = [%q]
   member_ids     = [%q]`, keyHash, memberID)
-		}
-		return guardrailPolicyStubConfig(srv.URL, "moderation", "moderation", fmt.Sprintf(`
-  config = {
-    armor = {
-      mode     = "audit"
-      on_error = "log"
-    }
-  }%s
+				}
+				return guardrailPolicyStubConfig(srv.URL, tc.resource, tc.policyType, fmt.Sprintf(`%s%s
   name = %q
-`, assignments, name))
+`, tc.config, assignments, name))
+			}
+
+			resource.Test(t, resource.TestCase{
+				ProtoV6ProviderFactories: protoV6ProviderFactories(),
+				Steps: []resource.TestStep{
+					{Config: config("stub policy with assignments", true)},
+					// Step two names neither list. The route keeps what it holds,
+					// so the update has to carry neither key: sending the stored
+					// copy is what re-assigns a subject an assignment destroy
+					// removed earlier in the same apply.
+					{Config: config("stub policy renamed", false)},
+				},
+			})
+
+			body := stub.lastUpdate(t, tc.route)
+			for _, key := range []string{"member_ids", "api_key_hashes"} {
+				if got, present := body[key]; present {
+					t.Errorf("update sent %s=%v for a configuration that named neither list, want the key absent: the route keeps the stored assignments on omission, and a list sent here re-assigns subjects whose assignment was just destroyed", key, got)
+				}
+			}
+			if got := stub.storedSubjects(t, tc.route); len(got["member_ids"]) != 1 || len(got["api_key_hashes"]) != 1 {
+				t.Errorf("policy lost its assignments after an update that named neither list: %v", got)
+			}
+		})
 	}
+}
 
-	resource.Test(t, resource.TestCase{
-		ProtoV6ProviderFactories: protoV6ProviderFactories(),
-		Steps: []resource.TestStep{
-			{Config: config("stub moderation policy", true)},
-			// Step two names neither list: they have to come back from state.
-			{Config: config("stub moderation policy renamed", false)},
-		},
-	})
+// TestStubGuardrailPolicyConfiguredSubjectListsStillTravel is the other half,
+// over the same family: naming both lists has to keep sending both, because the
+// route replaces the stored assignments with what it is handed.
+func TestStubGuardrailPolicyConfiguredSubjectListsStillTravel(t *testing.T) {
+	t.Setenv("TF_ACC", "1")
 
-	body := stub.lastUpdate(t, "moderation")
-	for _, tc := range []struct {
-		key  string
-		want string
-	}{
-		{"member_ids", memberID},
-		{"api_key_hashes", keyHash},
-	} {
-		got, ok := body[tc.key].([]any)
-		if !ok {
-			t.Fatalf("update sent %s as %T, want the stored list", tc.key, body[tc.key])
-		}
-		if len(got) != 1 || got[0] != tc.want {
-			t.Errorf("update sent %s=%v after the configuration omitted it, want exactly [%q]: an update that names neither list keeps the stored assignments", tc.key, got, tc.want)
-		}
+	const (
+		memberID = "user_2abcDEFghiJKLmnoPQRstu"
+		keyHash  = "c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"
+	)
+
+	for _, tc := range stubPolicyFamilies() {
+		t.Run(tc.resource, func(t *testing.T) {
+			srv, stub := newGuardrailPolicyStub(t)
+
+			config := func(name string) string {
+				return guardrailPolicyStubConfig(srv.URL, tc.resource, tc.policyType, fmt.Sprintf(`%s
+  api_key_hashes = [%q]
+  member_ids     = [%q]
+  name = %q
+`, tc.config, keyHash, memberID, name))
+			}
+
+			resource.Test(t, resource.TestCase{
+				ProtoV6ProviderFactories: protoV6ProviderFactories(),
+				Steps: []resource.TestStep{
+					{Config: config("stub policy with assignments")},
+					{Config: config("stub policy renamed")},
+				},
+			})
+
+			body := stub.lastUpdate(t, tc.route)
+			for key, want := range map[string]string{"member_ids": memberID, "api_key_hashes": keyHash} {
+				got, ok := body[key].([]any)
+				if !ok {
+					t.Fatalf("update sent %s as %T, want the configured list", key, body[key])
+				}
+				if len(got) != 1 || got[0] != want {
+					t.Errorf("update sent %s=%v, want exactly [%q]", key, got, want)
+				}
+			}
+		})
 	}
 }
 
