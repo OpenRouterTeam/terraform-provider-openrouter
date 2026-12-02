@@ -30,6 +30,8 @@ type DeleteGuardrailResponse struct {
 	RawResponse *http.Response
 	// Guardrail deleted successfully
 	DeleteGuardrailResponse *shared.DeleteGuardrailResponse
+	// Bad Request - Invalid request parameters or malformed input
+	BadRequestResponse *shared.BadRequestResponse
 	// Unauthorized - Authentication required or invalid credentials
 	UnauthorizedResponse *shared.UnauthorizedResponse
 	// Forbidden - Authentication successful but insufficient permissions
@@ -77,6 +79,13 @@ func (d *DeleteGuardrailResponse) GetDeleteGuardrailResponse() *shared.DeleteGua
 		return nil
 	}
 	return d.DeleteGuardrailResponse
+}
+
+func (d *DeleteGuardrailResponse) GetBadRequestResponse() *shared.BadRequestResponse {
+	if d == nil {
+		return nil
+	}
+	return d.BadRequestResponse
 }
 
 func (d *DeleteGuardrailResponse) GetUnauthorizedResponse() *shared.UnauthorizedResponse {

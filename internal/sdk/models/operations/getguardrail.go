@@ -30,6 +30,8 @@ type GetGuardrailResponse struct {
 	RawResponse *http.Response
 	// Guardrail details
 	GetGuardrailResponse *shared.GetGuardrailResponse
+	// Bad Request - Invalid request parameters or malformed input
+	BadRequestResponse *shared.BadRequestResponse
 	// Unauthorized - Authentication required or invalid credentials
 	UnauthorizedResponse *shared.UnauthorizedResponse
 	// Forbidden - Authentication successful but insufficient permissions
@@ -77,6 +79,13 @@ func (g *GetGuardrailResponse) GetGetGuardrailResponse() *shared.GetGuardrailRes
 		return nil
 	}
 	return g.GetGuardrailResponse
+}
+
+func (g *GetGuardrailResponse) GetBadRequestResponse() *shared.BadRequestResponse {
+	if g == nil {
+		return nil
+	}
+	return g.BadRequestResponse
 }
 
 func (g *GetGuardrailResponse) GetUnauthorizedResponse() *shared.UnauthorizedResponse {
