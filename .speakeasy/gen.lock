@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: 6b578a508adf70431970e95415fd85b1
+  docChecksum: 2efd68701d46ea77ae808f7ccbb07688
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.349
-  configChecksum: d59c9cf6b8c7f44f7df693f6f7cc6806
+  releaseVersion: 0.3.350
+  configChecksum: 883c794939930f9f0f2f03aea4218249
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: d6697365-4093-44e1-bc95-9353d4a2660b
-  pristine_commit_hash: 0726b343f3cfa9dba40887fcfd08b1fd61b5180a
-  pristine_tree_hash: 43d037657e25f413ec6e687382cacb07cd8fcc80
+  generation_id: 2c900c0d-2357-4a89-a271-d40e5f94da11
+  pristine_commit_hash: 8101c04cd9a7ee29d687e81f1deb86b0069f627e
+  pristine_tree_hash: 275da0338eaedc00e82740a590ce1f8cd3a09311
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -165,8 +165,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:07ef5a4641a480fb4c5614c1d6588182c3635b08
-    pristine_git_object: 891116360030456beff580397b4ed37f4090818e
+    last_write_checksum: sha1:362be133ce26bb8115859b3cdeb4620dae23e505
+    pristine_git_object: fe7c777add1748fb0ed64b3378993989b574f548
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -1493,8 +1493,8 @@ trackedFiles:
     pristine_git_object: 8b6da1ef381b5dffd6522b5cffa934f246d2110b
   internal/sdk/guardrailpolicies.go:
     id: d01342c09e87
-    last_write_checksum: sha1:64fc973f7b3008ecccd388a472fdbde92c1d3dbc
-    pristine_git_object: 72440ec6e6daae2fa438cdeede939597c3dd1219
+    last_write_checksum: sha1:a8e51695055aeeb3a4ca9d5419326296e32fab7f
+    pristine_git_object: 4be2081d62b214bb41594ea65dc35bd07ce0e5a1
   internal/sdk/guardrails.go:
     id: 7acba59507ef
     last_write_checksum: sha1:af2a263101bb7fc8aa3573ae0e88e463261527a2
@@ -1803,6 +1803,10 @@ trackedFiles:
     id: bc7adc2e526f
     last_write_checksum: sha1:19aa5d9dec7c7a2bb9271f652bb3610edab13080
     pristine_git_object: 053942cd151bd399515b1247d27262583d7dabe1
+  internal/sdk/models/operations/deletescimgrouppolicyoptout.go:
+    id: 57ff80d9e894
+    last_write_checksum: sha1:33a0d4cecf43a997209ee3fcb4eb198d4620592d
+    pristine_git_object: 28f928d19c5e4f3b51a3d9c3219cf9ab6b512e0f
   internal/sdk/models/operations/deletescimorganizationrolemapping.go:
     id: f0ad71881e17
     last_write_checksum: sha1:972fb4ecddd8dbb730c07f12718a5dcd5d0fabeb
@@ -1955,6 +1959,10 @@ trackedFiles:
     id: dfe1dc058037
     last_write_checksum: sha1:bb4533144c4417dd037a9de717e57d4bbd70e327
     pristine_git_object: 7c55f735db4a23536f89eee7935ba5e02c78453e
+  internal/sdk/models/operations/getscimgrouppolicyassignment.go:
+    id: 775d26cedf25
+    last_write_checksum: sha1:805966ad5c756e9a9bbbfb63de14b83d800232d6
+    pristine_git_object: 81516a4b05ebf7a4851d1ce65a989b9f1bb8a0d7
   internal/sdk/models/operations/getscimsyncjob.go:
     id: 37f077c01bec
     last_write_checksum: sha1:fc02a8e942f607a493de834a0fa139173e1f5f11
@@ -2139,6 +2147,14 @@ trackedFiles:
     id: 938629ad98bf
     last_write_checksum: sha1:543db2e06857a20ae5bd3223f274f46e80ca1277
     pristine_git_object: c74b3efb5e87814176f3885e0da9d17bd9ceb1a9
+  internal/sdk/models/operations/listscimgrouppolicyassignments.go:
+    id: d48d49f55700
+    last_write_checksum: sha1:9001aaf5ddabf0ea1405b25665ee02f64e20d7b2
+    pristine_git_object: a495d66decb2a9e99f80dddddfb09f73e9e59c21
+  internal/sdk/models/operations/listscimgrouppolicyoptouts.go:
+    id: f0437f94ce3f
+    last_write_checksum: sha1:800aa0a7de081224e59c520767d8103dc3169072
+    pristine_git_object: 7a345a8d088f9628ef8ab971a2f4767ca5309fde
   internal/sdk/models/operations/listscimgroups.go:
     id: b1ec793ad518
     last_write_checksum: sha1:d4d2f02f55a15cf141eace9cccfecfc11e3ab136
@@ -2263,6 +2279,10 @@ trackedFiles:
     id: 02599722cab7
     last_write_checksum: sha1:7489f3394ff8c0721704fd83090bbe800df6a4e9
     pristine_git_object: b7c30b28067b7dae8948745bff00579de02d77cd
+  internal/sdk/models/operations/updatescimgrouppolicyassignment.go:
+    id: afd20c44e475
+    last_write_checksum: sha1:ea45a260e120a05835e420ae31119f51fbcb3033
+    pristine_git_object: 8743704b614711e029a405d7125b1cc222a9afce
   internal/sdk/models/operations/updateworkspace.go:
     id: 5fbb1b5b9102
     last_write_checksum: sha1:7306df482876a837eff6fd0c41342c37de1411b6
@@ -3627,6 +3647,10 @@ trackedFiles:
     id: ea24f72db3bd
     last_write_checksum: sha1:18499a9f32790695a4740f00c72d0ae66d6ee4dc
     pristine_git_object: 2e65a3e7e577b621106acebf08ea04c8b947f648
+  internal/sdk/models/shared/deletescimgroupoptoutresponse.go:
+    id: 1da3136b8577
+    last_write_checksum: sha1:5ba0d708aeeb0324866310c095d16c941f9a42bc
+    pristine_git_object: be5b53a75c17c5944f796f08b86d626fe95d61c0
   internal/sdk/models/shared/deletescimorganizationrolemappingresponse.go:
     id: 274279d20a63
     last_write_checksum: sha1:645e82a3b7b73ac804f8708ed3d735b0e2f84db7
@@ -4231,6 +4255,14 @@ trackedFiles:
     id: 65895fe0678f
     last_write_checksum: sha1:3336eaa9470d289101c3e0ac84536560dc0c1ba7
     pristine_git_object: d883613482c83a602d192f56643f747c2451dbc3
+  internal/sdk/models/shared/listscimgroupoptoutsresponse.go:
+    id: 0d931d172a49
+    last_write_checksum: sha1:d9171803c538aa4c8fd082a90368696bb9935018
+    pristine_git_object: f494d9cca378d536ea9cff52c3ed43fb1eaa798b
+  internal/sdk/models/shared/listscimgrouppolicyassignmentsresponse.go:
+    id: 9b0b2a7d6b14
+    last_write_checksum: sha1:1be89a639c71e3491fc857b72b05eb39fde44b0c
+    pristine_git_object: c01d1e13cb4320c785733e5d8d69d8716ea1a12d
   internal/sdk/models/shared/listscimgroupsresponse.go:
     id: 1c0502e4f721
     last_write_checksum: sha1:530748dd90d3ff605c54a9e03ada5761928562ff
@@ -5271,6 +5303,18 @@ trackedFiles:
     id: 8c0d9f526c36
     last_write_checksum: sha1:d64ed181873c7fe2aa2c101999dca5fe88276bc9
     pristine_git_object: 4a0fe945bea32cdce640595290e0ac0c5aa34c17
+  internal/sdk/models/shared/scimgroupoptout.go:
+    id: c20ce257cf87
+    last_write_checksum: sha1:8e6423d8f965636c5ec20482c8c89f9892ead553
+    pristine_git_object: 39b82a4ec7187fa26f55d0baf697692497d18d78
+  internal/sdk/models/shared/scimgrouppolicyassignment.go:
+    id: 864ab3a74258
+    last_write_checksum: sha1:57464cb0ed4d491f6d7e0eb818d5dc03ffdc3643
+    pristine_git_object: 9301cd9c98ebe448d8e82f9beff1acfe2a38cc95
+  internal/sdk/models/shared/scimgrouppolicyassignmentresponse.go:
+    id: f7f2a11062df
+    last_write_checksum: sha1:d46a1ff0cb7030bcbcaa637074740f06ef5db4ce
+    pristine_git_object: ae840de2e8b6f6d1a3b8a8438d035fb08bfc45fc
   internal/sdk/models/shared/scimorganizationrolemapping.go:
     id: 7129e1ec929e
     last_write_checksum: sha1:46d5e7f44920c64e4a8911b50af03541a52c7158
@@ -5803,6 +5847,10 @@ trackedFiles:
     id: e153c7b00def
     last_write_checksum: sha1:6a257634305c57cff0f430407914213f20a18106
     pristine_git_object: 4838b3a8b5202d928ab5259ac9c8425a05cad4fb
+  internal/sdk/models/shared/updatescimgrouppolicyassignmentrequest.go:
+    id: f777de6915cd
+    last_write_checksum: sha1:18c8bdd713f4d98e6928192225c14fada1eb5209
+    pristine_git_object: 051df8c14b1184eb8defdb83f5fd22746fd5574b
   internal/sdk/models/shared/updateworkspacerequest.go:
     id: 8227a1e8e903
     last_write_checksum: sha1:0e1b85058171d4477c8ae78c006257d027fbb8c3
@@ -5989,8 +6037,8 @@ trackedFiles:
     pristine_git_object: d5e110a581a84c107105ec37cc1b9ddbd6a86e5f
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:c11aa0ce9442ab46fe2e8036319e4cc0549f541b
-    pristine_git_object: 2984b9bf35ba8785be10bde8672635c61090a414
+    last_write_checksum: sha1:cb125f24cac3c07549b56a2b66abf457dbdbf732
+    pristine_git_object: 5eb15ec90cd3e121a34760293a511d4a4c707c94
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
@@ -11387,4 +11435,106 @@ examples:
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
         "500":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
+  listScimGroupPolicyAssignments:
+    speakeasy-default-list-scim-group-policy-assignments:
+      responses:
+        "200":
+          application/json: {"data": [{"budget": "6f1c2d3e-4b5a-4c7d-8e9f-0a1b2c3d4e5f", "model_availability": null, "moderation": null, "rate_limit": null, "scim_group_id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e", "scim_group_mapping_id": "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f", "workspace_id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d"}]}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  getScimGroupPolicyAssignment:
+    speakeasy-default-get-scim-group-policy-assignment:
+      parameters:
+        path:
+          mapping_id: "af65e842-2eb2-4feb-bc51-929aca5a7147"
+      responses:
+        "200":
+          application/json: {"data": {"budget": "6f1c2d3e-4b5a-4c7d-8e9f-0a1b2c3d4e5f", "model_availability": null, "moderation": null, "rate_limit": null, "scim_group_id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e", "scim_group_mapping_id": "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f", "workspace_id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  updateScimGroupPolicyAssignment:
+    speakeasy-default-update-scim-group-policy-assignment:
+      parameters:
+        path:
+          mapping_id: "10d15a71-fe5b-43e7-a9cc-284d994de944"
+      requestBody:
+        application/json: {"budget": "6f1c2d3e-4b5a-4c7d-8e9f-0a1b2c3d4e5f", "moderation": null}
+      responses:
+        "200":
+          application/json: {"data": {"budget": "6f1c2d3e-4b5a-4c7d-8e9f-0a1b2c3d4e5f", "model_availability": null, "moderation": null, "rate_limit": null, "scim_group_id": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e", "scim_group_mapping_id": "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f", "workspace_id": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  deleteScimGroupPolicyOptOut:
+    speakeasy-default-delete-scim-group-policy-opt-out:
+      parameters:
+        path:
+          mapping_id: "104dbbf4-a30b-427e-8207-76203c3fadc5"
+        query:
+          user_id: "<id>"
+          policy_type: "rate_limit"
+      responses:
+        "200":
+          application/json: {"deleted": true}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  listScimGroupPolicyOptOuts:
+    speakeasy-default-list-scim-group-policy-opt-outs:
+      parameters:
+        path:
+          mapping_id: "732784db-8051-4b40-9258-0ffc259c47ec"
+      responses:
+        "200":
+          application/json: {"data": []}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
