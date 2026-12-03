@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: cb502b6918260ce79e291ba85e1c4464
+  docChecksum: 16253c3273f4cdb63dd82bfba15422cc
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.355
-  configChecksum: 7b2efb7900275c9ab6c2e5bc010ef3cf
+  releaseVersion: 0.3.356
+  configChecksum: ac1f3f61d9a5d7fe0ab865d82c6f89cb
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: bfc172cb-a5a3-494c-b128-f24b25614471
-  pristine_commit_hash: 21d3c0ec91879b1c291c35c0dc670e94c8ad334f
-  pristine_tree_hash: 34308d66560776ce7243aa19df7b07a3cbb501fa
+  generation_id: ead6bd78-d4c8-4995-9277-291ebc822e97
+  pristine_commit_hash: 2dc6f86fbf3572226bab6ecccd5807ce3254bac2
+  pristine_tree_hash: 3fed0bd15d16239d99a440cc0fbf1a55bd6d2fd4
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -165,8 +165,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:671ce5b255113460b4cc7adb9e33b98553455d0e
-    pristine_git_object: 27bbaa9d252a9ad708209790f329d9419d5d80ad
+    last_write_checksum: sha1:33e102ab608c0b8952df9ba4452c9bdb93a55786
+    pristine_git_object: 2496eccbeaed01a67dc92d0ab427a8f6470d8745
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -593,20 +593,20 @@ trackedFiles:
     pristine_git_object: 65abdc483ff332ef5c107fc2a1053b694c8f2ad3
   internal/provider/model_data_source.go:
     id: 4683defe10c4
-    last_write_checksum: sha1:db03f9725ad21a5bcc9f855387a1bec3801ab4c2
-    pristine_git_object: c2a96c2c1b5984ed5fb17c86c282a20906309b66
+    last_write_checksum: sha1:531cd5994cad96b25c710513379a6a2b342bc189
+    pristine_git_object: 072eee001c95dc832e168792e3a587c58cf49611
   internal/provider/model_data_source_sdk.go:
     id: 4f17fde8de80
-    last_write_checksum: sha1:6902ec6107fa685ae8aeac3580570bc765221a1c
-    pristine_git_object: 695b1a604c2e5981c275d0219e9bc30f25fac19c
+    last_write_checksum: sha1:c4d6be969c51a55966805bb127b3a67a7dba3c9c
+    pristine_git_object: e8aa0effb59688842c28d3491e7e18ce995510df
   internal/provider/models_data_source.go:
     id: 87336c8367e2
-    last_write_checksum: sha1:9f39531e52e66acea6c031ced3688b2287ed3ab7
-    pristine_git_object: 09fda12536a797324f22ba40b7f2161c60d32b36
+    last_write_checksum: sha1:5d640b52bd4ee85762ae69cd51f62db36787470d
+    pristine_git_object: 2a4df866eb3e4e560add9219cd23b1d1099977a4
   internal/provider/models_data_source_sdk.go:
     id: f3f285ee4b20
-    last_write_checksum: sha1:0016afffcd6dd1442c5ca2a3c51ac449bffb5440
-    pristine_git_object: 8e2daf216ebbaf75f8f16daf02a67475d7db0c91
+    last_write_checksum: sha1:11b431f7584759d616337b785b8dec4a84dbdc6b
+    pristine_git_object: f0bbb856a9e7208e481e3b943a84dc1a7deab4d3
   internal/provider/observabilitydestination_data_source.go:
     id: 54b2a9842e44
     last_write_checksum: sha1:4dbd1baec1d11d258f43c768b70a6062295170e6
@@ -1053,8 +1053,8 @@ trackedFiles:
     pristine_git_object: 29453a3881cd40c4b35f097ed0290bf949e62e6a
   internal/provider/types/model.go:
     id: 5ddc10aed2c8
-    last_write_checksum: sha1:fb6772b088efa280fdf5f51669645b78b5bbeab3
-    pristine_git_object: 22a177628fec4898777249edff85f6cb2ca5ad3d
+    last_write_checksum: sha1:b28da01ef725859aadcc6ce221196363db508427
+    pristine_git_object: b85c980b6193a483c4b2ddbb495192e309bf6a46
   internal/provider/types/model_alias_target.go:
     id: 101007e6ea9a
     last_write_checksum: sha1:0132a96593f60a0513470da553f9d82b60204b13
@@ -3725,8 +3725,8 @@ trackedFiles:
     pristine_git_object: 42329f1454265406b79da44568b768caf8752ab2
   internal/sdk/models/shared/embeddingsmodel.go:
     id: 9dd94bfce2fa
-    last_write_checksum: sha1:083eb8782a0b827345aa8bd3cec195f1fae893f9
-    pristine_git_object: a0c6cf571e8064e76a2cdbf2f42ac19637e8b3d3
+    last_write_checksum: sha1:e74ae986512e9af0b2845c3fa8a31cf35d916075
+    pristine_git_object: e5233dcdd742cf65517191fe0798f4526d211a87
   internal/sdk/models/shared/embeddingsmodelslistresponse.go:
     id: 6d1e8058745a
     last_write_checksum: sha1:d89c8792b433b251bec492930ae034eaa4126e64
@@ -4473,8 +4473,8 @@ trackedFiles:
     pristine_git_object: f89e4f806b38be62dde1c3e47b070e47848deba2
   internal/sdk/models/shared/model.go:
     id: 75f4e61fb820
-    last_write_checksum: sha1:884852cad0917610bbe605de09a0aadd6f301bfd
-    pristine_git_object: 2e9215e32ba87b208c351144356885ca1be810c9
+    last_write_checksum: sha1:cbc034ec8a7988580555b4577911e461be8ef4ca
+    pristine_git_object: 9ac023c1eebcbdc60bb62c619f0aa40e62fbd5b1
   internal/sdk/models/shared/modelaliastarget.go:
     id: 862515311ac2
     last_write_checksum: sha1:3e8455c5e1749fac3866c94e238d133524d59781
@@ -5297,8 +5297,8 @@ trackedFiles:
     pristine_git_object: 7a9572643673a0ec637b09380c4182535eff7a4b
   internal/sdk/models/shared/rerankmodel.go:
     id: b31021f78148
-    last_write_checksum: sha1:bc172f3617edc22ad30021cc121e183b7330aa12
-    pristine_git_object: e0af2c7308c8a7866facbca67699fc807f43d9f1
+    last_write_checksum: sha1:50cb94d080fc5128e574ddeedb5873973f25a1a3
+    pristine_git_object: 48ee5b7190cf2b86b67813d279684eeefb9155eb
   internal/sdk/models/shared/rerankmodelslistresponse.go:
     id: f9737d3a15a0
     last_write_checksum: sha1:fe88a0090e011ed7b5fc79b5a6072f3156735fea
@@ -6093,8 +6093,8 @@ trackedFiles:
     pristine_git_object: d5e110a581a84c107105ec37cc1b9ddbd6a86e5f
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:5c4da071b0ad838f10fbbd016bdd89e139773e7b
-    pristine_git_object: 7e0ccc6c267d823535986ebbbde74d11fa846f13
+    last_write_checksum: sha1:5888f711ba40151f4ffe11ff79a490ae3258e877
+    pristine_git_object: 1b671f36108e8f4ff75c22374bea729b682370a2
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
@@ -6667,7 +6667,7 @@ examples:
           limit: 500
       responses:
         "200":
-          application/json: {"data": [{"architecture": {"input_modalities": ["text"], "instruct_type": null, "modality": "text->embeddings", "output_modalities": ["embeddings"], "tokenizer": "GPT"}, "canonical_slug": "openai/text-embedding-3-small", "context_length": 8192, "created": 1692901234, "default_parameters": null, "description": "OpenAI text embedding model optimized for performance.", "endpoints": ["/api/v1/embeddings"], "expiration_date": null, "id": "openai/text-embedding-3-small", "knowledge_cutoff": null, "links": {"details": "/api/v1/models/openai/text-embedding-3-small/endpoints"}, "name": "Text Embedding 3 Small", "per_request_limits": null, "pricing": {"completion": "0", "image": "0", "prompt": "0.00000002", "request": "0"}, "supported_parameters": [], "supported_voices": null, "top_provider": {"context_length": 8192, "is_moderated": false, "max_completion_tokens": null}, "input_modalities": [{"supported_inputs": {"max_context_length": {"unit": "token", "value": 8192}}, "type": "text"}], "output_modalities": [{"supported_parameters": {"encoding_format": {"type": "enum", "values": ["float", "base64"]}}, "type": "embeddings"}]}], "links": {"next": null}, "total_count": 1}
+          application/json: {"data": [{"architecture": {"input_modalities": ["text"], "instruct_type": null, "modality": "text->embeddings", "output_modalities": ["embeddings"], "tokenizer": "GPT"}, "canonical_slug": "openai/text-embedding-3-small", "context_length": 8192, "created": 1692901234, "default_parameters": null, "description": "OpenAI text embedding model optimized for performance.", "endpoints": ["/api/v1/embeddings"], "expiration_date": null, "id": "openai/text-embedding-3-small", "is_open_weight": false, "knowledge_cutoff": null, "links": {"details": "/api/v1/models/openai/text-embedding-3-small/endpoints"}, "name": "Text Embedding 3 Small", "per_request_limits": null, "pricing": {"completion": "0", "image": "0", "prompt": "0.00000002", "request": "0"}, "supported_parameters": [], "supported_voices": null, "top_provider": {"context_length": 8192, "is_moderated": false, "max_completion_tokens": null}, "input_modalities": [{"supported_inputs": {"max_context_length": {"unit": "token", "value": 8192}}, "type": "text"}], "output_modalities": [{"supported_parameters": {"encoding_format": {"type": "enum", "values": ["float", "base64"]}}, "type": "embeddings"}]}], "links": {"next": null}, "total_count": 1}
         "400":
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
         "500":
@@ -7323,7 +7323,7 @@ examples:
           slug: "gpt-4"
       responses:
         "200":
-          application/json: {"data": {"architecture": {"input_modalities": ["text"], "instruct_type": "chatml", "modality": "text->text", "output_modalities": ["text"], "tokenizer": "GPT"}, "canonical_slug": "openai/gpt-4", "context_length": 8192, "created": 1692901234, "default_parameters": null, "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.", "endpoints": ["/api/v1/chat/completions", "/api/v1/completions", "/api/v1/messages", "/api/v1/responses"], "expiration_date": null, "id": "openai/gpt-4", "knowledge_cutoff": null, "links": {"details": "/api/v1/models/openai/gpt-4/endpoints"}, "name": "GPT-4", "per_request_limits": null, "pricing": {"completion": "0.00006", "image": "0", "prompt": "0.00003", "request": "0"}, "supported_parameters": ["temperature", "top_p", "max_tokens"], "supported_voices": null, "top_provider": {"context_length": 8192, "is_moderated": true, "max_completion_tokens": 4096}}}
+          application/json: {"data": {"architecture": {"input_modalities": ["text"], "instruct_type": "chatml", "modality": "text->text", "output_modalities": ["text"], "tokenizer": "GPT"}, "canonical_slug": "openai/gpt-4", "context_length": 8192, "created": 1692901234, "default_parameters": null, "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.", "endpoints": ["/api/v1/chat/completions", "/api/v1/completions", "/api/v1/messages", "/api/v1/responses"], "expiration_date": null, "id": "openai/gpt-4", "is_open_weight": false, "knowledge_cutoff": null, "links": {"details": "/api/v1/models/openai/gpt-4/endpoints"}, "name": "GPT-4", "per_request_limits": null, "pricing": {"completion": "0.00006", "image": "0", "prompt": "0.00003", "request": "0"}, "supported_parameters": ["temperature", "top_p", "max_tokens"], "supported_voices": null, "top_provider": {"context_length": 8192, "is_moderated": true, "max_completion_tokens": 4096}}}
         "404":
           application/json: {"error": {"code": 404, "message": "Resource not found"}}
         "500":
@@ -7388,7 +7388,7 @@ examples:
           max_decision_index: 100
       responses:
         "200":
-          application/json: {"data": [{"architecture": {"input_modalities": ["text"], "instruct_type": "chatml", "modality": "text->text", "output_modalities": ["text"], "tokenizer": "GPT"}, "canonical_slug": "openai/gpt-4", "context_length": 8192, "created": 1692901234, "default_parameters": null, "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.", "endpoints": ["/api/v1/chat/completions", "/api/v1/completions", "/api/v1/messages", "/api/v1/responses"], "expiration_date": null, "id": "openai/gpt-4", "knowledge_cutoff": null, "links": {"details": "/api/v1/models/openai/gpt-4/endpoints"}, "name": "GPT-4", "per_request_limits": null, "pricing": {"completion": "0.00006", "image": "0", "prompt": "0.00003", "request": "0"}, "supported_parameters": ["temperature", "top_p", "max_tokens", "frequency_penalty", "presence_penalty"], "supported_voices": null, "top_provider": {"context_length": 8192, "is_moderated": true, "max_completion_tokens": 4096}}], "links": {"next": "/api/v1/models?offset=500&limit=500"}, "total_count": 150}
+          application/json: {"data": [{"architecture": {"input_modalities": ["text"], "instruct_type": "chatml", "modality": "text->text", "output_modalities": ["text"], "tokenizer": "GPT"}, "canonical_slug": "openai/gpt-4", "context_length": 8192, "created": 1692901234, "default_parameters": null, "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.", "endpoints": ["/api/v1/chat/completions", "/api/v1/completions", "/api/v1/messages", "/api/v1/responses"], "expiration_date": null, "id": "openai/gpt-4", "is_open_weight": false, "knowledge_cutoff": null, "links": {"details": "/api/v1/models/openai/gpt-4/endpoints"}, "name": "GPT-4", "per_request_limits": null, "pricing": {"completion": "0.00006", "image": "0", "prompt": "0.00003", "request": "0"}, "supported_parameters": ["temperature", "top_p", "max_tokens"], "supported_voices": null, "top_provider": {"context_length": 8192, "is_moderated": true, "max_completion_tokens": 4096}}], "links": {"next": "/api/v1/models?offset=500&limit=500"}, "total_count": 150}
           application/rss+xml: "<value>"
         "400":
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
@@ -7433,7 +7433,7 @@ examples:
           client: "codex"
       responses:
         "200":
-          application/json: {"data": [{"architecture": {"input_modalities": ["text"], "instruct_type": "chatml", "modality": "text->text", "output_modalities": ["text"], "tokenizer": "GPT"}, "canonical_slug": "openai/gpt-4", "context_length": 8192, "created": 1692901234, "default_parameters": null, "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.", "endpoints": ["/api/v1/chat/completions", "/api/v1/completions", "/api/v1/messages", "/api/v1/responses"], "expiration_date": null, "id": "openai/gpt-4", "knowledge_cutoff": null, "links": {"details": "/api/v1/models/openai/gpt-4/endpoints"}, "name": "GPT-4", "per_request_limits": null, "pricing": {"completion": "0.00006", "image": "0", "prompt": "0.00003", "request": "0"}, "supported_parameters": ["temperature", "top_p", "max_tokens", "frequency_penalty", "presence_penalty"], "supported_voices": null, "top_provider": {"context_length": 8192, "is_moderated": true, "max_completion_tokens": 4096}}], "links": {"next": "/api/v1/models?offset=500&limit=500"}, "total_count": 150}
+          application/json: {"data": [{"architecture": {"input_modalities": ["text"], "instruct_type": "chatml", "modality": "text->text", "output_modalities": ["text"], "tokenizer": "GPT"}, "canonical_slug": "openai/gpt-4", "context_length": 8192, "created": 1692901234, "default_parameters": null, "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.", "endpoints": ["/api/v1/chat/completions", "/api/v1/completions", "/api/v1/messages", "/api/v1/responses"], "expiration_date": null, "id": "openai/gpt-4", "is_open_weight": false, "knowledge_cutoff": null, "links": {"details": "/api/v1/models/openai/gpt-4/endpoints"}, "name": "GPT-4", "per_request_limits": null, "pricing": {"completion": "0.00006", "image": "0", "prompt": "0.00003", "request": "0"}, "supported_parameters": ["temperature", "top_p", "max_tokens"], "supported_voices": null, "top_provider": {"context_length": 8192, "is_moderated": true, "max_completion_tokens": 4096}}], "links": {"next": "/api/v1/models?offset=500&limit=500"}, "total_count": 150}
         "401":
           application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
         "404":
@@ -11422,7 +11422,7 @@ examples:
           limit: 500
       responses:
         "200":
-          application/json: {"data": [{"architecture": {"input_modalities": ["text"], "instruct_type": "chatml", "modality": "text->text", "output_modalities": ["text"], "tokenizer": "GPT"}, "canonical_slug": "openai/gpt-4", "context_length": 8192, "created": 1692901234, "default_parameters": null, "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.", "endpoints": ["/api/v1/chat/completions", "/api/v1/completions", "/api/v1/messages", "/api/v1/responses"], "expiration_date": null, "id": "openai/gpt-4", "knowledge_cutoff": null, "links": {"details": "/api/v1/models/openai/gpt-4/endpoints"}, "name": "GPT-4", "per_request_limits": null, "pricing": {"completion": "0.00006", "image": "0", "prompt": "0.00003", "request": "0"}, "supported_parameters": ["temperature", "top_p", "max_tokens", "frequency_penalty", "presence_penalty"], "supported_voices": null, "top_provider": {"context_length": 8192, "is_moderated": true, "max_completion_tokens": 4096}}], "links": {"next": "/api/v1/models?offset=500&limit=500"}, "total_count": 150}
+          application/json: {"data": [{"architecture": {"input_modalities": ["text"], "instruct_type": "chatml", "modality": "text->text", "output_modalities": ["text"], "tokenizer": "GPT"}, "canonical_slug": "openai/gpt-4", "context_length": 8192, "created": 1692901234, "default_parameters": null, "description": "GPT-4 is a large multimodal model that can solve difficult problems with greater accuracy.", "endpoints": ["/api/v1/chat/completions", "/api/v1/completions", "/api/v1/messages", "/api/v1/responses"], "expiration_date": null, "id": "openai/gpt-4", "is_open_weight": false, "knowledge_cutoff": null, "links": {"details": "/api/v1/models/openai/gpt-4/endpoints"}, "name": "GPT-4", "per_request_limits": null, "pricing": {"completion": "0.00006", "image": "0", "prompt": "0.00003", "request": "0"}, "supported_parameters": ["temperature", "top_p", "max_tokens"], "supported_voices": null, "top_provider": {"context_length": 8192, "is_moderated": true, "max_completion_tokens": 4096}}], "links": {"next": "/api/v1/models?offset=500&limit=500"}, "total_count": 150}
         "400":
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
         "500":

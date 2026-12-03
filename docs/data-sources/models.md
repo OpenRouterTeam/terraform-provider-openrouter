@@ -146,6 +146,7 @@ Read-Only:
 - `expiration_date` (String) The date after which the model may be removed. ISO 8601 date string (YYYY-MM-DD) or null if no expiration.
 - `hugging_face_id` (String) Hugging Face model identifier, if applicable
 - `id` (String) Unique identifier for the model
+- `is_open_weight` (Boolean) Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
 - `knowledge_cutoff` (String) The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
 - `links` (Attributes) Related API endpoints and resources for this model. (see [below for nested schema](#nestedatt--data--links))
 - `name` (String) Display name of the model
