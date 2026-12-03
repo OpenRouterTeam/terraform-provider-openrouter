@@ -102,6 +102,7 @@ func (r *ModelDataSourceModel) RefreshFromSharedModelResponse(ctx context.Contex
 		r.Data.ExpirationDate = types.StringPointerValue(resp.Data.ExpirationDate)
 		r.Data.HuggingFaceID = types.StringPointerValue(resp.Data.HuggingFaceID)
 		r.Data.ID = types.StringValue(resp.Data.ID)
+		r.Data.IsOpenWeight = types.BoolPointerValue(resp.Data.IsOpenWeight)
 		r.Data.KnowledgeCutoff = types.StringPointerValue(resp.Data.KnowledgeCutoff)
 		r.Data.Links = &tfTypes.ModelLinks{}
 		r.Data.Links.Details = types.StringValue(resp.Data.Links.Details)
