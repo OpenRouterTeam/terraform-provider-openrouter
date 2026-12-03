@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: 2efd68701d46ea77ae808f7ccbb07688
+  docChecksum: 9abd5a2baa1654c61b2e33fbce115093
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.351
-  configChecksum: 210ba5b9a51082f28394ecd973833d45
+  releaseVersion: 0.3.352
+  configChecksum: 4a249ee84d9d2b5f457d407206eb157e
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: 38c55050-3d0b-4afc-9265-c1b2c6e108dc
-  pristine_commit_hash: 87f88c84abcbc4ce5d88bf3e3cccfe3ee6cd12ae
-  pristine_tree_hash: 7229df90e970466245432184d0140c794f130865
+  generation_id: 4b4141c7-f043-4382-b4f8-dedbac2fe57e
+  pristine_commit_hash: a37f8c13cdf3822478ed95e84bd6bea322e4b07b
+  pristine_tree_hash: f44897210013b684c2f9ce0823e4c24bdf8023fa
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -165,8 +165,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:ab6287360cec74b27b1671d08ec816bbffa41732
-    pristine_git_object: f617856619368b24c9ddff7000dc445cd7e882de
+    last_write_checksum: sha1:d62c194f58f3c0cd4138ca89a5b0a14be7e0400c
+    pristine_git_object: 2a71a4e5abfd8277762d881b881d6f6df9ddc8df
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -213,8 +213,8 @@ trackedFiles:
     pristine_git_object: 7d58427f19cdddf8b21815f904a51f49ced1b6d4
   examples/resources/openrouter_guardrail_policy_budget/resource.tf:
     id: e45c58b81bac
-    last_write_checksum: sha1:340af843cb0f9462d6a8888ab3ae5368414ca3eb
-    pristine_git_object: 5f5cf4ea3ba1a3cde29f408bebfe99d0f7810cea
+    last_write_checksum: sha1:3f0661937f97547c52f56df72f4c3632528da677
+    pristine_git_object: d70d40d785a8d2fe43699c1f6c78dc8ce72ff856
   examples/resources/openrouter_guardrail_policy_model_availability/import-by-string-id.tf:
     id: 647be9abe9dc
     last_write_checksum: sha1:8427931df0a41ba780060645354355007644a5bb
@@ -225,8 +225,8 @@ trackedFiles:
     pristine_git_object: 05b3f64eb483cbdf7fe1d5efa486de34e4e3cecf
   examples/resources/openrouter_guardrail_policy_model_availability/resource.tf:
     id: 298b47c18e9e
-    last_write_checksum: sha1:6fcfcece03d3d028e0d10c913ad3495288d3e6a6
-    pristine_git_object: a3ef9be0c30599cc2ee90edf692242dfb9c7ad55
+    last_write_checksum: sha1:c0717edda75bff9f35122d1844433754c0750c45
+    pristine_git_object: b06d36efa6c9ace6e5b5572cbdd0007b159eb294
   examples/resources/openrouter_guardrail_policy_moderation/import-by-string-id.tf:
     id: a9d6983ad7c4
     last_write_checksum: sha1:d669a18eb35b418a6ee77877ce4863005f049453
@@ -237,8 +237,8 @@ trackedFiles:
     pristine_git_object: 346c769ee5a34b9f688222d3b10dba215210309a
   examples/resources/openrouter_guardrail_policy_moderation/resource.tf:
     id: 0e25980ac7c3
-    last_write_checksum: sha1:595b444ec208677f17259273957b99ef64d14795
-    pristine_git_object: 055b8bbf7dfbfea3f051095c4985fcb709b39cd8
+    last_write_checksum: sha1:879ca30adab00e7173c5af6cbbb75c73909387e2
+    pristine_git_object: b9c27deca8bf3d05b3de37aa302b9483104791a3
   examples/resources/openrouter_observability_destination/import-by-string-id.tf:
     id: da3740ed9a60
     last_write_checksum: sha1:5b84e006d00f0b8eafe55449dc6d062455334626
@@ -545,12 +545,12 @@ trackedFiles:
     pristine_git_object: 4d374303f70fcc93db53a9a52b29ad99fa6cfd62
   internal/provider/guardrailpolicybudget_resource.go:
     id: e7861a8be213
-    last_write_checksum: sha1:196240e3e1726d8d88babaa1195d5465a0b0e2bf
-    pristine_git_object: aeb9d595d45a97d884e40719822bc9ce58cba89e
+    last_write_checksum: sha1:253aef1626c88314c72ef5e2fe3be202fa84c5ed
+    pristine_git_object: 3c82ad9f5f947a87b1ee5e2b3f238d7271060e88
   internal/provider/guardrailpolicybudget_resource_sdk.go:
     id: d1f5f01f2cc6
-    last_write_checksum: sha1:9fd0379acbdf0579f017928aab0381ac42af2b80
-    pristine_git_object: 1748798685a5fe91f2f89a62ced825d1202ca136
+    last_write_checksum: sha1:a24ff7d11c91b4182ad72daaa6be848c64fee674
+    pristine_git_object: 3715d1bb27837f271dc3f9dcb4401f67b97ae0ce
   internal/provider/guardrailpolicymodelavailability_data_source.go:
     id: bc6861211079
     last_write_checksum: sha1:a076180b61d0f006dfedef33f2269e8917c84f5c
@@ -561,12 +561,12 @@ trackedFiles:
     pristine_git_object: 832e6818ba10f4601f9f873c9de156de3341128a
   internal/provider/guardrailpolicymodelavailability_resource.go:
     id: "816024722769"
-    last_write_checksum: sha1:fc5d600fb17e7b49885ac3c3dbee77337099782b
-    pristine_git_object: 4a736471dbe53f27c2df9d4c64f77ccb480f090b
+    last_write_checksum: sha1:2d064906baf363384fdee3601d581db92d8150f8
+    pristine_git_object: 798fc63c0235751b07a993d7b66f7cf8c27e6be0
   internal/provider/guardrailpolicymodelavailability_resource_sdk.go:
     id: 3345c4d6be03
-    last_write_checksum: sha1:5854f8f094bcacae749ee37830d51769b011dea1
-    pristine_git_object: d4da561bbba75d41db5f8605fdaeebabdf8c366d
+    last_write_checksum: sha1:41f0329016030159976b467f055759f62c2ef6b5
+    pristine_git_object: fbb518d75ab2a1210590139c2c72c5854c5005c4
   internal/provider/guardrailpolicymoderation_data_source.go:
     id: 930f2af43642
     last_write_checksum: sha1:faafd1be937e74209cbd332d8a8e3e0364ac933e
@@ -577,12 +577,12 @@ trackedFiles:
     pristine_git_object: c914f8ccc0c3421e0d533b9542b9fc8b6a4b2f5f
   internal/provider/guardrailpolicymoderation_resource.go:
     id: a0bcf529540f
-    last_write_checksum: sha1:1e6cb84d4211d04c6126ffe1190a53d1ce14c8a8
-    pristine_git_object: 1b31cceba519912aeea5e4c53a99651b79999c06
+    last_write_checksum: sha1:e2fa6e7cbf91cf8b708ef8fef15cc08b2b51826f
+    pristine_git_object: ce1765c9343c9782d866f15a575b97b68bf1f68d
   internal/provider/guardrailpolicymoderation_resource_sdk.go:
     id: 69351af8dfa5
-    last_write_checksum: sha1:ce77bf067c645c9600a888501d0acb2ba487c768
-    pristine_git_object: 86723beb23bd2e0be36a19ddb4a1ffb0535f7471
+    last_write_checksum: sha1:bde7460cdf22a82072a78404a351765331f6c299
+    pristine_git_object: 9c64ee8238c28e43d7bc71c878f69626108ac74c
   internal/provider/guardrails_data_source.go:
     id: 1123294765cb
     last_write_checksum: sha1:7add411dbf85869367202477ce2b2ae1f2e1c3ce
@@ -1493,8 +1493,8 @@ trackedFiles:
     pristine_git_object: 8b6da1ef381b5dffd6522b5cffa934f246d2110b
   internal/sdk/guardrailpolicies.go:
     id: d01342c09e87
-    last_write_checksum: sha1:a8e51695055aeeb3a4ca9d5419326296e32fab7f
-    pristine_git_object: 4be2081d62b214bb41594ea65dc35bd07ce0e5a1
+    last_write_checksum: sha1:8c426b89b40f57c77e2929c13eff02cacdc08cbb
+    pristine_git_object: 448a8f67da1aad941840f76135a9fbb601fe65e4
   internal/sdk/guardrails.go:
     id: 7acba59507ef
     last_write_checksum: sha1:af2a263101bb7fc8aa3573ae0e88e463261527a2
@@ -1659,6 +1659,10 @@ trackedFiles:
     id: 5fc62c624a09
     last_write_checksum: sha1:31c0694343b808184d2f30330f90763dd91b23f9
     pristine_git_object: d6d73d6f4fe6147ce705987667fb663f976afb6e
+  internal/sdk/models/operations/createcapacitypolicy.go:
+    id: 31517750c2c7
+    last_write_checksum: sha1:f429af8c3ba51d3c8c7b5c46ffac872b9ebc170c
+    pristine_git_object: 35a3b32977b336e7f8c95853e5f6d6fa961c6864
   internal/sdk/models/operations/createembeddings.go:
     id: db494cf871a8
     last_write_checksum: sha1:925460db140d0175b8cff25972a96e5d083b5bd1
@@ -1755,6 +1759,10 @@ trackedFiles:
     id: dbae0bd0c0ac
     last_write_checksum: sha1:6b85e0803ec51c1694600c94f79fe78168bc5009
     pristine_git_object: 34a1f539276dbe09acc947562ac386450f744a55
+  internal/sdk/models/operations/deletecapacitypolicy.go:
+    id: 7d8de998f0f3
+    last_write_checksum: sha1:98daa5478180aadbf11543e6b97534a2124c4719
+    pristine_git_object: 8aef17c08aa6035d34d01443ce731d01422d2625
   internal/sdk/models/operations/deleteexternaluser.go:
     id: aef735ceadd2
     last_write_checksum: sha1:19392f89b8ce2b0e8b7830a8899af0eb6d1ef0be
@@ -1849,8 +1857,8 @@ trackedFiles:
     pristine_git_object: 41b2aef24ae09cd8c603aae3995d79e39223c310
   internal/sdk/models/operations/getapikeypolicyassignment.go:
     id: f60e1f38d095
-    last_write_checksum: sha1:c1e40efd22c9f36c34269a034b920d8502eaa492
-    pristine_git_object: 9e39686e331dad6792506ee59ca790bf1118aa72
+    last_write_checksum: sha1:e7572deef3642d8d0599426311fe419518bfacb7
+    pristine_git_object: c5bbc4ceeee264eadfd1ac8a376c3060adf9488b
   internal/sdk/models/operations/getapprankings.go:
     id: 77bb7716270c
     last_write_checksum: sha1:42712926400f991cdab1ad8b4d0437e8dd7e426c
@@ -1875,6 +1883,10 @@ trackedFiles:
     id: 9c28bdd9d271
     last_write_checksum: sha1:778fc2f8afaead21d50c025b28be31de5b21d3e7
     pristine_git_object: fd2de876e23c729860aadf37056c846513670a95
+  internal/sdk/models/operations/getcapacitypolicy.go:
+    id: ad33982a4bef
+    last_write_checksum: sha1:866995d46492385123deff24aef3e5732d7d34a4
+    pristine_git_object: aaf3c4adcf5db487b521d253a3e888ded270e6f9
   internal/sdk/models/operations/getcontainerfile.go:
     id: 168ce8b158f1
     last_write_checksum: sha1:898750b6d1fa0426ca007bde914f0154feb3321c
@@ -1909,8 +1921,8 @@ trackedFiles:
     pristine_git_object: 6a1e02cdea550a1e6eec5108d221aa1c729473c1
   internal/sdk/models/operations/getmemberpolicyassignment.go:
     id: 7a60d5dbfa1c
-    last_write_checksum: sha1:2e13a5c1e0e7f2bdebd943b25b0552c014af1e38
-    pristine_git_object: 8fd483674d8701231c250e44eba5046f3863eadd
+    last_write_checksum: sha1:b1becc9bc6a155006dfbb32e9fb6a849cac0f196
+    pristine_git_object: c475d0eb2fcd74d01765a6b8a32a14fc9b478956
   internal/sdk/models/operations/getmodel.go:
     id: 128a66915793
     last_write_checksum: sha1:c5b45543b6f0d1492bf7d77d6724857ce72c4a82
@@ -2023,6 +2035,10 @@ trackedFiles:
     id: c0c010232a74
     last_write_checksum: sha1:d337c1483c0a16599f7f12b83cd346504796f9d2
     pristine_git_object: 5326856fc6b76537a00df154c2e509627506ca76
+  internal/sdk/models/operations/listcapacitypolicies.go:
+    id: 826b2341e5f9
+    last_write_checksum: sha1:67cd734e68cec0ac6379e85c6a9880c9dbaa9e74
+    pristine_git_object: d6ea8cc5ba96054c2b61278a9db156f097e03e03
   internal/sdk/models/operations/listcontainerfiles.go:
     id: 542e401d7b82
     last_write_checksum: sha1:49dc96646069381fab532639fc594d97dc5f72e4
@@ -2239,6 +2255,10 @@ trackedFiles:
     id: a46887ef7981
     last_write_checksum: sha1:a37710a7a44ef3f7d99409e9fdcf8fc4f34f9d62
     pristine_git_object: b821733de61a92bf5bb6997f40b22655941eb74f
+  internal/sdk/models/operations/updatecapacitypolicy.go:
+    id: 302e9817617e
+    last_write_checksum: sha1:44a96bf7cb6fd46519f8a3e57abff33e9e98ee66
+    pristine_git_object: 5c4af13c30834c61a02f06ed82d8439ebc40c709
   internal/sdk/models/operations/updateexternaluser.go:
     id: a6de74234e35
     last_write_checksum: sha1:803e75a1c39a86009447e92e9328095f85ac37b8
@@ -3095,10 +3115,30 @@ trackedFiles:
     id: 2d8ccd64b122
     last_write_checksum: sha1:5840c1d078c3e202e674755a877a1a0fdbdda806
     pristine_git_object: 94e974b6f027890e1f5bc2c2b1c4ca847d85ed70
+  internal/sdk/models/shared/capacityguardrailpolicy.go:
+    id: 23f0a4a9f4a0
+    last_write_checksum: sha1:ffdc4b7a350b86134f1f8ef5549054ffba917dd4
+    pristine_git_object: 87881cde6d0e0337e3c7604012dea1576e816a56
+  internal/sdk/models/shared/capacityguardrailpolicydetail.go:
+    id: ee2b1ba888de
+    last_write_checksum: sha1:073bcb659123e7ea2e08bd5b211468a5fe779cd0
+    pristine_git_object: 72d78e9aaba22c9d9ff09cf5cb173facca8ed950
+  internal/sdk/models/shared/capacityguardrailpolicydetailresponse.go:
+    id: be094ada471a
+    last_write_checksum: sha1:3ade20f1292f5dd320d99251a30850e6950729ee
+    pristine_git_object: aed1e523ef440aa78a9d79d76283654b3382a2a2
+  internal/sdk/models/shared/capacityguardrailpolicyresponse.go:
+    id: 5a36e4936a37
+    last_write_checksum: sha1:b6f543ceefb98a31167f8bd69fcb5e4fae36d307
+    pristine_git_object: b7060c57d31edc2fbe87f6a98235642b5b8bc02f
+  internal/sdk/models/shared/capacityguardrailpolicysummary.go:
+    id: 8dbbe6afe65f
+    last_write_checksum: sha1:14cfb6039fc4c2c0f5283a9b9a1397a5ce6b9a0f
+    pristine_git_object: cd0a47ba2ff6fffe52d45361c9c3519dcc5f23dd
   internal/sdk/models/shared/changeguardrailpolicyassignmentrequest.go:
     id: cadd44aec1ec
-    last_write_checksum: sha1:2ae3adec6c281e188e6f5e80ba7c54cc1e8eda6e
-    pristine_git_object: 1a2cca9979ea551a1289c0944f04737299a3b7e4
+    last_write_checksum: sha1:23d7813b851fbd466985d0d6199bc9519d454f39
+    pristine_git_object: 3e815e9f452c77db363d73d5847561baf07487dd
   internal/sdk/models/shared/changeguardrailpolicyassignmentresponse.go:
     id: c71e1ba7c654
     last_write_checksum: sha1:8b9d2587a8164061c9f7b5e1b79b7d24a136bed6
@@ -3429,8 +3469,8 @@ trackedFiles:
     pristine_git_object: 109e1611081fafee3341c5a2851ffebb2511a361
   internal/sdk/models/shared/createbudgetguardrailpolicyrequest.go:
     id: 076362dbae20
-    last_write_checksum: sha1:27977fc6bf59d6e2f89387cca76a27a3e041433f
-    pristine_git_object: b967734dc4216479fcca928116351796d394fd15
+    last_write_checksum: sha1:3d82444b86996d73d79596143dfd2fe1cfc3ce50
+    pristine_git_object: 48dbb4c2e6e233ee7dc1acbe0a3c8d3182cfdc1d
   internal/sdk/models/shared/createbyokkeyrequest.go:
     id: b383a6491a6e
     last_write_checksum: sha1:c2ae3ce470c2e2beb0cc3b82f73b26ce4b83833c
@@ -3439,6 +3479,10 @@ trackedFiles:
     id: 6a451307488e
     last_write_checksum: sha1:1648393e59fc521509ff11fb2be776ffb383ca27
     pristine_git_object: 62dcd979ba052dd38a9b27e3c9db3d252dad4e21
+  internal/sdk/models/shared/createcapacityguardrailpolicyrequest.go:
+    id: b777d46385b2
+    last_write_checksum: sha1:0d9a81fab5734d8002ca92b97eabccef5439b7e2
+    pristine_git_object: 705bf541ab9d65066be98eb710a2aa510fab5dbc
   internal/sdk/models/shared/createexternaluserrequest.go:
     id: 038424692a2b
     last_write_checksum: sha1:702e0c791dee3cddf57e9488fa40467c3b204757
@@ -3453,12 +3497,12 @@ trackedFiles:
     pristine_git_object: 8b68e340ae2d9946ff09299dd43c80259ff6212f
   internal/sdk/models/shared/createmodelavailabilityguardrailpolicyrequest.go:
     id: ae1cbebc841b
-    last_write_checksum: sha1:bd80d7d5c7dc27d4d27a122e4be1ccf15514213e
-    pristine_git_object: 994c324068bea121c3348decc4d4f2b197f9271c
+    last_write_checksum: sha1:28263985ff530a4ab5587a1eadd8dc94e024e9e8
+    pristine_git_object: 7ee26268872a58cad974664639e28680bdfa1bb3
   internal/sdk/models/shared/createmoderationguardrailpolicyrequest.go:
     id: c0699da31bd6
-    last_write_checksum: sha1:08cbe550df60c9874f3f05f440935efc8f40c8f8
-    pristine_git_object: 97470a1ea8fd93832ab747012090bbf0ad7e6d5d
+    last_write_checksum: sha1:6398ab7e0a5ecf030eedfff9166e69b8e39d7db9
+    pristine_git_object: af9119a8f4ebc0ef3ba16911a10e17b19eec0093
   internal/sdk/models/shared/createobservabilitydestinationrequest.go:
     id: c08ea56c3f84
     last_write_checksum: sha1:df194d481ccf245868d481a33c553e7238319985
@@ -4007,6 +4051,14 @@ trackedFiles:
     id: fb3d9f6c8912
     last_write_checksum: sha1:0db593e37ce3cb12aa79208dbbe9b346fa8ff3ca
     pristine_git_object: a1d81d7f07f0705b402db1e0414061b97e3555bf
+  internal/sdk/models/shared/guardrailcapacitylimit.go:
+    id: 9f59599e7ad3
+    last_write_checksum: sha1:30ae31ddb0983b1f631e3d930aa3c175658b009e
+    pristine_git_object: 3e62b4cde8b6235c8d3ce68f8518d538647d7a28
+  internal/sdk/models/shared/guardrailcapacitypolicyconfig.go:
+    id: 714f40e7ee9f
+    last_write_checksum: sha1:1ae4152d4f5ffc5bc380d3fafaa3c9e42f12daf8
+    pristine_git_object: b556421b24610fd24ab811ba184187019d8bd128
   internal/sdk/models/shared/guardraildataregion.go:
     id: b8484b4cfd88
     last_write_checksum: sha1:37b3d80e61ddf61aaaf8a33ee2c68572842903a2
@@ -4207,6 +4259,10 @@ trackedFiles:
     id: f41f5be03ac4
     last_write_checksum: sha1:7fe594dda6751d965a08c12b1ed6a7d7f044ff4c
     pristine_git_object: a9dcb67f99026968b415d34bd73483df7441841d
+  internal/sdk/models/shared/listcapacityguardrailpoliciesresponse.go:
+    id: 0792143fcd6a
+    last_write_checksum: sha1:03bc142e24405d12bc7b4e227653e27e0c99ffeb
+    pristine_git_object: 2ae72927ea5757feb383b7794742e58454e5c3b4
   internal/sdk/models/shared/listendpointsresponse.go:
     id: "090923947556"
     last_write_checksum: sha1:b23f44b079cddb4cb9766de3613fd56472a8d1d7
@@ -5791,6 +5847,10 @@ trackedFiles:
     id: df2491818c60
     last_write_checksum: sha1:0ea66d91ec3da8ae45d6106606942928701c7c60
     pristine_git_object: b51225331359d2411b8ba599412bde93a2cc57b3
+  internal/sdk/models/shared/updatecapacityguardrailpolicyrequest.go:
+    id: 3a93b5d3282b
+    last_write_checksum: sha1:369236aa68e1592ebfa09dd269b7cc9ec423b7ab
+    pristine_git_object: 2ed0a26fc2819eee746267a0e8ed5b7beabdb967
   internal/sdk/models/shared/updateexternaluserrequest.go:
     id: f8f0aba6dd14
     last_write_checksum: sha1:3cd7b98d18234b58639bcc49104d558cf234c392
@@ -6037,8 +6097,8 @@ trackedFiles:
     pristine_git_object: d5e110a581a84c107105ec37cc1b9ddbd6a86e5f
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:d34d5de27c5e1121fda4cc78431a14db022d33df
-    pristine_git_object: a389ea30d554f4ce86617836c7572385ec23f2ae
+    last_write_checksum: sha1:6f987ed7bea1053c5b67175a59c95c95ec20fac5
+    pristine_git_object: baaa6a982bfe8c0f45e72e7f1dc7bc4dfe4aee4d
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
@@ -6057,8 +6117,8 @@ trackedFiles:
     pristine_git_object: 870c411830b5d4e1817ddd166563c661f3406225
   internal/sdk/privateendpoints.go:
     id: c9211a390c27
-    last_write_checksum: sha1:73e76e21555fd14fee913733d9aa6bc8241dd26f
-    pristine_git_object: ac997f064bb8b331552da7a8afe36bf46cd8aafe
+    last_write_checksum: sha1:3a32cf5763387fec760968e0aa162f5b24236f73
+    pristine_git_object: 0cfc2c3da19ee4bb793fb5c3b5eb852ab6cc0e88
   internal/sdk/privateproviders.go:
     id: 316e9fc19b0d
     last_write_checksum: sha1:8dd08e6e9b0dae0c9ab2112572847375aac13a4d
@@ -11525,6 +11585,109 @@ examples:
       responses:
         "200":
           application/json: {"data": []}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  listCapacityPolicies:
+    speakeasy-default-list-capacity-policies:
+      parameters:
+        query:
+          offset: 0
+          limit: 50
+          workspace_id: "0df9e665-d932-5740-b2c7-b52af166bc11"
+      responses:
+        "200":
+          application/json: {"data": [], "total_count": 1}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  createCapacityPolicy:
+    speakeasy-default-create-capacity-policy:
+      requestBody:
+        application/json: {"api_key_hashes": ["c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"], "config": {"bucket_by": ["member", "model"], "limits": [{"limit": 100000, "models": "all", "unit": "tokens"}]}, "member_ids": ["user_2abcDEFghiJKLmnoPQRstu"], "name": "Engineering monthly budget", "opted_out_api_key_hashes": ["c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"], "opted_out_member_ids": ["user_2abcDEFghiJKLmnoPQRstu"], "policy_type": "rate_limit", "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}
+      responses:
+        "201":
+          application/json: {"data": {"config": {"bucket_by": ["member", "model"], "limits": [{"limit": 100000, "models": "all", "unit": "tokens"}]}, "id": "550e8400-e29b-41d4-a716-446655440000", "name": "Engineering monthly budget", "policy_type": "rate_limit"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  deleteCapacityPolicy:
+    speakeasy-default-delete-capacity-policy:
+      parameters:
+        path:
+          id: "550e8400-e29b-41d4-a716-446655440000"
+        query:
+          workspace_id: "0df9e665-d932-5740-b2c7-b52af166bc11"
+      responses:
+        "200":
+          application/json: {"data": true}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  getCapacityPolicy:
+    speakeasy-default-get-capacity-policy:
+      parameters:
+        path:
+          id: "550e8400-e29b-41d4-a716-446655440000"
+        query:
+          workspace_id: "0df9e665-d932-5740-b2c7-b52af166bc11"
+      responses:
+        "200":
+          application/json: {"data": {"api_key_hashes": ["c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"], "config": {"bucket_by": ["member", "model"], "limits": [{"limit": 100000, "models": "all", "unit": "tokens"}]}, "id": "550e8400-e29b-41d4-a716-446655440000", "member_ids": ["user_2abcDEFghiJKLmnoPQRstu"], "name": "Engineering monthly budget", "opted_out_api_key_hashes": ["c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"], "opted_out_member_ids": ["user_2abcDEFghiJKLmnoPQRstu"], "overridden_api_key_hashes": ["c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"], "overridden_member_ids": ["user_2abcDEFghiJKLmnoPQRstu"], "policy_type": "rate_limit", "reference": null, "updated_at": "1735660473092"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  updateCapacityPolicy:
+    speakeasy-default-update-capacity-policy:
+      parameters:
+        path:
+          id: "550e8400-e29b-41d4-a716-446655440000"
+      requestBody:
+        application/json: {"api_key_hashes": ["c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"], "config": {"bucket_by": ["member", "model"], "limits": [{"limit": 100000, "models": "all", "unit": "tokens"}]}, "member_ids": ["user_2abcDEFghiJKLmnoPQRstu"], "name": "Engineering monthly budget", "opted_out_api_key_hashes": ["c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93"], "opted_out_member_ids": ["user_2abcDEFghiJKLmnoPQRstu"], "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}
+      responses:
+        "200":
+          application/json: {"data": {"config": {"bucket_by": ["member", "model"], "limits": [{"limit": 100000, "models": "all", "unit": "tokens"}]}, "id": "550e8400-e29b-41d4-a716-446655440000", "name": "Engineering monthly budget", "policy_type": "rate_limit"}}
         "400":
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
         "401":

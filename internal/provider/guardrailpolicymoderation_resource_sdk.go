@@ -823,6 +823,12 @@ func (r *GuardrailPolicyModerationResourceModel) ToSharedCreateModerationGuardra
 	for memberIdsIndex := range r.MemberIds {
 		memberIds = append(memberIds, r.MemberIds[memberIdsIndex].ValueString())
 	}
+	moveExistingAssignments := new(bool)
+	if !r.MoveExistingAssignments.IsUnknown() && !r.MoveExistingAssignments.IsNull() {
+		*moveExistingAssignments = r.MoveExistingAssignments.ValueBool()
+	} else {
+		moveExistingAssignments = nil
+	}
 	var name4 string
 	name4 = r.Name.ValueString()
 
@@ -842,15 +848,16 @@ func (r *GuardrailPolicyModerationResourceModel) ToSharedCreateModerationGuardra
 		workspaceID = nil
 	}
 	out := shared.CreateModerationGuardrailPolicyRequest{
-		APIKeyHashes:         apiKeyHashes,
-		Config:               config,
-		IsWorkspaceDefault:   isWorkspaceDefault,
-		MemberIds:            memberIds,
-		Name:                 name4,
-		OptedOutAPIKeyHashes: optedOutAPIKeyHashes,
-		OptedOutMemberIds:    optedOutMemberIds,
-		PolicyType:           policyType,
-		WorkspaceID:          workspaceID,
+		APIKeyHashes:            apiKeyHashes,
+		Config:                  config,
+		IsWorkspaceDefault:      isWorkspaceDefault,
+		MemberIds:               memberIds,
+		MoveExistingAssignments: moveExistingAssignments,
+		Name:                    name4,
+		OptedOutAPIKeyHashes:    optedOutAPIKeyHashes,
+		OptedOutMemberIds:       optedOutMemberIds,
+		PolicyType:              policyType,
+		WorkspaceID:             workspaceID,
 	}
 
 	return &out, diags

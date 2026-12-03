@@ -99,7 +99,8 @@ resource "openrouter_guardrail_policy_moderation" "my_guardrailpolicymoderation"
   member_ids = [
     "user_2abcDEFghiJKLmnoPQRstu",
   ]
-  name = "Engineering monthly budget"
+  move_existing_assignments = false
+  name                      = "Engineering monthly budget"
   opted_out_api_key_hashes = [
     "c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93",
   ]
@@ -125,6 +126,7 @@ resource "openrouter_guardrail_policy_moderation" "my_guardrailpolicymoderation"
 - `api_key_hashes` (List of String) API key hashes
 - `is_workspace_default` (Boolean) Make this the workspace default for its policy type. Defaults to `false`.
 - `member_ids` (List of String) Organization member user IDs
+- `move_existing_assignments` (Boolean) When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. Requires replacement if changed.
 - `opted_out_api_key_hashes` (List of String) API keys that should not inherit the policy when it is the workspace default
 - `opted_out_member_ids` (List of String) Members that should not inherit the policy when it is the workspace default
 - `workspace_id` (String) Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
