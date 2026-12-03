@@ -20,6 +20,7 @@ type Model struct {
 	ExpirationDate      types.String       `tfsdk:"expiration_date"`
 	HuggingFaceID       types.String       `tfsdk:"hugging_face_id"`
 	ID                  types.String       `tfsdk:"id"`
+	IsOpenWeight        types.Bool         `tfsdk:"is_open_weight"`
 	KnowledgeCutoff     types.String       `tfsdk:"knowledge_cutoff"`
 	Links               *ModelLinks        `tfsdk:"links"`
 	Name                types.String       `tfsdk:"name"`

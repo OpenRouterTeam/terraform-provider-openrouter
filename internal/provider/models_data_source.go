@@ -328,6 +328,10 @@ func (r *ModelsDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 							Computed:    true,
 							Description: `Unique identifier for the model`,
 						},
+						"is_open_weight": schema.BoolAttribute{
+							Computed:    true,
+							Description: `Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.`,
+						},
 						"knowledge_cutoff": schema.StringAttribute{
 							Computed:    true,
 							Description: `The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.`,
