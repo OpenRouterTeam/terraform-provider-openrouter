@@ -28,6 +28,10 @@ type scimOrgRoleMappingStub struct {
 	mappings           []map[string]any
 	nextID             int
 	blockDeleteLastAdm bool
+
+	// listUnavailable makes the list route answer 404, as a route that is
+	// unavailable for the organization would, while every mapping stays in place.
+	listUnavailable bool
 }
 
 func newScimOrgRoleMappingStub(t *testing.T) (*httptest.Server, *scimOrgRoleMappingStub) {
@@ -87,6 +91,13 @@ func newScimOrgRoleMappingStub(t *testing.T) (*httptest.Server, *scimOrgRoleMapp
 		switch r.Method {
 		case http.MethodGet:
 			s.mu.Lock()
+			if s.listUnavailable {
+				s.mu.Unlock()
+				w.Header().Set("Content-Type", "application/json")
+				w.WriteHeader(http.StatusNotFound)
+				_, _ = w.Write([]byte(`{"error":{"code":404,"message":"Resource not found"}}`))
+				return
+			}
 			data := make([]map[string]any, len(s.mappings))
 			copy(data, s.mappings)
 			enabled := s.roleMappingEnabled
@@ -358,4 +369,63 @@ provider "openrouter" {
 			},
 		},
 	})
+}
+
+// A 404 from the list route is not evidence that this mapping is gone: a deleted
+// mapping is simply missing from a 200 list. Reading that 404 as absence would
+// drop the resource from state, and the next apply would POST a mapping that
+// still exists.
+func TestStubScimOrganizationRoleMappingList404IsNotAbsence(t *testing.T) {
+	t.Setenv("TF_ACC", "1")
+	srv, stub := newScimOrgRoleMappingStub(t)
+
+	cfg := fmt.Sprintf(`
+provider "openrouter" {
+  api_key    = "sk-or-mgmt-stub"
+  server_url = %q
+}
+
+resource "openrouter_scim_organization_role_mapping" "test" {
+  scim_group_id = "group_stub_1"
+  role          = "member"
+}
+`, srv.URL)
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{
+			{
+				Config: cfg,
+				Check:  resource.TestCheckResourceAttr("openrouter_scim_organization_role_mapping.test", "id", "orm_stub_1"),
+			},
+			{
+				// Terraform refreshes before it plans, so this 404 lands on the
+				// read that decides whether the resource is still there.
+				PreConfig: func() {
+					stub.mu.Lock()
+					stub.listUnavailable = true
+					stub.mu.Unlock()
+				},
+				Config:      cfg,
+				ExpectError: regexp.MustCompile(`failed to list SCIM organization role mappings`),
+			},
+			{
+				// Once the route answers again, the same mapping is still in
+				// state: no second POST, so the id is unchanged.
+				PreConfig: func() {
+					stub.mu.Lock()
+					stub.listUnavailable = false
+					stub.mu.Unlock()
+				},
+				Config: cfg,
+				Check:  resource.TestCheckResourceAttr("openrouter_scim_organization_role_mapping.test", "id", "orm_stub_1"),
+			},
+		},
+	})
+
+	stub.mu.Lock()
+	defer stub.mu.Unlock()
+	if stub.nextID != 2 {
+		t.Fatalf("want exactly one create, got %d", stub.nextID-1)
+	}
 }

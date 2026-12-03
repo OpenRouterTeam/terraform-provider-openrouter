@@ -30,6 +30,21 @@ type scimGuardrailAssignmentStub struct {
 	optOuts         map[string][]map[string]any
 	lastPatchKeys   map[string]bool
 	lastPatchBody   map[string]any
+	patchCount      int
+
+	// guardrailsUnavailable makes the single-assignment route answer 404, as
+	// these routes do for an organization without the guardrails backend, while
+	// the mapping and its assignment stay in place.
+	guardrailsUnavailable bool
+
+	// patchUnavailable does the same for PATCH alone. Terraform refreshes
+	// before it destroys, so the read has to succeed for a destroy to reach
+	// Delete at all.
+	patchUnavailable bool
+
+	// deleteMappingOnPatch deletes the mapping just before the next PATCH is
+	// handled, as a mapping removed between refresh and apply would be.
+	deleteMappingOnPatch bool
 }
 
 func newScimGuardrailAssignmentStub(t *testing.T) (*httptest.Server, *scimGuardrailAssignmentStub) {
@@ -107,6 +122,17 @@ func newScimGuardrailAssignmentStub(t *testing.T) (*httptest.Server, *scimGuardr
 		s.mu.Lock()
 		defer s.mu.Unlock()
 
+		if s.guardrailsUnavailable || (r.Method == http.MethodPatch && s.patchUnavailable) {
+			w.Header().Set("Content-Type", "application/json")
+			w.WriteHeader(http.StatusNotFound)
+			_, _ = w.Write([]byte(`{"error":{"code":404,"message":"Resource not found"}}`))
+			return
+		}
+		if r.Method == http.MethodPatch && s.deleteMappingOnPatch {
+			delete(s.assignments, mappingID)
+			s.deleteMappingOnPatch = false
+		}
+
 		existing, ok := s.assignments[mappingID]
 		if !ok {
 			w.Header().Set("Content-Type", "application/json")
@@ -134,6 +160,7 @@ func newScimGuardrailAssignmentStub(t *testing.T) (*httptest.Server, *scimGuardr
 			}
 			s.lastPatchKeys = keys
 			s.lastPatchBody = body
+			s.patchCount++
 
 			if keys["rate_limit"] && !s.capacityEnabled {
 				w.Header().Set("Content-Type", "application/json")
@@ -155,6 +182,41 @@ func newScimGuardrailAssignmentStub(t *testing.T) (*httptest.Server, *scimGuardr
 		default:
 			w.WriteHeader(http.StatusMethodNotAllowed)
 		}
+	})
+
+	// The SCIM group-mapping route is not served by the guardrails backend, so
+	// it keeps answering while guardrailsUnavailable is set. A mapping exists for
+	// as long as its assignment entry does.
+	mux.HandleFunc("/scim/group-mappings/", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodGet {
+			w.WriteHeader(http.StatusMethodNotAllowed)
+			return
+		}
+		mappingID := strings.TrimPrefix(r.URL.Path, "/scim/group-mappings/")
+		s.mu.Lock()
+		a, ok := s.assignments[mappingID]
+		var groupID, workspaceID any
+		if ok {
+			groupID, workspaceID = a["scim_group_id"], a["workspace_id"]
+		}
+		s.mu.Unlock()
+
+		w.Header().Set("Content-Type", "application/json")
+		if !ok {
+			w.WriteHeader(http.StatusNotFound)
+			_, _ = w.Write([]byte(`{"error":{"code":404,"message":"SCIM group mapping not found"}}`))
+			return
+		}
+		w.WriteHeader(http.StatusOK)
+		_ = json.NewEncoder(w).Encode(map[string]any{"data": map[string]any{
+			"id":              mappingID,
+			"organization_id": "org_stub",
+			"scim_group_id":   groupID,
+			"workspace_id":    workspaceID,
+			"role":            "member",
+			"created_at":      "2026-11-02T00:00:00Z",
+			"updated_at":      "2026-11-02T00:00:00Z",
+		}})
 	})
 
 	srv := httptest.NewServer(mux)
@@ -402,4 +464,162 @@ resource "openrouter_guardrail_policy_scim_group_assignment" "eng" {
 	if got := stub.assignments["sgm_stub_1"]["budget"]; got != nil {
 		t.Fatalf("expected destroy to clear budget, got %v", got)
 	}
+}
+
+func scimGuardrailAssignmentConfig(serverURL string, withResource bool) string {
+	cfg := fmt.Sprintf(`
+provider "openrouter" {
+  api_key    = "sk-or-mgmt-stub"
+  server_url = %q
+}
+`, serverURL)
+	if withResource {
+		cfg += `
+resource "openrouter_guardrail_policy_scim_group_assignment" "eng" {
+  mapping_id = "sgm_stub_1"
+  budget     = "11111111-1111-1111-1111-111111111111"
+}
+`
+	}
+	return cfg
+}
+
+// A 404 from the assignment route while the mapping still exists is an
+// unavailable route, not a removed assignment. Reading it as absence would drop
+// the resource from state on refresh, and the next plan would re-create it.
+func TestStubGuardrailPolicyScimGroupAssignmentRead404IsNotAbsence(t *testing.T) {
+	t.Setenv("TF_ACC", "1")
+	srv, stub := newScimGuardrailAssignmentStub(t)
+	cfg := scimGuardrailAssignmentConfig(srv.URL, true)
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{
+			{Config: cfg},
+			{
+				// Terraform refreshes before it plans, so this 404 lands on the
+				// read that decides whether the resource is still there.
+				PreConfig: func() {
+					stub.mu.Lock()
+					stub.guardrailsUnavailable = true
+					stub.mu.Unlock()
+				},
+				Config:      cfg,
+				ExpectError: regexp.MustCompile(`SCIM group mapping "sgm_stub_1" still exists`),
+			},
+			{
+				// Once the route answers again the resource is still in state,
+				// so nothing is planned: the create's PATCH is the only one.
+				PreConfig: func() {
+					stub.mu.Lock()
+					stub.guardrailsUnavailable = false
+					stub.mu.Unlock()
+				},
+				Config: cfg,
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("openrouter_guardrail_policy_scim_group_assignment.eng", "budget", "11111111-1111-1111-1111-111111111111"),
+					func(_ *terraform.State) error {
+						stub.mu.Lock()
+						defer stub.mu.Unlock()
+						if stub.patchCount != 1 {
+							return fmt.Errorf("want only the create's PATCH, got %d", stub.patchCount)
+						}
+						return nil
+					},
+				),
+			},
+		},
+	})
+}
+
+// A 404 from the PATCH that clears the policies on destroy, while the mapping
+// still exists, must fail the destroy: reporting success would leave the
+// policies attached to the group's members with nothing in state to manage them.
+func TestStubGuardrailPolicyScimGroupAssignmentDelete404IsNotAbsence(t *testing.T) {
+	t.Setenv("TF_ACC", "1")
+	srv, stub := newScimGuardrailAssignmentStub(t)
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{
+			{Config: scimGuardrailAssignmentConfig(srv.URL, true)},
+			{
+				PreConfig: func() {
+					stub.mu.Lock()
+					stub.patchUnavailable = true
+					stub.mu.Unlock()
+				},
+				Config:      scimGuardrailAssignmentConfig(srv.URL, false),
+				ExpectError: regexp.MustCompile(`SCIM group mapping "sgm_stub_1" still exists`),
+			},
+			{
+				// The refused destroy left the policy attached; once the route
+				// answers again, the destroy that is still pending clears it.
+				PreConfig: func() {
+					stub.mu.Lock()
+					defer stub.mu.Unlock()
+					if got := stub.assignments["sgm_stub_1"]["budget"]; got == nil {
+						t.Errorf("want the budget still attached after the refused destroy, got nil")
+					}
+					stub.patchUnavailable = false
+				},
+				Config: scimGuardrailAssignmentConfig(srv.URL, false),
+				Check: func(_ *terraform.State) error {
+					stub.mu.Lock()
+					defer stub.mu.Unlock()
+					if got := stub.assignments["sgm_stub_1"]["budget"]; got != nil {
+						return fmt.Errorf("want the budget cleared by the destroy, got %v", got)
+					}
+					return nil
+				},
+			},
+		},
+	})
+}
+
+// When the mapping itself is gone, the assignment is gone with it: a refresh
+// drops the resource from state and a destroy succeeds.
+func TestStubGuardrailPolicyScimGroupAssignmentMappingGoneIsAbsence(t *testing.T) {
+	t.Setenv("TF_ACC", "1")
+
+	t.Run("read", func(t *testing.T) {
+		srv, stub := newScimGuardrailAssignmentStub(t)
+		resource.Test(t, resource.TestCase{
+			ProtoV6ProviderFactories: protoV6ProviderFactories(),
+			Steps: []resource.TestStep{
+				{Config: scimGuardrailAssignmentConfig(srv.URL, true)},
+				{
+					// Removing the resource from configuration as well means a
+					// refresh that kept it would plan a destroy, whose PATCH
+					// would 404 and fail the step.
+					PreConfig: func() {
+						stub.mu.Lock()
+						delete(stub.assignments, "sgm_stub_1")
+						stub.mu.Unlock()
+					},
+					Config: scimGuardrailAssignmentConfig(srv.URL, false),
+				},
+			},
+		})
+	})
+
+	t.Run("delete", func(t *testing.T) {
+		srv, stub := newScimGuardrailAssignmentStub(t)
+		resource.Test(t, resource.TestCase{
+			ProtoV6ProviderFactories: protoV6ProviderFactories(),
+			Steps: []resource.TestStep{
+				{Config: scimGuardrailAssignmentConfig(srv.URL, true)},
+				{
+					// The mapping disappears between refresh and the destroy's
+					// PATCH, which answers 404; the mapping route confirms it.
+					PreConfig: func() {
+						stub.mu.Lock()
+						stub.deleteMappingOnPatch = true
+						stub.mu.Unlock()
+					},
+					Config: scimGuardrailAssignmentConfig(srv.URL, false),
+				},
+			},
+		})
+	})
 }

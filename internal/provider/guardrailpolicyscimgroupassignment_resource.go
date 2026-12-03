@@ -89,7 +89,7 @@ func (r *GuardrailPolicyScimGroupAssignmentResource) Schema(ctx context.Context,
 			"rate_limit": schema.StringAttribute{
 				Optional:    true,
 				Validators:  []validator.String{stringvalidator.LengthAtLeast(1)},
-				Description: "ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise custom-plan feature; only sent when configured or clearing a previously set value.",
+				Description: "ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.",
 			},
 			"scim_group_id": schema.StringAttribute{
 				Computed: true,
@@ -177,6 +177,11 @@ func (r *GuardrailPolicyScimGroupAssignmentResource) Read(ctx context.Context, r
 		return
 	}
 	if res.StatusCode == 404 {
+		resp.Diagnostics.Append(r.confirmScimGroupMappingGone(ctx, mappingID,
+			scimGroupPolicyAssignmentErrorMessage(res.RawResponse, res.BadRequestResponse, res.ForbiddenResponse, res.NotFoundResponse, res.ConflictResponse, res.UnauthorizedResponse, res.InternalServerResponse))...)
+		if resp.Diagnostics.HasError() {
+			return
+		}
 		resp.State.RemoveResource(ctx)
 		return
 	}
@@ -316,6 +321,8 @@ func (r *GuardrailPolicyScimGroupAssignmentResource) doPatch(
 		return nil, diags
 	}
 	if allowNotFound && res.StatusCode == 404 {
+		diags.Append(r.confirmScimGroupMappingGone(ctx, mappingID,
+			scimGroupPolicyAssignmentErrorMessage(res.RawResponse, res.BadRequestResponse, res.ForbiddenResponse, res.NotFoundResponse, res.ConflictResponse, res.UnauthorizedResponse, res.InternalServerResponse))...)
 		return nil, diags
 	}
 	if res.StatusCode != 200 || res.ScimGroupPolicyAssignmentResponse == nil {
@@ -327,6 +334,55 @@ func (r *GuardrailPolicyScimGroupAssignmentResource) doPatch(
 	}
 
 	return &res.ScimGroupPolicyAssignmentResponse.Data, diags
+}
+
+// confirmScimGroupMappingGone decides what a 404 from the assignment route
+// means, and returns no diagnostics only when the mapping, and with it the
+// assignment, is gone.
+//
+// The status alone cannot say. The /guardrails/policies/assignments/* routes
+// answer 404 for an organization without the guardrails backend while its
+// assignments are still in place (see guardrailPolicyAssignmentPolicyAbsent),
+// and the spec documents only the generic "Resource not found" for this route,
+// so there is no measured message that separates a deleted mapping from an
+// unavailable route. Read as absence, that 404 would drop the resource from
+// state on refresh, and the next plan would re-create it; or let a destroy
+// report success while its policies stayed attached.
+//
+// The SCIM group-mapping route is not served by the guardrails backend, so its
+// answer settles it: a 404 there means the mapping is gone, a 200 means the
+// assignment route was unavailable, and anything else is an error. It needs
+// `scim:view`, which the assignment route already requires.
+func (r *GuardrailPolicyScimGroupAssignmentResource) confirmScimGroupMappingGone(ctx context.Context, mappingID string, assignmentMessage string) diag.Diagnostics {
+	var diags diag.Diagnostics
+
+	res, err := r.client.Scim.Read(ctx, operations.GetScimGroupMappingRequest{ID: mappingID})
+	if err != nil {
+		diags.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
+		return diags
+	}
+	if res == nil {
+		diags.AddError("unexpected response from API", "nil response")
+		return diags
+	}
+
+	switch res.StatusCode {
+	case http.StatusNotFound:
+		return diags
+	case http.StatusOK:
+		diags.AddError(
+			fmt.Sprintf("SCIM group policy assignment route answered 404, but SCIM group mapping %q still exists", mappingID),
+			fmt.Sprintf("The guardrail policy assignment route returned 404 (%s) while the SCIM group mapping route still returns the mapping, so the assignment was not treated as removed. "+
+				"This usually means guardrails are unavailable for this organization. Re-run once the route answers again.", assignmentMessage),
+		)
+	default:
+		diags.AddError(
+			fmt.Sprintf("failed to confirm whether SCIM group mapping %q still exists", mappingID),
+			fmt.Sprintf("The guardrail policy assignment route returned 404 (%s), and reading the SCIM group mapping returned status %d: %s",
+				assignmentMessage, res.StatusCode, apiErrorMessageWithForbidden(res.RawResponse, nil, res.ForbiddenResponse, res.NotFoundResponse, res.UnauthorizedResponse, res.InternalServerResponse)),
+		)
+	}
+	return diags
 }
 
 func populateScimGroupPolicyAssignmentModel(data *GuardrailPolicyScimGroupAssignmentResourceModel, a *shared.ScimGroupPolicyAssignment, manageRateLimit bool) {

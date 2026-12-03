@@ -224,9 +224,11 @@ func (r *ScimOrganizationRoleMappingResource) findMapping(ctx context.Context, i
 		diags.AddError("unexpected response from API", "nil response")
 		return nil, diags
 	}
-	if res.StatusCode == http.StatusNotFound {
-		return nil, diags
-	}
+	// A non-200 is an error, never an absence. A mapping that was deleted is
+	// missing from a 200 list, which the loop below handles; a 404 here means
+	// the whole route is unavailable, which says nothing about this mapping.
+	// Dropping the resource from state on it would plan a POST of a mapping that
+	// likely still exists.
 	if res.StatusCode != http.StatusOK || res.ListScimOrganizationRoleMappingsResponse == nil {
 		diags.AddError(
 			"failed to list SCIM organization role mappings",
