@@ -10,6 +10,61 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/internal/utils"
 )
 
+// SpeechInputModalitySupportedInputs3 - `references` is how many `video_url` parts a request may send. A video reference is the only part of its request and bills at the endpoint's video rate.
+type SpeechInputModalitySupportedInputs3 struct {
+	References SpeechReferenceCount `json:"references"`
+}
+
+func (s SpeechInputModalitySupportedInputs3) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *SpeechInputModalitySupportedInputs3) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *SpeechInputModalitySupportedInputs3) GetReferences() SpeechReferenceCount {
+	if s == nil {
+		return SpeechReferenceCount{}
+	}
+	return s.References
+}
+
+// #region class-body-speechinputmodalitysupportedinputs3
+// #endregion class-body-speechinputmodalitysupportedinputs3
+
+type SpeechInputModalityVideo struct {
+	// `references` is how many `video_url` parts a request may send. A video reference is the only part of its request and bills at the endpoint's video rate.
+	SupportedInputs SpeechInputModalitySupportedInputs3 `json:"supported_inputs"`
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_ string `const:"video" json:"type"`
+}
+
+func (s SpeechInputModalityVideo) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(s, "", false)
+}
+
+func (s *SpeechInputModalityVideo) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &s, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (s *SpeechInputModalityVideo) GetSupportedInputs() SpeechInputModalitySupportedInputs3 {
+	if s == nil {
+		return SpeechInputModalitySupportedInputs3{}
+	}
+	return s.SupportedInputs
+}
+
+func (s *SpeechInputModalityVideo) GetType() string {
+	return "video"
+}
+
 // AudioEnum - `required`: an image reference is accepted only together with an audio reference. `excluded`: only without one. Absent: either.
 type AudioEnum string
 
@@ -217,13 +272,15 @@ const (
 	SpeechInputModalityTypeTextValue  SpeechInputModalityType = "text"
 	SpeechInputModalityTypeAudioValue SpeechInputModalityType = "audio"
 	SpeechInputModalityTypeImageValue SpeechInputModalityType = "image"
+	SpeechInputModalityTypeVideoValue SpeechInputModalityType = "video"
 )
 
-// SpeechInputModality - An input the model accepts. `audio` and `image` are `input_references` for voice cloning and voice design.
+// SpeechInputModality - An input the model accepts. `audio` and `image` are `input_references` for voice cloning and voice design; `video` is a reference video the generated audio is made for.
 type SpeechInputModality struct {
 	SpeechInputModalityText  *SpeechInputModalityText  `queryParam:"inline" union:"member"`
 	SpeechInputModalityAudio *SpeechInputModalityAudio `queryParam:"inline" union:"member"`
 	SpeechInputModalityImage *SpeechInputModalityImage `queryParam:"inline" union:"member"`
+	SpeechInputModalityVideo *SpeechInputModalityVideo `queryParam:"inline" union:"member"`
 
 	Type SpeechInputModalityType
 }
@@ -251,6 +308,15 @@ func CreateSpeechInputModalityImage(image SpeechInputModalityImage) SpeechInputM
 
 	return SpeechInputModality{
 		SpeechInputModalityImage: &image,
+		Type:                     typ,
+	}
+}
+
+func CreateSpeechInputModalityVideo(video SpeechInputModalityVideo) SpeechInputModality {
+	typ := SpeechInputModalityTypeVideoValue
+
+	return SpeechInputModality{
+		SpeechInputModalityVideo: &video,
 		Type:                     typ,
 	}
 }
@@ -301,6 +367,15 @@ func (u *SpeechInputModality) UnmarshalJSON(data []byte) (err error) {
 		u.SpeechInputModalityImage = speechInputModalityImage
 		u.Type = SpeechInputModalityTypeImageValue
 		return nil
+	case "video":
+		speechInputModalityVideo := new(SpeechInputModalityVideo)
+		if err := utils.UnmarshalJSON(data, &speechInputModalityVideo, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == video) type SpeechInputModalityVideo within SpeechInputModality: %w", string(data), err)
+		}
+
+		u.SpeechInputModalityVideo = speechInputModalityVideo
+		u.Type = SpeechInputModalityTypeVideoValue
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for SpeechInputModality", string(data))
@@ -317,6 +392,10 @@ func (u SpeechInputModality) MarshalJSON() ([]byte, error) {
 
 	if u.SpeechInputModalityImage != nil {
 		return utils.MarshalJSON(u.SpeechInputModalityImage, "", true)
+	}
+
+	if u.SpeechInputModalityVideo != nil {
+		return utils.MarshalJSON(u.SpeechInputModalityVideo, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type SpeechInputModality: all fields are null")
