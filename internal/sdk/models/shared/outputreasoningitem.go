@@ -209,8 +209,7 @@ type OutputReasoningItem struct {
 	Status           *OutputReasoningItemStatusUnion `json:"status,omitzero"`
 	Summary          []ReasoningSummaryText          `json:"summary"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_  string           `const:"reasoning" json:"type"`
-	Format *ReasoningFormat `json:"format,omitzero"`
+	type_ string `const:"reasoning" json:"type"`
 	// A signature for the reasoning content, used for verification
 	Signature *string `json:"signature,omitzero"`
 }
@@ -263,13 +262,6 @@ func (o *OutputReasoningItem) GetSummary() []ReasoningSummaryText {
 
 func (o *OutputReasoningItem) GetType() string {
 	return "reasoning"
-}
-
-func (o *OutputReasoningItem) GetFormat() *ReasoningFormat {
-	if o == nil {
-		return nil
-	}
-	return o.Format
 }
 
 func (o *OutputReasoningItem) GetSignature() *string {

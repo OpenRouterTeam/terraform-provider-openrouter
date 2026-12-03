@@ -9,13 +9,14 @@ import (
 
 // ReasoningDetailServerToolCall - Record of an OpenRouter server-tool invocation (e.g. openrouter:fusion), carried in reasoning_details so a prior tool call can be rehydrated into a later turn of the same conversation.
 type ReasoningDetailServerToolCall struct {
-	Arguments  string           `json:"arguments"`
-	Format     *ReasoningFormat `json:"format,omitzero"`
-	ID         *string          `json:"id,omitzero"`
-	Index      *int64           `json:"index,omitzero"`
-	Result     string           `json:"result"`
-	ToolCallID *string          `json:"tool_call_id,omitzero"`
-	ToolName   string           `json:"tool_name"`
+	Arguments string `json:"arguments"`
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	Format     *string `json:"format,omitzero"`
+	ID         *string `json:"id,omitzero"`
+	Index      *int64  `json:"index,omitzero"`
+	Result     string  `json:"result"`
+	ToolCallID *string `json:"tool_call_id,omitzero"`
+	ToolName   string  `json:"tool_name"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"reasoning.server_tool_call" json:"type"`
 }
@@ -38,7 +39,7 @@ func (r *ReasoningDetailServerToolCall) GetArguments() string {
 	return r.Arguments
 }
 
-func (r *ReasoningDetailServerToolCall) GetFormat() *ReasoningFormat {
+func (r *ReasoningDetailServerToolCall) GetFormat() *string {
 	if r == nil {
 		return nil
 	}
