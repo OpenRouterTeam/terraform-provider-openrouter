@@ -5,7 +5,7 @@ subcategory: ""
 description: |-
   Maps a SCIM group to an organization role (admin or member).
   Members of the group receive that organization role on their next SCIM sync. Organization role mapping must be enabled for the SCIM directory in the dashboard before creating or deleting mappings; otherwise writes return 409.
-  Changing scim_group_id or role replaces the resource. Destroying the last admin mapping returns 409.
+  Changing scim_group_id or role replaces the resource. Destroying the last admin mapping returns 409; when rotating the sole admin mapping to a different SCIM group, create the new admin mapping before removing the old one (or set lifecycle { create_before_destroy = true }).
 ---
 
 # openrouter_scim_organization_role_mapping (Resource)
@@ -14,7 +14,7 @@ Maps a SCIM group to an organization role (`admin` or `member`).
 
 Members of the group receive that organization role on their next SCIM sync. Organization role mapping must be enabled for the SCIM directory in the dashboard before creating or deleting mappings; otherwise writes return `409`.
 
-Changing `scim_group_id` or `role` replaces the resource. Destroying the last `admin` mapping returns `409`.
+Changing `scim_group_id` or `role` replaces the resource. Destroying the last `admin` mapping returns `409`; when rotating the sole `admin` mapping to a different SCIM group, create the new `admin` mapping before removing the old one (or set `lifecycle { create_before_destroy = true }`).
 
 ## Example Usage
 

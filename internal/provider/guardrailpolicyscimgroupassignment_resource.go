@@ -52,7 +52,8 @@ func (r *GuardrailPolicyScimGroupAssignmentResource) Schema(ctx context.Context,
 	resp.Schema = schema.Schema{
 		MarkdownDescription: "Manages the guardrail policies attached to a SCIM group mapping (`openrouter_scim_group_mapping`). Enterprise private beta feature.\n\n" +
 			"Members of the mapped SCIM group receive each attached policy in that mapping's workspace unless they have a manual assignment or opted out. When a member belongs to several mapped groups, the least restrictive policy of each type applies.\n\n" +
-			"This resource is authoritative for `budget`, `model_availability`, and `moderation` on the referenced `mapping_id`: omitting one of those attributes (or removing it from configuration) clears that policy type with an explicit `null`, and destroying the resource clears all managed policy types. `rate_limit` is only sent when configured or when clearing a previously managed value, so organizations without capacity policies enabled can manage the other three policy types without hitting `403`.\n\n" +
+			"This resource is authoritative for `budget`, `model_availability`, and `moderation` on the referenced `mapping_id`: omitting one of those attributes (or removing it from configuration) clears that policy type with an explicit `null`, and destroying the resource clears all managed policy types.\n\n" +
+			"`rate_limit` is opt-in and only managed when configured (or when non-null at `terraform import` time): when omitted from configuration, `rate_limit` is neither sent on writes nor adopted into state on create/refresh, so any pre-existing or out-of-band capacity policy is preserved across create, refresh, update, and destroy, and organizations without capacity policies enabled do not hit `403`. Removing a Terraform-managed `rate_limit` (or destroying a resource that manages one) clears it with an explicit `null`.\n\n" +
 			"Changing `mapping_id` replaces the resource.",
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
@@ -139,7 +140,7 @@ func (r *GuardrailPolicyScimGroupAssignmentResource) Create(ctx context.Context,
 		return
 	}
 
-	populateScimGroupPolicyAssignmentModel(&data, updated)
+	populateScimGroupPolicyAssignmentModel(&data, updated, includeRateLimit)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
 }
 
@@ -148,6 +149,19 @@ func (r *GuardrailPolicyScimGroupAssignmentResource) Read(ctx context.Context, r
 	resp.Diagnostics.Append(req.State.Get(ctx, &data)...)
 	if resp.Diagnostics.HasError() {
 		return
+	}
+
+	importedBytes, privateDiags := req.Private.GetKey(ctx, "imported")
+	resp.Diagnostics.Append(privateDiags...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
+	isImport := len(importedBytes) > 0
+	if isImport {
+		resp.Diagnostics.Append(resp.Private.SetKey(ctx, "imported", nil)...)
+		if resp.Diagnostics.HasError() {
+			return
+		}
 	}
 
 	mappingID := data.MappingID.ValueString()
@@ -174,7 +188,11 @@ func (r *GuardrailPolicyScimGroupAssignmentResource) Read(ctx context.Context, r
 		return
 	}
 
-	populateScimGroupPolicyAssignmentModel(&data, &res.ScimGroupPolicyAssignmentResponse.Data)
+	// Only refresh rate_limit into state if Terraform already manages it or on
+	// initial import; otherwise leave it null so out-of-band capacity policies
+	// are neither adopted nor cleared on subsequent updates/destroys.
+	manageRateLimit := isImport || (!data.RateLimit.IsNull() && !data.RateLimit.IsUnknown())
+	populateScimGroupPolicyAssignmentModel(&data, &res.ScimGroupPolicyAssignmentResponse.Data, manageRateLimit)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &data)...)
 }
 
@@ -187,9 +205,10 @@ func (r *GuardrailPolicyScimGroupAssignmentResource) Update(ctx context.Context,
 		return
 	}
 
-	// Send rate_limit only if configured in plan OR previously set in state (to clear it).
-	includeRateLimit := (!plan.RateLimit.IsNull() && !plan.RateLimit.IsUnknown()) ||
-		(!state.RateLimit.IsNull() && !state.RateLimit.IsUnknown())
+	planHasRateLimit := !plan.RateLimit.IsNull() && !plan.RateLimit.IsUnknown()
+	stateHasRateLimit := !state.RateLimit.IsNull() && !state.RateLimit.IsUnknown()
+	// Send rate_limit only if configured in plan OR previously managed in state (to clear it).
+	includeRateLimit := planHasRateLimit || stateHasRateLimit
 
 	updated, diags := r.patch(ctx, plan, includeRateLimit)
 	resp.Diagnostics.Append(diags...)
@@ -197,7 +216,7 @@ func (r *GuardrailPolicyScimGroupAssignmentResource) Update(ctx context.Context,
 		return
 	}
 
-	populateScimGroupPolicyAssignmentModel(&plan, updated)
+	populateScimGroupPolicyAssignmentModel(&plan, updated, planHasRateLimit)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
 }
 
@@ -218,6 +237,7 @@ func (r *GuardrailPolicyScimGroupAssignmentResource) Delete(ctx context.Context,
 }
 
 func (r *GuardrailPolicyScimGroupAssignmentResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
+	resp.Diagnostics.Append(resp.Private.SetKey(ctx, "imported", []byte("true"))...)
 	resource.ImportStatePassthroughID(ctx, path.Root("mapping_id"), req, resp)
 }
 
@@ -309,7 +329,7 @@ func (r *GuardrailPolicyScimGroupAssignmentResource) doPatch(
 	return &res.ScimGroupPolicyAssignmentResponse.Data, diags
 }
 
-func populateScimGroupPolicyAssignmentModel(data *GuardrailPolicyScimGroupAssignmentResourceModel, a *shared.ScimGroupPolicyAssignment) {
+func populateScimGroupPolicyAssignmentModel(data *GuardrailPolicyScimGroupAssignmentResourceModel, a *shared.ScimGroupPolicyAssignment, manageRateLimit bool) {
 	data.ID = types.StringValue(a.ScimGroupMappingID)
 	data.MappingID = types.StringValue(a.ScimGroupMappingID)
 	data.ScimGroupID = types.StringValue(a.ScimGroupID)
@@ -317,7 +337,11 @@ func populateScimGroupPolicyAssignmentModel(data *GuardrailPolicyScimGroupAssign
 	data.Budget = types.StringPointerValue(a.Budget)
 	data.ModelAvailability = types.StringPointerValue(a.ModelAvailability)
 	data.Moderation = types.StringPointerValue(a.Moderation)
-	data.RateLimit = types.StringPointerValue(a.RateLimit)
+	if manageRateLimit {
+		data.RateLimit = types.StringPointerValue(a.RateLimit)
+	} else {
+		data.RateLimit = types.StringNull()
+	}
 }
 
 func scimGroupPolicyAssignmentErrorMessage(

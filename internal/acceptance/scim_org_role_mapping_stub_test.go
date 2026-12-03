@@ -54,6 +54,15 @@ func newScimOrgRoleMappingStub(t *testing.T) (*httptest.Server, *scimOrgRoleMapp
 				"created_at":      "2026-11-02T00:00:00Z",
 				"updated_at":      "2026-11-02T00:00:00Z",
 			},
+			{
+				"id":              "sgm_stub_2",
+				"organization_id": "org_stub",
+				"scim_group_id":   "group_stub_2",
+				"workspace_id":    "ws_stub_2",
+				"role":            "admin",
+				"created_at":      "2026-11-03T00:00:00Z",
+				"updated_at":      "2026-11-03T00:00:00Z",
+			},
 		}
 		offset := 0
 		if raw := r.URL.Query().Get("offset"); raw != "" {
@@ -61,9 +70,10 @@ func newScimOrgRoleMappingStub(t *testing.T) (*httptest.Server, *scimOrgRoleMapp
 				offset = n
 			}
 		}
+		// Return one item per page so the test exercises multi-page Next() pagination.
 		page := []map[string]any{}
 		if offset < len(all) {
-			page = all[offset:]
+			page = all[offset : offset+1]
 		}
 		w.Header().Set("Content-Type", "application/json")
 		w.WriteHeader(http.StatusOK)
@@ -193,12 +203,14 @@ provider "openrouter" {
 data "openrouter_scim_group_mappings" "all" {}
 `, srv.URL),
 				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckResourceAttr("data.openrouter_scim_group_mappings.all", "total_count", "1"),
-					resource.TestCheckResourceAttr("data.openrouter_scim_group_mappings.all", "data.#", "1"),
+					resource.TestCheckResourceAttr("data.openrouter_scim_group_mappings.all", "total_count", "2"),
+					resource.TestCheckResourceAttr("data.openrouter_scim_group_mappings.all", "data.#", "2"),
 					resource.TestCheckResourceAttr("data.openrouter_scim_group_mappings.all", "data.0.id", "sgm_stub_1"),
 					resource.TestCheckResourceAttr("data.openrouter_scim_group_mappings.all", "data.0.scim_group_id", "group_stub_1"),
 					resource.TestCheckResourceAttr("data.openrouter_scim_group_mappings.all", "data.0.workspace_id", "ws_stub_1"),
 					resource.TestCheckResourceAttr("data.openrouter_scim_group_mappings.all", "data.0.role", "member"),
+					resource.TestCheckResourceAttr("data.openrouter_scim_group_mappings.all", "data.1.id", "sgm_stub_2"),
+					resource.TestCheckResourceAttr("data.openrouter_scim_group_mappings.all", "data.1.role", "admin"),
 				),
 			},
 		},
@@ -293,6 +305,56 @@ resource "openrouter_scim_organization_role_mapping" "test" {
 }
 `, srv.URL),
 				ExpectError: regexp.MustCompile(`Organization role mapping is not enabled`),
+			},
+		},
+	})
+}
+
+func TestStubScimOrganizationRoleMappingLastAdminConflict(t *testing.T) {
+	t.Setenv("TF_ACC", "1")
+	srv, stub := newScimOrgRoleMappingStub(t)
+	stub.blockDeleteLastAdm = true
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{
+			{
+				Config: fmt.Sprintf(`
+provider "openrouter" {
+  api_key    = "sk-or-mgmt-stub"
+  server_url = %q
+}
+
+resource "openrouter_scim_organization_role_mapping" "admin" {
+  scim_group_id = "group_admins"
+  role          = "admin"
+}
+`, srv.URL),
+				Check: resource.TestCheckResourceAttr("openrouter_scim_organization_role_mapping.admin", "role", "admin"),
+			},
+			// Deleting the sole admin mapping returns 409.
+			{
+				Config: fmt.Sprintf(`
+provider "openrouter" {
+  api_key    = "sk-or-mgmt-stub"
+  server_url = %q
+}
+`, srv.URL),
+				ExpectError: regexp.MustCompile(`Cannot delete the last admin`),
+			},
+			// Allow test-end cleanup once the 409 has been verified.
+			{
+				PreConfig: func() {
+					stub.mu.Lock()
+					stub.blockDeleteLastAdm = false
+					stub.mu.Unlock()
+				},
+				Config: fmt.Sprintf(`
+provider "openrouter" {
+  api_key    = "sk-or-mgmt-stub"
+  server_url = %q
+}
+`, srv.URL),
 			},
 		},
 	})
