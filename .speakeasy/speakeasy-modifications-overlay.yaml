@@ -95,6 +95,21 @@
 # earlier in the same apply. Regeneration re-emits those three files from the corrected entity
 # description and must keep the call site.
 #
+# internal/provider/scimorganizationrolemapping_resource.go is hand-written and registered through
+# terraform.additionalResources in gen.yaml, so generation never writes it. The API exposes
+# GET/POST /scim/organization-role-mappings and DELETE /scim/organization-role-mappings/{id} with
+# no get-by-id or update route, so the resource reads by scanning the list endpoint and forces
+# replacement on attribute changes. This comment is the declaration that makes regenerate.yaml run
+# on the PR that adds it.
+#
+# internal/provider/guardrailpolicyscimgroupassignment_resource.go is hand-written and registered
+# through terraform.additionalResources in gen.yaml, so generation never writes it. The API exposes
+# GET and PATCH on /guardrails/policies/assignments/scim-groups/{mapping_id} with no create or
+# delete route: clearing a policy type requires sending an explicit null via explicitnull.WithFields,
+# and rate_limit must stay omitted unless configured or being cleared so organizations without
+# capacity policies do not hit 403. This comment is the declaration that makes regenerate.yaml run
+# on the PR that adds it.
+#
 overlay: 1.0.0
 x-speakeasy-jsonpath: rfc9535
 info:
