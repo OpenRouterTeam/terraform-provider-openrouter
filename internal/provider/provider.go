@@ -158,6 +158,8 @@ func (p *OpenrouterProvider) Resources(ctx context.Context) []func() resource.Re
 		NewGuardrailPolicyAccountModerationResource,
 		NewGuardrailPolicyAPIKeyAssignmentResource,
 		NewGuardrailPolicyMemberAssignmentResource,
+		NewScimOrganizationRoleMappingResource,
+		NewGuardrailPolicyScimGroupAssignmentResource,
 	}
 }
 
@@ -174,6 +176,9 @@ func (p *OpenrouterProvider) DataSources(ctx context.Context) []func() datasourc
 		NewGuardrailPolicyBudgetDataSource,
 		NewGuardrailPolicyModelAvailabilityDataSource,
 		NewGuardrailPolicyModerationDataSource,
+		NewGuardrailPolicyScimGroupAssignmentDataSource,
+		NewGuardrailPolicyScimGroupAssignmentsDataSource,
+		NewGuardrailPolicyScimGroupOptOutsDataSource,
 		NewGuardrailsDataSource,
 		NewModelDataSource,
 		NewModelsDataSource,
@@ -186,7 +191,9 @@ func (p *OpenrouterProvider) DataSources(ctx context.Context) []func() datasourc
 		NewPrivateEndpointDataSource,
 		NewProvidersDataSource,
 		NewScimGroupMappingDataSource,
+		NewScimGroupMappingsDataSource,
 		NewScimGroupsDataSource,
+		NewScimOrganizationRoleMappingsDataSource,
 		NewWorkspaceDataSource,
 		NewWorkspaceBudgetDataSource,
 		NewWorkspaceBudgetsDataSource,

@@ -367,6 +367,24 @@ actions:
   - target: $["paths"]["/scim/groups"]["get"]
     update:
       x-speakeasy-entity-operation: ScimGroups#read
+  - target: $["paths"]["/scim/group-mappings"]["get"]
+    update:
+      x-speakeasy-entity-operation: ScimGroupMappings#read
+  - target: $["paths"]["/scim/organization-role-mappings"]["get"]
+    update:
+      x-speakeasy-entity-operation: ScimOrganizationRoleMappings#read
+  - target: $["paths"]["/guardrails/policies/assignments/scim-groups"]["get"]
+    update:
+      x-speakeasy-entity-operation: GuardrailPolicyScimGroupAssignments#read
+  - target: $["components"]["schemas"]["ScimGroupPolicyAssignment"]
+    update:
+      x-speakeasy-entity: GuardrailPolicyScimGroupAssignment
+  - target: $["paths"]["/guardrails/policies/assignments/scim-groups/{mapping_id}"]["get"]
+    update:
+      x-speakeasy-entity-operation: GuardrailPolicyScimGroupAssignment#read
+  - target: $["paths"]["/guardrails/policies/assignments/scim-groups/{mapping_id}/opt-outs"]["get"]
+    update:
+      x-speakeasy-entity-operation: GuardrailPolicyScimGroupOptOuts#read
   # Plural list data source. The singular WorkspaceBudget managed resource is
   # annotated at the end of this file (DEV-1073).
   - target: $["paths"]["/workspaces/{workspace_ref}/budgets"]["get"]
