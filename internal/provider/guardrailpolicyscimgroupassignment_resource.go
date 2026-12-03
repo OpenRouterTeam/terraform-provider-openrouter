@@ -169,7 +169,7 @@ func (r *GuardrailPolicyScimGroupAssignmentResource) Read(ctx context.Context, r
 		MappingID: mappingID,
 	})
 	if err != nil {
-		resp.Diagnostics.AddError("failure to invoke API", err.Error())
+		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		return
 	}
 	if res == nil {
@@ -178,7 +178,7 @@ func (r *GuardrailPolicyScimGroupAssignmentResource) Read(ctx context.Context, r
 	}
 	if res.StatusCode == 404 {
 		resp.Diagnostics.Append(r.confirmScimGroupMappingGone(ctx, mappingID,
-			scimGroupPolicyAssignmentErrorMessage(res.RawResponse, res.BadRequestResponse, res.ForbiddenResponse, res.NotFoundResponse, res.ConflictResponse, res.UnauthorizedResponse, res.InternalServerResponse))...)
+			apiErrorMessageWithConflict(res.RawResponse, res.BadRequestResponse, res.ConflictResponse, res.ForbiddenResponse, res.NotFoundResponse, res.UnauthorizedResponse, res.InternalServerResponse))...)
 		if resp.Diagnostics.HasError() {
 			return
 		}
@@ -188,7 +188,7 @@ func (r *GuardrailPolicyScimGroupAssignmentResource) Read(ctx context.Context, r
 	if res.StatusCode != 200 || res.ScimGroupPolicyAssignmentResponse == nil {
 		resp.Diagnostics.AddError(
 			fmt.Sprintf("failed to read SCIM group policy assignment for mapping %q", mappingID),
-			fmt.Sprintf("API returned status %d: %s", res.StatusCode, scimGroupPolicyAssignmentErrorMessage(res.RawResponse, res.BadRequestResponse, res.ForbiddenResponse, res.NotFoundResponse, res.ConflictResponse, res.UnauthorizedResponse, res.InternalServerResponse)),
+			fmt.Sprintf("API returned status %d: %s", res.StatusCode, apiErrorMessageWithConflict(res.RawResponse, res.BadRequestResponse, res.ConflictResponse, res.ForbiddenResponse, res.NotFoundResponse, res.UnauthorizedResponse, res.InternalServerResponse)),
 		)
 		return
 	}
@@ -221,7 +221,10 @@ func (r *GuardrailPolicyScimGroupAssignmentResource) Update(ctx context.Context,
 		return
 	}
 
-	populateScimGroupPolicyAssignmentModel(&plan, updated, planHasRateLimit)
+	// Read rate_limit back whenever it was sent, including a clear, so a clear the
+	// API did not apply surfaces as an inconsistent result instead of being
+	// written to state as null.
+	populateScimGroupPolicyAssignmentModel(&plan, updated, includeRateLimit)
 	resp.Diagnostics.Append(resp.State.Set(ctx, &plan)...)
 }
 
@@ -313,7 +316,7 @@ func (r *GuardrailPolicyScimGroupAssignmentResource) doPatch(
 		Body:      body,
 	})
 	if err != nil {
-		diags.AddError("failure to invoke API", err.Error())
+		diags.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
 		return nil, diags
 	}
 	if res == nil {
@@ -322,13 +325,13 @@ func (r *GuardrailPolicyScimGroupAssignmentResource) doPatch(
 	}
 	if allowNotFound && res.StatusCode == 404 {
 		diags.Append(r.confirmScimGroupMappingGone(ctx, mappingID,
-			scimGroupPolicyAssignmentErrorMessage(res.RawResponse, res.BadRequestResponse, res.ForbiddenResponse, res.NotFoundResponse, res.ConflictResponse, res.UnauthorizedResponse, res.InternalServerResponse))...)
+			apiErrorMessageWithConflict(res.RawResponse, res.BadRequestResponse, res.ConflictResponse, res.ForbiddenResponse, res.NotFoundResponse, res.UnauthorizedResponse, res.InternalServerResponse))...)
 		return nil, diags
 	}
 	if res.StatusCode != 200 || res.ScimGroupPolicyAssignmentResponse == nil {
 		diags.AddError(
 			fmt.Sprintf("failed to update SCIM group policy assignment for mapping %q", mappingID),
-			fmt.Sprintf("API returned status %d: %s", res.StatusCode, scimGroupPolicyAssignmentErrorMessage(res.RawResponse, res.BadRequestResponse, res.ForbiddenResponse, res.NotFoundResponse, res.ConflictResponse, res.UnauthorizedResponse, res.InternalServerResponse)),
+			fmt.Sprintf("API returned status %d: %s", res.StatusCode, apiErrorMessageWithConflict(res.RawResponse, res.BadRequestResponse, res.ConflictResponse, res.ForbiddenResponse, res.NotFoundResponse, res.UnauthorizedResponse, res.InternalServerResponse)),
 		)
 		return nil, diags
 	}
@@ -398,19 +401,4 @@ func populateScimGroupPolicyAssignmentModel(data *GuardrailPolicyScimGroupAssign
 	} else {
 		data.RateLimit = types.StringNull()
 	}
-}
-
-func scimGroupPolicyAssignmentErrorMessage(
-	raw *http.Response,
-	badReq *shared.BadRequestResponse,
-	forbidden *shared.ForbiddenResponse,
-	notFound *shared.NotFoundResponse,
-	conflict *shared.ConflictResponse,
-	unauthorized *shared.UnauthorizedResponse,
-	internal *shared.InternalServerResponse,
-) string {
-	if conflict != nil && conflict.Error.Message != "" {
-		return conflict.Error.Message
-	}
-	return apiErrorMessageWithForbidden(raw, badReq, forbidden, notFound, unauthorized, internal)
 }

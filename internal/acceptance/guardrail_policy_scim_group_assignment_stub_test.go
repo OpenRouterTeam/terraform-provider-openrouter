@@ -45,6 +45,11 @@ type scimGuardrailAssignmentStub struct {
 	// deleteMappingOnPatch deletes the mapping just before the next PATCH is
 	// handled, as a mapping removed between refresh and apply would be.
 	deleteMappingOnPatch bool
+
+	// ignoreRateLimitClear answers 200 to a PATCH that sends "rate_limit": null
+	// but keeps the stored capacity policy, as an API that failed to apply the
+	// clear would.
+	ignoreRateLimitClear bool
 }
 
 func newScimGuardrailAssignmentStub(t *testing.T) (*httptest.Server, *scimGuardrailAssignmentStub) {
@@ -171,6 +176,9 @@ func newScimGuardrailAssignmentStub(t *testing.T) (*httptest.Server, *scimGuardr
 
 			for _, field := range []string{"budget", "model_availability", "moderation", "rate_limit"} {
 				if val, present := body[field]; present {
+					if field == "rate_limit" && val == nil && s.ignoreRateLimitClear {
+						continue
+					}
 					existing[field] = val
 				}
 			}
@@ -621,5 +629,76 @@ func TestStubGuardrailPolicyScimGroupAssignmentMappingGoneIsAbsence(t *testing.T
 				},
 			},
 		})
+	})
+}
+
+// When a Terraform-managed rate_limit is removed, the update must read back what
+// the API returned rather than record null on faith. If the clear did not take,
+// Terraform has to report it instead of storing a state that hides the policy.
+func TestStubGuardrailPolicyScimGroupAssignmentRateLimitClearNotApplied(t *testing.T) {
+	t.Setenv("TF_ACC", "1")
+	srv, stub := newScimGuardrailAssignmentStub(t)
+	stub.capacityEnabled = true
+
+	withRateLimit := fmt.Sprintf(`
+provider "openrouter" {
+  api_key    = "sk-or-mgmt-stub"
+  server_url = %q
+}
+
+resource "openrouter_guardrail_policy_scim_group_assignment" "eng" {
+  mapping_id = "sgm_stub_1"
+  rate_limit = "44444444-4444-4444-4444-444444444444"
+}
+`, srv.URL)
+	withoutRateLimit := fmt.Sprintf(`
+provider "openrouter" {
+  api_key    = "sk-or-mgmt-stub"
+  server_url = %q
+}
+
+resource "openrouter_guardrail_policy_scim_group_assignment" "eng" {
+  mapping_id = "sgm_stub_1"
+}
+`, srv.URL)
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{
+			{
+				Config: withRateLimit,
+				Check:  resource.TestCheckResourceAttr("openrouter_guardrail_policy_scim_group_assignment.eng", "rate_limit", "44444444-4444-4444-4444-444444444444"),
+			},
+			{
+				PreConfig: func() {
+					stub.mu.Lock()
+					stub.ignoreRateLimitClear = true
+					stub.mu.Unlock()
+				},
+				Config:      withoutRateLimit,
+				ExpectError: regexp.MustCompile(`inconsistent result after apply`),
+			},
+			{
+				// State kept the value the API still holds, so the same
+				// configuration plans the clear again, and this time it applies.
+				PreConfig: func() {
+					stub.mu.Lock()
+					stub.ignoreRateLimitClear = false
+					stub.mu.Unlock()
+				},
+				Config: withoutRateLimit,
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckNoResourceAttr("openrouter_guardrail_policy_scim_group_assignment.eng", "rate_limit"),
+					func(_ *terraform.State) error {
+						stub.mu.Lock()
+						defer stub.mu.Unlock()
+						if got := stub.assignments["sgm_stub_1"]["rate_limit"]; got != nil {
+							return fmt.Errorf("want rate_limit cleared once the API applies the clear, got %v", got)
+						}
+						return nil
+					},
+				),
+			},
+		},
 	})
 }

@@ -136,7 +136,7 @@ func (r *ScimOrganizationRoleMappingResource) Create(ctx context.Context, req re
 	if res.StatusCode != http.StatusCreated || res.CreateScimOrganizationRoleMappingResponse == nil {
 		resp.Diagnostics.AddError(
 			"failed to create SCIM organization role mapping",
-			fmt.Sprintf("API returned status %d: %s", res.StatusCode, scimOrgRoleMappingErrorMessage(res.RawResponse, res.BadRequestResponse, res.ConflictResponse, res.ForbiddenResponse, res.NotFoundResponse, res.UnauthorizedResponse, res.InternalServerResponse)),
+			fmt.Sprintf("API returned status %d: %s", res.StatusCode, apiErrorMessageWithConflict(res.RawResponse, res.BadRequestResponse, res.ConflictResponse, res.ForbiddenResponse, res.NotFoundResponse, res.UnauthorizedResponse, res.InternalServerResponse)),
 		)
 		return
 	}
@@ -202,7 +202,7 @@ func (r *ScimOrganizationRoleMappingResource) Delete(ctx context.Context, req re
 	if res.StatusCode != http.StatusOK || res.DeleteScimOrganizationRoleMappingResponse == nil {
 		resp.Diagnostics.AddError(
 			fmt.Sprintf("failed to delete SCIM organization role mapping %q", id),
-			fmt.Sprintf("API returned status %d: %s", res.StatusCode, scimOrgRoleMappingErrorMessage(res.RawResponse, res.BadRequestResponse, res.ConflictResponse, res.ForbiddenResponse, res.NotFoundResponse, res.UnauthorizedResponse, res.InternalServerResponse)),
+			fmt.Sprintf("API returned status %d: %s", res.StatusCode, apiErrorMessageWithConflict(res.RawResponse, res.BadRequestResponse, res.ConflictResponse, res.ForbiddenResponse, res.NotFoundResponse, res.UnauthorizedResponse, res.InternalServerResponse)),
 		)
 		return
 	}
@@ -232,7 +232,7 @@ func (r *ScimOrganizationRoleMappingResource) findMapping(ctx context.Context, i
 	if res.StatusCode != http.StatusOK || res.ListScimOrganizationRoleMappingsResponse == nil {
 		diags.AddError(
 			"failed to list SCIM organization role mappings",
-			fmt.Sprintf("API returned status %d: %s", res.StatusCode, scimOrgRoleMappingErrorMessage(res.RawResponse, nil, nil, res.ForbiddenResponse, res.NotFoundResponse, res.UnauthorizedResponse, res.InternalServerResponse)),
+			fmt.Sprintf("API returned status %d: %s", res.StatusCode, apiErrorMessageWithConflict(res.RawResponse, nil, nil, res.ForbiddenResponse, res.NotFoundResponse, res.UnauthorizedResponse, res.InternalServerResponse)),
 		)
 		return nil, diags
 	}
@@ -257,19 +257,4 @@ func setScimOrgRoleMappingState(data *ScimOrganizationRoleMappingResourceModel, 
 	data.Precedence = types.Int64Value(mapping.Precedence)
 	data.CreatedAt = types.StringValue(mapping.CreatedAt)
 	data.UpdatedAt = types.StringValue(mapping.UpdatedAt)
-}
-
-func scimOrgRoleMappingErrorMessage(
-	raw *http.Response,
-	badRequest *shared.BadRequestResponse,
-	conflict *shared.ConflictResponse,
-	forbidden *shared.ForbiddenResponse,
-	notFound *shared.NotFoundResponse,
-	unauthorized *shared.UnauthorizedResponse,
-	internalServer *shared.InternalServerResponse,
-) string {
-	if conflict != nil && conflict.Error.Message != "" {
-		return conflict.Error.Message
-	}
-	return apiErrorMessageWithForbidden(raw, badRequest, forbidden, notFound, unauthorized, internalServer)
 }
