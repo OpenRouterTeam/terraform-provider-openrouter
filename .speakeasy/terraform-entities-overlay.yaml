@@ -376,6 +376,9 @@ actions:
   - target: $["paths"]["/guardrails/policies/assignments/scim-groups"]["get"]
     update:
       x-speakeasy-entity-operation: GuardrailPolicyScimGroupAssignments#read
+  - target: $["components"]["schemas"]["ScimGroupPolicyAssignment"]
+    update:
+      x-speakeasy-entity: GuardrailPolicyScimGroupAssignment
   - target: $["paths"]["/guardrails/policies/assignments/scim-groups/{mapping_id}"]["get"]
     update:
       x-speakeasy-entity-operation: GuardrailPolicyScimGroupAssignment#read
