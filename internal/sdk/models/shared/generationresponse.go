@@ -98,6 +98,8 @@ type GenerationResponseData struct {
 	APIType *APIType `json:"api_type"`
 	// ID of the app that made the request
 	AppID *int64 `json:"app_id"`
+	// Billed duration in milliseconds for duration-metered generations, or null if not applicable
+	BilledDurationMs *int64 `json:"billed_duration_ms,omitzero"`
 	// Discount applied due to caching
 	CacheDiscount *float64 `json:"cache_discount"`
 	// Whether the generation was cancelled
@@ -198,6 +200,13 @@ func (g *GenerationResponseData) GetAppID() *int64 {
 		return nil
 	}
 	return g.AppID
+}
+
+func (g *GenerationResponseData) GetBilledDurationMs() *int64 {
+	if g == nil {
+		return nil
+	}
+	return g.BilledDurationMs
 }
 
 func (g *GenerationResponseData) GetCacheDiscount() *float64 {

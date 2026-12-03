@@ -9,10 +9,11 @@ import (
 
 // ReasoningDetailEncrypted - Reasoning detail encrypted schema
 type ReasoningDetailEncrypted struct {
-	Data   string           `json:"data"`
-	Format *ReasoningFormat `json:"format,omitzero"`
-	ID     *string          `json:"id,omitzero"`
-	Index  *int64           `json:"index,omitzero"`
+	Data string `json:"data"`
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	Format *string `json:"format,omitzero"`
+	ID     *string `json:"id,omitzero"`
+	Index  *int64  `json:"index,omitzero"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"reasoning.encrypted" json:"type"`
 }
@@ -35,7 +36,7 @@ func (r *ReasoningDetailEncrypted) GetData() string {
 	return r.Data
 }
 
-func (r *ReasoningDetailEncrypted) GetFormat() *ReasoningFormat {
+func (r *ReasoningDetailEncrypted) GetFormat() *string {
 	if r == nil {
 		return nil
 	}
