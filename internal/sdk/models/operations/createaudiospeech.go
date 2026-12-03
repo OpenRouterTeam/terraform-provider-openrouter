@@ -16,7 +16,7 @@ type CreateAudioSpeechResponse struct {
 	StatusCode int
 	// Raw HTTP response; suitable for custom response parsing
 	RawResponse *http.Response
-	// Raw audio bytes stream (`audio/*`) by default. When `output_delivery` is `"url"`, returns `application/json` with `{ url, expires_at, media_type }` (a 24-hour signed download URL) unless zero-data-retention or missing workspace causes fallback to raw audio streaming.
+	// Raw audio bytes stream (`audio/*`) by default. When `output_delivery` is `"url"`, returns `application/json` with `{ url, expires_at, media_type }` (a 24-hour signed download URL) unless zero-data-retention or missing workspace causes fallback to raw audio streaming. When `timestamp_granularities` is nonempty, always returns `application/json`: `{ audio, media_type }` with base64 audio (`SpeechTimedAudioResponse`), or `{ url, expires_at, media_type }` with URL delivery (`SpeechTimedUrlResponse`), each with the requested `words` and/or `characters` timings. A timed `url` request that cannot get a signed URL (zero-data-retention, missing workspace, or storage failure) returns the inline `{ audio, media_type }` envelope with no `url`.
 	Bytes []byte
 	// Bad Request - Invalid request parameters or malformed input
 	BadRequestResponse *shared.BadRequestResponse
@@ -38,6 +38,8 @@ type CreateAudioSpeechResponse struct {
 	BadGatewayResponse *shared.BadGatewayResponse
 	// Service Unavailable - Service temporarily unavailable
 	ServiceUnavailableResponse *shared.ServiceUnavailableResponse
+	// Gateway Timeout - Provider did not respond before the upstream deadline
+	GatewayTimeoutResponse *shared.GatewayTimeoutResponse
 	// Infrastructure Timeout - Provider request timed out at edge network
 	EdgeNetworkTimeoutResponse *shared.EdgeNetworkTimeoutResponse
 	// Provider Overloaded - Provider is temporarily overloaded
@@ -151,6 +153,13 @@ func (c *CreateAudioSpeechResponse) GetServiceUnavailableResponse() *shared.Serv
 		return nil
 	}
 	return c.ServiceUnavailableResponse
+}
+
+func (c *CreateAudioSpeechResponse) GetGatewayTimeoutResponse() *shared.GatewayTimeoutResponse {
+	if c == nil {
+		return nil
+	}
+	return c.GatewayTimeoutResponse
 }
 
 func (c *CreateAudioSpeechResponse) GetEdgeNetworkTimeoutResponse() *shared.EdgeNetworkTimeoutResponse {
