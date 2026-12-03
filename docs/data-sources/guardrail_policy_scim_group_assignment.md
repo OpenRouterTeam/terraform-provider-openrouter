@@ -27,13 +27,6 @@ data "openrouter_guardrail_policy_scim_group_assignment" "my_guardrailpolicyscim
 
 ### Read-Only
 
-- `data` (Attributes) Guardrail policy attached to a SCIM group mapping for each policy type, or `null` when none. Members receive the group policy unless they have a manual assignment or opted out; when a member is in several mapped groups, the least restrictive policy of each type applies. `rate_limit` is `null` unless capacity policies are enabled for the account (Enterprise-only feature with a custom plan). (see [below for nested schema](#nestedatt--data))
-
-<a id="nestedatt--data"></a>
-### Nested Schema for `data`
-
-Read-Only:
-
 - `budget` (String)
 - `model_availability` (String)
 - `moderation` (String)

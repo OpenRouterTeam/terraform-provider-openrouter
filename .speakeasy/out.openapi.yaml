@@ -35248,6 +35248,7 @@ components:
         - 'model_availability'
         - 'rate_limit'
       type: 'object'
+      x-speakeasy-entity: GuardrailPolicyScimGroupAssignment
     ScimGroupPolicyAssignmentResponse:
       properties:
         data:

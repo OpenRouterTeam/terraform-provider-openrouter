@@ -6,7 +6,6 @@ package provider
 import (
 	"context"
 	"fmt"
-	tfTypes "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/provider/types"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
@@ -30,8 +29,14 @@ type GuardrailPolicyScimGroupAssignmentDataSource struct {
 
 // GuardrailPolicyScimGroupAssignmentDataSourceModel describes the data model.
 type GuardrailPolicyScimGroupAssignmentDataSourceModel struct {
-	Data      *tfTypes.ScimGroupPolicyAssignment `tfsdk:"data"`
-	MappingID types.String                       `tfsdk:"mapping_id"`
+	Budget             types.String `tfsdk:"budget"`
+	MappingID          types.String `tfsdk:"mapping_id"`
+	ModelAvailability  types.String `tfsdk:"model_availability"`
+	Moderation         types.String `tfsdk:"moderation"`
+	RateLimit          types.String `tfsdk:"rate_limit"`
+	ScimGroupID        types.String `tfsdk:"scim_group_id"`
+	ScimGroupMappingID types.String `tfsdk:"scim_group_mapping_id"`
+	WorkspaceID        types.String `tfsdk:"workspace_id"`
 }
 
 // Metadata returns the data source type name.
@@ -45,35 +50,29 @@ func (r *GuardrailPolicyScimGroupAssignmentDataSource) Schema(ctx context.Contex
 		MarkdownDescription: "GuardrailPolicyScimGroupAssignment DataSource",
 
 		Attributes: map[string]schema.Attribute{
-			"data": schema.SingleNestedAttribute{
+			"budget": schema.StringAttribute{
 				Computed: true,
-				Attributes: map[string]schema.Attribute{
-					"budget": schema.StringAttribute{
-						Computed: true,
-					},
-					"model_availability": schema.StringAttribute{
-						Computed: true,
-					},
-					"moderation": schema.StringAttribute{
-						Computed: true,
-					},
-					"rate_limit": schema.StringAttribute{
-						Computed: true,
-					},
-					"scim_group_id": schema.StringAttribute{
-						Computed: true,
-					},
-					"scim_group_mapping_id": schema.StringAttribute{
-						Computed: true,
-					},
-					"workspace_id": schema.StringAttribute{
-						Computed: true,
-					},
-				},
-				Description: `Guardrail policy attached to a SCIM group mapping for each policy type, or ` + "`" + `null` + "`" + ` when none. Members receive the group policy unless they have a manual assignment or opted out; when a member is in several mapped groups, the least restrictive policy of each type applies. ` + "`" + `rate_limit` + "`" + ` is ` + "`" + `null` + "`" + ` unless capacity policies are enabled for the account (Enterprise-only feature with a custom plan).`,
 			},
 			"mapping_id": schema.StringAttribute{
 				Required: true,
+			},
+			"model_availability": schema.StringAttribute{
+				Computed: true,
+			},
+			"moderation": schema.StringAttribute{
+				Computed: true,
+			},
+			"rate_limit": schema.StringAttribute{
+				Computed: true,
+			},
+			"scim_group_id": schema.StringAttribute{
+				Computed: true,
+			},
+			"scim_group_mapping_id": schema.StringAttribute{
+				Computed: true,
+			},
+			"workspace_id": schema.StringAttribute{
+				Computed: true,
 			},
 		},
 	}

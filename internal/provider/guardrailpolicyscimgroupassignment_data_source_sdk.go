@@ -5,25 +5,36 @@ package provider
 
 import (
 	"context"
-	tfTypes "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/provider/types"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/models/operations"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/models/shared"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
+func (r *GuardrailPolicyScimGroupAssignmentDataSourceModel) RefreshFromSharedScimGroupPolicyAssignment(ctx context.Context, resp *shared.ScimGroupPolicyAssignment) diag.Diagnostics {
+	var diags diag.Diagnostics
+
+	r.Budget = types.StringPointerValue(resp.Budget)
+	r.ModelAvailability = types.StringPointerValue(resp.ModelAvailability)
+	r.Moderation = types.StringPointerValue(resp.Moderation)
+	r.RateLimit = types.StringPointerValue(resp.RateLimit)
+	r.ScimGroupID = types.StringValue(resp.ScimGroupID)
+	r.ScimGroupMappingID = types.StringValue(resp.ScimGroupMappingID)
+	r.WorkspaceID = types.StringValue(resp.WorkspaceID)
+
+	return diags
+}
+
 func (r *GuardrailPolicyScimGroupAssignmentDataSourceModel) RefreshFromSharedScimGroupPolicyAssignmentResponse(ctx context.Context, resp *shared.ScimGroupPolicyAssignmentResponse) diag.Diagnostics {
 	var diags diag.Diagnostics
 
 	if resp != nil {
-		r.Data = &tfTypes.ScimGroupPolicyAssignment{}
-		r.Data.Budget = types.StringPointerValue(resp.Data.Budget)
-		r.Data.ModelAvailability = types.StringPointerValue(resp.Data.ModelAvailability)
-		r.Data.Moderation = types.StringPointerValue(resp.Data.Moderation)
-		r.Data.RateLimit = types.StringPointerValue(resp.Data.RateLimit)
-		r.Data.ScimGroupID = types.StringValue(resp.Data.ScimGroupID)
-		r.Data.ScimGroupMappingID = types.StringValue(resp.Data.ScimGroupMappingID)
-		r.Data.WorkspaceID = types.StringValue(resp.Data.WorkspaceID)
+		diags.Append(r.RefreshFromSharedScimGroupPolicyAssignment(ctx, &resp.Data)...)
+
+		if diags.HasError() {
+			return diags
+		}
+
 	}
 
 	return diags
