@@ -25,6 +25,7 @@ type ListData struct {
 	LimitRemaining     types.Float64 `tfsdk:"limit_remaining"`
 	LimitReset         types.String  `tfsdk:"limit_reset"`
 	Name               types.String  `tfsdk:"name"`
+	Tags               []ListTag     `tfsdk:"tags"`
 	UpdatedAt          types.String  `tfsdk:"updated_at"`
 	Usage              types.Float64 `tfsdk:"usage"`
 	UsageDaily         types.Float64 `tfsdk:"usage_daily"`

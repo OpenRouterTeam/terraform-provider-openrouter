@@ -25,7 +25,13 @@ resource "openrouter_api_key" "my_apikey" {
   limit                 = 50
   limit_reset           = "monthly"
   name                  = "My New API Key"
-  workspace_id          = "0df9e665-d932-5740-b2c7-b52af166bc11"
+  tags = [
+    {
+      key   = "team"
+      value = "billing"
+    }
+  ]
+  workspace_id = "0df9e665-d932-5740-b2c7-b52af166bc11"
 }
 ```
 
@@ -45,6 +51,7 @@ resource "openrouter_api_key" "my_apikey" {
 - `include_byok_in_limit` (Boolean) Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 - `limit` (Number) New spending limit for the API key in USD
 - `limit_reset` (String) New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
+- `tags` (Attributes List) Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags. (see [below for nested schema](#nestedatt--tags))
 - `workspace_id` (String) Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
 
 ### Read-Only
@@ -76,6 +83,15 @@ Required:
 Optional:
 
 - `api_key` (String) Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
+
+
+<a id="nestedatt--tags"></a>
+### Nested Schema for `tags`
+
+Optional:
+
+- `key` (String) Tag key, as it was entered. Not Null
+- `value` (String) Tag value, as it was entered, or null when the tag is just a key.
 
 ## Import
 

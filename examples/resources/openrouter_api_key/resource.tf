@@ -10,5 +10,11 @@ resource "openrouter_api_key" "my_apikey" {
   limit                 = 50
   limit_reset           = "monthly"
   name                  = "My New API Key"
-  workspace_id          = "0df9e665-d932-5740-b2c7-b52af166bc11"
+  tags = [
+    {
+      key   = "team"
+      value = "billing"
+    }
+  ]
+  workspace_id = "0df9e665-d932-5740-b2c7-b52af166bc11"
 }

@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: 18e3a904a331399fc3b9867cb851ec4d
+  docChecksum: 2b00a04943030caceed0a68ac043df33
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.377
-  configChecksum: a176c7052b9d988e47c2b1eda5134f5f
+  releaseVersion: 0.3.378
+  configChecksum: b538573151ae9f4349865779e203e7dc
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: d0bff181-cf3e-4573-a7bd-2f5e7c0ee57a
-  pristine_commit_hash: 960679dee9012f8af23fcd4f05d5312392ad8c8d
-  pristine_tree_hash: 05c8d08190caed734223190122c69c6a81c0e075
+  generation_id: 4a9cb4c0-17f1-47da-9ec8-6d40efd0dc4e
+  pristine_commit_hash: 667383f1ad51a57e947b559a8e0830406dcf6214
+  pristine_tree_hash: 27213659b13d48a173ca31116f865f6e667396df
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -53,8 +53,8 @@ trackedFiles:
     pristine_git_object: 53b7dff227e1cdbe1212c0ed908970b5a4cd2d54
   examples/data-sources/openrouter_api_keys/data-source.tf:
     id: a09d5383438a
-    last_write_checksum: sha1:82ec551a13b4598b1938ab168041b476b1b93810
-    pristine_git_object: 866c1443789ef5f367fcd576afe40bc198d353d2
+    last_write_checksum: sha1:201725ee6e0b9234f19dd35f863b5249d40bef52
+    pristine_git_object: ce7973d4f02d02a712e2da66e615fb1bb7704561
   examples/data-sources/openrouter_byok_key/data-source.tf:
     id: 5ec7ed70d0f1
     last_write_checksum: sha1:b2e6a7e2b37a71aac3338cf1dd73d9c1e89bc91a
@@ -185,8 +185,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:4bad5ec8c59ce8853463fbe73a348aa87705a39f
-    pristine_git_object: a51e76f91310bc0aa1c03be2aa9cae4a5cd3bd00
+    last_write_checksum: sha1:d4ecb1a0e88add09cc8e11a9c2ccb48e5892d4f2
+    pristine_git_object: 62f2db109566b6a3cd4bfa621cf279862f605867
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -197,8 +197,8 @@ trackedFiles:
     pristine_git_object: 096c7acffee907a952f78b91b998c9420136097d
   examples/resources/openrouter_api_key/resource.tf:
     id: b17c9858ef37
-    last_write_checksum: sha1:aa80a4a16a8e7f146a7d7cbaffbafd6ad7a1e830
-    pristine_git_object: 4f09496cf7d9f3199a92474cf42c3488025f36dc
+    last_write_checksum: sha1:06a62b5c577f25cbf2bb3c67cea002fee9f9a432
+    pristine_git_object: d9007b76864f1b663bde717b2fe177b940264ab6
   examples/resources/openrouter_byok_key/import-by-string-id.tf:
     id: 335e2850da81
     last_write_checksum: sha1:98f2baccb459ec59aaa92250cb4b7de57df7ed26
@@ -469,28 +469,28 @@ trackedFiles:
     pristine_git_object: cd0dbf813362d30f2c7b2f489f99a65ea2d528e0
   internal/provider/apikey_data_source.go:
     id: 0ef9f9aa6a7a
-    last_write_checksum: sha1:6320ce60eb162a9c9829ce995b28bb526b011f53
-    pristine_git_object: 3ee7e7e696b096f58347c8f009a0aaffd28c9108
+    last_write_checksum: sha1:40ce37f8149e7c20726f6b7dfcc1e3a6d33216c6
+    pristine_git_object: d352ead6d32bf032f7505eacd482efe18d57a742
   internal/provider/apikey_data_source_sdk.go:
     id: 3aad0f0b5a7b
-    last_write_checksum: sha1:5ab4ab3eab5e281cfdd94be45194929f01856d22
-    pristine_git_object: bb5bb7f03861b8afd6c642ceee241fa96d426b1d
+    last_write_checksum: sha1:cdd119b7c6faa167069f0c858d377b94090014d8
+    pristine_git_object: de051ac2ee6b85377eb22b8323d24f56f32f0917
   internal/provider/apikey_resource.go:
     id: a604d73725a1
-    last_write_checksum: sha1:c96efb2b739d94f7c16f98d71f87dd5512cf196b
-    pristine_git_object: 62d45845c7c8e691734a7c53d1aa5394eb9271b6
+    last_write_checksum: sha1:235258930126548117616b6d29e1cce89bd183dc
+    pristine_git_object: e00ed95eb38a754e8d20f360163c470918a7c875
   internal/provider/apikey_resource_sdk.go:
     id: 1d8183b1a1ac
-    last_write_checksum: sha1:29ca22367e7f5b15c12840ef85c47304aeb2b65f
-    pristine_git_object: d8ac236e72b612ddb02c6df6a4295ce34e6debd2
+    last_write_checksum: sha1:6ddb8d839ce11b0081c2f338849164fec76bf835
+    pristine_git_object: aba3f99f4d4362f34296092c218e5ffc75dfa96f
   internal/provider/apikeys_data_source.go:
     id: 6a7e4508f03c
-    last_write_checksum: sha1:fee6e8170228376ae59bd24cedaa821e05a58458
-    pristine_git_object: cfab5c9f322804a3b49c75f45ac46fc0c6c2c89d
+    last_write_checksum: sha1:f1463b88a1f8109fb1ec7cfe0a865f5e3b57fb41
+    pristine_git_object: 62a68fc911df9e9cb03d80daafefb7eae22f3c8e
   internal/provider/apikeys_data_source_sdk.go:
     id: 172c6c49e9fb
-    last_write_checksum: sha1:4daa493573c78b4ea7a4015436c5400ec087fc6b
-    pristine_git_object: ef79a84b98bf2e3ad59b19c40eaf57c915835190
+    last_write_checksum: sha1:ccd25c3d44ebea71a2380fd4db94af651eedff82
+    pristine_git_object: 3cbd5512f9ee0eef41b8105e1146d3db9ffc90ab
   internal/provider/byokkey_data_source.go:
     id: dabd268011ce
     last_write_checksum: sha1:2ac11d58ee0ea88fbde056bdedfdfc106ac49c6b
@@ -927,6 +927,14 @@ trackedFiles:
     id: a20af504f7c0
     last_write_checksum: sha1:94e0c46e810fe9e3d4b2bddf929f999e9a2f66dc
     pristine_git_object: ef157f83bfac5714e0c77f73c67b20eb186f677e
+  internal/provider/types/get_key_tag.go:
+    id: 1c65c9e9fed4
+    last_write_checksum: sha1:195f32db9c3ad6984aff92bd4e0046eeb69db0ee
+    pristine_git_object: f08b9368ce2eae9f348f308533d167c7ecf1db7d
+  internal/provider/types/get_key_tag1.go:
+    id: 1a07493d2789
+    last_write_checksum: sha1:7b32c313804872174210fb81f4c1b8ee060c03b4
+    pristine_git_object: 616560a21ab55fe5c72bd9a24b93782d408c2b40
   internal/provider/types/get_observability_destination_response_config_arize.go:
     id: f3ecc17c94d4
     last_write_checksum: sha1:e5df50ecda8661fe9c95a3a47c73d759f47090c7
@@ -1097,8 +1105,8 @@ trackedFiles:
     pristine_git_object: e6adcaed5aa7cc02757bedb01fb8385fea7098a8
   internal/provider/types/list_data.go:
     id: dfae5e11bc0f
-    last_write_checksum: sha1:febfac127fd0a4794828fe8b759a21b0ca76b457
-    pristine_git_object: cf932f6cdece79f0932b872858ee9adc40602468
+    last_write_checksum: sha1:6a022eb2fa56eb8d2caf9e1cb2dd7c6777d60e65
+    pristine_git_object: 58246b9645338fb956941cc593eced12a3990e33
   internal/provider/types/list_organization_members_data.go:
     id: f2e594687619
     last_write_checksum: sha1:d492c94ec2809b98e484077b1f65e3a826a46086
@@ -1107,6 +1115,10 @@ trackedFiles:
     id: 737a8a887438
     last_write_checksum: sha1:9b7f4d71dc8f1b6fa4c65d83c664c61f596db4ec
     pristine_git_object: 0b3dd1afcac7492eb305eeb3414b747e73dbbc7e
+  internal/provider/types/list_tag.go:
+    id: 80768aacdab7
+    last_write_checksum: sha1:b4a3f73623f4078ba63659cb00a40731923d1bfa
+    pristine_git_object: ac4db3121149d5ea15e1a3238227c1156224a6c7
   internal/provider/types/member_assignment.go:
     id: ebe7c0594b99
     last_write_checksum: sha1:1ea2076dbff8e9e8331b753a7dd3f08f7f086c57
@@ -1753,8 +1765,8 @@ trackedFiles:
     pristine_git_object: 08cbdbc6bcb5c6b64c3c42ba66c9263d1d26f1ca
   internal/sdk/models/operations/createkeys.go:
     id: a7eab078e836
-    last_write_checksum: sha1:ff0e2cc05faa65712a0caa019f3678bb168c3811
-    pristine_git_object: 31161629a922ba6d07bcc4776bd014d578ccdc43
+    last_write_checksum: sha1:eec443c04d2f15723488454a88b5071d0575edb0
+    pristine_git_object: c87d47a3e95f05b3e428fbeeb0c344f0edd012a3
   internal/sdk/models/operations/createmodelavailabilitypolicy.go:
     id: 9527a7e2c319
     last_write_checksum: sha1:cbcc312888100628583282030af7c545754c254c
@@ -1993,8 +2005,8 @@ trackedFiles:
     pristine_git_object: ec04a06c4decf08956622191d160edc56810ee51
   internal/sdk/models/operations/getkey.go:
     id: 6cc585c52264
-    last_write_checksum: sha1:5c2b34510afa36354a2a92db8b4c38abcfe8d335
-    pristine_git_object: 6a1e02cdea550a1e6eec5108d221aa1c729473c1
+    last_write_checksum: sha1:8bbfa1e240063181270d2b27f6d5826232392976
+    pristine_git_object: bec5cf5178f9b8edafb6794aeea92740fe6e7387
   internal/sdk/models/operations/getmemberpolicyassignment.go:
     id: 7a60d5dbfa1c
     last_write_checksum: sha1:b1becc9bc6a155006dfbb32e9fb6a849cac0f196
@@ -2093,8 +2105,8 @@ trackedFiles:
     pristine_git_object: 96072a093c12e6c15afb1e04d8bc07dd6ce040e6
   internal/sdk/models/operations/list.go:
     id: ee2c967ce632
-    last_write_checksum: sha1:2d7f159c393cc424b5b06dcc14ecd96d5241a703
-    pristine_git_object: 9951ad6d76f88e653b26435401e225ad9ffa0440
+    last_write_checksum: sha1:f7d189c0ea4c7cb021a1907466706ed22011d08d
+    pristine_git_object: d712c88caae468ecf8498c9a6e858c633c1be344
   internal/sdk/models/operations/listaccountpolicies.go:
     id: 15c7bf442c01
     last_write_checksum: sha1:afe57a752dcf3209e3ed2ad6d3afd0a82712323a
@@ -2301,8 +2313,8 @@ trackedFiles:
     pristine_git_object: bc5340bd51923e251476d0aef0eb0a88c00a39cf
   internal/sdk/models/operations/queryanalytics.go:
     id: 8220db2e9ee1
-    last_write_checksum: sha1:8273d642ab7c53e902f9beff722d9a3d8fce81dc
-    pristine_git_object: 144bba041ef1aabcf3b68b5de569ffdf32661fb3
+    last_write_checksum: sha1:6878b6a289394c1b4250ed718004b8cdcb97ece8
+    pristine_git_object: 73daa17eaa35f82e35eb52498e29f0218bca60c8
   internal/sdk/models/operations/restorepreset.go:
     id: 2a8787341b1e
     last_write_checksum: sha1:70e7e8b440334557c1df6cdbb15008fb0c16e29b
@@ -2345,8 +2357,8 @@ trackedFiles:
     pristine_git_object: e13ef1a7ea5dfd284d1bbad7b2530f1483d477e9
   internal/sdk/models/operations/updatekeys.go:
     id: 84d161c59f3b
-    last_write_checksum: sha1:8c83b53e164e484c71dff1c7a616611c16b804c4
-    pristine_git_object: 244c7524c30edc010fbd15eafbafd34551e03eb3
+    last_write_checksum: sha1:83edc68e908465d94e9b0b50679300b609e27a04
+    pristine_git_object: 734d49d68fc0f9434f20c46a0720343049b98c00
   internal/sdk/models/operations/updatemodelavailabilitypolicy.go:
     id: b6cbe8fdd1f6
     last_write_checksum: sha1:07cdc56c256130c1463345433e7bc0cbb8a4e041
@@ -6189,8 +6201,8 @@ trackedFiles:
     pristine_git_object: d5e110a581a84c107105ec37cc1b9ddbd6a86e5f
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:db0a2191955515e3edb319f9d6a00b115921959b
-    pristine_git_object: 808d44133a273ba1f6caddb8e1fa9ad7e254dc68
+    last_write_checksum: sha1:5236ef4fc11f3044f23264d46f75b79e0d41cf80
+    pristine_git_object: 58d02fa7d48e75fae357bf6d558e8189c63a76f3
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
@@ -6392,7 +6404,7 @@ examples:
   queryAnalytics:
     speakeasy-default-query-analytics:
       requestBody:
-        application/json: {"classifier_dimensions": {"classifier_id": "550e8400-e29b-41d4-a716-446655440000", "dimension_names": ["department"]}, "classifier_filters": {"classifier_id": "550e8400-e29b-41d4-a716-446655440000", "filters": [{"field": "department", "operator": "eq", "value": "Engineering"}]}, "dimensions": ["model"], "filters": [{"field": "model", "operator": "eq", "value": "<value>"}], "granularity": "day", "group_limit": 100, "metrics": ["request_count"], "order_by": {"direction": "desc", "field": "request_count"}, "time_range": {"end": "2027-12-31T23:59:59Z", "start": "2027-12-31T23:59:59Z"}}
+        application/json: {"api_key_tag_key": "team", "classifier_dimensions": {"classifier_id": "550e8400-e29b-41d4-a716-446655440000", "dimension_names": ["department"]}, "classifier_filters": {"classifier_id": "550e8400-e29b-41d4-a716-446655440000", "filters": [{"field": "department", "operator": "eq", "value": "Engineering"}]}, "dimensions": ["model"], "filters": [{"field": "model", "operator": "eq", "value": "<value>"}], "granularity": "day", "group_limit": 100, "metrics": ["request_count"], "order_by": {"direction": "desc", "field": "request_count"}, "time_range": {"end": "2027-12-31T23:59:59Z", "start": "2027-12-31T23:59:59Z"}}
       responses:
         "200":
           application/json: {"data": {"data": [{}], "metadata": {"query_time_ms": 1617.9, "row_count": 169014, "truncated": false}}}
@@ -7303,9 +7315,10 @@ examples:
           workspace_id: "0df9e665-d932-5740-b2c7-b52af166bc11"
           include_expired: "false"
           creator_user_id: "user_2dHFtVWx2n56w6HkM0000000000"
+          tag: "team:billing"
       responses:
         "200":
-          application/json: {"data": [{"byok_usage": 17.38, "byok_usage_daily": 17.38, "byok_usage_monthly": 17.38, "byok_usage_weekly": 17.38, "created_at": "2025-08-24T10:30:00Z", "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000", "disabled": false, "expires_at": "2027-12-31T23:59:59Z", "external_user": null, "hash": "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943", "include_byok_in_limit": false, "label": "Production API Key", "last_used_at": "2026-09-15T15:45:00Z", "limit": 100, "limit_remaining": 74.5, "limit_reset": "monthly", "name": "My Production Key", "updated_at": "2025-08-24T15:45:00Z", "usage": 25.5, "usage_daily": 25.5, "usage_monthly": 25.5, "usage_weekly": 25.5, "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}]}
+          application/json: {"data": [{"byok_usage": 17.38, "byok_usage_daily": 17.38, "byok_usage_monthly": 17.38, "byok_usage_weekly": 17.38, "created_at": "2025-08-24T10:30:00Z", "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000", "disabled": false, "expires_at": "2027-12-31T23:59:59Z", "external_user": null, "hash": "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943", "include_byok_in_limit": false, "label": "Production API Key", "last_used_at": "2026-09-15T15:45:00Z", "limit": 100, "limit_remaining": 74.5, "limit_reset": "monthly", "name": "My Production Key", "tags": [{"key": "team", "value": "billing"}, {"key": "beta", "value": null}], "updated_at": "2025-08-24T15:45:00Z", "usage": 25.5, "usage_daily": 25.5, "usage_monthly": 25.5, "usage_weekly": 25.5, "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}]}
         "401":
           application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
         "429":
@@ -7324,7 +7337,7 @@ examples:
         application/json: {"expires_at": "2027-12-31T23:59:59Z", "include_byok_in_limit": true, "limit": 50, "limit_reset": "monthly", "name": "My New API Key"}
       responses:
         "201":
-          application/json: {"data": {"byok_usage": 0, "byok_usage_daily": 0, "byok_usage_monthly": 0, "byok_usage_weekly": 0, "created_at": "2025-08-24T10:30:00Z", "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000", "disabled": false, "expires_at": "2027-12-31T23:59:59Z", "external_user": null, "hash": "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943", "include_byok_in_limit": true, "label": "My New API Key", "last_used_at": null, "limit": 50, "limit_remaining": 50, "limit_reset": "monthly", "name": "My New API Key", "updated_at": null, "usage": 0, "usage_daily": 0, "usage_monthly": 0, "usage_weekly": 0, "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}, "key": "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"}
+          application/json: {"data": {"byok_usage": 0, "byok_usage_daily": 0, "byok_usage_monthly": 0, "byok_usage_weekly": 0, "created_at": "2025-08-24T10:30:00Z", "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000", "disabled": false, "expires_at": "2027-12-31T23:59:59Z", "external_user": null, "hash": "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943", "include_byok_in_limit": true, "label": "My New API Key", "last_used_at": null, "limit": 50, "limit_remaining": 50, "limit_reset": "monthly", "name": "My New API Key", "tags": [{"key": "team", "value": "billing"}, {"key": "beta", "value": null}], "updated_at": null, "usage": 0, "usage_daily": 0, "usage_monthly": 0, "usage_weekly": 0, "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}, "key": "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"}
         "400":
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
         "401":
@@ -7360,7 +7373,7 @@ examples:
           hash: "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943"
       responses:
         "200":
-          application/json: {"data": {"byok_usage": 17.38, "byok_usage_daily": 17.38, "byok_usage_monthly": 17.38, "byok_usage_weekly": 17.38, "created_at": "2025-08-24T10:30:00Z", "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000", "disabled": false, "expires_at": "2027-12-31T23:59:59Z", "external_user": null, "hash": "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943", "include_byok_in_limit": false, "label": "Production API Key", "last_used_at": "2026-09-15T15:45:00Z", "limit": 100, "limit_remaining": 74.5, "limit_reset": "monthly", "name": "My Production Key", "updated_at": "2025-08-24T15:45:00Z", "usage": 25.5, "usage_daily": 25.5, "usage_monthly": 25.5, "usage_weekly": 25.5, "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}}
+          application/json: {"data": {"byok_usage": 17.38, "byok_usage_daily": 17.38, "byok_usage_monthly": 17.38, "byok_usage_weekly": 17.38, "created_at": "2025-08-24T10:30:00Z", "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000", "disabled": false, "expires_at": "2027-12-31T23:59:59Z", "external_user": null, "hash": "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943", "include_byok_in_limit": false, "label": "Production API Key", "last_used_at": "2026-09-15T15:45:00Z", "limit": 100, "limit_remaining": 74.5, "limit_reset": "monthly", "name": "My Production Key", "tags": [{"key": "team", "value": "billing"}, {"key": "beta", "value": null}], "updated_at": "2025-08-24T15:45:00Z", "usage": 25.5, "usage_daily": 25.5, "usage_monthly": 25.5, "usage_weekly": 25.5, "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}}
         "401":
           application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
         "404":
@@ -7380,7 +7393,7 @@ examples:
         application/json: {"disabled": false, "include_byok_in_limit": true, "limit": 75, "limit_reset": "daily", "name": "Updated API Key Name"}
       responses:
         "200":
-          application/json: {"data": {"byok_usage": 17.38, "byok_usage_daily": 17.38, "byok_usage_monthly": 17.38, "byok_usage_weekly": 17.38, "created_at": "2025-08-24T10:30:00Z", "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000", "disabled": false, "expires_at": null, "external_user": null, "hash": "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943", "include_byok_in_limit": true, "label": "Updated API Key Name", "last_used_at": "2026-09-15T15:45:00Z", "limit": 75, "limit_remaining": 32.12, "limit_reset": "daily", "name": "Updated API Key Name", "updated_at": "2025-08-24T16:00:00Z", "usage": 25.5, "usage_daily": 25.5, "usage_monthly": 25.5, "usage_weekly": 25.5, "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}}
+          application/json: {"data": {"byok_usage": 17.38, "byok_usage_daily": 17.38, "byok_usage_monthly": 17.38, "byok_usage_weekly": 17.38, "created_at": "2025-08-24T10:30:00Z", "creator_user_id": "user_2dHFtVWx2n56w6HkM0000000000", "disabled": false, "expires_at": null, "external_user": null, "hash": "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943", "include_byok_in_limit": true, "label": "Updated API Key Name", "last_used_at": "2026-09-15T15:45:00Z", "limit": 75, "limit_remaining": 32.12, "limit_reset": "daily", "name": "Updated API Key Name", "tags": [{"key": "team", "value": "billing"}, {"key": "beta", "value": null}], "updated_at": "2025-08-24T16:00:00Z", "usage": 25.5, "usage_daily": 25.5, "usage_monthly": 25.5, "usage_weekly": 25.5, "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}}
         "400":
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
         "401":
