@@ -4,13 +4,44 @@
 package shared
 
 import (
+	"encoding/json"
+	"fmt"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/internal/utils"
 )
+
+// InputImageRole - How this endpoint uses input_references: edit transforms the input image; reference guides a new generation.
+type InputImageRole string
+
+const (
+	InputImageRoleEdit      InputImageRole = "edit"
+	InputImageRoleReference InputImageRole = "reference"
+)
+
+func (e InputImageRole) ToPointer() *InputImageRole {
+	return &e
+}
+func (e *InputImageRole) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "edit":
+		fallthrough
+	case "reference":
+		*e = InputImageRole(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for InputImageRole: %v", v)
+	}
+}
 
 // ImageEndpoint - An endpoint that serves a given image model.
 type ImageEndpoint struct {
 	// Provider-specific options accepted under provider.options[provider_slug].
 	AllowedPassthroughParameters []string `json:"allowed_passthrough_parameters"`
+	// How this endpoint uses input_references: edit transforms the input image; reference guides a new generation.
+	InputImageRole *InputImageRole `json:"input_image_role,omitzero"`
 	// Typed inputs the model accepts, following the Models API V2 document.
 	InputModalities []ModelInputModalityV2 `json:"input_modalities,omitzero"`
 	// Typed outputs with the request fields each accepts, following the Models API V2 document.
@@ -44,6 +75,13 @@ func (i *ImageEndpoint) GetAllowedPassthroughParameters() []string {
 		return []string{}
 	}
 	return i.AllowedPassthroughParameters
+}
+
+func (i *ImageEndpoint) GetInputImageRole() *InputImageRole {
+	if i == nil {
+		return nil
+	}
+	return i.InputImageRole
 }
 
 func (i *ImageEndpoint) GetInputModalities() []ModelInputModalityV2 {
