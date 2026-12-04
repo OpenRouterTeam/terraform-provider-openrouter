@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: 157e37140439d2c69bdd318db87f809c
+  docChecksum: 3a78f8e0f87a1303c6a4501cc5bbe82e
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.373
-  configChecksum: 80fd619b06e69d4cc7956f9a363b2290
+  releaseVersion: 0.3.374
+  configChecksum: c1b48e475bbc64252ed15bfacc77fc07
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: ae24d10b-9c0f-47a4-b811-9df21dafc4e7
-  pristine_commit_hash: a0b76570b6498c746b708a478496546213653567
-  pristine_tree_hash: d1e5178a524eb74b26761acb70739072271ed029
+  generation_id: 3fa3155f-937b-4f69-bcc7-bb590e9a50b2
+  pristine_commit_hash: 76984b080dbe56ab1ffbf87d17db6460f5d75c16
+  pristine_tree_hash: bee3702557ca9e0d90cb1da5daa1d0d4c47120f2
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -185,8 +185,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:7b28dd65700d24c9a138bb2f2cc657e8550c0402
-    pristine_git_object: ad16bed83df807a66933caee2cff5d8194c16e9a
+    last_write_checksum: sha1:9ea121cc2e11326de3278bfbc90ed2198a696775
+    pristine_git_object: 4da442e1d16316bd11c64e91f144358486846f29
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -1709,8 +1709,8 @@ trackedFiles:
     pristine_git_object: e597494ee55126cface543ac4babf7a18c30761e
   internal/sdk/models/operations/createaudiospeech.go:
     id: c5e82a3ae572
-    last_write_checksum: sha1:987a0a16ee83fafb702faffeb6037ebde30e176b
-    pristine_git_object: 4b2ce87edef35bdd302a9acc28b4fbde3b73a56c
+    last_write_checksum: sha1:6253ef5a2f7651b07b1beec0e4cf87df94f5a6e3
+    pristine_git_object: 038d2ce297d7f3af5ed2c361a408b29cbaa616c4
   internal/sdk/models/operations/createaudiotranscriptions.go:
     id: 4a958a7c881d
     last_write_checksum: sha1:1e757a10fb4d6ee4748200851d3dd7bb32a14a78
@@ -5657,12 +5657,12 @@ trackedFiles:
     pristine_git_object: ee2459e15e69bb303082a72459223de87ed9f1db
   internal/sdk/models/shared/speechrequest.go:
     id: 62ae2098c4e4
-    last_write_checksum: sha1:47d792dceaee03a9f40e127c64c6645a2117fb01
-    pristine_git_object: e212d75f99af4d72d946d122b52e39bef4d6b6a3
+    last_write_checksum: sha1:c435fe953fe6f6ec046b2823cd1bac87c0d60261
+    pristine_git_object: a9a2e9bfee18e05e56e6369c5494585e38b14047
   internal/sdk/models/shared/speechsupportedparameters.go:
     id: d563471c408e
-    last_write_checksum: sha1:0efefddc96c1c89c47ab7769b30b7369a7b32c74
-    pristine_git_object: 8951aa6950141b12bdee10a7d8e509463f9e2e1e
+    last_write_checksum: sha1:3a7988624c72a8c931d63834baf3f92a8ad758de
+    pristine_git_object: a97cda68d55d1e948cee9963f6416ea69d3a8d24
   internal/sdk/models/shared/speechturn.go:
     id: 6d931094b941
     last_write_checksum: sha1:4ec8b78e5a0e01887071a288136e26019b144f92
@@ -6189,8 +6189,8 @@ trackedFiles:
     pristine_git_object: d5e110a581a84c107105ec37cc1b9ddbd6a86e5f
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:d8aaf50e26f54922480091bfdd96e2750e5514c5
-    pristine_git_object: 51fa3c8905dbc57271b417ad7fc419aa2d316128
+    last_write_checksum: sha1:a8a32e80abfdb09653029343d719cab45bee5003
+    pristine_git_object: 90c7de430d80e0e8f81906eb244f62721a1379b3
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
