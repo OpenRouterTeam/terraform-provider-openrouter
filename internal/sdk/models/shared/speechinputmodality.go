@@ -154,7 +154,7 @@ func (s *SpeechInputModalityImage) GetType() string {
 	return "image"
 }
 
-// SpeechInputModalitySupportedInputs1 - `references` is how many audio clips a request may send. With more than one, some providers require the text to address every clip with an `@AudioN` placeholder.
+// SpeechInputModalitySupportedInputs1 - `references` is how many audio clips a request may send. With more than one, some providers require the text to address every clip with an `@AudioN` placeholder. An endpoint may accept a clip only for voice cloning, only for `separate_tracks`, or both: check `supported_parameters` for `separate_tracks` and `voice` before cloning a voice.
 type SpeechInputModalitySupportedInputs1 struct {
 	References SpeechReferenceCount `json:"references"`
 }
@@ -181,7 +181,7 @@ func (s *SpeechInputModalitySupportedInputs1) GetReferences() SpeechReferenceCou
 // #endregion class-body-speechinputmodalitysupportedinputs1
 
 type SpeechInputModalityAudio struct {
-	// `references` is how many audio clips a request may send. With more than one, some providers require the text to address every clip with an `@AudioN` placeholder.
+	// `references` is how many audio clips a request may send. With more than one, some providers require the text to address every clip with an `@AudioN` placeholder. An endpoint may accept a clip only for voice cloning, only for `separate_tracks`, or both: check `supported_parameters` for `separate_tracks` and `voice` before cloning a voice.
 	SupportedInputs SpeechInputModalitySupportedInputs1 `json:"supported_inputs"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"audio" json:"type"`
@@ -275,7 +275,7 @@ const (
 	SpeechInputModalityTypeVideoValue SpeechInputModalityType = "video"
 )
 
-// SpeechInputModality - An input the model accepts. `audio` and `image` are `input_references` for voice cloning and voice design; `video` is a reference video the generated audio is made for.
+// SpeechInputModality - An input the model accepts. `audio` and `image` are `input_references` for voice cloning and voice design, and `audio` is also the clip `separate_tracks` splits; `video` is a reference video the generated audio is made for.
 type SpeechInputModality struct {
 	SpeechInputModalityText  *SpeechInputModalityText  `queryParam:"inline" union:"member"`
 	SpeechInputModalityAudio *SpeechInputModalityAudio `queryParam:"inline" union:"member"`
