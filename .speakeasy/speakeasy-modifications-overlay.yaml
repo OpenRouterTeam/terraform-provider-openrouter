@@ -34,19 +34,19 @@
 # config is scalars and lists, which have their own clear gestures (false, []) and keep the
 # generated Optional+Computed. A regenerated commit should show no diff for either file.
 #
-# ImportState in the three generated guardrail policy resources resolves the import identifier
+# ImportState in the four generated guardrail policy resources resolves the import identifier
 # through guardrailPolicyImportID in internal/provider/guardrail_policy_import.go: a policy read
 # needs a workspace scope, the API never returns one, so the import identifier is the only channel
 # that can carry it, and generation would restore a bare req.ID. This comment is the declaration
 # that makes regenerate.yaml run on the PR that changes those files.
 #
-# The three generated guardrail policy resources attach a plan modifier from
+# The four generated guardrail policy resources attach a plan modifier from
 # internal/planmodifiers/stringplanmodifier/guardrail_policy_workspace_immutable.go to
 # workspace_id: a change to that attribute replaces the resource rather than planning an update
 # the route answers with 400 "Policy belongs to a different workspace", and a plan that removes
 # the attribute is refused, because an update that omits it leaves the policy where it is and
 # the read that follows needs that workspace as its scope. The spec cannot express a plan
-# modifier, so the three call sites stay as persistent edits, and this comment is the
+# modifier, so the four call sites stay as persistent edits, and this comment is the
 # declaration that makes regenerate.yaml run on the PR that adds them.
 #
 # internal/provider/guardrailpolicyaccountbudget_resource.go,
@@ -85,15 +85,21 @@
 # they share lives in guardrailpolicyassignment.go. This comment is the declaration that makes
 # regenerate.yaml run on the PR that adds them.
 #
-# The three generated workspace policy resources call omitUnconfiguredSubjectLists from
+# The four generated workspace policy resources call omitUnconfiguredSubjectLists from
 # internal/provider/guardrailpolicysubjectlists.go in their Update path: a configuration that names
 # neither member_ids nor api_key_hashes must send neither list. The route keeps the stored
 # assignments for a body that omits both and refuses a body that names only one with 400 Invalid
 # guardrail policy request (both confirmed against the live API on 2026-12-01). The generated
 # builder cannot express that on its own, because merge fills an Optional+Computed list from state,
 # so the list the plan read still travels and re-assigns a subject whose assignment was destroyed
-# earlier in the same apply. Regeneration re-emits those three files from the corrected entity
+# earlier in the same apply. Regeneration re-emits those four files from the corrected entity
 # description and must keep the call site.
+#
+# internal/provider/guardrailpolicycapacity_resource.go points the ConflictsWith validator on
+# config.limits[].models.models_enum at array_of_str. Generation names the list member of the
+# models anyOf array_of_str but emits the validator path as array_of, which matches nothing, so
+# every configuration that sets models_enum fails validation with "Invalid Path Expression for
+# Schema". A regenerated commit should show no diff for that line.
 #
 # internal/provider/scimorganizationrolemapping_resource.go is hand-written and registered through
 # terraform.additionalResources in gen.yaml, so generation never writes it. The API exposes
