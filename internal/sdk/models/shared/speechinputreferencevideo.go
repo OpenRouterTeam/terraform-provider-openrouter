@@ -7,7 +7,7 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/internal/utils"
 )
 
-// SpeechInputReferenceVideo - Reference video the generated audio is made for (sound and voice matched to the footage, same length as the clip). Must be the only part in `input_references`. Only routed to endpoints that support video references, which bill at their video rate.
+// SpeechInputReferenceVideo - Reference video the generated audio is made for (sound and voice matched to the footage, same length as the clip). At most one per request; it may come with one to three `input_audio` parts (voices for the footage, with `input` giving the words they speak) but never with an `image_url` part. Only routed to endpoints that support video references, which bill at their video rate.
 type SpeechInputReferenceVideo struct {
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"video_url" json:"type"`
