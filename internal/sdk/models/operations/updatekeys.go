@@ -42,6 +42,25 @@ func (e *UpdateKeysLimitReset) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type UpdateKeysTagRequest struct {
+	Key   string  `json:"key"`
+	Value *string `json:"value,omitzero"`
+}
+
+func (u *UpdateKeysTagRequest) GetKey() string {
+	if u == nil {
+		return ""
+	}
+	return u.Key
+}
+
+func (u *UpdateKeysTagRequest) GetValue() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Value
+}
+
 type UpdateKeysRequestBody struct {
 	// Whether to disable the API key
 	Disabled *bool `json:"disabled,omitzero"`
@@ -53,8 +72,21 @@ type UpdateKeysRequestBody struct {
 	LimitReset *UpdateKeysLimitReset `json:"limit_reset,omitzero"`
 	// New name for the API key
 	Name *string `json:"name,omitzero"`
+	// Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.
+	Tags []UpdateKeysTagRequest `json:"tags,omitzero"`
 	// Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
 	WorkspaceID *string `json:"workspace_id,omitzero"`
+}
+
+func (u UpdateKeysRequestBody) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(u, "", false)
+}
+
+func (u *UpdateKeysRequestBody) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &u, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (u *UpdateKeysRequestBody) GetDisabled() *bool {
@@ -92,6 +124,13 @@ func (u *UpdateKeysRequestBody) GetName() *string {
 	return u.Name
 }
 
+func (u *UpdateKeysRequestBody) GetTags() []UpdateKeysTagRequest {
+	if u == nil {
+		return nil
+	}
+	return u.Tags
+}
+
 func (u *UpdateKeysRequestBody) GetWorkspaceID() *string {
 	if u == nil {
 		return nil
@@ -117,6 +156,27 @@ func (u *UpdateKeysRequest) GetBody() UpdateKeysRequestBody {
 		return UpdateKeysRequestBody{}
 	}
 	return u.Body
+}
+
+type UpdateKeysTagResponse struct {
+	// Tag key, as it was entered.
+	Key string `json:"key"`
+	// Tag value, as it was entered, or null when the tag is just a key.
+	Value *string `json:"value"`
+}
+
+func (u *UpdateKeysTagResponse) GetKey() string {
+	if u == nil {
+		return ""
+	}
+	return u.Key
+}
+
+func (u *UpdateKeysTagResponse) GetValue() *string {
+	if u == nil {
+		return nil
+	}
+	return u.Value
 }
 
 // UpdateKeysData - The updated API key information
@@ -155,6 +215,8 @@ type UpdateKeysData struct {
 	LimitReset *string `json:"limit_reset"`
 	// Name of the API key
 	Name string `json:"name"`
+	// Custom key-value tags attached to this API key.
+	Tags []UpdateKeysTagResponse `json:"tags"`
 	// ISO 8601 timestamp of when the API key was last updated
 	UpdatedAt *string `json:"updated_at"`
 	// Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
@@ -297,6 +359,13 @@ func (u *UpdateKeysData) GetName() string {
 		return ""
 	}
 	return u.Name
+}
+
+func (u *UpdateKeysData) GetTags() []UpdateKeysTagResponse {
+	if u == nil {
+		return []UpdateKeysTagResponse{}
+	}
+	return u.Tags
 }
 
 func (u *UpdateKeysData) GetUpdatedAt() *string {
