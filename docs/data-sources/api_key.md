@@ -43,9 +43,18 @@ data "openrouter_api_key" "my_apikey" {
 - `limit_remaining` (Number) Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
 - `limit_reset` (String) Type of limit reset for the API key
 - `name` (String) Name of the API key
+- `tags` (Attributes List) Custom key-value tags attached to this API key. (see [below for nested schema](#nestedatt--tags))
 - `updated_at` (String) ISO 8601 timestamp of when the API key was last updated
 - `usage` (Number) Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
 - `usage_daily` (Number) OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
 - `usage_monthly` (Number) OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
 - `usage_weekly` (Number) OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
 - `workspace_id` (String) The workspace ID this API key belongs to.
+
+<a id="nestedatt--tags"></a>
+### Nested Schema for `tags`
+
+Read-Only:
+
+- `key` (String) Tag key, as it was entered.
+- `value` (String) Tag value, as it was entered, or null when the tag is just a key.

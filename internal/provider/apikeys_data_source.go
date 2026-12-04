@@ -36,6 +36,7 @@ type APIKeysDataSourceModel struct {
 	Data            []tfTypes.ListData `tfsdk:"data"`
 	IncludeDisabled types.String       `queryParam:"style=form,explode=true,name=include_disabled" tfsdk:"include_disabled"`
 	IncludeExpired  types.String       `queryParam:"style=form,explode=true,name=include_expired" tfsdk:"include_expired"`
+	Tag             types.String       `queryParam:"style=form,explode=true,name=tag" tfsdk:"tag"`
 	WorkspaceID     types.String       `queryParam:"style=form,explode=true,name=workspace_id" tfsdk:"workspace_id"`
 }
 
@@ -129,6 +130,22 @@ func (r *APIKeysDataSource) Schema(ctx context.Context, req datasource.SchemaReq
 							Computed:    true,
 							Description: `Name of the API key`,
 						},
+						"tags": schema.ListNestedAttribute{
+							Computed: true,
+							NestedObject: schema.NestedAttributeObject{
+								Attributes: map[string]schema.Attribute{
+									"key": schema.StringAttribute{
+										Computed:    true,
+										Description: `Tag key, as it was entered.`,
+									},
+									"value": schema.StringAttribute{
+										Computed:    true,
+										Description: `Tag value, as it was entered, or null when the tag is just a key.`,
+									},
+								},
+							},
+							Description: `Custom key-value tags attached to this API key.`,
+						},
 						"updated_at": schema.StringAttribute{
 							Computed:    true,
 							Description: `ISO 8601 timestamp of when the API key was last updated`,
@@ -164,6 +181,10 @@ func (r *APIKeysDataSource) Schema(ctx context.Context, req datasource.SchemaReq
 			"include_expired": schema.StringAttribute{
 				Optional:    true,
 				Description: `Whether to include expired API keys in the response. Expired keys are excluded by default and returned only when this is true.`,
+			},
+			"tag": schema.StringAttribute{
+				Optional:    true,
+				Description: `Only return API keys with this tag: ` + "`" + `team` + "`" + ` matches the tag key with any value, ` + "`" + `team:billing` + "`" + ` that exact value (case-insensitive).`,
 			},
 			"workspace_id": schema.StringAttribute{
 				Optional:    true,

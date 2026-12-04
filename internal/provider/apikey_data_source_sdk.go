@@ -6,6 +6,7 @@ package provider
 import (
 	"context"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/provider/typeconvert"
+	tfTypes "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/provider/types"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/models/operations"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -31,6 +32,16 @@ func (r *APIKeyDataSourceModel) RefreshFromOperationsGetKeyData(ctx context.Cont
 	r.LimitRemaining = types.Float64PointerValue(resp.LimitRemaining)
 	r.LimitReset = types.StringPointerValue(resp.LimitReset)
 	r.Name = types.StringValue(resp.Name)
+	r.Tags = []tfTypes.GetKeyTag1{}
+
+	for _, tagsItem := range resp.Tags {
+		var tags tfTypes.GetKeyTag1
+
+		tags.Key = types.StringValue(tagsItem.Key)
+		tags.Value = types.StringPointerValue(tagsItem.Value)
+
+		r.Tags = append(r.Tags, tags)
+	}
 	r.UpdatedAt = types.StringPointerValue(resp.UpdatedAt)
 	r.Usage = types.Float64Value(resp.Usage)
 	r.UsageDaily = types.Float64Value(resp.UsageDaily)

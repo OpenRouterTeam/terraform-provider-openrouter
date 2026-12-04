@@ -6,6 +6,7 @@ package provider
 import (
 	"context"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/provider/typeconvert"
+	tfTypes "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/provider/types"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/models/operations"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -36,6 +37,16 @@ func (r *APIKeyResourceModel) RefreshFromOperationsCreateKeysData(ctx context.Co
 		r.LimitReset = types.StringNull()
 	}
 	r.Name = types.StringValue(resp.Name)
+	r.Tags = []tfTypes.GetKeyTag{}
+
+	for _, tagsItem := range resp.Tags {
+		var tags tfTypes.GetKeyTag
+
+		tags.Key = types.StringValue(tagsItem.Key)
+		tags.Value = types.StringPointerValue(tagsItem.Value)
+
+		r.Tags = append(r.Tags, tags)
+	}
 	r.UpdatedAt = types.StringPointerValue(resp.UpdatedAt)
 	r.Usage = types.Float64Value(resp.Usage)
 	r.UsageDaily = types.Float64Value(resp.UsageDaily)
@@ -86,6 +97,16 @@ func (r *APIKeyResourceModel) RefreshFromOperationsGetKeyData(ctx context.Contex
 		r.LimitReset = types.StringNull()
 	}
 	r.Name = types.StringValue(resp.Name)
+	r.Tags = []tfTypes.GetKeyTag{}
+
+	for _, tagsItem := range resp.Tags {
+		var tags tfTypes.GetKeyTag
+
+		tags.Key = types.StringValue(tagsItem.Key)
+		tags.Value = types.StringPointerValue(tagsItem.Value)
+
+		r.Tags = append(r.Tags, tags)
+	}
 	r.UpdatedAt = types.StringPointerValue(resp.UpdatedAt)
 	r.Usage = types.Float64Value(resp.Usage)
 	r.UsageDaily = types.Float64Value(resp.UsageDaily)
@@ -135,6 +156,16 @@ func (r *APIKeyResourceModel) RefreshFromOperationsUpdateKeysData(ctx context.Co
 		r.LimitReset = types.StringNull()
 	}
 	r.Name = types.StringValue(resp.Name)
+	r.Tags = []tfTypes.GetKeyTag{}
+
+	for _, tagsItem := range resp.Tags {
+		var tags tfTypes.GetKeyTag
+
+		tags.Key = types.StringValue(tagsItem.Key)
+		tags.Value = types.StringPointerValue(tagsItem.Value)
+
+		r.Tags = append(r.Tags, tags)
+	}
 	r.UpdatedAt = types.StringPointerValue(resp.UpdatedAt)
 	r.Usage = types.Float64Value(resp.Usage)
 	r.UsageDaily = types.Float64Value(resp.UsageDaily)
@@ -212,6 +243,22 @@ func (r *APIKeyResourceModel) ToOperationsCreateKeysRequest(ctx context.Context)
 	var name string
 	name = r.Name.ValueString()
 
+	tags := make([]operations.CreateKeysTagRequest, 0, len(r.Tags))
+	for tagsIndex := range r.Tags {
+		var key string
+		key = r.Tags[tagsIndex].Key.ValueString()
+
+		value := new(string)
+		if !r.Tags[tagsIndex].Value.IsUnknown() && !r.Tags[tagsIndex].Value.IsNull() {
+			*value = r.Tags[tagsIndex].Value.ValueString()
+		} else {
+			value = nil
+		}
+		tags = append(tags, operations.CreateKeysTagRequest{
+			Key:   key,
+			Value: value,
+		})
+	}
 	workspaceID := new(string)
 	if !r.WorkspaceID.IsUnknown() && !r.WorkspaceID.IsNull() {
 		*workspaceID = r.WorkspaceID.ValueString()
@@ -226,6 +273,7 @@ func (r *APIKeyResourceModel) ToOperationsCreateKeysRequest(ctx context.Context)
 		Limit:              limit,
 		LimitReset:         limitReset,
 		Name:               name,
+		Tags:               tags,
 		WorkspaceID:        workspaceID,
 	}
 
@@ -312,6 +360,22 @@ func (r *APIKeyResourceModel) ToOperationsUpdateKeysRequestBody(ctx context.Cont
 	} else {
 		name = nil
 	}
+	tags := make([]operations.UpdateKeysTagRequest, 0, len(r.Tags))
+	for tagsIndex := range r.Tags {
+		var key string
+		key = r.Tags[tagsIndex].Key.ValueString()
+
+		value := new(string)
+		if !r.Tags[tagsIndex].Value.IsUnknown() && !r.Tags[tagsIndex].Value.IsNull() {
+			*value = r.Tags[tagsIndex].Value.ValueString()
+		} else {
+			value = nil
+		}
+		tags = append(tags, operations.UpdateKeysTagRequest{
+			Key:   key,
+			Value: value,
+		})
+	}
 	workspaceID := new(string)
 	if !r.WorkspaceID.IsUnknown() && !r.WorkspaceID.IsNull() {
 		*workspaceID = r.WorkspaceID.ValueString()
@@ -324,6 +388,7 @@ func (r *APIKeyResourceModel) ToOperationsUpdateKeysRequestBody(ctx context.Cont
 		Limit:              limit,
 		LimitReset:         limitReset,
 		Name:               name,
+		Tags:               tags,
 		WorkspaceID:        workspaceID,
 	}
 
