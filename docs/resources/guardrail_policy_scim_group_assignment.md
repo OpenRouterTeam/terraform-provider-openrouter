@@ -4,7 +4,7 @@ page_title: "openrouter_guardrail_policy_scim_group_assignment Resource - terraf
 subcategory: ""
 description: |-
   Manages the guardrail policies attached to a SCIM group mapping (openrouter_scim_group_mapping). Enterprise private beta feature.
-  Members of the mapped SCIM group receive each attached policy in that mapping's workspace unless they have a manual assignment or opted out. When a member belongs to several mapped groups, the least restrictive policy of each type applies.
+  Members of the mapped SCIM group receive each attached policy in that mapping's workspace unless they have a manual assignment or opted out. When a member belongs to several mapped groups, the most restrictive policy of each type applies; when policies cannot be ranked against each other (for example, a daily and a monthly budget), the policy from the newest mapping applies.
   This resource is authoritative for budget, model_availability, and moderation on the referenced mapping_id: omitting one of those attributes (or removing it from configuration) clears that policy type with an explicit null, and destroying the resource clears all managed policy types.
   rate_limit is opt-in and only managed when configured (or when non-null at terraform import time): when omitted from configuration, rate_limit is neither sent on writes nor adopted into state on create/refresh, so any pre-existing or out-of-band capacity policy is preserved across create, refresh, update, and destroy, and organizations without capacity policies enabled do not hit 403. Removing a Terraform-managed rate_limit (or destroying a resource that manages one) clears it with an explicit null.
   Changing mapping_id replaces the resource.
@@ -14,7 +14,7 @@ description: |-
 
 Manages the guardrail policies attached to a SCIM group mapping (`openrouter_scim_group_mapping`). Enterprise private beta feature.
 
-Members of the mapped SCIM group receive each attached policy in that mapping's workspace unless they have a manual assignment or opted out. When a member belongs to several mapped groups, the least restrictive policy of each type applies.
+Members of the mapped SCIM group receive each attached policy in that mapping's workspace unless they have a manual assignment or opted out. When a member belongs to several mapped groups, the most restrictive policy of each type applies; when policies cannot be ranked against each other (for example, a daily and a monthly budget), the policy from the newest mapping applies.
 
 This resource is authoritative for `budget`, `model_availability`, and `moderation` on the referenced `mapping_id`: omitting one of those attributes (or removing it from configuration) clears that policy type with an explicit `null`, and destroying the resource clears all managed policy types.
 
