@@ -43,7 +43,7 @@ type GetCapacityPolicyResponse struct {
 	BadRequestResponse *shared.BadRequestResponse
 	// Unauthorized - Authentication required or invalid credentials
 	UnauthorizedResponse *shared.UnauthorizedResponse
-	// Forbidden - Authentication successful but insufficient permissions
+	// Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta
 	ForbiddenResponse *shared.ForbiddenResponse
 	// Not Found - Resource does not exist
 	NotFoundResponse *shared.NotFoundResponse
