@@ -3,8 +3,7 @@ resource "openrouter_api_key" "my_apikey" {
   disabled        = false
   expires_at      = "2027-12-31T23:59:59Z"
   external = {
-    api_key = "...my_api_key..."
-    user    = "partner-user-123"
+    user = "partner-user-123"
   }
   include_byok_in_limit = true
   limit                 = 50
