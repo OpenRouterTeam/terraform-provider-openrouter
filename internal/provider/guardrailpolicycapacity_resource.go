@@ -4,9 +4,7 @@
 package provider
 
 import (
-	"bytes"
 	"context"
-	"encoding/json"
 	"fmt"
 	speakeasy_stringplanmodifier "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/planmodifiers/stringplanmodifier"
 	tfTypes "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/provider/types"
@@ -121,7 +119,7 @@ func (r *GuardrailPolicyCapacityResource) Schema(ctx context.Context, req resour
 											Description: `Apply this limit to every model. must be "all"`,
 											Validators: []validator.String{
 												stringvalidator.ConflictsWith(path.Expressions{
-													path.MatchRelative().AtParent().AtName("array_of"),
+													path.MatchRelative().AtParent().AtName("array_of_str"),
 												}...),
 												stringvalidator.OneOf("all"),
 											},
@@ -228,6 +226,9 @@ func (r *GuardrailPolicyCapacityResource) Schema(ctx context.Context, req resour
 			"workspace_id": schema.StringAttribute{
 				Required:    true,
 				Description: `Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.`,
+				PlanModifiers: []planmodifier.String{
+					speakeasy_stringplanmodifier.GuardrailPolicyWorkspaceImmutable(),
+				},
 			},
 		},
 	}
@@ -435,6 +436,12 @@ func (r *GuardrailPolicyCapacityResource) Update(ctx context.Context, req resour
 	if resp.Diagnostics.HasError() {
 		return
 	}
+	// A configuration that names neither subject list must send neither of them,
+	// rather than the copy the plan read: see omitUnconfiguredSubjectLists.
+	resp.Diagnostics.Append(omitUnconfiguredSubjectLists(ctx, req.Config, &request.Body.MemberIds, &request.Body.APIKeyHashes)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
 	res, err := r.client.GuardrailPolicies.UpdateCapacityPolicy(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
@@ -555,26 +562,14 @@ func (r *GuardrailPolicyCapacityResource) Delete(ctx context.Context, req resour
 }
 
 func (r *GuardrailPolicyCapacityResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
-	dec := json.NewDecoder(bytes.NewReader([]byte(req.ID)))
-	dec.DisallowUnknownFields()
-	var data struct {
-		ID          string `json:"id"`
-		WorkspaceID string `json:"workspace_id"`
-	}
-
-	if err := dec.Decode(&data); err != nil {
-		resp.Diagnostics.AddError("Invalid ID", `The import ID is not valid. It is expected to be a JSON object string with the format: '{"id": "550e8400-e29b-41d4-a716-446655440000", "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}': `+err.Error())
+	workspaceID, policyID, err := guardrailPolicyImportID(req.ID)
+	if err != nil {
+		resp.Diagnostics.AddError("invalid import ID", err.Error())
 		return
 	}
 
-	if len(data.ID) == 0 {
-		resp.Diagnostics.AddError("Missing required field", `The field id is required but was not found in the json encoded ID. It's expected to be a value alike '"550e8400-e29b-41d4-a716-446655440000"'`)
-		return
+	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), policyID)...)
+	if workspaceID != "" {
+		resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("workspace_id"), workspaceID)...)
 	}
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), data.ID)...)
-	if len(data.WorkspaceID) == 0 {
-		resp.Diagnostics.AddError("Missing required field", `The field workspace_id is required but was not found in the json encoded ID. It's expected to be a value alike '"0df9e665-d932-5740-b2c7-b52af166bc11"'`)
-		return
-	}
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("workspace_id"), data.WorkspaceID)...)
 }
