@@ -10,8 +10,10 @@ import (
 type SpeechSupportedParameters struct {
 	Instructions   *SpeechUnknownParameter `json:"instructions,omitzero"`
 	ResponseFormat *SpeechEnumParameter    `json:"response_format,omitzero"`
+	SeparateTracks *SpeechUnknownParameter `json:"separate_tracks,omitzero"`
 	// The accepted `speed` range. Absent: the provider documents no range; some providers still forward `speed`.
 	Speed                  *SpeechRangeParameter `json:"speed,omitzero"`
+	StreamFormat           *SpeechEnumParameter  `json:"stream_format,omitzero"`
 	TimestampGranularities *SpeechEnumParameter  `json:"timestamp_granularities,omitzero"`
 	// `enum` lists the documented voices in `values`; some providers also accept voice IDs not listed there (custom or cloned voices). `unknown` means the field is accepted but no voices are listed.
 	Voice *SpeechVoiceParameter `json:"voice,omitzero"`
@@ -42,11 +44,25 @@ func (s *SpeechSupportedParameters) GetResponseFormat() *SpeechEnumParameter {
 	return s.ResponseFormat
 }
 
+func (s *SpeechSupportedParameters) GetSeparateTracks() *SpeechUnknownParameter {
+	if s == nil {
+		return nil
+	}
+	return s.SeparateTracks
+}
+
 func (s *SpeechSupportedParameters) GetSpeed() *SpeechRangeParameter {
 	if s == nil {
 		return nil
 	}
 	return s.Speed
+}
+
+func (s *SpeechSupportedParameters) GetStreamFormat() *SpeechEnumParameter {
+	if s == nil {
+		return nil
+	}
+	return s.StreamFormat
 }
 
 func (s *SpeechSupportedParameters) GetTimestampGranularities() *SpeechEnumParameter {
