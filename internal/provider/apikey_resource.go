@@ -133,16 +133,6 @@ func (r *APIKeyResource) Schema(ctx context.Context, req resource.SchemaRequest,
 					objectplanmodifier.RequiresReplaceIfConfigured(),
 				},
 				Attributes: map[string]schema.Attribute{
-					"api_key": schema.StringAttribute{
-						Optional: true,
-						PlanModifiers: []planmodifier.String{
-							stringplanmodifier.RequiresReplaceIfConfigured(),
-						},
-						Description: `Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.`,
-						Validators: []validator.String{
-							stringvalidator.UTF8LengthBetween(32, 512),
-						},
-					},
 					"user": schema.StringAttribute{
 						Required: true,
 						PlanModifiers: []planmodifier.String{
