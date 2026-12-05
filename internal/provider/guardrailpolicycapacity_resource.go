@@ -4,9 +4,7 @@
 package provider
 
 import (
-	"bytes"
 	"context"
-	"encoding/json"
 	"fmt"
 	speakeasy_stringplanmodifier "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/planmodifiers/stringplanmodifier"
 	tfTypes "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/provider/types"
@@ -67,7 +65,7 @@ func (r *GuardrailPolicyCapacityResource) Metadata(ctx context.Context, req reso
 
 func (r *GuardrailPolicyCapacityResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "A workspace capacity policy: per-minute token or request limits on a workspace's traffic, bucketed by workspace, member, API key and model. Enterprise private beta: the routes answer 404 unless the organization has the capacity limits entitlement. `policy_type` must be `rate_limit`, and is fixed for this resource: the corresponding resource manages another policy family.\n\n`config` is required, and the provider sends it whole on every update. `bucket_by` lists the dimensions that define each bucket: it must include `member` or `api_key` and end with `model`. Each entry in `limits` sets a `unit` (`tokens` or `requests`), a `limit` that is both the bucket capacity and its per-minute refill rate, and `models`, which holds either `models_enum = \"all\"` to cover every model or `array_of_str`, a non-empty list of exact model slugs.\n\n`member_ids` and `api_key_hashes` are the policy's assignments, and the route takes them both or neither: name both to replace them, both as `[]` to clear them, and neither to keep whatever the policy holds when the update is applied. Name both lists whenever you name either. `is_workspace_default` is optional, and omitting it keeps the stored status while `false` unsets the policy as the workspace default. Only one policy of a type can hold that status, so setting it on a second policy of the same type unsets it on the first.\n\n`workspace_id` is required, because capacity policies need an organization management key; a workspace-scoped key is refused. It is a UUID, and a policy cannot be moved between workspaces: a change plans a replacement. Import takes `<workspace_id>/<policy_id>`.",
+		MarkdownDescription: "A workspace capacity policy: per-minute token or request limits on a workspace's traffic, bucketed by workspace, member, API key and model. Enterprise private beta: the routes answer 403 unless the organization has the capacity limits entitlement. `policy_type` must be `rate_limit`, and is fixed for this resource: the corresponding resource manages another policy family.\n\n`config` is required, and the provider sends it whole on every update. `bucket_by` lists the dimensions that define each bucket: it must include `member` or `api_key` and end with `model`. Each entry in `limits` sets a `unit` (`tokens` or `requests`), a `limit` that is both the bucket capacity and its per-minute refill rate, and `models`, which holds either `models_enum = \"all\"` to cover every model or `array_of_str`, a non-empty list of exact model slugs.\n\n`member_ids` and `api_key_hashes` are the policy's assignments, and the route takes them both or neither: name both to replace them, both as `[]` to clear them, and neither to keep whatever the policy holds when the update is applied. Name both lists whenever you name either. `is_workspace_default` is optional, and omitting it keeps the stored status while `false` unsets the policy as the workspace default. Only one policy of a type can hold that status, so setting it on a second policy of the same type unsets it on the first.\n\n`workspace_id` is required, because capacity policies need an organization management key; a workspace-scoped key is refused. It is a UUID, and a policy cannot be moved between workspaces: a change plans a replacement. Import takes `<workspace_id>/<policy_id>`.",
 		Attributes: map[string]schema.Attribute{
 			"api_key_hashes": schema.ListAttribute{
 				Computed:    true,
@@ -121,7 +119,7 @@ func (r *GuardrailPolicyCapacityResource) Schema(ctx context.Context, req resour
 											Description: `Apply this limit to every model. must be "all"`,
 											Validators: []validator.String{
 												stringvalidator.ConflictsWith(path.Expressions{
-													path.MatchRelative().AtParent().AtName("array_of"),
+													path.MatchRelative().AtParent().AtName("array_of_str"),
 												}...),
 												stringvalidator.OneOf("all"),
 											},
@@ -228,6 +226,9 @@ func (r *GuardrailPolicyCapacityResource) Schema(ctx context.Context, req resour
 			"workspace_id": schema.StringAttribute{
 				Required:    true,
 				Description: `Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.`,
+				PlanModifiers: []planmodifier.String{
+					speakeasy_stringplanmodifier.GuardrailPolicyWorkspaceImmutable(),
+				},
 			},
 		},
 	}
@@ -435,6 +436,12 @@ func (r *GuardrailPolicyCapacityResource) Update(ctx context.Context, req resour
 	if resp.Diagnostics.HasError() {
 		return
 	}
+	// A configuration that names neither subject list must send neither of them,
+	// rather than the copy the plan read: see omitUnconfiguredSubjectLists.
+	resp.Diagnostics.Append(omitUnconfiguredSubjectLists(ctx, req.Config, &request.Body.MemberIds, &request.Body.APIKeyHashes)...)
+	if resp.Diagnostics.HasError() {
+		return
+	}
 	res, err := r.client.GuardrailPolicies.UpdateCapacityPolicy(ctx, *request)
 	if err != nil {
 		resp.Diagnostics.AddError("failure to invoke API", redactSensitiveValues(ctx, err.Error()))
@@ -555,26 +562,14 @@ func (r *GuardrailPolicyCapacityResource) Delete(ctx context.Context, req resour
 }
 
 func (r *GuardrailPolicyCapacityResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
-	dec := json.NewDecoder(bytes.NewReader([]byte(req.ID)))
-	dec.DisallowUnknownFields()
-	var data struct {
-		ID          string `json:"id"`
-		WorkspaceID string `json:"workspace_id"`
-	}
-
-	if err := dec.Decode(&data); err != nil {
-		resp.Diagnostics.AddError("Invalid ID", `The import ID is not valid. It is expected to be a JSON object string with the format: '{"id": "550e8400-e29b-41d4-a716-446655440000", "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}': `+err.Error())
+	workspaceID, policyID, err := guardrailPolicyImportID(req.ID)
+	if err != nil {
+		resp.Diagnostics.AddError("invalid import ID", err.Error())
 		return
 	}
 
-	if len(data.ID) == 0 {
-		resp.Diagnostics.AddError("Missing required field", `The field id is required but was not found in the json encoded ID. It's expected to be a value alike '"550e8400-e29b-41d4-a716-446655440000"'`)
-		return
+	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), policyID)...)
+	if workspaceID != "" {
+		resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("workspace_id"), workspaceID)...)
 	}
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), data.ID)...)
-	if len(data.WorkspaceID) == 0 {
-		resp.Diagnostics.AddError("Missing required field", `The field workspace_id is required but was not found in the json encoded ID. It's expected to be a value alike '"0df9e665-d932-5740-b2c7-b52af166bc11"'`)
-		return
-	}
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("workspace_id"), data.WorkspaceID)...)
 }

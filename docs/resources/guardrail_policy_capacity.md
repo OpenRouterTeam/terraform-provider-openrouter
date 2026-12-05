@@ -3,7 +3,7 @@
 page_title: "openrouter_guardrail_policy_capacity Resource - terraform-provider-openrouter"
 subcategory: ""
 description: |-
-  A workspace capacity policy: per-minute token or request limits on a workspace's traffic, bucketed by workspace, member, API key and model. Enterprise private beta: the routes answer 404 unless the organization has the capacity limits entitlement. policy_type must be rate_limit, and is fixed for this resource: the corresponding resource manages another policy family.
+  A workspace capacity policy: per-minute token or request limits on a workspace's traffic, bucketed by workspace, member, API key and model. Enterprise private beta: the routes answer 403 unless the organization has the capacity limits entitlement. policy_type must be rate_limit, and is fixed for this resource: the corresponding resource manages another policy family.
   config is required, and the provider sends it whole on every update. bucket_by lists the dimensions that define each bucket: it must include member or api_key and end with model. Each entry in limits sets a unit (tokens or requests), a limit that is both the bucket capacity and its per-minute refill rate, and models, which holds either models_enum = "all" to cover every model or array_of_str, a non-empty list of exact model slugs.
   member_ids and api_key_hashes are the policy's assignments, and the route takes them both or neither: name both to replace them, both as [] to clear them, and neither to keep whatever the policy holds when the update is applied. Name both lists whenever you name either. is_workspace_default is optional, and omitting it keeps the stored status while false unsets the policy as the workspace default. Only one policy of a type can hold that status, so setting it on a second policy of the same type unsets it on the first.
   workspace_id is required, because capacity policies need an organization management key; a workspace-scoped key is refused. It is a UUID, and a policy cannot be moved between workspaces: a change plans a replacement. Import takes <workspace_id>/<policy_id>.
@@ -11,7 +11,7 @@ description: |-
 
 # openrouter_guardrail_policy_capacity (Resource)
 
-A workspace capacity policy: per-minute token or request limits on a workspace's traffic, bucketed by workspace, member, API key and model. Enterprise private beta: the routes answer 404 unless the organization has the capacity limits entitlement. `policy_type` must be `rate_limit`, and is fixed for this resource: the corresponding resource manages another policy family.
+A workspace capacity policy: per-minute token or request limits on a workspace's traffic, bucketed by workspace, member, API key and model. Enterprise private beta: the routes answer 403 unless the organization has the capacity limits entitlement. `policy_type` must be `rate_limit`, and is fixed for this resource: the corresponding resource manages another policy family.
 
 `config` is required, and the provider sends it whole on every update. `bucket_by` lists the dimensions that define each bucket: it must include `member` or `api_key` and end with `model`. Each entry in `limits` sets a `unit` (`tokens` or `requests`), a `limit` that is both the bucket capacity and its per-minute refill rate, and `models`, which holds either `models_enum = "all"` to cover every model or `array_of_str`, a non-empty list of exact model slugs.
 
@@ -119,15 +119,13 @@ In Terraform v1.5.0 and later, the [`import` block](https://developer.hashicorp.
 ```terraform
 import {
   to = openrouter_guardrail_policy_capacity.my_openrouter_guardrail_policy_capacity
-  id = jsonencode({
-    id           = "550e8400-e29b-41d4-a716-446655440000"
-    workspace_id = "0df9e665-d932-5740-b2c7-b52af166bc11"
-  })
+  id = "3f7c2a4e-9b1d-4c6e-8a2f-5d0e1b7c9a31/550e8400-e29b-41d4-a716-446655440000"
 }
 ```
 
 The [`terraform import` command](https://developer.hashicorp.com/terraform/cli/commands/import) can be used, for example:
 
 ```shell
-terraform import openrouter_guardrail_policy_capacity.my_openrouter_guardrail_policy_capacity '{"id": "550e8400-e29b-41d4-a716-446655440000", "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}'
+# The import ID is <workspace_id>/<policy_id>. Capacity policies require an organization management key.
+terraform import openrouter_guardrail_policy_capacity.my_openrouter_guardrail_policy_capacity "3f7c2a4e-9b1d-4c6e-8a2f-5d0e1b7c9a31/550e8400-e29b-41d4-a716-446655440000"
 ```
