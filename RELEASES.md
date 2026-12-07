@@ -3999,3 +3999,13 @@ Based on:
 - [terraform v0.3.390] .
 ### Releases
 - [Terraform v0.3.390] https://registry.terraform.io/providers/OpenRouterTeam/openrouter/0.3.390 - .
+
+## 2026-12-07 20:06:20
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.803.1 (2.950.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [terraform v0.3.393] .
+### Releases
+- [Terraform v0.3.393] https://registry.terraform.io/providers/OpenRouterTeam/openrouter/0.3.393 - .
