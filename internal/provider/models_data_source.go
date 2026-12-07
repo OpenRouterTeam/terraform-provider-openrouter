@@ -227,7 +227,7 @@ func (r *ModelsDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 										},
 										"multilingual_index": schema.Float64Attribute{
 											Computed:    true,
-											Description: `Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.`,
+											Description: `Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.`,
 										},
 										"openness_index": schema.Float64Attribute{
 											Computed:    true,
@@ -650,9 +650,9 @@ func (r *ModelsDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 			},
 			"max_multilingual_index": schema.Float64Attribute{
 				Optional:    true,
-				Description: `Maximum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.`,
+				Description: `Maximum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.`,
 				Validators: []validator.Float64{
-					float64validator.Between(0, 1),
+					float64validator.AtLeast(0),
 				},
 			},
 			"max_openness_index": schema.Float64Attribute{
@@ -771,9 +771,9 @@ func (r *ModelsDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 			},
 			"min_multilingual_index": schema.Float64Attribute{
 				Optional:    true,
-				Description: `Minimum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.`,
+				Description: `Minimum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.`,
 				Validators: []validator.Float64{
-					float64validator.Between(0, 1),
+					float64validator.AtLeast(0),
 				},
 			},
 			"min_openness_index": schema.Float64Attribute{
