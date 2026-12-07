@@ -1,7 +1,8 @@
 package acceptance
 
-// Offline coverage for the three workspace-scoped guardrail policy resources
-// (openrouter_guardrail_policy_budget, _moderation, _model_availability).
+// Offline coverage for the four workspace-scoped guardrail policy resources
+// (openrouter_guardrail_policy_budget, _moderation, _model_availability,
+// _capacity).
 //
 // The live acceptance suite cannot exercise these routes yet: the policy
 // backend is behind a flag on the test org, so every policy path answers 404
@@ -58,6 +59,7 @@ import (
 	"net/url"
 	"reflect"
 	"regexp"
+	"strings"
 	"sync"
 	"testing"
 
@@ -125,7 +127,15 @@ type guardrailPolicyStub struct {
 	// retiredRejections counts writes the stub answered with the retired-field
 	// message, which is how a test proves the provider never sent one.
 	retiredRejections int
+	// capacityForbidden answers every capacity route with the private-beta 403,
+	// the way the live API answers an organization without the entitlement.
+	capacityForbidden bool
 }
+
+// capacityNotEnabledMessage is what the live capacity routes answer, with 403,
+// for an organization without the private-beta entitlement
+// (cfw-public-api's capacityNotEnabled).
+const capacityNotEnabledMessage = "Capacity policies are only available to Enterprise customers in the private beta."
 
 func newGuardrailPolicyStub(t *testing.T) (*httptest.Server, *guardrailPolicyStub) {
 	t.Helper()
@@ -195,7 +205,7 @@ func newGuardrailPolicyStub(t *testing.T) (*httptest.Server, *guardrailPolicyStu
 	}
 
 	mux := http.NewServeMux()
-	for _, slug := range []string{"budget", "moderation", "model-availability"} {
+	for _, slug := range []string{"budget", "moderation", "model-availability", "capacity"} {
 		mux.HandleFunc("POST /guardrails/policies/"+slug, func(w http.ResponseWriter, r *http.Request) {
 			// A write carries no query string on this route: the scope lives in
 			// the body for create and update, and the live API rejects a write
@@ -369,7 +379,22 @@ func newGuardrailPolicyStub(t *testing.T) (*httptest.Server, *guardrailPolicyStu
 		})
 	}
 
-	srv := httptest.NewServer(mux)
+	// The entitlement gate runs before the body is read, so it answers every
+	// capacity route the same way whatever the request carries.
+	gated := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		s.mu.Lock()
+		forbidden := s.capacityForbidden
+		s.mu.Unlock()
+		if forbidden && strings.HasPrefix(r.URL.Path, "/guardrails/policies/capacity") {
+			writeJSON(w, http.StatusForbidden, map[string]any{
+				"error": map[string]any{"code": 403, "message": capacityNotEnabledMessage},
+			})
+			return
+		}
+		mux.ServeHTTP(w, r)
+	})
+
+	srv := httptest.NewServer(gated)
 	t.Cleanup(srv.Close)
 	return srv, s
 }
