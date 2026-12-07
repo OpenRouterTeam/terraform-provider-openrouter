@@ -145,7 +145,7 @@ func (r *ModelDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 									},
 									"multilingual_index": schema.Float64Attribute{
 										Computed:    true,
-										Description: `Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.`,
+										Description: `Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.`,
 									},
 									"openness_index": schema.Float64Attribute{
 										Computed:    true,
