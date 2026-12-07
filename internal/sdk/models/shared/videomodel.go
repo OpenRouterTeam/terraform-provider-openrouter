@@ -9,6 +9,38 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/internal/utils"
 )
 
+type RequiredInputModality string
+
+const (
+	RequiredInputModalityText  RequiredInputModality = "text"
+	RequiredInputModalityImage RequiredInputModality = "image"
+	RequiredInputModalityAudio RequiredInputModality = "audio"
+	RequiredInputModalityVideo RequiredInputModality = "video"
+)
+
+func (e RequiredInputModality) ToPointer() *RequiredInputModality {
+	return &e
+}
+func (e *RequiredInputModality) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "text":
+		fallthrough
+	case "image":
+		fallthrough
+	case "audio":
+		fallthrough
+	case "video":
+		*e = RequiredInputModality(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RequiredInputModality: %v", v)
+	}
+}
+
 type SupportedAspectRatio string
 
 const (
@@ -458,6 +490,8 @@ type VideoModel struct {
 	OutputModalities []ModelOutputModalityV2 `json:"output_modalities,omitzero"`
 	// Pricing SKUs with provider prefix stripped, values as strings
 	PricingSkus map[string]string `json:"pricing_skus,omitzero"`
+	// Baseline input modalities required for requests to the model (union of model-declared and adapter-enforced requirements). Empty when none are required. Some models allow a provider passthrough option to substitute for a required modality at request time (for example, HeyGen Avatar IV accepts an allowed provider.options.heygen.voice_id in place of an audio reference).
+	RequiredInputModalities []RequiredInputModality `json:"required_input_modalities"`
 	// Whether the model supports deterministic generation via seed parameter
 	Seed *bool `json:"seed"`
 	// Supported output aspect ratios
@@ -567,6 +601,13 @@ func (v *VideoModel) GetPricingSkus() map[string]string {
 		return nil
 	}
 	return v.PricingSkus
+}
+
+func (v *VideoModel) GetRequiredInputModalities() []RequiredInputModality {
+	if v == nil {
+		return []RequiredInputModality{}
+	}
+	return v.RequiredInputModalities
 }
 
 func (v *VideoModel) GetSeed() *bool {
