@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: 1fb0726b62cf567d6110d628bd58dc3f
+  docChecksum: fefc61b5f58589603b67bbb74bc9cd86
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
@@ -13,9 +13,9 @@ management:
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: dfd3d170-d005-4c69-88da-e39c8d21a38b
-  pristine_commit_hash: 99de31a57496f31c9d2bbec4d47176478ef7aa1b
-  pristine_tree_hash: f8825a42ad6cb987aeb798c8b673e3a0f0efdeb8
+  generation_id: dc7cb695-e087-4f19-8e6f-2ca473d050bc
+  pristine_commit_hash: 684adf0415b62932c2c3ba5b4ca5760b4a54681f
+  pristine_tree_hash: 94ac89b02ac2674fd0b319379c2fc2bcdd7f4306
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -597,8 +597,8 @@ trackedFiles:
     pristine_git_object: 71ac74d6392b3d2cb072d78829083f674ffea149
   internal/provider/guardrailpolicycapacity_resource.go:
     id: e53157fb601f
-    last_write_checksum: sha1:6570b04cd103519b68d3fe6fbde94118c80b3388
-    pristine_git_object: 23cf9dc3d918c92a0812d60714b86d7785eb2ac9
+    last_write_checksum: sha1:737d050857d9407f32ad2525a3b662b4d8608ff3
+    pristine_git_object: b156c5c82221b2cfadfeeb20131b797bc746b735
   internal/provider/guardrailpolicycapacity_resource_sdk.go:
     id: a0780d715af1
     last_write_checksum: sha1:60b1e0587d7f582759b16a9257d13a321513af45
