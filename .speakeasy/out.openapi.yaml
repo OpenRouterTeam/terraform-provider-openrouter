@@ -6610,8 +6610,7 @@ components:
                               type: 'integer'
                             turns:
                               description: 'Upstream model calls the run made'
-                              exclusiveMinimum: true
-                              minimum: 0
+                              exclusiveMinimum: 0
                               type: 'integer'
                           required:
                             - 'turns'
@@ -6805,8 +6804,7 @@ components:
                                 - 16
                               type: 'number'
                             channels:
-                              exclusiveMinimum: true
-                              minimum: 0
+                              exclusiveMinimum: 0
                               type: 'integer'
                             data:
                               description: 'Base64-encoded PCM16 audio in the format the sibling fields give.'
@@ -6817,8 +6815,7 @@ components:
                                 - 'pcm'
                               type: 'string'
                             sample_rate:
-                              exclusiveMinimum: true
-                              minimum: 0
+                              exclusiveMinimum: 0
                               type: 'integer'
                           required:
                             - 'format'
@@ -6834,20 +6831,17 @@ components:
                                 - 16
                               type: 'number'
                             byte_length:
-                              exclusiveMinimum: true
-                              minimum: 0
+                              exclusiveMinimum: 0
                               type: 'integer'
                             channels:
-                              exclusiveMinimum: true
-                              minimum: 0
+                              exclusiveMinimum: 0
                               type: 'integer'
                             format:
                               enum:
                                 - 'pcm'
                               type: 'string'
                             sample_rate:
-                              exclusiveMinimum: true
-                              minimum: 0
+                              exclusiveMinimum: 0
                               type: 'integer'
                             sha256:
                               pattern: '^[0-9a-f]{64}$'
@@ -13105,8 +13099,7 @@ components:
           type: 'integer'
         turns:
           description: 'Upstream model calls the run made'
-          exclusiveMinimum: true
-          minimum: 0
+          exclusiveMinimum: 0
           type: 'integer'
       required:
         - 'turns'
@@ -22093,8 +22086,7 @@ components:
                           type: 'integer'
                         turns:
                           description: 'Upstream model calls the run made'
-                          exclusiveMinimum: true
-                          minimum: 0
+                          exclusiveMinimum: 0
                           type: 'integer'
                       required:
                         - 'turns'
@@ -41835,9 +41827,8 @@ components:
         upscale_factor:
           description: 'Upscale factor for video upscaling models only. This parameter is not supported by video generation models.'
           example: 2
-          exclusiveMinimum: true
+          exclusiveMinimum: 0
           format: 'double'
-          minimum: 0
           type: 'number'
         user:
           description: 'A unique identifier representing your end-user. Forwarded to Broadcast and private logging as the end-user id; never sent to the provider.'
@@ -45199,7 +45190,7 @@ paths:
       x-speakeasy-group: oauth
   /batches:
     get:
-      description: 'Lists batches in the workspace of the authenticating API key, newest first. To fetch the next page, pass the previous page''s `last_id` as `after`. List items omit `results`. Use `GET /batches/{id}` to get them. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).'
+      description: 'Lists batches in the workspace of the authenticating API key, newest first. To fetch the next page, pass the previous page''s `last_id` as `after`. In list items, `results` is always `null`. Use `GET /batches/{id}` to retrieve results. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).'
       operationId: 'listBatches'
       parameters:
         - description: 'Maximum number of batches to return, from 1 through 100.'
@@ -53562,7 +53553,7 @@ paths:
       x-speakeasy-entity-operation: GuardrailPolicyBudget#update
   /guardrails/policies/capacity:
     get:
-      description: 'List the capacity policies in a workspace. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'List the capacity policies in a workspace. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'listCapacityPolicies'
       parameters:
         - description: 'Number of records to skip for pagination. When both offset and limit are omitted, the full list is returned'
@@ -53626,10 +53617,10 @@ paths:
               example:
                 error:
                   code: 403
-                  message: 'Only management keys can perform this operation'
+                  message: 'Capacity policies are only available to Enterprise customers in the private beta.'
               schema:
                 $ref: '#/components/schemas/ForbiddenResponse'
-          description: 'Forbidden - Authentication successful but insufficient permissions'
+          description: 'Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta'
         '404':
           content:
             application/json:
@@ -53666,7 +53657,7 @@ paths:
           results: '$.data'
         type: 'offsetLimit'
     post:
-      description: 'Create a capacity policy in a workspace. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'Create a capacity policy in a workspace. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'createCapacityPolicy'
       requestBody:
         content:
@@ -53707,10 +53698,10 @@ paths:
               example:
                 error:
                   code: 403
-                  message: 'Only management keys can perform this operation'
+                  message: 'Capacity policies are only available to Enterprise customers in the private beta.'
               schema:
                 $ref: '#/components/schemas/ForbiddenResponse'
-          description: 'Forbidden - Authentication successful but insufficient permissions'
+          description: 'Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta'
         '404':
           content:
             application/json:
@@ -53748,7 +53739,7 @@ paths:
       x-speakeasy-entity-operation: GuardrailPolicyCapacity#create
   /guardrails/policies/capacity/{id}:
     delete:
-      description: 'Delete a capacity policy. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'Delete a capacity policy. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'deleteCapacityPolicy'
       parameters:
         - description: 'Policy ID'
@@ -53802,10 +53793,10 @@ paths:
               example:
                 error:
                   code: 403
-                  message: 'Only management keys can perform this operation'
+                  message: 'Capacity policies are only available to Enterprise customers in the private beta.'
               schema:
                 $ref: '#/components/schemas/ForbiddenResponse'
-          description: 'Forbidden - Authentication successful but insufficient permissions'
+          description: 'Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta'
         '404':
           content:
             application/json:
@@ -53842,7 +53833,7 @@ paths:
       x-speakeasy-name-override: 'deleteCapacityPolicy'
       x-speakeasy-entity-operation: GuardrailPolicyCapacity#delete
     get:
-      description: 'Get a capacity policy with its member and API key assignments. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'Get a capacity policy with its member and API key assignments. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'getCapacityPolicy'
       parameters:
         - description: 'Policy ID'
@@ -53896,10 +53887,10 @@ paths:
               example:
                 error:
                   code: 403
-                  message: 'Only management keys can perform this operation'
+                  message: 'Capacity policies are only available to Enterprise customers in the private beta.'
               schema:
                 $ref: '#/components/schemas/ForbiddenResponse'
-          description: 'Forbidden - Authentication successful but insufficient permissions'
+          description: 'Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta'
         '404':
           content:
             application/json:
@@ -53926,7 +53917,7 @@ paths:
       x-speakeasy-name-override: 'getCapacityPolicy'
       x-speakeasy-entity-operation: GuardrailPolicyCapacity#read
     put:
-      description: 'Replace a capacity policy''s name and config, and optionally its assignments. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'Replace a capacity policy''s name and config, and optionally its assignments. Enterprise private beta feature: organizations without access receive 403. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'updateCapacityPolicy'
       parameters:
         - description: 'Policy ID'
@@ -53977,10 +53968,10 @@ paths:
               example:
                 error:
                   code: 403
-                  message: 'Only management keys can perform this operation'
+                  message: 'Capacity policies are only available to Enterprise customers in the private beta.'
               schema:
                 $ref: '#/components/schemas/ForbiddenResponse'
-          description: 'Forbidden - Authentication successful but insufficient permissions'
+          description: 'Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta'
         '404':
           content:
             application/json:
@@ -56071,11 +56062,6 @@ paths:
                 external:
                   description: 'Optional partner-defined identity associated with the created API key.'
                   properties:
-                    api_key:
-                      description: 'Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned.'
-                      maxLength: 512
-                      minLength: 32
-                      type: 'string'
                     user:
                       description: 'Partner''s external user identifier for attribution: 1 to 512 characters after surrounding whitespace is trimmed, well-formed Unicode, no NUL. For organization keys outside HIPAA workspaces, the value is registered as an external user if it does not exist yet, and the key is linked to it.'
                       example: 'partner-user-123'

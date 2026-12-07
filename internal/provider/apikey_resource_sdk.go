@@ -208,18 +208,11 @@ func (r *APIKeyResourceModel) ToOperationsCreateKeysRequest(ctx context.Context)
 	}
 	var external *operations.External
 	if r.External != nil {
-		apiKey := new(string)
-		if !r.External.APIKey.IsUnknown() && !r.External.APIKey.IsNull() {
-			*apiKey = r.External.APIKey.ValueString()
-		} else {
-			apiKey = nil
-		}
 		var user string
 		user = r.External.User.ValueString()
 
 		external = &operations.External{
-			APIKey: apiKey,
-			User:   user,
+			User: user,
 		}
 	}
 	includeByokInLimit := new(bool)
