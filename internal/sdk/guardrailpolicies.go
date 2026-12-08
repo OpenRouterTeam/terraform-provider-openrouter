@@ -2659,7 +2659,7 @@ func (s *GuardrailPolicies) ChangeMemberPolicyAssignment(ctx context.Context, re
 }
 
 // ListScimGroupPolicyAssignments - List SCIM group policy assignments
-// List the guardrail policies attached to each SCIM group mapping in the organization. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+// List the guardrail policies attached to each SCIM group mapping in the organization. For Custom keys, requires `scim:read` and `guardrails:read`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
 func (s *GuardrailPolicies) ListScimGroupPolicyAssignments(ctx context.Context, opts ...operations.Option) (*operations.ListScimGroupPolicyAssignmentsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -2984,7 +2984,7 @@ func (s *GuardrailPolicies) ListScimGroupPolicyAssignments(ctx context.Context, 
 }
 
 // GetScimGroupPolicyAssignment - Get a SCIM group policy assignment
-// Get the guardrail policies attached to one SCIM group mapping. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+// Get the guardrail policies attached to one SCIM group mapping. For Custom keys, requires `scim:read` and `guardrails:read`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
 func (s *GuardrailPolicies) GetScimGroupPolicyAssignment(ctx context.Context, request operations.GetScimGroupPolicyAssignmentRequest, opts ...operations.Option) (*operations.GetScimGroupPolicyAssignmentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3309,7 +3309,7 @@ func (s *GuardrailPolicies) GetScimGroupPolicyAssignment(ctx context.Context, re
 }
 
 // UpdateScimGroupPolicyAssignment - Update a SCIM group policy assignment
-// Attach or remove guardrail policies on one SCIM group mapping, then update its members' policies. Every type in the request is applied, or none is. Requires `scim:view`, `guardrails:view` and `guardrails:update`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+// Attach or remove guardrail policies on one SCIM group mapping, then update its members' policies. Every type in the request is applied, or none is. For Custom keys, requires `scim:read` and `guardrails:write`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
 func (s *GuardrailPolicies) UpdateScimGroupPolicyAssignment(ctx context.Context, request operations.UpdateScimGroupPolicyAssignmentRequest, opts ...operations.Option) (*operations.UpdateScimGroupPolicyAssignmentResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3641,7 +3641,7 @@ func (s *GuardrailPolicies) UpdateScimGroupPolicyAssignment(ctx context.Context,
 }
 
 // DeleteScimGroupPolicyOptOut - Restore a member to a SCIM group policy
-// Remove a member's opt-out for one policy type, so the member receives their groups' policy again right away. The member must be in the mapping's group and the mapping must set a policy of that type. Requires `scim:view`, `guardrails:view` and `guardrails:update`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+// Remove a member's opt-out for one policy type, so the member receives their groups' policy again right away. The member must be in the mapping's group and the mapping must set a policy of that type. For Custom keys, requires `scim:read` and `guardrails:write`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
 func (s *GuardrailPolicies) DeleteScimGroupPolicyOptOut(ctx context.Context, request operations.DeleteScimGroupPolicyOptOutRequest, opts ...operations.Option) (*operations.DeleteScimGroupPolicyOptOutResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -3970,7 +3970,7 @@ func (s *GuardrailPolicies) DeleteScimGroupPolicyOptOut(ctx context.Context, req
 }
 
 // ListScimGroupPolicyOptOuts - List opt-outs from a SCIM group policy assignment
-// List the group's members who opted out of a guardrail policy this mapping sets, per policy type. Opted-out members keep their own assignment (or none) instead of the group policy. Requires `scim:view` and `guardrails:view`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
+// List the group's members who opted out of a guardrail policy this mapping sets, per policy type. Opted-out members keep their own assignment (or none) instead of the group policy. For Custom keys, requires `scim:read` and `guardrails:read`. Enterprise private beta feature. [Management key](/docs/guides/overview/auth/management-api-keys) required.
 func (s *GuardrailPolicies) ListScimGroupPolicyOptOuts(ctx context.Context, request operations.ListScimGroupPolicyOptOutsRequest, opts ...operations.Option) (*operations.ListScimGroupPolicyOptOutsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
