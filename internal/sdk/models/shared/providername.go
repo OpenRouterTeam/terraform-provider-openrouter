@@ -23,6 +23,7 @@ const (
 	ProviderNameAmazonBedrock       ProviderName = "Amazon Bedrock"
 	ProviderNameAmazonNova          ProviderName = "Amazon Nova"
 	ProviderNameAnthropic           ProviderName = "Anthropic"
+	ProviderNameAnyScale            ProviderName = "AnyScale"
 	ProviderNameArceeAi             ProviderName = "Arcee AI"
 	ProviderNameAssemblyAi          ProviderName = "AssemblyAI"
 	ProviderNameAtlasCloud          ProviderName = "AtlasCloud"
@@ -175,6 +176,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 	case "Amazon Nova":
 		fallthrough
 	case "Anthropic":
+		fallthrough
+	case "AnyScale":
 		fallthrough
 	case "Arcee AI":
 		fallthrough
