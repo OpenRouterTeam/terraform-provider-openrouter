@@ -53,6 +53,7 @@ const (
 	ProviderNameDigitalOcean        ProviderName = "DigitalOcean"
 	ProviderNameDoubleword          ProviderName = "Doubleword"
 	ProviderNameElevenLabs          ProviderName = "ElevenLabs"
+	ProviderNameFal                 ProviderName = "Fal"
 	ProviderNameFeatherless         ProviderName = "Featherless"
 	ProviderNameFireworks           ProviderName = "Fireworks"
 	ProviderNameFishAudio           ProviderName = "Fish Audio"
@@ -234,6 +235,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 	case "Doubleword":
 		fallthrough
 	case "ElevenLabs":
+		fallthrough
+	case "Fal":
 		fallthrough
 	case "Featherless":
 		fallthrough

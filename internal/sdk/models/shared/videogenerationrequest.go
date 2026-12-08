@@ -337,6 +337,7 @@ type VideoGenerationRequestOptions struct {
 	Elevenlabs               map[string]any `json:"elevenlabs,omitzero"`
 	Enfer                    map[string]any `json:"enfer,omitzero"`
 	FakeProvider             map[string]any `json:"fake-provider,omitzero"`
+	Fal                      map[string]any `json:"fal,omitzero"`
 	Featherless              map[string]any `json:"featherless,omitzero"`
 	Fireworks                map[string]any `json:"fireworks,omitzero"`
 	FishAudio                map[string]any `json:"fish-audio,omitzero"`
@@ -802,6 +803,13 @@ func (v *VideoGenerationRequestOptions) GetFakeProvider() map[string]any {
 		return nil
 	}
 	return v.FakeProvider
+}
+
+func (v *VideoGenerationRequestOptions) GetFal() map[string]any {
+	if v == nil {
+		return nil
+	}
+	return v.Fal
 }
 
 func (v *VideoGenerationRequestOptions) GetFeatherless() map[string]any {

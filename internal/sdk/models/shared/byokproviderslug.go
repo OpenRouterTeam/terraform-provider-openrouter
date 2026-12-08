@@ -53,6 +53,7 @@ const (
 	BYOKProviderSlugDigitalocean             BYOKProviderSlug = "digitalocean"
 	BYOKProviderSlugDoubleword               BYOKProviderSlug = "doubleword"
 	BYOKProviderSlugElevenlabs               BYOKProviderSlug = "elevenlabs"
+	BYOKProviderSlugFal                      BYOKProviderSlug = "fal"
 	BYOKProviderSlugFeatherless              BYOKProviderSlug = "featherless"
 	BYOKProviderSlugFireworks                BYOKProviderSlug = "fireworks"
 	BYOKProviderSlugFishAudio                BYOKProviderSlug = "fish-audio"
@@ -234,6 +235,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 	case "doubleword":
 		fallthrough
 	case "elevenlabs":
+		fallthrough
+	case "fal":
 		fallthrough
 	case "featherless":
 		fallthrough

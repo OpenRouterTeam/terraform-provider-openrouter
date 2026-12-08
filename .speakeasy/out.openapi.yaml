@@ -7705,6 +7705,7 @@ components:
         - 'digitalocean'
         - 'doubleword'
         - 'elevenlabs'
+        - 'fal'
         - 'featherless'
         - 'fireworks'
         - 'fish-audio'
@@ -22393,6 +22394,7 @@ components:
                 - 'DigitalOcean'
                 - 'Doubleword'
                 - 'ElevenLabs'
+                - 'Fal'
                 - 'Featherless'
                 - 'Fireworks'
                 - 'Fish Audio'
@@ -32743,6 +32745,7 @@ components:
         - 'DigitalOcean'
         - 'Doubleword'
         - 'ElevenLabs'
+        - 'Fal'
         - 'Featherless'
         - 'Fireworks'
         - 'Fish Audio'
@@ -32983,6 +32986,9 @@ components:
           additionalProperties: {}
           type: 'object'
         fake-provider:
+          additionalProperties: {}
+          type: 'object'
+        fal:
           additionalProperties: {}
           type: 'object'
         featherless:
@@ -33585,6 +33591,7 @@ components:
             - 'DigitalOcean'
             - 'Doubleword'
             - 'ElevenLabs'
+            - 'Fal'
             - 'Featherless'
             - 'Fireworks'
             - 'Fish Audio'
@@ -46340,6 +46347,7 @@ paths:
               - 'digitalocean'
               - 'doubleword'
               - 'elevenlabs'
+              - 'fal'
               - 'featherless'
               - 'fireworks'
               - 'fish-audio'
