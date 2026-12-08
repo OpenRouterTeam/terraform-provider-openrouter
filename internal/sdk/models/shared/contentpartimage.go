@@ -4,6 +4,8 @@
 package shared
 
 import (
+	"encoding/json"
+	"fmt"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/internal/utils"
 )
 
@@ -29,10 +31,32 @@ func (c *ContentPartImageImageURL) GetURL() string {
 	return c.URL
 }
 
+type ContentPartImageType string
+
+const (
+	ContentPartImageTypeImageURL ContentPartImageType = "image_url"
+)
+
+func (e ContentPartImageType) ToPointer() *ContentPartImageType {
+	return &e
+}
+func (e *ContentPartImageType) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "image_url":
+		*e = ContentPartImageType(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for ContentPartImageType: %v", v)
+	}
+}
+
 type ContentPartImage struct {
 	ImageURL ContentPartImageImageURL `json:"image_url"`
-	//lint:ignore U1000 accessed via reflection for JSON marshaling
-	type_ string `const:"image_url" json:"type"`
+	Type     ContentPartImageType     `json:"type"`
 }
 
 func (c ContentPartImage) MarshalJSON() ([]byte, error) {
@@ -53,6 +77,9 @@ func (c *ContentPartImage) GetImageURL() ContentPartImageImageURL {
 	return c.ImageURL
 }
 
-func (c *ContentPartImage) GetType() string {
-	return "image_url"
+func (c *ContentPartImage) GetType() ContentPartImageType {
+	if c == nil {
+		return ContentPartImageType("")
+	}
+	return c.Type
 }

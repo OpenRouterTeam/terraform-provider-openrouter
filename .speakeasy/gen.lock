@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: bc6dc20b015528c104913ef523a20d84
+  docChecksum: 00dd6950e49a18878a61acfadf4a7e4b
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.404
-  configChecksum: 9a9a9508ba1834724df1635b7bc5aa1f
+  releaseVersion: 0.3.405
+  configChecksum: 655e78fbfe92648675a6139a6749437c
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: df19f912-cf62-4d02-87d3-caedcc6a70ee
-  pristine_commit_hash: c7d2e2554bf9d781c7d364ab0c980a750a76e93a
-  pristine_tree_hash: 2a211551c9b27e788113d6be8764992ffa7cbf42
+  generation_id: 488ef651-3e29-453c-8fb5-1c0e89012a6d
+  pristine_commit_hash: b49c7895176ae072e26323391a858f96585e5f66
+  pristine_tree_hash: 73cd0006b1a596c8c4c8ff08c85ffeed7bf35889
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -189,8 +189,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:6f3f0f517e60daceab2fb5f15a8d45a518843037
-    pristine_git_object: 86e622c14472f6e1c0a78ea207ad8c5b4aa80f0e
+    last_write_checksum: sha1:b62c5832923d3b981756deb63446452953bc0bd5
+    pristine_git_object: 7fc3f486abd28e2247508cf70cea88437201400e
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -1633,8 +1633,8 @@ trackedFiles:
     pristine_git_object: 8c8cd9f02318a2fcd84f15073c26ab745a5e95d5
   internal/sdk/images.go:
     id: 110b363483e3
-    last_write_checksum: sha1:a04358d14e9e825ac528c121ecfe2c0f71fcee98
-    pristine_git_object: 6d4e4f2185d3c6f0a9a5631624e3f0a977348ad5
+    last_write_checksum: sha1:55f7cd5bbbeee8a0f9eedea0877830908963c427
+    pristine_git_object: 9e23fd09085a7174d7e0bea16a0fa1d80913c590
   internal/sdk/internal/config/sdkconfiguration.go:
     id: 6af0bc8635d9
     last_write_checksum: sha1:cb361d97f22b28d56930be52a8ba6027597df66f
@@ -1807,6 +1807,10 @@ trackedFiles:
     id: ceff42af9379
     last_write_checksum: sha1:bcf43dd3282d3d9eb40c79daa21cb5c9f2bd3a47
     pristine_git_object: 08cbdbc6bcb5c6b64c3c42ba66c9263d1d26f1ca
+  internal/sdk/models/operations/createimagesjobs.go:
+    id: e9d79c907f7f
+    last_write_checksum: sha1:641623542b00eac1a049637e1587ab96bd4fe20e
+    pristine_git_object: 3e7c92fc902694cef0b1572542ff1cf192101fc3
   internal/sdk/models/operations/createkeys.go:
     id: a7eab078e836
     last_write_checksum: sha1:e1dcc674bb55dcee8249cf133c4ddd54af6d372f
@@ -2219,6 +2223,10 @@ trackedFiles:
     id: 3ab6b60137de
     last_write_checksum: sha1:e674d92b1b63fcf71f868ad4cb4be66ead8b3253
     pristine_git_object: f2c412b82645a9170c63561bfc13b9d0d6d53fa3
+  internal/sdk/models/operations/listimagesjobs.go:
+    id: 4ab65a2f0f2d
+    last_write_checksum: sha1:3ba236530175470b459615ae2d99d257ff7f2ce4
+    pristine_git_object: c35c4fc69e88c611922c24ba2629067a4cfb007a
   internal/sdk/models/operations/listinternconnections.go:
     id: 21cd75244383
     last_write_checksum: sha1:9868374bc96ec7691b08a40be12f75e8812963f1
@@ -3565,8 +3573,8 @@ trackedFiles:
     pristine_git_object: 40a1f6c2f9de274081558ab0e0076f5956d8e285
   internal/sdk/models/shared/contentpartimage.go:
     id: 446644b46aa9
-    last_write_checksum: sha1:409af505a3e5ac6250b6d1a077cb87b368fbc2fd
-    pristine_git_object: 9022e5db0e205c04f707c5d63554a8b9c039381c
+    last_write_checksum: sha1:ff9f7114f3c5efd459ee0197c9cee1c15637436a
+    pristine_git_object: 58b1d9e34d42ca2f5998f2d415d0d6a4007ac1b5
   internal/sdk/models/shared/contentpartinputaudio.go:
     id: 7b7d9162cb58
     last_write_checksum: sha1:8de1956c347f2d2f728703cdc795f67a08377f14
@@ -4231,6 +4239,10 @@ trackedFiles:
     id: c361d9c5c05c
     last_write_checksum: sha1:5c83bbc9eeec8554d9a3d106275821735ba3adca
     pristine_git_object: d516bd93e19c85b8ac91c8f55992bed358056d73
+  internal/sdk/models/shared/imagegenerationjobresponse.go:
+    id: 6aaabe1a622d
+    last_write_checksum: sha1:f67771e483019ea8bb65fd8af33ff836c8fd7098
+    pristine_git_object: a3f9593298625c1144458d591a507b05e88dd105
   internal/sdk/models/shared/imagegenerationlayer.go:
     id: a2b04cf962d1
     last_write_checksum: sha1:2e6bfc21aa4636137b70097d1b5af3443453ec24
@@ -4247,6 +4259,14 @@ trackedFiles:
     id: d50b119c4ac1
     last_write_checksum: sha1:e6614c23e8bdf9c3bc19262e4f22153a8e2fb380
     pristine_git_object: 04120f95b44f0e4ab77dde712624c5268a728692
+  internal/sdk/models/shared/imagegenerationproviderpreferences.go:
+    id: 76d64e7e7917
+    last_write_checksum: sha1:35202d9b139b95d8b16b96d2aed30585a6d875a8
+    pristine_git_object: e188929d3af42f63aa82c24a32725d48097ee5fa
+  internal/sdk/models/shared/imagegenerationrequest.go:
+    id: 577d2a98db82
+    last_write_checksum: sha1:746c3aea7f7d7f547e3d49a1888281a45d420334
+    pristine_git_object: ed18348f69aca5dc14e55632f5a02ea076378b0a
   internal/sdk/models/shared/imagegenerationservertool.go:
     id: fe7b8c3ceebd
     last_write_checksum: sha1:754d810a0ab32e0163315ba9ab95bf7877bcbacb
@@ -4325,8 +4345,8 @@ trackedFiles:
     pristine_git_object: fe049558373c8645cdf666296f23439cae55b5f7
   internal/sdk/models/shared/inputreference.go:
     id: d3da7fe3cdec
-    last_write_checksum: sha1:056375b3ff72bc378f6c4c57df03e7b2eb83faab
-    pristine_git_object: 6403557ae66d9aebb21f21e173e6b6044d4b131c
+    last_write_checksum: sha1:bc1298db2e7cefcc9b547897b7afc92b40dd292b
+    pristine_git_object: 56a4d126ca54c13b8d5d5a35e3ec908283e89a60
   internal/sdk/models/shared/inputsunion.go:
     id: e458559161f3
     last_write_checksum: sha1:5662bbd640a60c32b384af954b8f1c73a24901df
@@ -6249,8 +6269,8 @@ trackedFiles:
     pristine_git_object: d5e110a581a84c107105ec37cc1b9ddbd6a86e5f
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:aa31fb4050b7c0ca9e6222616614f1c581cb47cc
-    pristine_git_object: c75e709f6e489fdfa9732b78c7f7fde6a10c2004
+    last_write_checksum: sha1:659a7c8609db276c650ebc681a7a816248e7d3de
+    pristine_git_object: 3d91d8707ab9e71e4f4968307d427d327f51d4f6
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
@@ -11853,6 +11873,51 @@ examples:
           application/json: {"error": {"code": 404, "message": "Resource not found"}}
         "409":
           application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  createImagesJobs:
+    speakeasy-default-create-images-jobs:
+      requestBody:
+        application/json: {"model": "bytedance-seed/seedream-4.5", "prompt": "a red panda astronaut floating in space, studio lighting", "response_format": "url"}
+      responses:
+        "202":
+          application/json: {"generation_id": "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt", "id": "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt", "polling_url": "https://openrouter.ai/api/v1/images/jobs/gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt", "status": "pending"}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "402":
+          application/json: {"error": {"code": 402, "message": "Insufficient credits. Add more using https://openrouter.ai/credits"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "413":
+          application/json: {"error": {"code": 413, "message": "Request payload too large"}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "502":
+          application/json: {"error": {"code": 502, "message": "Provider returned error"}}
+        "524":
+          application/json: {"error": {"code": 524, "message": "Request timed out. Please try again later."}}
+        "529":
+          application/json: {"error": {"code": 529, "message": "Provider returned error"}}
+  listImagesJobs:
+    speakeasy-default-list-images-jobs:
+      parameters:
+        path:
+          jobId: "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt"
+      responses:
+        "200":
+          application/json: {"generation_id": "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt", "id": "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt", "polling_url": "https://openrouter.ai/api/v1/images/jobs/gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt", "status": "pending"}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
 examplesVersion: 1.0.2
