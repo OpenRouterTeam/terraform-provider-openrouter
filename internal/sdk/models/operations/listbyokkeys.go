@@ -26,6 +26,7 @@ const (
 	ProviderAntdigital               Provider = "antdigital"
 	ProviderAnthropic                Provider = "anthropic"
 	ProviderAnthropic2               Provider = "anthropic/2"
+	ProviderAnyscale                 Provider = "anyscale"
 	ProviderArceeAi                  Provider = "arcee-ai"
 	ProviderAssemblyai               Provider = "assemblyai"
 	ProviderAtlasCloud               Provider = "atlas-cloud"
@@ -178,6 +179,8 @@ func (e *Provider) UnmarshalJSON(data []byte) error {
 	case "anthropic":
 		fallthrough
 	case "anthropic/2":
+		fallthrough
+	case "anyscale":
 		fallthrough
 	case "arcee-ai":
 		fallthrough

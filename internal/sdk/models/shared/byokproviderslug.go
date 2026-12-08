@@ -23,6 +23,7 @@ const (
 	BYOKProviderSlugAntdigital               BYOKProviderSlug = "antdigital"
 	BYOKProviderSlugAnthropic                BYOKProviderSlug = "anthropic"
 	BYOKProviderSlugAnthropic2               BYOKProviderSlug = "anthropic/2"
+	BYOKProviderSlugAnyscale                 BYOKProviderSlug = "anyscale"
 	BYOKProviderSlugArceeAi                  BYOKProviderSlug = "arcee-ai"
 	BYOKProviderSlugAssemblyai               BYOKProviderSlug = "assemblyai"
 	BYOKProviderSlugAtlasCloud               BYOKProviderSlug = "atlas-cloud"
@@ -175,6 +176,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 	case "anthropic":
 		fallthrough
 	case "anthropic/2":
+		fallthrough
+	case "anyscale":
 		fallthrough
 	case "arcee-ai":
 		fallthrough
