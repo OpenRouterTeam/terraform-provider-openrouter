@@ -62,6 +62,7 @@ const (
 	BYOKProviderSlugGoogleVertex             BYOKProviderSlug = "google-vertex"
 	BYOKProviderSlugGroq                     BYOKProviderSlug = "groq"
 	BYOKProviderSlugHeygen                   BYOKProviderSlug = "heygen"
+	BYOKProviderSlugHyperbolic               BYOKProviderSlug = "hyperbolic"
 	BYOKProviderSlugInception                BYOKProviderSlug = "inception"
 	BYOKProviderSlugInceptron                BYOKProviderSlug = "inceptron"
 	BYOKProviderSlugInferactVllm             BYOKProviderSlug = "inferact-vllm"
@@ -251,6 +252,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 	case "groq":
 		fallthrough
 	case "heygen":
+		fallthrough
+	case "hyperbolic":
 		fallthrough
 	case "inception":
 		fallthrough

@@ -120,6 +120,32 @@ func (e *SupportedFrameImage) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type SupportedQuality string
+
+const (
+	SupportedQualityLow  SupportedQuality = "low"
+	SupportedQualityHigh SupportedQuality = "high"
+)
+
+func (e SupportedQuality) ToPointer() *SupportedQuality {
+	return &e
+}
+func (e *SupportedQuality) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "low":
+		fallthrough
+	case "high":
+		*e = SupportedQuality(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for SupportedQuality: %v", v)
+	}
+}
+
 type SupportedResolution string
 
 const (
@@ -529,6 +555,8 @@ type VideoModel struct {
 	SupportedDurations []int64 `json:"supported_durations"`
 	// Supported frame image types (e.g. first_frame, last_frame)
 	SupportedFrameImages []SupportedFrameImage `json:"supported_frame_images"`
+	// Supported rendering quality tiers (e.g. low, high)
+	SupportedQualities []SupportedQuality `json:"supported_qualities"`
 	// Supported output resolutions
 	SupportedResolutions []SupportedResolution `json:"supported_resolutions"`
 	// Supported output sizes (width x height)
@@ -667,6 +695,13 @@ func (v *VideoModel) GetSupportedFrameImages() []SupportedFrameImage {
 		return nil
 	}
 	return v.SupportedFrameImages
+}
+
+func (v *VideoModel) GetSupportedQualities() []SupportedQuality {
+	if v == nil {
+		return nil
+	}
+	return v.SupportedQualities
 }
 
 func (v *VideoModel) GetSupportedResolutions() []SupportedResolution {
