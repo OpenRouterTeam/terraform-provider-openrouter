@@ -1748,6 +1748,33 @@ func (v *VideoGenerationRequestProvider) GetZdr() *bool {
 	return v.Zdr
 }
 
+// VideoGenerationRequestQuality - Rendering quality tier for models that support speed vs. quality modes (e.g. low = fast, high = quality). Only accepted by models that advertise supported_qualities.
+type VideoGenerationRequestQuality string
+
+const (
+	VideoGenerationRequestQualityLow  VideoGenerationRequestQuality = "low"
+	VideoGenerationRequestQualityHigh VideoGenerationRequestQuality = "high"
+)
+
+func (e VideoGenerationRequestQuality) ToPointer() *VideoGenerationRequestQuality {
+	return &e
+}
+func (e *VideoGenerationRequestQuality) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "low":
+		fallthrough
+	case "high":
+		*e = VideoGenerationRequestQuality(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for VideoGenerationRequestQuality: %v", v)
+	}
+}
+
 // VideoGenerationRequestResolution - Resolution of the generated video
 type VideoGenerationRequestResolution string
 
@@ -1845,6 +1872,8 @@ type VideoGenerationRequest struct {
 	Prompt *string `json:"prompt,omitzero"`
 	// Provider routing preferences (order, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic provider fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so `zdr: true` fails routing.
 	Provider *VideoGenerationRequestProvider `json:"provider,omitzero"`
+	// Rendering quality tier for models that support speed vs. quality modes (e.g. low = fast, high = quality). Only accepted by models that advertise supported_qualities.
+	Quality *VideoGenerationRequestQuality `json:"quality,omitzero"`
 	// Resolution of the generated video
 	Resolution *VideoGenerationRequestResolution `json:"resolution,omitzero"`
 	// If specified, the generation will sample deterministically, such that repeated requests with the same seed and parameters should return the same result. Determinism is not guaranteed for all providers. POST /videos returns 400 if every otherwise eligible endpoint explicitly declares seed unsupported.
@@ -1949,6 +1978,13 @@ func (v *VideoGenerationRequest) GetProvider() *VideoGenerationRequestProvider {
 		return nil
 	}
 	return v.Provider
+}
+
+func (v *VideoGenerationRequest) GetQuality() *VideoGenerationRequestQuality {
+	if v == nil {
+		return nil
+	}
+	return v.Quality
 }
 
 func (v *VideoGenerationRequest) GetResolution() *VideoGenerationRequestResolution {

@@ -65,6 +65,7 @@ const (
 	ProviderGoogleVertex             Provider = "google-vertex"
 	ProviderGroq                     Provider = "groq"
 	ProviderHeygen                   Provider = "heygen"
+	ProviderHyperbolic               Provider = "hyperbolic"
 	ProviderInception                Provider = "inception"
 	ProviderInceptron                Provider = "inceptron"
 	ProviderInferactVllm             Provider = "inferact-vllm"
@@ -254,6 +255,8 @@ func (e *Provider) UnmarshalJSON(data []byte) error {
 	case "groq":
 		fallthrough
 	case "heygen":
+		fallthrough
+	case "hyperbolic":
 		fallthrough
 	case "inception":
 		fallthrough
