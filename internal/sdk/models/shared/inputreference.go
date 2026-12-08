@@ -39,6 +39,9 @@ func CreateInputReferenceAudioURL(audioURL ContentPartAudio) InputReference {
 func CreateInputReferenceImageURL(imageURL ContentPartImage) InputReference {
 	typ := InputReferenceTypeImageURL
 
+	typStr := ContentPartImageType(typ)
+	imageURL.Type = typStr
+
 	return InputReference{
 		ContentPartImage: &imageURL,
 		Type:             typ,
