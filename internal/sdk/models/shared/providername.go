@@ -11,6 +11,7 @@ import (
 type ProviderName string
 
 const (
+	ProviderNameHyperbolic          ProviderName = "Hyperbolic"
 	ProviderNameModal               ProviderName = "Modal"
 	ProviderNameAkashMl             ProviderName = "AkashML"
 	ProviderNameAi21                ProviderName = "AI21"
@@ -150,6 +151,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	switch v {
+	case "Hyperbolic":
+		fallthrough
 	case "Modal":
 		fallthrough
 	case "AkashML":
