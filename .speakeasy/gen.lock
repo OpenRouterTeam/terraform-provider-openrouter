@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: b33dcc304371766e69069b7e1fb199ef
+  docChecksum: 269106c911048b83350184e029339d30
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.410
-  configChecksum: 6b1d2724c913b1397bebe923a0a6c442
+  releaseVersion: 0.3.411
+  configChecksum: a8b0765d73cd24e6771b2b5201497843
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: 0401b5c7-67d1-4cbe-9f4f-d3b6b4377a51
-  pristine_commit_hash: c3473c92cc245b3d84d0357fba1631c51fa8ccb8
-  pristine_tree_hash: cfacd26b7e334fd7eadf61de0673615faaf29afb
+  generation_id: 998459fe-ae40-408f-8761-aae56faa3d3f
+  pristine_commit_hash: f337989f9f9d6fec83f3c74106fc3f49fac2b1e4
+  pristine_tree_hash: daaae458563177dd76d686afc24c4fc7f516ef41
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -189,8 +189,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:ea2663bc50f1c8498dfeced89986da88544966e0
-    pristine_git_object: 69254b58219222fd35b0a38d4307951f24edf68d
+    last_write_checksum: sha1:826b51917fef855b9d68729e54f9186841de1bf0
+    pristine_git_object: 2705c45b87bc1ac925fabef5ad9c9dd8da904d3d
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -1767,6 +1767,10 @@ trackedFiles:
     id: c5e82a3ae572
     last_write_checksum: sha1:6ae7a2198ecb16d56976e32f6a0b11c708193291
     pristine_git_object: 97bed33824c76b5ec02c9efca7acab42ee757f51
+  internal/sdk/models/operations/createaudiospeechjobs.go:
+    id: ccf29d20f3df
+    last_write_checksum: sha1:a7f193c2e1d9359ff26ddb98c3fa20cd59ed0c71
+    pristine_git_object: 21fa90be4ff328823f1f1f9536c076efb102afa2
   internal/sdk/models/operations/createaudiotranscriptions.go:
     id: 4a958a7c881d
     last_write_checksum: sha1:1e757a10fb4d6ee4748200851d3dd7bb32a14a78
@@ -2159,6 +2163,10 @@ trackedFiles:
     id: 15c7bf442c01
     last_write_checksum: sha1:afe57a752dcf3209e3ed2ad6d3afd0a82712323a
     pristine_git_object: 09df9b0152730c38e77bd3756884d1d8f68b2d8e
+  internal/sdk/models/operations/listaudiospeechjobs.go:
+    id: 23d9d103c0fb
+    last_write_checksum: sha1:b4e5f37c86f3ffce85d876f36d3274b8e1aee58e
+    pristine_git_object: 96e45f4e8e325a7bce621b6a65143360c58836c9
   internal/sdk/models/operations/listbatches.go:
     id: c88f17f4908c
     last_write_checksum: sha1:52700339114413866dc3133322abacc96351424d
@@ -5671,6 +5679,10 @@ trackedFiles:
     id: 86b7d404c035
     last_write_checksum: sha1:0ca6f543eea1478dfb838681365f09596211eae4
     pristine_git_object: 84b0199d1425e54db91ba2fb7feada7f4348a661
+  internal/sdk/models/shared/speechgenerationjobresponse.go:
+    id: 37110abe4058
+    last_write_checksum: sha1:a1edc8ca8dd67aa6d425b3d8f2a7cbe4276a6d6f
+    pristine_git_object: 357f2112454b5e684f3228244ac613f452fbb0e0
   internal/sdk/models/shared/speechinput.go:
     id: b9ddd21c3f10
     last_write_checksum: sha1:a4baa4f48a5509442f16dddb325b710b56292271
@@ -6273,8 +6285,8 @@ trackedFiles:
     pristine_git_object: d5e110a581a84c107105ec37cc1b9ddbd6a86e5f
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:238a4739d936c3cec823dae42f391008532ac0c4
-    pristine_git_object: 50f4669940be15e4211d999eef03b807e08f3e72
+    last_write_checksum: sha1:eb2881f8b7843c25959c4b094e6cc119d26b03e9
+    pristine_git_object: bd915d110d3c20d1fabd176a5361bb47ba7ff641
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
@@ -6333,8 +6345,8 @@ trackedFiles:
     pristine_git_object: 5d117ac7a48ae7aa607e7587099fb82aae305f0b
   internal/sdk/tts.go:
     id: ff4f349de02d
-    last_write_checksum: sha1:f653d66fa6e12ab5760d3ade1c072857ff54c93e
-    pristine_git_object: 56f915e54be8fd7944051e257cb02e6a2edd1fbf
+    last_write_checksum: sha1:e00c1a7d7ac261bb24ce1c764b06e2aa22a6b00f
+    pristine_git_object: f9baf42ebaea9e405827ee1c24f5a59275b73503
   internal/sdk/types/bigint.go:
     id: fc530b70337e
     last_write_checksum: sha1:c1ec8524ee4ed730b8514bb36c6abbb3c063d787
@@ -11916,6 +11928,41 @@ examples:
       responses:
         "200":
           application/json: {"generation_id": "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt", "id": "gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt", "polling_url": "https://openrouter.ai/api/v1/images/jobs/gen-img-1789480874-Ab3dEf9hIjKlMnOpQrSt", "status": "pending"}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  createAudioSpeechJobs:
+    speakeasy-default-create-audio-speech-jobs:
+      requestBody:
+        application/json: {"input": "Hello world", "model": "mistralai/voxtral-mini-tts-2603", "response_format": "pcm", "speed": 1, "voice": "en_paul_neutral"}
+      responses:
+        "202":
+          application/json: {"generation_id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt", "id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt", "polling_url": "https://openrouter.ai/api/v1/audio/speech/jobs/gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt", "status": "pending"}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "402":
+          application/json: {"error": {"code": 402, "message": "Insufficient credits. Add more using https://openrouter.ai/credits"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  listAudioSpeechJobs:
+    speakeasy-default-list-audio-speech-jobs:
+      parameters:
+        path:
+          jobId: "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt"
+      responses:
+        "200":
+          application/json: {"generation_id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt", "id": "gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt", "polling_url": "https://openrouter.ai/api/v1/audio/speech/jobs/gen-tts-1789480874-Ab3dEf9hIjKlMnOpQrSt", "status": "pending"}
         "401":
           application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
         "403":
