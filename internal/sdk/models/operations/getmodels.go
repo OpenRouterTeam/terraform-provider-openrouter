@@ -334,9 +334,9 @@ type GetModelsRequest struct {
 	MinOpennessIndex *float64 `queryParam:"style=form,explode=true,name=min_openness_index"`
 	// Maximum Artificial Analysis Openness Index score (0-100); unscored models are excluded.
 	MaxOpennessIndex *float64 `queryParam:"style=form,explode=true,name=max_openness_index"`
-	// Minimum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.
+	// Minimum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.
 	MinMultilingualIndex *float64 `queryParam:"style=form,explode=true,name=min_multilingual_index"`
-	// Maximum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.
+	// Maximum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.
 	MaxMultilingualIndex *float64 `queryParam:"style=form,explode=true,name=max_multilingual_index"`
 	// Minimum Artificial Analysis Decision Index score (0-100); unscored models are excluded.
 	MinDecisionIndex *float64 `queryParam:"style=form,explode=true,name=min_decision_index"`

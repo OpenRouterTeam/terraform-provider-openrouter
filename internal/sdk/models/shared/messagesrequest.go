@@ -2946,12 +2946,14 @@ type MessagesRequest struct {
 	// Opt-in versioned router-level deferred-tool protocol. Replay assistant reasoning unchanged on continuation. The portable profile needs the catalog unchanged across a continuation; the universal profile accepts a changed catalog and, with `announce_catalog_changes`, tells the model about it.
 	DeferredTools *DeferredToolsControl `json:"deferred_tools,omitzero"`
 	// Fallback models to try if the primary model fails or refuses, in order. Handled by OpenRouter multi-model routing rather than Anthropic server-side fallbacks; cannot be combined with `models`. Each entry accepts only `model`. Maximum of 3 entries.
-	Fallbacks []MessagesFallbackParam  `json:"fallbacks,omitzero"`
-	MaxTokens *int64                   `json:"max_tokens,omitzero"`
-	Messages  []MessagesMessageParam   `json:"messages"`
-	Metadata  *MessagesRequestMetadata `json:"metadata,omitzero"`
-	Model     string                   `json:"model"`
-	Models    []string                 `json:"models,omitzero"`
+	Fallbacks []MessagesFallbackParam `json:"fallbacks,omitzero"`
+	MaxTokens *int64                  `json:"max_tokens,omitzero"`
+	// MCP servers whose tools the model can call. Used only with deferred_tools: OpenRouter runs them as openrouter:mcp server tools in its own loop, so the response carries no mcp_tool_use or mcp_tool_result blocks for their calls. Without deferred_tools, entries without a connection_id are ignored.
+	McpServers []MessagesMcpServer      `json:"mcp_servers,omitzero"`
+	Messages   []MessagesMessageParam   `json:"messages"`
+	Metadata   *MessagesRequestMetadata `json:"metadata,omitzero"`
+	Model      string                   `json:"model"`
+	Models     []string                 `json:"models,omitzero"`
 	// Configuration for controlling output behavior. Supports the effort parameter and structured output format.
 	OutputConfig *MessagesOutputConfig `json:"output_config,omitzero"`
 	// Plugins you want to enable for this request, including their settings.
@@ -3024,6 +3026,13 @@ func (m *MessagesRequest) GetMaxTokens() *int64 {
 		return nil
 	}
 	return m.MaxTokens
+}
+
+func (m *MessagesRequest) GetMcpServers() []MessagesMcpServer {
+	if m == nil {
+		return nil
+	}
+	return m.McpServers
 }
 
 func (m *MessagesRequest) GetMessages() []MessagesMessageParam {

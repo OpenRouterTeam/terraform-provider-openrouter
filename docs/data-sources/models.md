@@ -31,7 +31,7 @@ data "openrouter_models" "my_models" {
   max_healthcare_and_medical_index = 100
   max_intelligence_index           = 100
   max_legal_index                  = 100
-  max_multilingual_index           = 1
+  max_multilingual_index           = 100
   max_openness_index               = 100
   max_output_price                 = 10
   max_price                        = 10
@@ -48,7 +48,7 @@ data "openrouter_models" "my_models" {
   min_healthcare_and_medical_index = 50
   min_intelligence_index           = 50
   min_legal_index                  = 50
-  min_multilingual_index           = 0.5
+  min_multilingual_index           = 50
   min_openness_index               = 50
   min_output_price                 = 0
   min_price                        = 0
@@ -89,7 +89,7 @@ data "openrouter_models" "my_models" {
 - `max_healthcare_and_medical_index` (Number) Maximum Artificial Analysis Healthcare & Medical Index score (0-100); unscored models are excluded.
 - `max_intelligence_index` (Number) Maximum Artificial Analysis Intelligence Index score (0-100); unscored models are excluded.
 - `max_legal_index` (Number) Maximum Artificial Analysis Legal Index score (0-100); unscored models are excluded.
-- `max_multilingual_index` (Number) Maximum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.
+- `max_multilingual_index` (Number) Maximum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.
 - `max_openness_index` (Number) Maximum Artificial Analysis Openness Index score (0-100); unscored models are excluded.
 - `max_output_price` (Number) Maximum completion (output) price in $/M tokens.
 - `max_price` (Number) Maximum prompt price in $/M tokens.
@@ -106,7 +106,7 @@ data "openrouter_models" "my_models" {
 - `min_healthcare_and_medical_index` (Number) Minimum Artificial Analysis Healthcare & Medical Index score (0-100); unscored models are excluded.
 - `min_intelligence_index` (Number) Minimum Artificial Analysis Intelligence Index score (0-100); unscored models are excluded.
 - `min_legal_index` (Number) Minimum Artificial Analysis Legal Index score (0-100); unscored models are excluded.
-- `min_multilingual_index` (Number) Minimum Artificial Analysis Multilingual Index score (0-1); unscored models are excluded.
+- `min_multilingual_index` (Number) Minimum Artificial Analysis Multilingual Index score (0-100); unscored models are excluded.
 - `min_openness_index` (Number) Minimum Artificial Analysis Openness Index score (0-100); unscored models are excluded.
 - `min_output_price` (Number) Minimum completion (output) price in $/M tokens.
 - `min_price` (Number) Minimum prompt price in $/M tokens.
@@ -201,7 +201,7 @@ Read-Only:
 - `healthcare_and_medical_index` (Number) Artificial Analysis Healthcare & Medical Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
 - `intelligence_index` (Number) Artificial Analysis Intelligence Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 - `legal_index` (Number) Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-- `multilingual_index` (Number) Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+- `multilingual_index` (Number) Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 - `openness_index` (Number) Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 - `strategy_and_ops_index` (Number) Artificial Analysis Strategy & Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
 

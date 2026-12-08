@@ -1748,6 +1748,33 @@ func (v *VideoGenerationRequestProvider) GetZdr() *bool {
 	return v.Zdr
 }
 
+// VideoGenerationRequestQuality - Rendering quality tier for models that support speed vs. quality modes (e.g. low = fast, high = quality). Only accepted by models that advertise supported_qualities.
+type VideoGenerationRequestQuality string
+
+const (
+	VideoGenerationRequestQualityLow  VideoGenerationRequestQuality = "low"
+	VideoGenerationRequestQualityHigh VideoGenerationRequestQuality = "high"
+)
+
+func (e VideoGenerationRequestQuality) ToPointer() *VideoGenerationRequestQuality {
+	return &e
+}
+func (e *VideoGenerationRequestQuality) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "low":
+		fallthrough
+	case "high":
+		*e = VideoGenerationRequestQuality(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for VideoGenerationRequestQuality: %v", v)
+	}
+}
+
 // VideoGenerationRequestResolution - Resolution of the generated video
 type VideoGenerationRequestResolution string
 
@@ -1793,6 +1820,36 @@ func (e *VideoGenerationRequestResolution) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// Task - What to do with the request. `generate` makes a new video, and treats any `video_url` input reference as a reference; omit `task` to keep each model's earlier behavior, where some models (such as Gemini Omni) treat a lone `video_url` as the source to edit; `edit` transforms the source video passed as a `video_url` input reference; `extend` continues it (or the `previous_job_id` video, on models that support continuation), and `duration` sets the length of the added segment. Only models that list the value in supported_tasks accept `edit` or `extend`.
+type Task string
+
+const (
+	TaskGenerate Task = "generate"
+	TaskEdit     Task = "edit"
+	TaskExtend   Task = "extend"
+)
+
+func (e Task) ToPointer() *Task {
+	return &e
+}
+func (e *Task) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "generate":
+		fallthrough
+	case "edit":
+		fallthrough
+	case "extend":
+		*e = Task(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for Task: %v", v)
+	}
+}
+
 type VideoGenerationRequest struct {
 	// Aspect ratio of the generated video. Omit it to use the model default, which on models with adaptive aspect ratio (e.g. BytePlus Seedance) follows the input image or video.
 	AspectRatio *VideoGenerationRequestAspectRatio `json:"aspect_ratio,omitzero"`
@@ -1815,6 +1872,8 @@ type VideoGenerationRequest struct {
 	Prompt *string `json:"prompt,omitzero"`
 	// Provider routing preferences (order, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic provider fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so `zdr: true` fails routing.
 	Provider *VideoGenerationRequestProvider `json:"provider,omitzero"`
+	// Rendering quality tier for models that support speed vs. quality modes (e.g. low = fast, high = quality). Only accepted by models that advertise supported_qualities.
+	Quality *VideoGenerationRequestQuality `json:"quality,omitzero"`
 	// Resolution of the generated video
 	Resolution *VideoGenerationRequestResolution `json:"resolution,omitzero"`
 	// If specified, the generation will sample deterministically, such that repeated requests with the same seed and parameters should return the same result. Determinism is not guaranteed for all providers. POST /videos returns 400 if every otherwise eligible endpoint explicitly declares seed unsupported.
@@ -1823,6 +1882,8 @@ type VideoGenerationRequest struct {
 	SessionID *string `json:"session_id,omitzero"`
 	// Exact pixel dimensions of the generated video in "WIDTHxHEIGHT" format (e.g. "1280x720"). Interchangeable with resolution + aspect_ratio.
 	Size *string `json:"size,omitzero"`
+	// What to do with the request. `generate` makes a new video, and treats any `video_url` input reference as a reference; omit `task` to keep each model's earlier behavior, where some models (such as Gemini Omni) treat a lone `video_url` as the source to edit; `edit` transforms the source video passed as a `video_url` input reference; `extend` continues it (or the `previous_job_id` video, on models that support continuation), and `duration` sets the length of the added segment. Only models that list the value in supported_tasks accept `edit` or `extend`.
+	Task *Task `json:"task,omitzero"`
 	// Metadata for observability and tracing. Known keys (trace_id, trace_name, span_name, generation_name, parent_span_id) have special handling. Additional keys are passed through as custom metadata to configured broadcast destinations.
 	Trace *TraceConfig `json:"trace,omitzero"`
 	// Upscale factor for video upscaling models only. This parameter is not supported by video generation models.
@@ -1919,6 +1980,13 @@ func (v *VideoGenerationRequest) GetProvider() *VideoGenerationRequestProvider {
 	return v.Provider
 }
 
+func (v *VideoGenerationRequest) GetQuality() *VideoGenerationRequestQuality {
+	if v == nil {
+		return nil
+	}
+	return v.Quality
+}
+
 func (v *VideoGenerationRequest) GetResolution() *VideoGenerationRequestResolution {
 	if v == nil {
 		return nil
@@ -1945,6 +2013,13 @@ func (v *VideoGenerationRequest) GetSize() *string {
 		return nil
 	}
 	return v.Size
+}
+
+func (v *VideoGenerationRequest) GetTask() *Task {
+	if v == nil {
+		return nil
+	}
+	return v.Task
 }
 
 func (v *VideoGenerationRequest) GetTrace() *TraceConfig {

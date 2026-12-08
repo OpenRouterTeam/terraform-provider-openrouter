@@ -9,6 +9,38 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/internal/utils"
 )
 
+type RequiredInputModality string
+
+const (
+	RequiredInputModalityText  RequiredInputModality = "text"
+	RequiredInputModalityImage RequiredInputModality = "image"
+	RequiredInputModalityAudio RequiredInputModality = "audio"
+	RequiredInputModalityVideo RequiredInputModality = "video"
+)
+
+func (e RequiredInputModality) ToPointer() *RequiredInputModality {
+	return &e
+}
+func (e *RequiredInputModality) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "text":
+		fallthrough
+	case "image":
+		fallthrough
+	case "audio":
+		fallthrough
+	case "video":
+		*e = RequiredInputModality(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for RequiredInputModality: %v", v)
+	}
+}
+
 type SupportedAspectRatio string
 
 const (
@@ -85,6 +117,32 @@ func (e *SupportedFrameImage) UnmarshalJSON(data []byte) error {
 		return nil
 	default:
 		return fmt.Errorf("invalid value for SupportedFrameImage: %v", v)
+	}
+}
+
+type SupportedQuality string
+
+const (
+	SupportedQualityLow  SupportedQuality = "low"
+	SupportedQualityHigh SupportedQuality = "high"
+)
+
+func (e SupportedQuality) ToPointer() *SupportedQuality {
+	return &e
+}
+func (e *SupportedQuality) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "low":
+		fallthrough
+	case "high":
+		*e = SupportedQuality(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for SupportedQuality: %v", v)
 	}
 }
 
@@ -413,6 +471,35 @@ func (e *SupportedSize) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type SupportedTask string
+
+const (
+	SupportedTaskGenerate SupportedTask = "generate"
+	SupportedTaskEdit     SupportedTask = "edit"
+	SupportedTaskExtend   SupportedTask = "extend"
+)
+
+func (e SupportedTask) ToPointer() *SupportedTask {
+	return &e
+}
+func (e *SupportedTask) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "generate":
+		fallthrough
+	case "edit":
+		fallthrough
+	case "extend":
+		*e = SupportedTask(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for SupportedTask: %v", v)
+	}
+}
+
 // UpscaleFactor - Supported upscale factor range for video upscaling models
 type UpscaleFactor struct {
 	Max *float64 `json:"max,omitzero"`
@@ -444,7 +531,7 @@ type VideoModel struct {
 	Creativity []int64 `json:"creativity"`
 	// Description of the model
 	Description *string `json:"description,omitzero"`
-	// Whether the model supports generating audio alongside video
+	// Whether the model generates audio alongside video by default (models with always-on audio report true here and omit generate_audio from output_modalities supported_parameters)
 	GenerateAudio *bool `json:"generate_audio"`
 	// Hugging Face model identifier, if applicable
 	HuggingFaceID *string `json:"hugging_face_id,omitzero"`
@@ -458,6 +545,8 @@ type VideoModel struct {
 	OutputModalities []ModelOutputModalityV2 `json:"output_modalities,omitzero"`
 	// Pricing SKUs with provider prefix stripped, values as strings
 	PricingSkus map[string]string `json:"pricing_skus,omitzero"`
+	// Baseline input modalities required for requests to the model (union of model-declared and adapter-enforced requirements). Empty when none are required. Some models allow a provider passthrough option to substitute for a required modality at request time (for example, HeyGen Avatar IV accepts an allowed provider.options.heygen.voice_id in place of an audio reference).
+	RequiredInputModalities []RequiredInputModality `json:"required_input_modalities"`
 	// Whether the model supports deterministic generation via seed parameter
 	Seed *bool `json:"seed"`
 	// Supported output aspect ratios
@@ -466,10 +555,14 @@ type VideoModel struct {
 	SupportedDurations []int64 `json:"supported_durations"`
 	// Supported frame image types (e.g. first_frame, last_frame)
 	SupportedFrameImages []SupportedFrameImage `json:"supported_frame_images"`
+	// Supported rendering quality tiers (e.g. low, high)
+	SupportedQualities []SupportedQuality `json:"supported_qualities"`
 	// Supported output resolutions
 	SupportedResolutions []SupportedResolution `json:"supported_resolutions"`
 	// Supported output sizes (width x height)
 	SupportedSizes []SupportedSize `json:"supported_sizes"`
+	// Request task values the model accepts (generate, edit, extend). Null means generate only.
+	SupportedTasks []SupportedTask `json:"supported_tasks"`
 	// Supported upscale factor range for video upscaling models
 	UpscaleFactor *UpscaleFactor `json:"upscale_factor"`
 }
@@ -569,6 +662,13 @@ func (v *VideoModel) GetPricingSkus() map[string]string {
 	return v.PricingSkus
 }
 
+func (v *VideoModel) GetRequiredInputModalities() []RequiredInputModality {
+	if v == nil {
+		return []RequiredInputModality{}
+	}
+	return v.RequiredInputModalities
+}
+
 func (v *VideoModel) GetSeed() *bool {
 	if v == nil {
 		return nil
@@ -597,6 +697,13 @@ func (v *VideoModel) GetSupportedFrameImages() []SupportedFrameImage {
 	return v.SupportedFrameImages
 }
 
+func (v *VideoModel) GetSupportedQualities() []SupportedQuality {
+	if v == nil {
+		return nil
+	}
+	return v.SupportedQualities
+}
+
 func (v *VideoModel) GetSupportedResolutions() []SupportedResolution {
 	if v == nil {
 		return nil
@@ -609,6 +716,13 @@ func (v *VideoModel) GetSupportedSizes() []SupportedSize {
 		return nil
 	}
 	return v.SupportedSizes
+}
+
+func (v *VideoModel) GetSupportedTasks() []SupportedTask {
+	if v == nil {
+		return nil
+	}
+	return v.SupportedTasks
 }
 
 func (v *VideoModel) GetUpscaleFactor() *UpscaleFactor {
