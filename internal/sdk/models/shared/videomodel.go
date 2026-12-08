@@ -445,6 +445,35 @@ func (e *SupportedSize) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type SupportedTask string
+
+const (
+	SupportedTaskGenerate SupportedTask = "generate"
+	SupportedTaskEdit     SupportedTask = "edit"
+	SupportedTaskExtend   SupportedTask = "extend"
+)
+
+func (e SupportedTask) ToPointer() *SupportedTask {
+	return &e
+}
+func (e *SupportedTask) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "generate":
+		fallthrough
+	case "edit":
+		fallthrough
+	case "extend":
+		*e = SupportedTask(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for SupportedTask: %v", v)
+	}
+}
+
 // UpscaleFactor - Supported upscale factor range for video upscaling models
 type UpscaleFactor struct {
 	Max *float64 `json:"max,omitzero"`
@@ -476,7 +505,7 @@ type VideoModel struct {
 	Creativity []int64 `json:"creativity"`
 	// Description of the model
 	Description *string `json:"description,omitzero"`
-	// Whether the model supports generating audio alongside video
+	// Whether the model generates audio alongside video by default (models with always-on audio report true here and omit generate_audio from output_modalities supported_parameters)
 	GenerateAudio *bool `json:"generate_audio"`
 	// Hugging Face model identifier, if applicable
 	HuggingFaceID *string `json:"hugging_face_id,omitzero"`
@@ -504,6 +533,8 @@ type VideoModel struct {
 	SupportedResolutions []SupportedResolution `json:"supported_resolutions"`
 	// Supported output sizes (width x height)
 	SupportedSizes []SupportedSize `json:"supported_sizes"`
+	// Request task values the model accepts (generate, edit, extend). Null means generate only.
+	SupportedTasks []SupportedTask `json:"supported_tasks"`
 	// Supported upscale factor range for video upscaling models
 	UpscaleFactor *UpscaleFactor `json:"upscale_factor"`
 }
@@ -650,6 +681,13 @@ func (v *VideoModel) GetSupportedSizes() []SupportedSize {
 		return nil
 	}
 	return v.SupportedSizes
+}
+
+func (v *VideoModel) GetSupportedTasks() []SupportedTask {
+	if v == nil {
+		return nil
+	}
+	return v.SupportedTasks
 }
 
 func (v *VideoModel) GetUpscaleFactor() *UpscaleFactor {
