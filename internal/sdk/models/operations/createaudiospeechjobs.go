@@ -26,6 +26,8 @@ type CreateAudioSpeechJobsResponse struct {
 	PaymentRequiredResponse *shared.PaymentRequiredResponse
 	// Forbidden - Authentication successful but insufficient permissions
 	ForbiddenResponse *shared.ForbiddenResponse
+	// Not Found - Resource does not exist
+	NotFoundResponse *shared.NotFoundResponse
 	// Too Many Requests - Rate limit exceeded
 	TooManyRequestsResponse *shared.TooManyRequestsResponse
 	// Internal Server Error - Unexpected server error
@@ -97,6 +99,13 @@ func (c *CreateAudioSpeechJobsResponse) GetForbiddenResponse() *shared.Forbidden
 		return nil
 	}
 	return c.ForbiddenResponse
+}
+
+func (c *CreateAudioSpeechJobsResponse) GetNotFoundResponse() *shared.NotFoundResponse {
+	if c == nil {
+		return nil
+	}
+	return c.NotFoundResponse
 }
 
 func (c *CreateAudioSpeechJobsResponse) GetTooManyRequestsResponse() *shared.TooManyRequestsResponse {
