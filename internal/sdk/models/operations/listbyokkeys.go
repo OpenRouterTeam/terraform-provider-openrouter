@@ -96,6 +96,7 @@ const (
 	ProviderNexAgi                   Provider = "nex-agi"
 	ProviderNextbit                  Provider = "nextbit"
 	ProviderNovita                   Provider = "novita"
+	ProviderNscale                   Provider = "nscale"
 	ProviderNvidia                   Provider = "nvidia"
 	ProviderOllama                   Provider = "ollama"
 	ProviderOpenInference            Provider = "open-inference"
@@ -319,6 +320,8 @@ func (e *Provider) UnmarshalJSON(data []byte) error {
 	case "nextbit":
 		fallthrough
 	case "novita":
+		fallthrough
+	case "nscale":
 		fallthrough
 	case "nvidia":
 		fallthrough

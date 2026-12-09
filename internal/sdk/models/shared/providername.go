@@ -91,6 +91,7 @@ const (
 	ProviderNameNebius              ProviderName = "Nebius"
 	ProviderNameNexAgi              ProviderName = "Nex AGI"
 	ProviderNameNextBit             ProviderName = "NextBit"
+	ProviderNameNscale              ProviderName = "Nscale"
 	ProviderNameNovita              ProviderName = "Novita"
 	ProviderNameNvidia              ProviderName = "Nvidia"
 	ProviderNameOllama              ProviderName = "Ollama"
@@ -312,6 +313,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 	case "Nex AGI":
 		fallthrough
 	case "NextBit":
+		fallthrough
+	case "Nscale":
 		fallthrough
 	case "Novita":
 		fallthrough
