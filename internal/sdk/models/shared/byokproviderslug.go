@@ -93,6 +93,7 @@ const (
 	BYOKProviderSlugNexAgi                   BYOKProviderSlug = "nex-agi"
 	BYOKProviderSlugNextbit                  BYOKProviderSlug = "nextbit"
 	BYOKProviderSlugNovita                   BYOKProviderSlug = "novita"
+	BYOKProviderSlugNscale                   BYOKProviderSlug = "nscale"
 	BYOKProviderSlugNvidia                   BYOKProviderSlug = "nvidia"
 	BYOKProviderSlugOllama                   BYOKProviderSlug = "ollama"
 	BYOKProviderSlugOpenInference            BYOKProviderSlug = "open-inference"
@@ -316,6 +317,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 	case "nextbit":
 		fallthrough
 	case "novita":
+		fallthrough
+	case "nscale":
 		fallthrough
 	case "nvidia":
 		fallthrough

@@ -334,6 +334,7 @@ type ImageGenerationProviderPreferencesOptions struct {
 	Nextbit                  map[string]any `json:"nextbit,omitzero"`
 	Nineteen                 map[string]any `json:"nineteen,omitzero"`
 	Novita                   map[string]any `json:"novita,omitzero"`
+	Nscale                   map[string]any `json:"nscale,omitzero"`
 	Nvidia                   map[string]any `json:"nvidia,omitzero"`
 	Octoai                   map[string]any `json:"octoai,omitzero"`
 	Ollama                   map[string]any `json:"ollama,omitzero"`
@@ -1106,6 +1107,13 @@ func (i *ImageGenerationProviderPreferencesOptions) GetNovita() map[string]any {
 		return nil
 	}
 	return i.Novita
+}
+
+func (i *ImageGenerationProviderPreferencesOptions) GetNscale() map[string]any {
+	if i == nil {
+		return nil
+	}
+	return i.Nscale
 }
 
 func (i *ImageGenerationProviderPreferencesOptions) GetNvidia() map[string]any {
