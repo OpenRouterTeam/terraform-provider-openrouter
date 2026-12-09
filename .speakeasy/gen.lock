@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: 8453e83679c93133dac97b2ae750cdd5
+  docChecksum: 779fcbe43e06b3e1ac5beefc87e470f2
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.414
-  configChecksum: cc687d0acc74bf16430e605c337965e7
+  releaseVersion: 0.3.415
+  configChecksum: bc1a4eeee02fdc3c0995b10d4a98540d
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: 2de257d4-008c-4107-ae6b-c6760f75efb1
-  pristine_commit_hash: 71ef85dd29b04a3d2d3e58930ca8b8af82dc6cf9
-  pristine_tree_hash: c64879c5ca47782ee02b1be72b47f6085d33aae0
+  generation_id: cb658dc8-65d1-4297-808c-0ad180d8427b
+  pristine_commit_hash: e0967fcce9e0cd172fc9c34088bb56b0b36e2b9d
+  pristine_tree_hash: 570c43f6c589fcbefddcc0505ea8c2263dec917c
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -189,8 +189,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:947039b63e0ebaaa9789bdaffc576a89265d9cd8
-    pristine_git_object: bfbf78138442a972ec4f8e42b22fa8eef2a6a383
+    last_write_checksum: sha1:f30f0241ffe19ea5bca143113489b3d967547ff6
+    pristine_git_object: 6e8251f5db0c9525137e42aa416e4dc69eb51796
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -1633,8 +1633,8 @@ trackedFiles:
     pristine_git_object: 8c8cd9f02318a2fcd84f15073c26ab745a5e95d5
   internal/sdk/images.go:
     id: 110b363483e3
-    last_write_checksum: sha1:55f7cd5bbbeee8a0f9eedea0877830908963c427
-    pristine_git_object: 9e23fd09085a7174d7e0bea16a0fa1d80913c590
+    last_write_checksum: sha1:b06241131710aeccc69e1f6690556c117b9741bc
+    pristine_git_object: 7d88806131bd856f119c5617996b51236c31257b
   internal/sdk/internal/config/sdkconfiguration.go:
     id: 6af0bc8635d9
     last_write_checksum: sha1:cb361d97f22b28d56930be52a8ba6027597df66f
@@ -1769,8 +1769,8 @@ trackedFiles:
     pristine_git_object: 97bed33824c76b5ec02c9efca7acab42ee757f51
   internal/sdk/models/operations/createaudiospeechjobs.go:
     id: ccf29d20f3df
-    last_write_checksum: sha1:a7f193c2e1d9359ff26ddb98c3fa20cd59ed0c71
-    pristine_git_object: 21fa90be4ff328823f1f1f9536c076efb102afa2
+    last_write_checksum: sha1:db0b457cee371cd110cbd129976c9630f81512c1
+    pristine_git_object: 566e241e74bcf50ef04a43dbc745f42c75dddb04
   internal/sdk/models/operations/createaudiotranscriptions.go:
     id: 4a958a7c881d
     last_write_checksum: sha1:1e757a10fb4d6ee4748200851d3dd7bb32a14a78
@@ -5681,8 +5681,12 @@ trackedFiles:
     pristine_git_object: 84b0199d1425e54db91ba2fb7feada7f4348a661
   internal/sdk/models/shared/speechgenerationjobresponse.go:
     id: 37110abe4058
-    last_write_checksum: sha1:a1edc8ca8dd67aa6d425b3d8f2a7cbe4276a6d6f
-    pristine_git_object: 357f2112454b5e684f3228244ac613f452fbb0e0
+    last_write_checksum: sha1:1479f08414adc6e058cfcbb6d7910f41355dd971
+    pristine_git_object: 7674d67830f20b5450a4501b4f36fcdb0483d5ca
+  internal/sdk/models/shared/speechgenerationusage.go:
+    id: 5f6e7345fa7b
+    last_write_checksum: sha1:3b2c1b00ab217775a4e4e60460be5f0010f76379
+    pristine_git_object: ac214d6ee891c6385e9426c265844047ed8865dc
   internal/sdk/models/shared/speechinput.go:
     id: b9ddd21c3f10
     last_write_checksum: sha1:a4baa4f48a5509442f16dddb325b710b56292271
@@ -6285,8 +6289,8 @@ trackedFiles:
     pristine_git_object: d5e110a581a84c107105ec37cc1b9ddbd6a86e5f
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:02e25c1ac0c24adadaf54a90a1420045382c704b
-    pristine_git_object: b1f64dbdced937c09e36ddf2ad7bdcc9d75365b5
+    last_write_checksum: sha1:f6c143c46d12cb0d4288dd17dbe58c9c2105e7d7
+    pristine_git_object: 9d3d39f03d27cd282e10090d3d6dfaf3e654f76d
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
@@ -6345,8 +6349,8 @@ trackedFiles:
     pristine_git_object: 5d117ac7a48ae7aa607e7587099fb82aae305f0b
   internal/sdk/tts.go:
     id: ff4f349de02d
-    last_write_checksum: sha1:e00c1a7d7ac261bb24ce1c764b06e2aa22a6b00f
-    pristine_git_object: f9baf42ebaea9e405827ee1c24f5a59275b73503
+    last_write_checksum: sha1:47123156334911724054a4bb60cba28ae95ccdf5
+    pristine_git_object: ce9a75ca6a1579a3997a0b889cdf77362f116524
   internal/sdk/types/bigint.go:
     id: fc530b70337e
     last_write_checksum: sha1:c1ec8524ee4ed730b8514bb36c6abbb3c063d787
@@ -11955,6 +11959,8 @@ examples:
           application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
   listAudioSpeechJobs:
     speakeasy-default-list-audio-speech-jobs:
       parameters:
