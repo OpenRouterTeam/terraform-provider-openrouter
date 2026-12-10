@@ -137,6 +137,18 @@ info:
 # block. The edit keeps its client-side UniqueValues guard and leaves the new block
 # as generated, because the update dispatch compares the settings object recursively
 # and a change to either caching flag marks the group as changed.
+
+#
+# internal/provider/workspace_resource.go attaches a UseStateForUnknown plan modifier to the four
+# computed-only identity attributes (id, created_at, created_by, default_guardrail_id). Generation
+# emits no modifier for a Computed-only attribute, so any in-place update planned them as unknown,
+# and a dependent reading openrouter_workspace.<x>.id through RequiresReplaceIfConfigured()
+# (openrouter_guardrail, openrouter_byok_key) then planned a destroy-and-create, which the filed
+# report describes as deleting the workspace's guardrails and BYOK keys and dropping every key
+# assignment on the recreated guardrail. All four are immutable server state, so the prior value
+# is the correct plan rather than a suppressed diff, and updated_at is excluded because it changes.
+# The spec cannot express a plan modifier, so the four call sites stay as persistent edits, and
+# this comment is the declaration that makes regenerate.yaml run on the PR that changes the file.
 actions:
   - target: $["paths"]["/guardrails/assignments/keys"]["get"]
     update:
