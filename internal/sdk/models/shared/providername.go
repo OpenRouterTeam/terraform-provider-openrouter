@@ -40,6 +40,7 @@ const (
 	ProviderNameClarifai            ProviderName = "Clarifai"
 	ProviderNameCloudflare          ProviderName = "Cloudflare"
 	ProviderNameCohere              ProviderName = "Cohere"
+	ProviderNameConfidentialAi      ProviderName = "Confidential AI"
 	ProviderNameCoreWeave           ProviderName = "CoreWeave"
 	ProviderNameCosine              ProviderName = "Cosine"
 	ProviderNameCrucible            ProviderName = "Crucible"
@@ -211,6 +212,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 	case "Cloudflare":
 		fallthrough
 	case "Cohere":
+		fallthrough
+	case "Confidential AI":
 		fallthrough
 	case "CoreWeave":
 		fallthrough

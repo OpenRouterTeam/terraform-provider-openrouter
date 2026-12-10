@@ -113,6 +113,8 @@ type OpenRouter struct {
 	Providers *Providers
 	// Rerank endpoints
 	Rerank *Rerank
+	// Manage provider routing configurations for a workspace. Configure provider order, traffic splits, and request override rules. Authenticate with a management key. Enterprise private beta feature.
+	ProviderRouting *ProviderRouting
 	// Management endpoints for SCIM group-to-workspace mappings, authenticated with a management key. These are not the SCIM 2.0 connector endpoints for your identity provider. In your identity provider, enter the SCIM endpoint URL shown when you enable provisioning under Settings > Members > SCIM Mappings. See https://openrouter.ai/docs/guides/features/scim-mappings#set-up-provisioning.
 	Scim *Scim
 	// System One endpoints for models such as Jev, compatible with the TypeSafe SDKs. See https://openrouter.ai/docs/guides/community/typesafe-sdk.
@@ -257,6 +259,7 @@ func New(opts ...SDKOption) *OpenRouter {
 	sdk.PrivateProviders = newPrivateProviders(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Providers = newProviders(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Rerank = newRerank(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.ProviderRouting = newProviderRouting(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Scim = newScim(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.SystemOne = newSystemOne(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Tools = newTools(sdk, sdk.sdkConfiguration, sdk.hooks)

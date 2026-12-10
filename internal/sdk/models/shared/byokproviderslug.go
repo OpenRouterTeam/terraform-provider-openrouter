@@ -41,6 +41,7 @@ const (
 	BYOKProviderSlugClaudeOnAws              BYOKProviderSlug = "claude-on-aws"
 	BYOKProviderSlugCloudflare               BYOKProviderSlug = "cloudflare"
 	BYOKProviderSlugCohere                   BYOKProviderSlug = "cohere"
+	BYOKProviderSlugConfidentialAi           BYOKProviderSlug = "confidential-ai"
 	BYOKProviderSlugCoreweave                BYOKProviderSlug = "coreweave"
 	BYOKProviderSlugCosine                   BYOKProviderSlug = "cosine"
 	BYOKProviderSlugCrusoe                   BYOKProviderSlug = "crusoe"
@@ -213,6 +214,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 	case "cloudflare":
 		fallthrough
 	case "cohere":
+		fallthrough
+	case "confidential-ai":
 		fallthrough
 	case "coreweave":
 		fallthrough
