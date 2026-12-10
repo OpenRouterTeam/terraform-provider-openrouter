@@ -1099,6 +1099,8 @@ func (s *Batch) GetBatches(ctx context.Context, request operations.GetBatchesReq
 	case httpRes.StatusCode == 500:
 		fallthrough
 	case httpRes.StatusCode == 502:
+		fallthrough
+	case httpRes.StatusCode == 503:
 		switch {
 		case utils.MatchContentType(httpRes.Header.Get("Content-Type"), `application/json`):
 			rawBody, err := utils.ConsumeRawBody(httpRes)
@@ -1693,6 +1695,8 @@ func (s *Batch) GetResults(ctx context.Context, request operations.GetBatchResul
 	case httpRes.StatusCode == 500:
 		fallthrough
 	case httpRes.StatusCode == 502:
+		fallthrough
+	case httpRes.StatusCode == 503:
 		switch {
 		case utils.MatchContentType(httpRes.Header.Get("Content-Type"), `application/json`):
 			rawBody, err := utils.ConsumeRawBody(httpRes)
