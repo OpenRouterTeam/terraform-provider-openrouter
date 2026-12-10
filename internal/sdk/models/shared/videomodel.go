@@ -9,6 +9,51 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/internal/utils"
 )
 
+// DefaultResolution - Resolution the model renders and bills at when the request omits resolution. Omitted when the model does not publish one.
+type DefaultResolution string
+
+const (
+	DefaultResolutionThreeHundredAndSixtyp      DefaultResolution = "360p"
+	DefaultResolutionFourHundredAndEightyp      DefaultResolution = "480p"
+	DefaultResolutionSevenHundredAndTwentyp     DefaultResolution = "720p"
+	DefaultResolutionSevenHundredAndSixtyEightp DefaultResolution = "768p"
+	DefaultResolutionOneThousandAndEightyp      DefaultResolution = "1080p"
+	DefaultResolutionOneK                       DefaultResolution = "1K"
+	DefaultResolutionTwoK                       DefaultResolution = "2K"
+	DefaultResolutionFourK                      DefaultResolution = "4K"
+)
+
+func (e DefaultResolution) ToPointer() *DefaultResolution {
+	return &e
+}
+func (e *DefaultResolution) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "360p":
+		fallthrough
+	case "480p":
+		fallthrough
+	case "720p":
+		fallthrough
+	case "768p":
+		fallthrough
+	case "1080p":
+		fallthrough
+	case "1K":
+		fallthrough
+	case "2K":
+		fallthrough
+	case "4K":
+		*e = DefaultResolution(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for DefaultResolution: %v", v)
+	}
+}
+
 type RequiredInputModality string
 
 const (
@@ -529,6 +574,8 @@ type VideoModel struct {
 	Created int64 `json:"created"`
 	// Supported creativity levels for video upscaling models
 	Creativity []int64 `json:"creativity"`
+	// Resolution the model renders and bills at when the request omits resolution. Omitted when the model does not publish one.
+	DefaultResolution *DefaultResolution `json:"default_resolution,omitzero"`
 	// Description of the model
 	Description *string `json:"description,omitzero"`
 	// Whether the model generates audio alongside video by default (models with always-on audio report true here and omit generate_audio from output_modalities supported_parameters)
@@ -604,6 +651,13 @@ func (v *VideoModel) GetCreativity() []int64 {
 		return nil
 	}
 	return v.Creativity
+}
+
+func (v *VideoModel) GetDefaultResolution() *DefaultResolution {
+	if v == nil {
+		return nil
+	}
+	return v.DefaultResolution
 }
 
 func (v *VideoModel) GetDescription() *string {
