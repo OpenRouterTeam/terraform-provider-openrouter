@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: 28387f53a9a15d032618c9b3b4dfd9af
+  docChecksum: dc4d4c6c1f1eb4477cb4d739734bd6c3
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.436
-  configChecksum: 50319c81f767b63f02b044a3f641573d
+  releaseVersion: 0.3.437
+  configChecksum: 72d6bdec38f6524b472bd03b34f2787b
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: 19671aaa-51f9-410d-bc24-f2467cf4e4c2
-  pristine_commit_hash: 4dd98263e46ba97fe46d86de6266e38171600159
-  pristine_tree_hash: 0e574cf05e446b81c31c1150f82fe4bb49f152dc
+  generation_id: 3dcc1699-9d4f-47ed-ab0b-ae7230dd06af
+  pristine_commit_hash: c394a9429611b7395fbd12965dc214f2ee708af5
+  pristine_tree_hash: f8a4bdcebe8a22388b60f563e16a410105d91f7f
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -189,8 +189,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:b43202e97d26a7ed1a1385755c485ec565b6b13f
-    pristine_git_object: 111887fa4bd45917da71c4e95ac854f2ef20fcfe
+    last_write_checksum: sha1:f53e6dfb3d4abf25698be4f43ca91639dd3d206c
+    pristine_git_object: 95ea7523983a2d31018f681dd9def6e1e2839f45
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -1697,8 +1697,8 @@ trackedFiles:
     pristine_git_object: f0902cafebecd2f6203e04efa7d05e55de85f3b8
   internal/sdk/models.go:
     id: 7b13b8162cf6
-    last_write_checksum: sha1:42b1024f8b581c199d93295f5a40d6acd480f227
-    pristine_git_object: 6c8b274e2bca2e6ea448cdc2c1e6563ebf9fd7be
+    last_write_checksum: sha1:cc1e8387dd00fd8bd246e0e8431f2a38511991da
+    pristine_git_object: c6e4deec2261ae715e3368ff0f9d46c197b0e00f
   internal/sdk/models/errors/apierror.go:
     id: bf281d768352
     last_write_checksum: sha1:67ae9764cfe3c9906439edd4a56867f7a57d3cf6
@@ -2269,8 +2269,8 @@ trackedFiles:
     pristine_git_object: 972c33e122cdf43d86132c48aa9814ddabb347e8
   internal/sdk/models/operations/listmodelscount.go:
     id: 8a0a5fe06a16
-    last_write_checksum: sha1:705ee47f83e23245b33a6deae060bc07e40a324b
-    pristine_git_object: b0ffd8830e6896cda59b886ca8f5dfcc8cd75653
+    last_write_checksum: sha1:4df4edfb3d6b64afbcb241ba7ff08521ce224fbf
+    pristine_git_object: 9a3706fbdc203c86fff13a7f01cc3a439f746b10
   internal/sdk/models/operations/listmodelsuser.go:
     id: bcfd5bae44d6
     last_write_checksum: sha1:5270ee37e0e6c2f31c7dd6c273df4afe4fdf1cba
@@ -6337,8 +6337,8 @@ trackedFiles:
     pristine_git_object: 56559cdc917d623e8dc39291916d7fcfe8e5d135
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:eb0442eaf2e248a3a1455c0437a45bff973be5b9
-    pristine_git_object: 97aa623bc854642e5cb4e16d8288cab8b9e4a023
+    last_write_checksum: sha1:2ab8eef4a5db277101b318e897c52367c02ee741
+    pristine_git_object: d58d825b41edf091f9e1c11d31de21db6caf3322
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
@@ -7673,6 +7673,16 @@ examples:
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
         "403":
           application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "408":
+          application/json: {"error": {"code": 408, "message": "Operation timed out. Please try again later."}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
   listModelsUser:
     speakeasy-default-list-models-user:
       parameters:
