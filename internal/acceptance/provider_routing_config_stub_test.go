@@ -34,15 +34,17 @@ const (
 )
 
 type routingConfigRecord struct {
-	selector         string
-	workspaceID      string
-	id               string
-	defaultRoutes    any
-	models           map[string]any
-	requestOverrides any
-	createdAt        string
-	updatedAt        string
-	exists           bool
+	selector          string
+	workspaceID       string
+	id                string
+	defaultRoutes     any
+	models            map[string]any
+	requestOverrides  any
+	problems          []any
+	problemsTruncated bool
+	createdAt         string
+	updatedAt         string
+	exists            bool
 }
 
 type routingPatchRecord struct {
@@ -66,6 +68,7 @@ type providerRoutingConfigStub struct {
 
 	forbidGets        bool
 	conflictNextPatch bool
+	conflictDeletes   bool
 	deleteReturns404  bool
 }
 
@@ -198,6 +201,7 @@ func newProviderRoutingConfigStub(t *testing.T) (*httptest.Server, *providerRout
 		s.deletes = append(s.deletes, routingDeleteRecord{workspaceID: workspaceID, updatedAt: updatedAt})
 		cfg := s.lookupLocked(workspaceID)
 		force404 := s.deleteReturns404
+		conflict := s.conflictDeletes
 		if force404 && cfg != nil {
 			cfg.exists = false
 		}
@@ -206,7 +210,7 @@ func newProviderRoutingConfigStub(t *testing.T) (*httptest.Server, *providerRout
 			writeError(w, http.StatusNotFound, "Provider routing configuration not found")
 			return
 		}
-		if updatedAt == "" || updatedAt != cfg.updatedAt {
+		if conflict || updatedAt == "" || updatedAt != cfg.updatedAt {
 			s.mu.Unlock()
 			writeError(w, http.StatusConflict, stubRoutingConflictReason)
 			return
@@ -273,8 +277,12 @@ func routingSummary(cfg *routingConfigRecord) map[string]any {
 
 func routingDetail(cfg *routingConfigRecord) map[string]any {
 	out := routingSummary(cfg)
-	out["problems"] = []any{}
-	out["problems_truncated"] = false
+	problems := cfg.problems
+	if problems == nil {
+		problems = []any{}
+	}
+	out["problems"] = cloneJSON(problems)
+	out["problems_truncated"] = cfg.problemsTruncated
 	return out
 }
 
@@ -332,6 +340,29 @@ func (s *providerRoutingConfigStub) rejectNextPatch() {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	s.conflictNextPatch = true
+}
+
+func (s *providerRoutingConfigStub) forbidReads(forbid bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.forbidGets = forbid
+}
+
+func (s *providerRoutingConfigStub) rejectDeletes(reject bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	s.conflictDeletes = reject
+}
+
+func (s *providerRoutingConfigStub) setProblems(workspaceID string, problems []any, truncated bool) {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	cfg := s.lookupLocked(workspaceID)
+	if cfg == nil {
+		panic("setProblems called before seed")
+	}
+	cfg.problems, _ = cloneJSON(problems).([]any)
+	cfg.problemsTruncated = truncated
 }
 
 func (s *providerRoutingConfigStub) return404OnDelete() {
@@ -424,6 +455,12 @@ const routingModelsAndOverridesSections = `  models = {
 const routingOverridesOnlySections = `  request_overrides = {
     default_action = "ignore"
     fields = { "provider.order" = "reject" }
+  }
+`
+
+const routingEmptyOverridesSections = `  request_overrides = {
+    default_action = "ignore"
+    fields = {}
   }
 `
 
@@ -558,6 +595,32 @@ func TestStubProviderRoutingConfigLifecyclePatchSemanticsAndImport(t *testing.T)
 	}
 }
 
+func TestStubProviderRoutingConfigEmptyOverrideFields(t *testing.T) {
+	prepareOfflineRoutingTest(t)
+	srv, stub := newProviderRoutingConfigStub(t)
+	addr := "openrouter_provider_routing_config.test"
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{{
+			Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingEmptyOverridesSections),
+			Check: resource.ComposeAggregateTestCheckFunc(
+				resource.TestCheckResourceAttr(addr, "request_overrides.default_action", "ignore"),
+				resource.TestCheckResourceAttr(addr, "request_overrides.fields.%", "0"),
+			),
+		}},
+	})
+
+	patches := stub.patchRecords()
+	if len(patches) != 1 {
+		t.Fatalf("PATCH count = %d, want 1: %#v", len(patches), patches)
+	}
+	want := map[string]any{"request_overrides": map[string]any{"default_action": "ignore", "fields": map[string]any{}}}
+	if !reflect.DeepEqual(patches[0].body, want) {
+		t.Errorf("PATCH body = %#v, want exactly %#v", patches[0].body, want)
+	}
+}
+
 func TestStubProviderRoutingConfigCreatePreflightsAndRefusesExisting(t *testing.T) {
 	prepareOfflineRoutingTest(t)
 	srv, stub := newProviderRoutingConfigStub(t)
@@ -600,6 +663,60 @@ func TestStubProviderRoutingConfigRejectsAllOptionalSectionsOmitted(t *testing.T
 	}
 	if patches := stub.patchRecords(); len(patches) != 0 {
 		t.Errorf("invalid configuration sent PATCH requests: %#v", patches)
+	}
+}
+
+func TestStubProviderRoutingConfigRejectsInvalidRouteShapesAndEmptyModels(t *testing.T) {
+	tests := map[string]struct {
+		sections string
+		errorRE  string
+		wantGets int
+	}{
+		"mixed single and split": {
+			sections: `  default = [{
+    provider = "anthropic"
+    type     = "public"
+    split = [
+      { provider = "anthropic", type = "byok", share = 50 },
+      { provider = "amazon-bedrock", type = "byok", share = 50 },
+    ]
+  }]
+`,
+			errorRE:  `(?is)invalid provider routing entry.*set provider and type.*or set split`,
+			wantGets: 1,
+		},
+		"all route fields omitted": {
+			sections: `  default = [{}]
+`,
+			errorRE:  `(?is)invalid provider routing entry.*set provider and type.*or set split`,
+			wantGets: 1,
+		},
+		"empty models": {
+			sections: `  models = {}
+`,
+			errorRE: `(?is)models.*(at least 1|at least one)`,
+		},
+	}
+
+	for name, tc := range tests {
+		t.Run(name, func(t *testing.T) {
+			prepareOfflineRoutingTest(t)
+			srv, stub := newProviderRoutingConfigStub(t)
+			resource.Test(t, resource.TestCase{
+				ProtoV6ProviderFactories: protoV6ProviderFactories(),
+				Steps: []resource.TestStep{{
+					Config:      routingResourceConfig(srv.URL, stubRoutingWorkspaceID, tc.sections),
+					ExpectError: regexp.MustCompile(tc.errorRE),
+				}},
+			})
+
+			if gets := stub.getRecords(); len(gets) != tc.wantGets {
+				t.Errorf("create preflight GET count = %d, want %d: %v", len(gets), tc.wantGets, gets)
+			}
+			if patches := stub.patchRecords(); len(patches) != 0 {
+				t.Errorf("invalid configuration sent PATCH requests: %#v", patches)
+			}
+		})
 	}
 }
 
@@ -659,6 +776,34 @@ func TestStubProviderRoutingConfigRead404RemovesState(t *testing.T) {
 	})
 }
 
+func TestStubProviderRoutingConfigRead403PreservesState(t *testing.T) {
+	prepareOfflineRoutingTest(t)
+	srv, stub := newProviderRoutingConfigStub(t)
+	cfg := routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections)
+	addr := "openrouter_provider_routing_config.test"
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{
+			{Config: cfg},
+			{
+				PreConfig:    func() { stub.forbidReads(true) },
+				RefreshState: true,
+				ExpectError:  regexp.MustCompile(`(?is)403.*Only management keys can perform this operation`),
+			},
+			{
+				PreConfig: func() { stub.forbidReads(false) },
+				Config:    cfg,
+				Check:     resource.TestCheckResourceAttr(addr, "id", stubRoutingConfigID),
+			},
+		},
+	})
+
+	if got := len(stub.patchRecords()); got != 1 {
+		t.Fatalf("PATCH count = %d, want only the initial create; forbidden read must not recreate", got)
+	}
+}
+
 func TestStubProviderRoutingConfigDelete404IsIdempotent(t *testing.T) {
 	prepareOfflineRoutingTest(t)
 	srv, stub := newProviderRoutingConfigStub(t)
@@ -674,6 +819,35 @@ func TestStubProviderRoutingConfigDelete404IsIdempotent(t *testing.T) {
 
 	if got := len(stub.deleteRecords()); got != 1 {
 		t.Fatalf("DELETE count = %d, want the idempotent destroy request", got)
+	}
+}
+
+func TestStubProviderRoutingConfigDelete409PreservesStateWithoutRetry(t *testing.T) {
+	prepareOfflineRoutingTest(t)
+	srv, stub := newProviderRoutingConfigStub(t)
+	cfg := routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections)
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{
+			{Config: cfg},
+			{
+				PreConfig:   func() { stub.rejectDeletes(true) },
+				Config:      routingStubProviderBlock(srv.URL),
+				ExpectError: regexp.MustCompile(`(?is)409.*Routing configuration changed since it was read.*(re-?plan|plan again)`),
+			},
+			{
+				PreConfig: func() { stub.rejectDeletes(false) },
+				Config:    cfg,
+			},
+		},
+	})
+
+	if got := len(stub.patchRecords()); got != 1 {
+		t.Fatalf("PATCH count = %d, want only initial create; failed delete must preserve state", got)
+	}
+	if deletes := stub.deleteRecords(); len(deletes) != 2 {
+		t.Fatalf("DELETE count = %d, want one rejected request and one final cleanup without retries: %#v", len(deletes), deletes)
 	}
 }
 
@@ -715,6 +889,82 @@ data "openrouter_provider_routing_configs" "all" {}
 				),
 			},
 		},
+	})
+}
+
+func TestStubProviderRoutingConfigEmptyCollection(t *testing.T) {
+	prepareOfflineRoutingTest(t)
+	srv, _ := newProviderRoutingConfigStub(t)
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{{
+			Config: routingStubProviderBlock(srv.URL) + `
+data "openrouter_provider_routing_configs" "all" {}
+`,
+			Check: resource.TestCheckResourceAttr("data.openrouter_provider_routing_configs.all", "data.#", "0"),
+		}},
+	})
+}
+
+func TestStubProviderRoutingConfigWarningUnionsAndTruncation(t *testing.T) {
+	prepareOfflineRoutingTest(t)
+	srv, stub := newProviderRoutingConfigStub(t)
+	stub.seed(stubRoutingWorkspaceSlug, routingFullJSONSections())
+	stub.setProblems(stubRoutingWorkspaceSlug, []any{
+		map[string]any{
+			"code":  "provider_not_found",
+			"list":  map[string]any{"level": "default"},
+			"entry": map[string]any{"provider": "legacy-cloud", "type": "public"},
+		},
+		map[string]any{
+			"code":  "endpoint_not_found",
+			"list":  map[string]any{"level": "model", "key": "model/slug"},
+			"entry": map[string]any{"provider": "private-inference", "type": "onprem"},
+		},
+		map[string]any{
+			"code":  "type_not_supported",
+			"list":  map[string]any{"level": "model", "key": "model/slug"},
+			"entry": map[string]any{"provider": "anthropic", "type": "byok"},
+		},
+		map[string]any{
+			"code": "model_not_found",
+			"list": map[string]any{"level": "model", "key": "retired/model"},
+		},
+		map[string]any{
+			"code":  "model_not_served",
+			"list":  map[string]any{"level": "default"},
+			"model": "anthropic/claude-3.7-sonnet",
+		},
+	}, true)
+	addr := "data.openrouter_provider_routing_config.one"
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{{
+			Config: routingStubProviderBlock(srv.URL) + fmt.Sprintf(`
+data "openrouter_provider_routing_config" "one" {
+  workspace_id = %q
+}
+`, stubRoutingWorkspaceSlug),
+			Check: resource.ComposeAggregateTestCheckFunc(
+				resource.TestCheckResourceAttr(addr, "problems.#", "5"),
+				resource.TestCheckResourceAttr(addr, "problems_truncated", "true"),
+				resource.TestCheckResourceAttr(addr, "problems.0.code", "provider_not_found"),
+				resource.TestCheckResourceAttr(addr, "problems.0.list.level", "default"),
+				resource.TestCheckResourceAttr(addr, "problems.0.entry.provider", "legacy-cloud"),
+				resource.TestCheckResourceAttr(addr, "problems.1.code", "endpoint_not_found"),
+				resource.TestCheckResourceAttr(addr, "problems.1.list.level", "model"),
+				resource.TestCheckResourceAttr(addr, "problems.1.list.key", "model/slug"),
+				resource.TestCheckResourceAttr(addr, "problems.1.entry.type", "onprem"),
+				resource.TestCheckResourceAttr(addr, "problems.2.code", "type_not_supported"),
+				resource.TestCheckResourceAttr(addr, "problems.2.entry.type", "byok"),
+				resource.TestCheckResourceAttr(addr, "problems.3.code", "model_not_found"),
+				resource.TestCheckResourceAttr(addr, "problems.3.list.key", "retired/model"),
+				resource.TestCheckResourceAttr(addr, "problems.4.code", "model_not_served"),
+				resource.TestCheckResourceAttr(addr, "problems.4.model", "anthropic/claude-3.7-sonnet"),
+			),
+		}},
 	})
 }
 

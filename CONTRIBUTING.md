@@ -37,6 +37,18 @@ go test ./internal/acceptance/... -v -parallel 4 -timeout 30m
 
 Every test skips cleanly when `TF_ACC` is unset; with `TF_ACC=1` and no key, the suite fails fast in `PreCheck`.
 
+### Provider routing against the local API
+
+Start the local management API. Use a disposable workspace with provider routing enabled and no saved routing configuration. Export a local management key as `OPENROUTER_LOCAL_ROUTING_MANAGEMENT_KEY`. Set the API's loopback URL and replace the example UUID with the workspace UUID.
+
+```sh
+export OPENROUTER_LOCAL_ROUTING_API_URL='http://localhost:8793/api/v1'
+export OPENROUTER_LOCAL_ROUTING_WORKSPACE_ID='550e8400-e29b-41d4-a716-446655440000'
+go test ./internal/acceptance -run '^TestLocalProviderRoutingConfig$' -v -count=1
+```
+
+Do not set `TF_ACC` or `OPENROUTER_MANAGEMENT_KEY` for this run. The test does not need the live suite's sweeper. It checks create, update, import, both data sources, section clearing, and delete. It checks that the configuration is absent after delete. It refuses a non-loopback URL or a workspace with an existing configuration.
+
 ### Sweepers and fixture hygiene
 
 All fixtures are named `tf-acc-<run-id>-<suffix>` and are destroyed by the testing framework at the end of each `TestCase`. A `TestMain` sweeper (`sweeper_test.go`) additionally lists the management collections before each run and deletes any leftover `tf-acc-*` resources from crashed or interrupted runs, so manual cleanup is almost never needed.

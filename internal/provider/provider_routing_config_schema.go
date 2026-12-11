@@ -65,8 +65,9 @@ func routingResourceSchema() schema.Schema {
 	return schema.Schema{
 		MarkdownDescription: "Manages provider routing for one workspace. This enterprise private beta feature requires a management key.\n\n" +
 			"Set at least one of `default`, `models`, or `request_overrides`. To clear a section, remove it from configuration or set it to `null`. An update sends only changed sections.\n\n" +
-			"To manage an existing configuration, import it by workspace UUID.\n\n" +
-			"Deleting the resource restores OpenRouter's default routing. The API blocks deletion on restricted (HIPAA) workspaces that have `request_overrides`. Use the workspace dashboard to clear provider lists in this case.",
+			"To manage an existing configuration, import it by workspace UUID. Use one Terraform resource per workspace across all states. Review the plan after changes in the dashboard or API. Terraform can overwrite those changes.\n\n" +
+			"If another tool manages `request_overrides`, omit the attribute and set `lifecycle { ignore_changes = [request_overrides] }`. This protects the rules during updates. Without `ignore_changes`, leaving the attribute out plans to clear rules that already exist.\n\n" +
+			"Deleting the resource deletes the entire configuration, including `request_overrides` even if you ignore changes to it. The API blocks deletion on restricted (HIPAA) workspaces with override rules. Use the workspace dashboard to clear provider lists in this case.",
 		Attributes: map[string]schema.Attribute{
 			"workspace_id": schema.StringAttribute{
 				Required: true, MarkdownDescription: routingWorkspaceDescription,
