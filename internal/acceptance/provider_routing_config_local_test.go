@@ -84,14 +84,22 @@ resource "openrouter_provider_routing_config" "test" {
 %s`, base, workspace, sections, reads)
 	}
 	const single = `  default = [{ provider = "anthropic", type = "public" }]`
-	const split = `  default = [{ split = [
+	model := os.Getenv("OPENROUTER_LOCAL_ROUTING_MODEL")
+	if model == "" {
+		model = "anthropic/claude-sonnet-5.5-20260928"
+	}
+	modelProvider := os.Getenv("OPENROUTER_LOCAL_ROUTING_MODEL_PROVIDER")
+	if modelProvider == "" {
+		modelProvider = "anthropic"
+	}
+	split := fmt.Sprintf(`  default = [{ split = [
     { provider = "anthropic", type = "public", share = 70 },
     { provider = "amazon-bedrock", type = "public", share = 30 },
   ] }]
   models = {
-    "anthropic/claude-sonnet-4.5" = { entries = [{ provider = "anthropic", type = "public" }] }
+    %q = { entries = [{ provider = %q, type = "public" }] }
   }
-  request_overrides = { default_action = "ignore", fields = { "provider.order" = "reject" } }`
+  request_overrides = { default_action = "ignore", fields = { "provider.order" = "reject" } }`, model, modelProvider)
 	const reads = `
 data "openrouter_provider_routing_config" "one" {
   workspace_id = openrouter_provider_routing_config.test.workspace_id
@@ -114,7 +122,7 @@ output "workspace_listed" {
 				Config: config(split, reads),
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr(addr, "default.0.split.0.share", "70"),
-					resource.TestCheckResourceAttr(addr, "models.anthropic/claude-sonnet-4.5.entries.0.provider", "anthropic"),
+					resource.TestCheckResourceAttr(addr, "models."+model+".entries.0.provider", modelProvider),
 					resource.TestCheckResourceAttrPair(addr, "id", "data.openrouter_provider_routing_config.one", "id"),
 					resource.TestCheckOutput("workspace_listed", "true"),
 				),

@@ -39,13 +39,15 @@ Every test skips cleanly when `TF_ACC` is unset; with `TF_ACC=1` and no key, the
 
 ### Provider routing against the local API
 
-Start the local management API. Use a disposable workspace with provider routing enabled and no saved routing configuration. Export a local management key as `OPENROUTER_LOCAL_ROUTING_MANAGEMENT_KEY`. Set the API's loopback URL and replace the example UUID with the workspace UUID.
+Start the local management API. Use a disposable, non-HIPAA workspace with provider routing and traffic splits enabled and no saved routing configuration. Export a local management key as `OPENROUTER_LOCAL_ROUTING_MANAGEMENT_KEY`. Set the API's loopback URL and replace the example UUID with the workspace UUID.
 
 ```sh
 export OPENROUTER_LOCAL_ROUTING_API_URL='http://localhost:8793/api/v1'
 export OPENROUTER_LOCAL_ROUTING_WORKSPACE_ID='550e8400-e29b-41d4-a716-446655440000'
 go test ./internal/acceptance -run '^TestLocalProviderRoutingConfig$' -v -count=1
 ```
+
+If your local catalog differs, set `OPENROUTER_LOCAL_ROUTING_MODEL` to a model permaslug in that catalog. Set `OPENROUTER_LOCAL_ROUTING_MODEL_PROVIDER` to a public provider slug that serves it. Traffic split admission is separate from provider routing access.
 
 Do not set `TF_ACC` or `OPENROUTER_MANAGEMENT_KEY` for this run. The test does not need the live suite's sweeper. It checks create, update, import, both data sources, section clearing, and delete. It checks that the configuration is absent after delete. It refuses a non-loopback URL or a workspace with an existing configuration.
 
