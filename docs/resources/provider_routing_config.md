@@ -8,7 +8,7 @@ description: |-
   To manage an existing configuration, import it by workspace UUID. Use one Terraform resource per workspace across all states. Review the plan after changes in the dashboard or API. Terraform can overwrite those changes.
   Avoid concurrent dashboard or API writes when creating a configuration. The API uses an upsert and has no create-only condition. A configuration created by another client after Terraform checks for it can be overwritten.
   If another tool manages request_overrides, omit the attribute and set lifecycle { ignore_changes = [request_overrides] }. This protects the rules during updates. Without ignore_changes, leaving the attribute out plans to clear rules that already exist.
-  Deleting the resource deletes the entire configuration, including request_overrides even if you ignore changes to it. The API blocks deletion on restricted (HIPAA) workspaces with override rules. Use the workspace dashboard to clear provider lists in this case.
+  Deleting the resource deletes the entire configuration, including request_overrides even if you ignore changes to it. The API blocks deletion on restricted (HIPAA) workspaces with override rules. To stop managing a configuration without deleting it, use a Terraform removed block with lifecycle { destroy = false }. Use the workspace dashboard to clear provider lists separately if needed.
 ---
 
 # openrouter_provider_routing_config (Resource)
@@ -23,7 +23,7 @@ Avoid concurrent dashboard or API writes when creating a configuration. The API 
 
 If another tool manages `request_overrides`, omit the attribute and set `lifecycle { ignore_changes = [request_overrides] }`. This protects the rules during updates. Without `ignore_changes`, leaving the attribute out plans to clear rules that already exist.
 
-Deleting the resource deletes the entire configuration, including `request_overrides` even if you ignore changes to it. The API blocks deletion on restricted (HIPAA) workspaces with override rules. Use the workspace dashboard to clear provider lists in this case.
+Deleting the resource deletes the entire configuration, including `request_overrides` even if you ignore changes to it. The API blocks deletion on restricted (HIPAA) workspaces with override rules. To stop managing a configuration without deleting it, use a Terraform `removed` block with `lifecycle { destroy = false }`. Use the workspace dashboard to clear provider lists separately if needed.
 
 ## Example Usage
 

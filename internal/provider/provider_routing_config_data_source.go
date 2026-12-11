@@ -88,7 +88,7 @@ func (d *providerRoutingConfigDataSource) Read(ctx context.Context, req datasour
 		return
 	}
 	cfg.WorkspaceID = workspace.ValueString()
-	value := routingValueFromAPI(ctx, resp.State.Schema.Type(), routingRowFromAPI(cfg, &resp.Diagnostics), &resp.Diagnostics)
+	value := routingValueFromAPI(ctx, resp.State.Schema.Type(), routingRowFromAPI(cfg, false, &resp.Diagnostics), &resp.Diagnostics)
 	if !resp.Diagnostics.HasError() {
 		resp.Diagnostics.Append(resp.State.Set(ctx, value)...)
 	}
@@ -107,7 +107,7 @@ func (d *providerRoutingConfigDataSource) readList(ctx context.Context, resp *da
 	configs := res.ListProviderRoutingConfigsResponse.Data
 	rows := make([]map[string]json.RawMessage, 0, len(configs))
 	for _, cfg := range configs {
-		rows = append(rows, routingRowFromAPI(cfg, &resp.Diagnostics))
+		rows = append(rows, routingRowFromAPI(cfg, false, &resp.Diagnostics))
 	}
 	value := routingValueFromAPI(ctx, resp.State.Schema.Type(), map[string]any{"data": rows}, &resp.Diagnostics)
 	if !resp.Diagnostics.HasError() {

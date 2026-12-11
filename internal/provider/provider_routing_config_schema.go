@@ -74,7 +74,7 @@ func routingResourceSchema() schema.Schema {
 			"To manage an existing configuration, import it by workspace UUID. Use one Terraform resource per workspace across all states. Review the plan after changes in the dashboard or API. Terraform can overwrite those changes.\n\n" +
 			"Avoid concurrent dashboard or API writes when creating a configuration. The API uses an upsert and has no create-only condition. A configuration created by another client after Terraform checks for it can be overwritten.\n\n" +
 			"If another tool manages `request_overrides`, omit the attribute and set `lifecycle { ignore_changes = [request_overrides] }`. This protects the rules during updates. Without `ignore_changes`, leaving the attribute out plans to clear rules that already exist.\n\n" +
-			"Deleting the resource deletes the entire configuration, including `request_overrides` even if you ignore changes to it. The API blocks deletion on restricted (HIPAA) workspaces with override rules. Use the workspace dashboard to clear provider lists in this case.",
+			"Deleting the resource deletes the entire configuration, including `request_overrides` even if you ignore changes to it. The API blocks deletion on restricted (HIPAA) workspaces with override rules. To stop managing a configuration without deleting it, use a Terraform `removed` block with `lifecycle { destroy = false }`. Use the workspace dashboard to clear provider lists separately if needed.",
 		Attributes: map[string]schema.Attribute{
 			"workspace_id": schema.StringAttribute{
 				Required: true, MarkdownDescription: "Canonical lowercase workspace UUID. Changing the UUID replaces the resource.",
@@ -122,7 +122,7 @@ func routingResourceSchema() schema.Schema {
 
 // Terraform uses an entries attribute so it can describe optional fields on the
 // list elements. The API uses a bare list as each per-model map value.
-func routingRowFromAPI(row any, diags *diag.Diagnostics) map[string]json.RawMessage {
+func routingRowFromAPI(row any, unsetModelsAsNull bool, diags *diag.Diagnostics) map[string]json.RawMessage {
 	var result map[string]json.RawMessage
 	var models map[string]json.RawMessage
 	encoded, err := json.Marshal(row)
@@ -132,8 +132,8 @@ func routingRowFromAPI(row any, diags *diag.Diagnostics) map[string]json.RawMess
 	if err == nil {
 		err = json.Unmarshal(result["models"], &models)
 	}
-	if err == nil && len(models) == 0 {
-		result["models"] = json.RawMessage("null") // The API returns {} for an unset section.
+	if err == nil && len(models) == 0 && unsetModelsAsNull {
+		result["models"] = json.RawMessage("null") // Match an omitted models attribute on the resource.
 	} else if err == nil {
 		wrapped := make(map[string]map[string]json.RawMessage, len(models))
 		for model, entries := range models {

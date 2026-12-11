@@ -69,6 +69,7 @@ type providerRoutingConfigStub struct {
 
 	forbidGets        bool
 	conflictNextPatch bool
+	failNextPatch     bool
 	conflictDeletes   bool
 	deleteReturns404  bool
 }
@@ -139,6 +140,12 @@ func newProviderRoutingConfigStub(t *testing.T) (*httptest.Server, *providerRout
 
 		s.mu.Lock()
 		s.patches = append(s.patches, routingPatchRecord{workspaceID: workspaceID, body: cloneJSONMap(body)})
+		if s.failNextPatch {
+			s.failNextPatch = false
+			s.mu.Unlock()
+			writeError(w, http.StatusInternalServerError, "Temporary routing API failure")
+			return
+		}
 		if s.conflictNextPatch {
 			s.conflictNextPatch = false
 			s.mu.Unlock()
@@ -620,6 +627,51 @@ func TestStubProviderRoutingConfigEmptyOverrideFields(t *testing.T) {
 	if !reflect.DeepEqual(patches[0].body, want) {
 		t.Errorf("PATCH body = %#v, want exactly %#v", patches[0].body, want)
 	}
+}
+
+func TestStubProviderRoutingConfigDoesNotRetryCreate(t *testing.T) {
+	prepareOfflineRoutingTest(t)
+	srv, stub := newProviderRoutingConfigStub(t)
+	stub.mu.Lock()
+	stub.failNextPatch = true
+	stub.mu.Unlock()
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{{
+			Config:      routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections),
+			ExpectError: regexp.MustCompile(`(?s)500.*Temporary routing API failure`),
+		}},
+	})
+	if count := len(stub.patchRecords()); count != 1 {
+		t.Fatalf("create sent %d PATCH requests, want 1", count)
+	}
+}
+
+func TestStubProviderRoutingConfigDataSourcesPreserveEmptyModelsMap(t *testing.T) {
+	prepareOfflineRoutingTest(t)
+	srv, stub := newProviderRoutingConfigStub(t)
+	stub.seed(stubRoutingWorkspaceID, map[string]any{"default": routingFullJSONSections()["default"]})
+	config := routingStubProviderBlock(srv.URL) + fmt.Sprintf(`
+data "openrouter_provider_routing_config" "one" {
+  workspace_id = %q
+}
+data "openrouter_provider_routing_configs" "all" {}
+output "detail_model_count" {
+  value = length(keys(data.openrouter_provider_routing_config.one.models))
+}
+output "list_model_count" {
+  value = length(keys(data.openrouter_provider_routing_configs.all.data[0].models))
+}`, stubRoutingWorkspaceID)
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{{
+			Config: config,
+			Check: resource.ComposeAggregateTestCheckFunc(
+				resource.TestCheckOutput("detail_model_count", "0"),
+				resource.TestCheckOutput("list_model_count", "0"),
+			),
+		}},
+	})
 }
 
 func TestStubProviderRoutingConfigCreatePreflightsAndRefusesExisting(t *testing.T) {

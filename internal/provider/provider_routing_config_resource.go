@@ -11,6 +11,7 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/models/operations"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/models/shared"
+	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/retry"
 	"github.com/hashicorp/terraform-plugin-framework-validators/resourcevalidator"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
@@ -79,7 +80,7 @@ func (r *providerRoutingConfigResource) Read(ctx context.Context, req resource.R
 		resp.State.RemoveResource(ctx)
 		return
 	}
-	value := routingValueFromAPI(ctx, resp.State.Schema.Type(), routingRowFromAPI(cfg, &resp.Diagnostics), &resp.Diagnostics)
+	value := routingValueFromAPI(ctx, resp.State.Schema.Type(), routingRowFromAPI(cfg, true, &resp.Diagnostics), &resp.Diagnostics)
 	if !resp.Diagnostics.HasError() {
 		resp.Diagnostics.Append(resp.State.Set(ctx, value)...)
 	}
@@ -291,7 +292,13 @@ func (r *providerRoutingConfigResource) apply(ctx context.Context, workspace str
 	if diags.HasError() {
 		return
 	}
-	res, err := r.client.ProviderRouting.Update(explicitnull.WithFields(ctx, nulls...), operations.UpdateProviderRoutingConfigRequest{WorkspaceID: workspace, Body: body})
+	var opts []operations.Option
+	if prior.IsNull() {
+		// An upsert can overwrite a config created between attempts. Make a
+		// later apply run the existence check again instead of retrying here.
+		opts = append(opts, operations.WithRetries(retry.Config{Strategy: "none"}))
+	}
+	res, err := r.client.ProviderRouting.Update(explicitnull.WithFields(ctx, nulls...), operations.UpdateProviderRoutingConfigRequest{WorkspaceID: workspace, Body: body}, opts...)
 	if err != nil {
 		routingCallError(ctx, "write", err, diags)
 		return
@@ -301,7 +308,7 @@ func (r *providerRoutingConfigResource) apply(ctx context.Context, workspace str
 		return
 	}
 	cfg := &res.ProviderRoutingConfigResponse.Data
-	if value := routingValueFromAPI(ctx, state.Schema.Type(), routingRowFromAPI(cfg, diags), diags); !diags.HasError() {
+	if value := routingValueFromAPI(ctx, state.Schema.Type(), routingRowFromAPI(cfg, true, diags), diags); !diags.HasError() {
 		diags.Append(state.Set(ctx, value)...)
 	}
 }
