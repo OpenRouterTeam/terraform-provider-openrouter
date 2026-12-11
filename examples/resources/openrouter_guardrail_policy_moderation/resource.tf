@@ -54,6 +54,7 @@ resource "openrouter_guardrail_policy_moderation" "my_guardrailpolicymoderation"
       {
         action  = "redact"
         label   = "...my_label..."
+        name    = "...my_name..."
         pattern = "...my_pattern..."
       }
     ]

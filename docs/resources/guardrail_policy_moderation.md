@@ -81,6 +81,7 @@ resource "openrouter_guardrail_policy_moderation" "my_guardrailpolicymoderation"
       {
         action  = "redact"
         label   = "...my_label..."
+        name    = "...my_name..."
         pattern = "...my_pattern..."
       }
     ]
@@ -285,6 +286,7 @@ Optional:
 
 - `action` (String) Not Null; must be one of ["redact", "block", "flag"]
 - `label` (String)
+- `name` (String)
 - `pattern` (String) Not Null
 
 ## Import

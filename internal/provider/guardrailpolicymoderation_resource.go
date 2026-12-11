@@ -469,6 +469,14 @@ func (r *GuardrailPolicyModerationResource) Schema(ctx context.Context, req reso
 										stringvalidator.UTF8LengthAtMost(100),
 									},
 								},
+								"name": schema.StringAttribute{
+									Computed: true,
+									Optional: true,
+									Validators: []validator.String{
+										stringvalidator.UTF8LengthBetween(1, 50),
+										stringvalidator.RegexMatches(regexp.MustCompile(`^[\p{L}\p{N} _.-]+$`), "must match pattern "+regexp.MustCompile(`^[\p{L}\p{N} _.-]+$`).String()),
+									},
+								},
 								"pattern": schema.StringAttribute{
 									Computed:    true,
 									Optional:    true,

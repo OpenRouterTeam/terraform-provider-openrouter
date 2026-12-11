@@ -155,6 +155,7 @@ func (r *GuardrailPolicyModerationDataSourceModel) RefreshFromSharedModerationGu
 
 			contentFilters.Action = types.StringValue(string(contentFiltersItem.Action))
 			contentFilters.Label = types.StringPointerValue(contentFiltersItem.Label)
+			contentFilters.Name = types.StringPointerValue(contentFiltersItem.Name)
 			contentFilters.Pattern = types.StringValue(contentFiltersItem.Pattern)
 
 			r.Config.ContentFilters = append(r.Config.ContentFilters, contentFilters)
