@@ -186,6 +186,7 @@ func (r *APIKeyResourceModel) RefreshFromOperationsUpdateKeysResponseBody(ctx co
 			return diags
 		}
 
+		r.PropagationSeconds = types.Float64PointerValue(resp.PropagationSeconds)
 	}
 
 	return diags

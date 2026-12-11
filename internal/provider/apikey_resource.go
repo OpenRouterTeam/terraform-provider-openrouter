@@ -61,6 +61,7 @@ type APIKeyResourceModel struct {
 	LimitRemaining     types.Float64       `tfsdk:"limit_remaining"`
 	LimitReset         types.String        `tfsdk:"limit_reset"`
 	Name               types.String        `tfsdk:"name"`
+	PropagationSeconds types.Float64       `tfsdk:"propagation_seconds"`
 	Tags               []tfTypes.GetKeyTag `tfsdk:"tags"`
 	UpdatedAt          types.String        `tfsdk:"updated_at"`
 	Usage              types.Float64       `tfsdk:"usage"`
@@ -202,6 +203,10 @@ func (r *APIKeyResource) Schema(ctx context.Context, req resource.SchemaRequest,
 				Validators: []validator.String{
 					stringvalidator.UTF8LengthBetween(1, 256),
 				},
+			},
+			"propagation_seconds": schema.Float64Attribute{
+				Computed:    true,
+				Description: `Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.`,
 			},
 			"tags": schema.ListNestedAttribute{
 				Computed: true,
