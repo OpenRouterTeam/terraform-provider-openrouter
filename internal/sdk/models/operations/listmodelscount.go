@@ -32,10 +32,20 @@ type ListModelsCountResponse struct {
 	ModelsCountResponse *shared.ModelsCountResponse
 	// Bad Request - Invalid request parameters or malformed input
 	BadRequestResponse *shared.BadRequestResponse
+	// Unauthorized - Authentication required or invalid credentials
+	UnauthorizedResponse *shared.UnauthorizedResponse
 	// Forbidden - Authentication successful but insufficient permissions
 	ForbiddenResponse *shared.ForbiddenResponse
+	// Request Timeout - Operation exceeded time limit
+	RequestTimeoutResponse *shared.RequestTimeoutResponse
+	// Conflict - Resource conflict or concurrent modification
+	ConflictResponse *shared.ConflictResponse
+	// Too Many Requests - Rate limit exceeded
+	TooManyRequestsResponse *shared.TooManyRequestsResponse
 	// Internal Server Error - Unexpected server error
 	InternalServerResponse *shared.InternalServerResponse
+	// Service Unavailable - Service temporarily unavailable
+	ServiceUnavailableResponse *shared.ServiceUnavailableResponse
 }
 
 func (l ListModelsCountResponse) MarshalJSON() ([]byte, error) {
@@ -84,6 +94,13 @@ func (l *ListModelsCountResponse) GetBadRequestResponse() *shared.BadRequestResp
 	return l.BadRequestResponse
 }
 
+func (l *ListModelsCountResponse) GetUnauthorizedResponse() *shared.UnauthorizedResponse {
+	if l == nil {
+		return nil
+	}
+	return l.UnauthorizedResponse
+}
+
 func (l *ListModelsCountResponse) GetForbiddenResponse() *shared.ForbiddenResponse {
 	if l == nil {
 		return nil
@@ -91,9 +108,37 @@ func (l *ListModelsCountResponse) GetForbiddenResponse() *shared.ForbiddenRespon
 	return l.ForbiddenResponse
 }
 
+func (l *ListModelsCountResponse) GetRequestTimeoutResponse() *shared.RequestTimeoutResponse {
+	if l == nil {
+		return nil
+	}
+	return l.RequestTimeoutResponse
+}
+
+func (l *ListModelsCountResponse) GetConflictResponse() *shared.ConflictResponse {
+	if l == nil {
+		return nil
+	}
+	return l.ConflictResponse
+}
+
+func (l *ListModelsCountResponse) GetTooManyRequestsResponse() *shared.TooManyRequestsResponse {
+	if l == nil {
+		return nil
+	}
+	return l.TooManyRequestsResponse
+}
+
 func (l *ListModelsCountResponse) GetInternalServerResponse() *shared.InternalServerResponse {
 	if l == nil {
 		return nil
 	}
 	return l.InternalServerResponse
+}
+
+func (l *ListModelsCountResponse) GetServiceUnavailableResponse() *shared.ServiceUnavailableResponse {
+	if l == nil {
+		return nil
+	}
+	return l.ServiceUnavailableResponse
 }
