@@ -151,6 +151,7 @@ func (r *GuardrailPolicyModerationResourceModel) RefreshFromSharedModerationGuar
 
 			contentFilters.Action = types.StringValue(string(contentFiltersItem.Action))
 			contentFilters.Label = types.StringPointerValue(contentFiltersItem.Label)
+			contentFilters.Name = types.StringPointerValue(contentFiltersItem.Name)
 			contentFilters.Pattern = types.StringValue(contentFiltersItem.Pattern)
 
 			r.Config.ContentFilters = append(r.Config.ContentFilters, contentFilters)
@@ -338,6 +339,7 @@ func (r *GuardrailPolicyModerationResourceModel) RefreshFromSharedModerationGuar
 
 			contentFilters.Action = types.StringValue(string(contentFiltersItem.Action))
 			contentFilters.Label = types.StringPointerValue(contentFiltersItem.Label)
+			contentFilters.Name = types.StringPointerValue(contentFiltersItem.Name)
 			contentFilters.Pattern = types.StringValue(contentFiltersItem.Pattern)
 
 			r.Config.ContentFilters = append(r.Config.ContentFilters, contentFilters)
@@ -753,12 +755,19 @@ func (r *GuardrailPolicyModerationResourceModel) ToSharedCreateModerationGuardra
 			} else {
 				label1 = nil
 			}
+			name4 := new(string)
+			if !r.Config.ContentFilters[contentFiltersIndex].Name.IsUnknown() && !r.Config.ContentFilters[contentFiltersIndex].Name.IsNull() {
+				*name4 = r.Config.ContentFilters[contentFiltersIndex].Name.ValueString()
+			} else {
+				name4 = nil
+			}
 			var pattern string
 			pattern = r.Config.ContentFilters[contentFiltersIndex].Pattern.ValueString()
 
 			contentFilters = append(contentFilters, shared.ContentFilter{
 				Action:  action1,
 				Label:   label1,
+				Name:    name4,
 				Pattern: pattern,
 			})
 		}
@@ -829,8 +838,8 @@ func (r *GuardrailPolicyModerationResourceModel) ToSharedCreateModerationGuardra
 	} else {
 		moveExistingAssignments = nil
 	}
-	var name4 string
-	name4 = r.Name.ValueString()
+	var name5 string
+	name5 = r.Name.ValueString()
 
 	optedOutAPIKeyHashes := make([]string, 0, len(r.OptedOutAPIKeyHashes))
 	for optedOutAPIKeyHashesIndex := range r.OptedOutAPIKeyHashes {
@@ -853,7 +862,7 @@ func (r *GuardrailPolicyModerationResourceModel) ToSharedCreateModerationGuardra
 		IsWorkspaceDefault:      isWorkspaceDefault,
 		MemberIds:               memberIds,
 		MoveExistingAssignments: moveExistingAssignments,
-		Name:                    name4,
+		Name:                    name5,
 		OptedOutAPIKeyHashes:    optedOutAPIKeyHashes,
 		OptedOutMemberIds:       optedOutMemberIds,
 		PolicyType:              policyType,
@@ -1112,12 +1121,19 @@ func (r *GuardrailPolicyModerationResourceModel) ToSharedUpdateModerationGuardra
 			} else {
 				label1 = nil
 			}
+			name4 := new(string)
+			if !r.Config.ContentFilters[contentFiltersIndex].Name.IsUnknown() && !r.Config.ContentFilters[contentFiltersIndex].Name.IsNull() {
+				*name4 = r.Config.ContentFilters[contentFiltersIndex].Name.ValueString()
+			} else {
+				name4 = nil
+			}
 			var pattern string
 			pattern = r.Config.ContentFilters[contentFiltersIndex].Pattern.ValueString()
 
 			contentFilters = append(contentFilters, shared.ContentFilter{
 				Action:  action1,
 				Label:   label1,
+				Name:    name4,
 				Pattern: pattern,
 			})
 		}
@@ -1182,8 +1198,8 @@ func (r *GuardrailPolicyModerationResourceModel) ToSharedUpdateModerationGuardra
 	for memberIdsIndex := range r.MemberIds {
 		memberIds = append(memberIds, r.MemberIds[memberIdsIndex].ValueString())
 	}
-	var name4 string
-	name4 = r.Name.ValueString()
+	var name5 string
+	name5 = r.Name.ValueString()
 
 	optedOutAPIKeyHashes := make([]string, 0, len(r.OptedOutAPIKeyHashes))
 	for optedOutAPIKeyHashesIndex := range r.OptedOutAPIKeyHashes {
@@ -1204,7 +1220,7 @@ func (r *GuardrailPolicyModerationResourceModel) ToSharedUpdateModerationGuardra
 		Config:               config,
 		IsWorkspaceDefault:   isWorkspaceDefault,
 		MemberIds:            memberIds,
-		Name:                 name4,
+		Name:                 name5,
 		OptedOutAPIKeyHashes: optedOutAPIKeyHashes,
 		OptedOutMemberIds:    optedOutMemberIds,
 		WorkspaceID:          workspaceID,

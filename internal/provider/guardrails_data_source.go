@@ -121,6 +121,10 @@ func (r *GuardrailsDataSource) Schema(ctx context.Context, req datasource.Schema
 										Computed:    true,
 										Description: `Optional label used in redaction placeholders or error messages`,
 									},
+									"name": schema.StringAttribute{
+										Computed:    true,
+										Description: `Optional name for this pattern, reported in guardrail events as ` + "`" + `custom_patterns_detected` + "`" + ` so you can tell which pattern matched. The entity type stays ` + "`" + `CUSTOM` + "`" + `. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.`,
+									},
 									"pattern": schema.StringAttribute{
 										Computed:    true,
 										Description: `A regex pattern to match against request content`,

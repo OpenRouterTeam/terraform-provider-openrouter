@@ -21,6 +21,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
+	"regexp"
 )
 
 // Ensure provider defined types fully satisfy framework interfaces.
@@ -221,6 +222,15 @@ func (r *GuardrailResource) Schema(ctx context.Context, req resource.SchemaReque
 							Description: `Optional label used in redaction placeholders or error messages`,
 							Validators: []validator.String{
 								stringvalidator.UTF8LengthAtMost(100),
+							},
+						},
+						"name": schema.StringAttribute{
+							Computed:    true,
+							Optional:    true,
+							Description: `Optional name for this pattern, reported in guardrail events as ` + "`" + `custom_patterns_detected` + "`" + ` so you can tell which pattern matched. The entity type stays ` + "`" + `CUSTOM` + "`" + `. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.`,
+							Validators: []validator.String{
+								stringvalidator.UTF8LengthBetween(1, 50),
+								stringvalidator.RegexMatches(regexp.MustCompile(`^[\p{L}\p{N} _.-]+$`), "must match pattern "+regexp.MustCompile(`^[\p{L}\p{N} _.-]+$`).String()),
 							},
 						},
 						"pattern": schema.StringAttribute{
