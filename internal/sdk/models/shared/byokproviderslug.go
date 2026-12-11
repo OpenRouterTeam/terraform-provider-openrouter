@@ -114,6 +114,7 @@ const (
 	BYOKProviderSlugQuiver                   BYOKProviderSlug = "quiver"
 	BYOKProviderSlugRecraft                  BYOKProviderSlug = "recraft"
 	BYOKProviderSlugRecursive                BYOKProviderSlug = "recursive"
+	BYOKProviderSlugReflection               BYOKProviderSlug = "reflection"
 	BYOKProviderSlugReka                     BYOKProviderSlug = "reka"
 	BYOKProviderSlugRelace                   BYOKProviderSlug = "relace"
 	BYOKProviderSlugRespan                   BYOKProviderSlug = "respan"
@@ -360,6 +361,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 	case "recraft":
 		fallthrough
 	case "recursive":
+		fallthrough
+	case "reflection":
 		fallthrough
 	case "reka":
 		fallthrough
