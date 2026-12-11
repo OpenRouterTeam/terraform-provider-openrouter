@@ -19,6 +19,7 @@ import (
 )
 
 var routingWorkspaceValidator = stringvalidator.RegexMatches(regexp.MustCompile(`^[a-zA-Z0-9_-]+$`), "Use a workspace UUID or slug.")
+var routingWorkspaceUUIDValidator = stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$`), "Use a canonical lowercase workspace UUID.")
 
 const (
 	routingWorkspaceDescription = "Workspace UUID or slug. Use the UUID to keep the configuration bound to the same workspace if its slug changes."
@@ -49,14 +50,19 @@ var routingProblemType = types.ObjectType{AttrTypes: map[string]attr.Type{
 }}
 
 func routingResourceSchema() schema.Schema {
+	providerValidators := []validator.String{
+		stringvalidator.LengthBetween(1, 128),
+		stringvalidator.RegexMatches(regexp.MustCompile(`^[a-z0-9]+(-[a-z0-9]+)*(/(org|user)_[a-z0-9]+)?$`), "Use a valid provider slug."),
+	}
+	routeTypes := []validator.String{stringvalidator.OneOf("public", "byok", "onprem")}
 	splitAttrs := map[string]schema.Attribute{
-		"provider": schema.StringAttribute{Required: true, Description: "Provider slug."},
-		"type":     schema.StringAttribute{Required: true, Description: "Route type: `public`, `byok`, or `onprem`."},
+		"provider": schema.StringAttribute{Required: true, Description: "Provider slug.", Validators: providerValidators},
+		"type":     schema.StringAttribute{Required: true, MarkdownDescription: "Route type: `public`, `byok`, or `onprem`.", Validators: routeTypes},
 		"share":    schema.Int64Attribute{Required: true, Description: "Percentage of traffic to send to this member. Use an integer from 1 to 99."},
 	}
 	entries := schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{
-		"provider": schema.StringAttribute{Optional: true, Description: "Provider slug for a single route."},
-		"type":     schema.StringAttribute{Optional: true, Description: "Route type for a single route: `public`, `byok`, or `onprem`."},
+		"provider": schema.StringAttribute{Optional: true, Description: "Provider slug for a single route.", Validators: providerValidators},
+		"type":     schema.StringAttribute{Optional: true, MarkdownDescription: "Route type for a single route: `public`, `byok`, or `onprem`.", Validators: routeTypes},
 		"split": schema.ListNestedAttribute{
 			Optional: true, Description: "Traffic split members in order.",
 			NestedObject: schema.NestedAttributeObject{Attributes: splitAttrs},
@@ -66,16 +72,17 @@ func routingResourceSchema() schema.Schema {
 		MarkdownDescription: "Manages provider routing for one workspace. This enterprise private beta feature requires a management key.\n\n" +
 			"Set at least one of `default`, `models`, or `request_overrides`. To clear a section, remove it from configuration or set it to `null`. An update sends only changed sections.\n\n" +
 			"To manage an existing configuration, import it by workspace UUID. Use one Terraform resource per workspace across all states. Review the plan after changes in the dashboard or API. Terraform can overwrite those changes.\n\n" +
+			"Avoid concurrent dashboard or API writes when creating a configuration. The API uses an upsert and has no create-only condition. A configuration created by another client after Terraform checks for it can be overwritten.\n\n" +
 			"If another tool manages `request_overrides`, omit the attribute and set `lifecycle { ignore_changes = [request_overrides] }`. This protects the rules during updates. Without `ignore_changes`, leaving the attribute out plans to clear rules that already exist.\n\n" +
 			"Deleting the resource deletes the entire configuration, including `request_overrides` even if you ignore changes to it. The API blocks deletion on restricted (HIPAA) workspaces with override rules. Use the workspace dashboard to clear provider lists in this case.",
 		Attributes: map[string]schema.Attribute{
 			"workspace_id": schema.StringAttribute{
-				Required: true, MarkdownDescription: routingWorkspaceDescription,
-				Validators: []validator.String{routingWorkspaceValidator}, PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
+				Required: true, MarkdownDescription: "Canonical lowercase workspace UUID. Changing the UUID replaces the resource.",
+				Validators: []validator.String{routingWorkspaceUUIDValidator}, PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
 			"default": schema.ListNestedAttribute{
 				Optional: true, MarkdownDescription: routingDefaultDescription,
-				Validators:   []validator.List{listvalidator.SizeBetween(1, 8)},
+				Validators:   []validator.List{listvalidator.SizeBetween(1, 8), routingEntriesValidator{}},
 				NestedObject: entries,
 			},
 			"models": schema.MapNestedAttribute{
@@ -84,7 +91,7 @@ func routingResourceSchema() schema.Schema {
 				NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{
 					"entries": schema.ListNestedAttribute{
 						Required: true, Description: "Ordered provider list for the model.", NestedObject: entries,
-						Validators: []validator.List{listvalidator.SizeBetween(1, 8)},
+						Validators: []validator.List{listvalidator.SizeBetween(1, 8), routingEntriesValidator{}},
 					},
 				}},
 			},

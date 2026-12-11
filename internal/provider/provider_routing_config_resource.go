@@ -79,7 +79,6 @@ func (r *providerRoutingConfigResource) Read(ctx context.Context, req resource.R
 		resp.State.RemoveResource(ctx)
 		return
 	}
-	cfg.WorkspaceID = workspace.ValueString() // The API returns the UUID even if HCL uses a slug.
 	value := routingValueFromAPI(ctx, resp.State.Schema.Type(), routingRowFromAPI(cfg, &resp.Diagnostics), &resp.Diagnostics)
 	if !resp.Diagnostics.HasError() {
 		resp.Diagnostics.Append(resp.State.Set(ctx, value)...)
@@ -118,7 +117,7 @@ func (r *providerRoutingConfigResource) Delete(ctx context.Context, req resource
 
 func (r *providerRoutingConfigResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
 	var validationResp validator.StringResponse
-	routingWorkspaceValidator.ValidateString(ctx, validator.StringRequest{Path: path.Root("workspace_id"), ConfigValue: types.StringValue(req.ID)}, &validationResp)
+	routingWorkspaceUUIDValidator.ValidateString(ctx, validator.StringRequest{Path: path.Root("workspace_id"), ConfigValue: types.StringValue(req.ID)}, &validationResp)
 	resp.Diagnostics.Append(validationResp.Diagnostics...)
 	if !resp.Diagnostics.HasError() {
 		resource.ImportStatePassthroughID(ctx, path.Root("workspace_id"), req, resp)
@@ -142,13 +141,82 @@ type routingOverrides struct {
 	Fields        map[string]string `tfsdk:"fields" json:"fields"`
 }
 
-func validateRoutingEntries(entries []*routingEntry, p path.Path, diags *diag.Diagnostics) {
-	for i, entry := range entries {
-		if entry != nil && ((entry.Split == nil && entry.Provider != nil && entry.Type != nil) ||
-			(len(entry.Split) >= 2 && entry.Provider == nil && entry.Type == nil)) {
+type routingEntriesValidator struct{}
+
+func (routingEntriesValidator) Description(context.Context) string {
+	return "Validates provider routes, traffic split shares, and route limits."
+}
+
+func (v routingEntriesValidator) MarkdownDescription(ctx context.Context) string {
+	return v.Description(ctx)
+}
+
+func (routingEntriesValidator) ValidateList(ctx context.Context, req validator.ListRequest, resp *validator.ListResponse) {
+	if req.ConfigValue.IsNull() || req.ConfigValue.IsUnknown() {
+		return
+	}
+	entries := make([]*routingEntry, len(req.ConfigValue.Elements()))
+	unknown := make(map[int]bool)
+	for i, item := range req.ConfigValue.Elements() {
+		value, err := item.ToTerraformValue(ctx)
+		if err != nil {
+			resp.Diagnostics.AddAttributeError(req.Path.AtListIndex(i), "Invalid provider routing entry", err.Error())
 			continue
 		}
-		diags.AddAttributeError(p.AtListIndex(i), "Invalid provider routing entry", "Set provider and type for a single route, or set split with at least two members.")
+		if !value.IsFullyKnown() {
+			unknown[i] = true
+			continue
+		}
+		if !item.IsNull() {
+			entries[i] = &routingEntry{}
+			resp.Diagnostics.Append(item.(types.Object).As(ctx, entries[i], basetypes.ObjectAsOptions{})...)
+		}
+	}
+	if !resp.Diagnostics.HasError() {
+		validateRoutingEntries(entries, unknown, req.Path, &resp.Diagnostics)
+	}
+}
+
+func validateRoutingEntries(entries []*routingEntry, unknown map[int]bool, p path.Path, diags *diag.Diagnostics) {
+	seen := make(map[[2]string]bool)
+	add := func(provider, kind string, at path.Path) {
+		key := [2]string{provider, kind}
+		if seen[key] {
+			diags.AddAttributeError(at, "Duplicate provider routing entry", "A provider and type pair can occur only once in a list, including split members.")
+		}
+		seen[key] = true
+	}
+	routes := 0
+	for i, entry := range entries {
+		if unknown[i] {
+			continue
+		}
+		at := p.AtListIndex(i)
+		switch {
+		case entry != nil && entry.Split == nil && entry.Provider != nil && entry.Type != nil:
+			routes++
+			add(*entry.Provider, *entry.Type, at)
+		case entry != nil && len(entry.Split) >= 2 && entry.Provider == nil && entry.Type == nil:
+			routes += len(entry.Split)
+			var total int64
+			for j, member := range entry.Split {
+				memberPath := at.AtName("split").AtListIndex(j)
+				if member.Share < 1 || member.Share > 99 {
+					diags.AddAttributeError(memberPath.AtName("share"), "Invalid traffic split share", "Use an integer from 1 to 99.")
+					continue
+				}
+				total += member.Share
+				add(member.Provider, member.Type, memberPath)
+			}
+			if total != 100 {
+				diags.AddAttributeError(at.AtName("split"), "Traffic split shares must total 100", fmt.Sprintf("The shares total %d.", total))
+			}
+		default:
+			diags.AddAttributeError(at, "Invalid provider routing entry", "Set provider and type for a single route, or set split with at least two members.")
+		}
+	}
+	if routes > 8 {
+		diags.AddAttributeError(p, "Too many provider routes", "A list can contain at most eight routes, counting each split member separately.")
 	}
 }
 
@@ -171,7 +239,7 @@ func routingPatch(ctx context.Context, plan, prior types.Object, diags *diag.Dia
 		case "default":
 			var entries []*routingEntry
 			diags.Append(value.(types.List).ElementsAs(ctx, &entries, false)...)
-			validateRoutingEntries(entries, path.Root(name), diags)
+			validateRoutingEntries(entries, nil, path.Root(name), diags)
 			payload[name] = entries
 		case "models":
 			var models map[string]struct {
@@ -180,7 +248,7 @@ func routingPatch(ctx context.Context, plan, prior types.Object, diags *diag.Dia
 			diags.Append(value.(types.Map).ElementsAs(ctx, &models, false)...)
 			lists := make(map[string][]*routingEntry, len(models))
 			for model, config := range models {
-				validateRoutingEntries(config.Entries, path.Root(name).AtMapKey(model).AtName("entries"), diags)
+				validateRoutingEntries(config.Entries, nil, path.Root(name).AtMapKey(model).AtName("entries"), diags)
 				lists[model] = config.Entries
 			}
 			payload[name] = lists
@@ -233,7 +301,6 @@ func (r *providerRoutingConfigResource) apply(ctx context.Context, workspace str
 		return
 	}
 	cfg := &res.ProviderRoutingConfigResponse.Data
-	cfg.WorkspaceID = workspace
 	if value := routingValueFromAPI(ctx, state.Schema.Type(), routingRowFromAPI(cfg, diags), diags); !diags.HasError() {
 		diags.Append(state.Set(ctx, value)...)
 	}

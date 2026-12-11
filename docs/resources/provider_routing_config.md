@@ -6,6 +6,7 @@ description: |-
   Manages provider routing for one workspace. This enterprise private beta feature requires a management key.
   Set at least one of default, models, or request_overrides. To clear a section, remove it from configuration or set it to null. An update sends only changed sections.
   To manage an existing configuration, import it by workspace UUID. Use one Terraform resource per workspace across all states. Review the plan after changes in the dashboard or API. Terraform can overwrite those changes.
+  Avoid concurrent dashboard or API writes when creating a configuration. The API uses an upsert and has no create-only condition. A configuration created by another client after Terraform checks for it can be overwritten.
   If another tool manages request_overrides, omit the attribute and set lifecycle { ignore_changes = [request_overrides] }. This protects the rules during updates. Without ignore_changes, leaving the attribute out plans to clear rules that already exist.
   Deleting the resource deletes the entire configuration, including request_overrides even if you ignore changes to it. The API blocks deletion on restricted (HIPAA) workspaces with override rules. Use the workspace dashboard to clear provider lists in this case.
 ---
@@ -17,6 +18,8 @@ Manages provider routing for one workspace. This enterprise private beta feature
 Set at least one of `default`, `models`, or `request_overrides`. To clear a section, remove it from configuration or set it to `null`. An update sends only changed sections.
 
 To manage an existing configuration, import it by workspace UUID. Use one Terraform resource per workspace across all states. Review the plan after changes in the dashboard or API. Terraform can overwrite those changes.
+
+Avoid concurrent dashboard or API writes when creating a configuration. The API uses an upsert and has no create-only condition. A configuration created by another client after Terraform checks for it can be overwritten.
 
 If another tool manages `request_overrides`, omit the attribute and set `lifecycle { ignore_changes = [request_overrides] }`. This protects the rules during updates. Without `ignore_changes`, leaving the attribute out plans to clear rules that already exist.
 
@@ -97,7 +100,7 @@ resource "openrouter_provider_routing_config" "split_routing" {
 
 ### Required
 
-- `workspace_id` (String) Workspace UUID or slug. Use the UUID to keep the configuration bound to the same workspace if its slug changes.
+- `workspace_id` (String) Canonical lowercase workspace UUID. Changing the UUID replaces the resource.
 
 ### Optional
 

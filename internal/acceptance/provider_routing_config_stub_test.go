@@ -23,11 +23,12 @@ import (
 )
 
 const (
-	stubRoutingWorkspaceSlug = "team-platform"
-	stubRoutingWorkspaceID   = "550e8400-e29b-41d4-a716-446655440000"
-	stubRoutingWorkspaceBID  = "660e8400-e29b-41d4-a716-446655440001"
-	stubRoutingConfigID      = "7f1d9c6a-8c34-4a5b-9e8e-1f6d0b4e2a11"
-	stubRoutingCreatedAt     = "2026-04-01T12:00:00Z"
+	stubRoutingWorkspaceSlug    = "team-platform"
+	stubRoutingWorkspaceID      = "550e8400-e29b-41d4-a716-446655440000"
+	stubRoutingWorkspaceUpperID = "550E8400-E29B-41D4-A716-446655440000"
+	stubRoutingWorkspaceBID     = "660e8400-e29b-41d4-a716-446655440001"
+	stubRoutingConfigID         = "7f1d9c6a-8c34-4a5b-9e8e-1f6d0b4e2a11"
+	stubRoutingCreatedAt        = "2026-04-01T12:00:00Z"
 
 	stubRoutingForbiddenReason = "Only management keys can perform this operation"
 	stubRoutingConflictReason  = "Routing configuration changed since it was read"
@@ -522,9 +523,9 @@ func TestStubProviderRoutingConfigLifecyclePatchSemanticsAndImport(t *testing.T)
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{
 			{
-				Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceSlug, routingFullSections),
+				Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingFullSections),
 				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckResourceAttr(addr, "workspace_id", stubRoutingWorkspaceSlug),
+					resource.TestCheckResourceAttr(addr, "workspace_id", stubRoutingWorkspaceID),
 					resource.TestCheckResourceAttr(addr, "id", stubRoutingConfigID),
 					resource.TestCheckResourceAttr(addr, "created_at", stubRoutingCreatedAt),
 					resource.TestCheckResourceAttrSet(addr, "updated_at"),
@@ -543,23 +544,23 @@ func TestStubProviderRoutingConfigLifecyclePatchSemanticsAndImport(t *testing.T)
 			{
 				ResourceName:      addr,
 				ImportState:       true,
-				ImportStateId:     stubRoutingWorkspaceSlug,
+				ImportStateId:     stubRoutingWorkspaceID,
 				ImportStateVerify: true,
 			},
 			{
-				Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceSlug, routingModelsAndOverridesSections),
-				Check:  resource.TestCheckResourceAttr(addr, "workspace_id", stubRoutingWorkspaceSlug),
+				Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingModelsAndOverridesSections),
+				Check:  resource.TestCheckResourceAttr(addr, "workspace_id", stubRoutingWorkspaceID),
 			},
 			{
-				Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceSlug, routingOverridesOnlySections),
+				Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingOverridesOnlySections),
 				Check:  resource.TestCheckResourceAttr(addr, "models.%", "0"),
 			},
 			{
-				Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceSlug, routingDefaultAndOverridesSections),
+				Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultAndOverridesSections),
 				Check:  resource.TestCheckResourceAttr(addr, "default.1.split.1.share", "30"),
 			},
 			{
-				Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceSlug, routingDefaultOnlySections),
+				Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections),
 				Check:  resource.TestCheckResourceAttr(addr, "default.1.split.0.share", "70"),
 			},
 		},
@@ -578,8 +579,8 @@ func TestStubProviderRoutingConfigLifecyclePatchSemanticsAndImport(t *testing.T)
 		{"request_overrides": nil, "updated_at": "2026-04-02T15:04:00Z"},
 	}
 	for i, patch := range patches {
-		if patch.workspaceID != stubRoutingWorkspaceSlug {
-			t.Errorf("PATCH %d workspace = %q, want the configured slug %q", i, patch.workspaceID, stubRoutingWorkspaceSlug)
+		if patch.workspaceID != stubRoutingWorkspaceID {
+			t.Errorf("PATCH %d workspace = %q, want the configured UUID %q", i, patch.workspaceID, stubRoutingWorkspaceID)
 		}
 		if !reflect.DeepEqual(patch.body, wantBodies[i]) {
 			t.Errorf("PATCH %d body = %#v, want exactly %#v", i, patch.body, wantBodies[i])
@@ -590,8 +591,8 @@ func TestStubProviderRoutingConfigLifecyclePatchSemanticsAndImport(t *testing.T)
 	if len(deletes) != 1 {
 		t.Fatalf("DELETE count = %d, want 1: %#v", len(deletes), deletes)
 	}
-	if got := deletes[0]; got.workspaceID != stubRoutingWorkspaceSlug || got.updatedAt != "2026-04-02T15:05:00Z" {
-		t.Errorf("DELETE = %#v, want slug %q with latest updated_at", got, stubRoutingWorkspaceSlug)
+	if got := deletes[0]; got.workspaceID != stubRoutingWorkspaceID || got.updatedAt != "2026-04-02T15:05:00Z" {
+		t.Errorf("DELETE = %#v, want UUID %q with latest updated_at", got, stubRoutingWorkspaceID)
 	}
 }
 
@@ -666,11 +667,10 @@ func TestStubProviderRoutingConfigRejectsAllOptionalSectionsOmitted(t *testing.T
 	}
 }
 
-func TestStubProviderRoutingConfigRejectsInvalidRouteShapesAndEmptyModels(t *testing.T) {
+func TestStubProviderRoutingConfigRejectsInvalidRoutesAndEmptyModels(t *testing.T) {
 	tests := map[string]struct {
 		sections string
 		errorRE  string
-		wantGets int
 	}{
 		"mixed single and split": {
 			sections: `  default = [{
@@ -682,14 +682,35 @@ func TestStubProviderRoutingConfigRejectsInvalidRouteShapesAndEmptyModels(t *tes
     ]
   }]
 `,
-			errorRE:  `(?is)invalid provider routing entry.*set provider and type.*or set split`,
-			wantGets: 1,
+			errorRE: `(?is)invalid provider routing entry.*set provider and type.*or set split`,
 		},
 		"all route fields omitted": {
 			sections: `  default = [{}]
 `,
-			errorRE:  `(?is)invalid provider routing entry.*set provider and type.*or set split`,
-			wantGets: 1,
+			errorRE: `(?is)invalid provider routing entry.*set provider and type.*or set split`,
+		},
+		"duplicate route across split": {
+			sections: `  default = [
+    { provider = "anthropic", type = "public" },
+    { split = [
+      { provider = "anthropic", type = "public", share = 50 },
+      { provider = "amazon-bedrock", type = "byok", share = 50 },
+    ] },
+  ]
+`,
+			errorRE: `(?is)duplicate provider routing entry`,
+		},
+		"split shares do not total 100": {
+			sections: `  models = {
+    "model/slug" = {
+      entries = [{ split = [
+        { provider = "anthropic", type = "byok", share = 60 },
+        { provider = "amazon-bedrock", type = "byok", share = 30 },
+      ] }]
+    }
+  }
+`,
+			errorRE: `(?is)traffic split shares must total 100`,
 		},
 		"empty models": {
 			sections: `  models = {}
@@ -710,11 +731,110 @@ func TestStubProviderRoutingConfigRejectsInvalidRouteShapesAndEmptyModels(t *tes
 				}},
 			})
 
-			if gets := stub.getRecords(); len(gets) != tc.wantGets {
-				t.Errorf("create preflight GET count = %d, want %d: %v", len(gets), tc.wantGets, gets)
+			if gets := stub.getRecords(); len(gets) != 0 {
+				t.Errorf("invalid configuration reached the create preflight for workspaces %v", gets)
 			}
 			if patches := stub.patchRecords(); len(patches) != 0 {
 				t.Errorf("invalid configuration sent PATCH requests: %#v", patches)
+			}
+		})
+	}
+}
+
+func TestStubProviderRoutingConfigRejectsSlugReplacementWithoutTouchingConfig(t *testing.T) {
+	prepareOfflineRoutingTest(t)
+	srv, stub := newProviderRoutingConfigStub(t)
+	stub.seed(stubRoutingWorkspaceID, map[string]any{"default": routingFullJSONSections()["default"]})
+	addr := "openrouter_provider_routing_config.test"
+	valid := routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections)
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{
+			{
+				Config:             valid,
+				ResourceName:       addr,
+				ImportState:        true,
+				ImportStateId:      stubRoutingWorkspaceID,
+				ImportStatePersist: true,
+			},
+			{
+				Config:      routingResourceConfig(srv.URL, stubRoutingWorkspaceSlug, routingDefaultOnlySections),
+				ExpectError: regexp.MustCompile(`(?is)workspace UUID`),
+			},
+			{
+				Config: valid,
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr(addr, "workspace_id", stubRoutingWorkspaceID),
+					resource.TestCheckResourceAttr(addr, "default.0.provider", "anthropic"),
+					resource.TestCheckResourceAttr(addr, "default.1.split.1.share", "30"),
+				),
+			},
+			{
+				Config: routingStubProviderBlock(srv.URL) + `
+removed {
+  from = openrouter_provider_routing_config.test
+  lifecycle { destroy = false }
+}
+`,
+			},
+		},
+	})
+
+	if patches := stub.patchRecords(); len(patches) != 0 {
+		t.Fatalf("rejected slug replacement modified the seeded configuration: %#v", patches)
+	}
+	if deletes := stub.deleteRecords(); len(deletes) != 0 {
+		t.Fatalf("rejected slug replacement deleted the seeded configuration: %#v", deletes)
+	}
+}
+
+func TestStubProviderRoutingConfigResourceRejectsUppercaseWorkspaceID(t *testing.T) {
+	prepareOfflineRoutingTest(t)
+	srv, stub := newProviderRoutingConfigStub(t)
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{{
+			Config:      routingResourceConfig(srv.URL, stubRoutingWorkspaceUpperID, routingDefaultOnlySections),
+			ExpectError: regexp.MustCompile(`(?is)workspace UUID`),
+		}},
+	})
+
+	if gets := stub.getRecords(); len(gets) != 0 {
+		t.Errorf("invalid resource reached the API for workspaces %v", gets)
+	}
+	if patches := stub.patchRecords(); len(patches) != 0 {
+		t.Errorf("invalid resource sent PATCH requests: %#v", patches)
+	}
+}
+
+func TestStubProviderRoutingConfigImportRejectsNonCanonicalWorkspaceIDs(t *testing.T) {
+	for name, importID := range map[string]string{
+		"slug":           stubRoutingWorkspaceSlug,
+		"uppercase UUID": stubRoutingWorkspaceUpperID,
+	} {
+		t.Run(name, func(t *testing.T) {
+			prepareOfflineRoutingTest(t)
+			srv, stub := newProviderRoutingConfigStub(t)
+			resource.Test(t, resource.TestCase{
+				ProtoV6ProviderFactories: protoV6ProviderFactories(),
+				Steps: []resource.TestStep{{
+					Config:        routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections),
+					ResourceName:  "openrouter_provider_routing_config.test",
+					ImportState:   true,
+					ImportStateId: importID,
+					ExpectError:   regexp.MustCompile(`(?is)workspace UUID`),
+				}},
+			})
+
+			if gets := stub.getRecords(); len(gets) != 0 {
+				t.Errorf("invalid import reached the API for workspaces %v", gets)
+			}
+			if patches := stub.patchRecords(); len(patches) != 0 {
+				t.Errorf("invalid import sent PATCH requests: %#v", patches)
+			}
+			if deletes := stub.deleteRecords(); len(deletes) != 0 {
+				t.Errorf("invalid import sent DELETE requests: %#v", deletes)
 			}
 		})
 	}
@@ -728,7 +848,7 @@ func TestStubProviderRoutingConfigWorkspaceChangeForcesReplacement(t *testing.T)
 	resource.Test(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{
-			{Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceSlug, routingDefaultOnlySections)},
+			{Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections)},
 			{
 				Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceBID, routingDefaultOnlySections),
 				ConfigPlanChecks: resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{
@@ -740,8 +860,8 @@ func TestStubProviderRoutingConfigWorkspaceChangeForcesReplacement(t *testing.T)
 	})
 
 	patches := stub.patchRecords()
-	if len(patches) != 2 || patches[0].workspaceID != stubRoutingWorkspaceSlug || patches[1].workspaceID != stubRoutingWorkspaceBID {
-		t.Fatalf("replacement PATCH workspaces = %#v, want [%q, %q]", patches, stubRoutingWorkspaceSlug, stubRoutingWorkspaceBID)
+	if len(patches) != 2 || patches[0].workspaceID != stubRoutingWorkspaceID || patches[1].workspaceID != stubRoutingWorkspaceBID {
+		t.Fatalf("replacement PATCH workspaces = %#v, want [%q, %q]", patches, stubRoutingWorkspaceID, stubRoutingWorkspaceBID)
 	}
 	for i, patch := range patches {
 		if _, present := patch.body["updated_at"]; present {
@@ -749,7 +869,7 @@ func TestStubProviderRoutingConfigWorkspaceChangeForcesReplacement(t *testing.T)
 		}
 	}
 	deletes := stub.deleteRecords()
-	if len(deletes) != 2 || deletes[0].workspaceID != stubRoutingWorkspaceSlug || deletes[1].workspaceID != stubRoutingWorkspaceBID {
+	if len(deletes) != 2 || deletes[0].workspaceID != stubRoutingWorkspaceID || deletes[1].workspaceID != stubRoutingWorkspaceBID {
 		t.Fatalf("replacement/delete workspaces = %#v, want old workspace then final cleanup of new workspace", deletes)
 	}
 }
