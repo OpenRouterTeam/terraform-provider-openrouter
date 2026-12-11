@@ -18,7 +18,7 @@ removed {
   from = openrouter_workspace_routing_config.test
   lifecycle { destroy = false }
 }
-data "openrouter_provider_routing_config" "existing" {
+data "openrouter_workspace_routing_config" "existing" {
   workspace_id = "` + stubRoutingWorkspaceID + `"
 }
 `
@@ -35,7 +35,7 @@ data "openrouter_provider_routing_config" "existing" {
 			},
 			{
 				Config: routingStubProviderBlock(srv.URL) + forget,
-				Check:  resource.TestCheckResourceAttr("data.openrouter_provider_routing_config.existing", "request_overrides.fields.provider.order", "reject"),
+				Check:  resource.TestCheckResourceAttr("data.openrouter_workspace_routing_config.existing", "request_overrides.fields.provider.order", "reject"),
 			},
 		},
 	})

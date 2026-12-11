@@ -682,15 +682,15 @@ func TestStubProviderRoutingConfigDataSourcesPreserveEmptyModelsMap(t *testing.T
 	srv, stub := newProviderRoutingConfigStub(t)
 	stub.seed(stubRoutingWorkspaceID, map[string]any{"default": routingFullJSONSections()["default"]})
 	config := routingStubProviderBlock(srv.URL) + fmt.Sprintf(`
-data "openrouter_provider_routing_config" "one" {
+data "openrouter_workspace_routing_config" "one" {
   workspace_id = %q
 }
-data "openrouter_provider_routing_configs" "all" {}
+data "openrouter_workspace_routing_configs" "all" {}
 output "detail_model_count" {
-  value = length(keys(data.openrouter_provider_routing_config.one.models))
+  value = length(keys(data.openrouter_workspace_routing_config.one.models))
 }
 output "list_model_count" {
-  value = length(keys(data.openrouter_provider_routing_configs.all.data[0].models))
+  value = length(keys(data.openrouter_workspace_routing_configs.all.data[0].models))
 }`, stubRoutingWorkspaceID)
 	resource.Test(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
@@ -1059,11 +1059,11 @@ func TestStubProviderRoutingConfigDataSources(t *testing.T) {
 	stub.seed(stubRoutingWorkspaceSlug, routingFullJSONSections())
 
 	config := routingStubProviderBlock(srv.URL) + fmt.Sprintf(`
-data "openrouter_provider_routing_config" "one" {
+data "openrouter_workspace_routing_config" "one" {
   workspace_id = %q
 }
 
-data "openrouter_provider_routing_configs" "all" {}
+data "openrouter_workspace_routing_configs" "all" {}
 `, stubRoutingWorkspaceSlug)
 
 	resource.Test(t, resource.TestCase{
@@ -1072,22 +1072,22 @@ data "openrouter_provider_routing_configs" "all" {}
 			{
 				Config: config,
 				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckResourceAttr("data.openrouter_provider_routing_config.one", "workspace_id", stubRoutingWorkspaceSlug),
-					resource.TestCheckResourceAttr("data.openrouter_provider_routing_config.one", "id", stubRoutingConfigID),
-					resource.TestCheckResourceAttr("data.openrouter_provider_routing_config.one", "default.1.split.0.share", "70"),
-					resource.TestCheckResourceAttr("data.openrouter_provider_routing_config.one", "default.1.split.1.share", "30"),
-					resource.TestCheckResourceAttr("data.openrouter_provider_routing_config.one", "models.%", "1"),
-					resource.TestCheckResourceAttr("data.openrouter_provider_routing_config.one", "models.model/slug.entries.0.provider", "anthropic"),
-					resource.TestCheckResourceAttr("data.openrouter_provider_routing_config.one", "models.model/slug.entries.1.split.0.share", "70"),
-					resource.TestCheckResourceAttr("data.openrouter_provider_routing_config.one", "request_overrides.default_action", "ignore"),
-					resource.TestCheckResourceAttr("data.openrouter_provider_routing_config.one", "problems.#", "0"),
-					resource.TestCheckResourceAttr("data.openrouter_provider_routing_config.one", "problems_truncated", "false"),
-					resource.TestCheckResourceAttr("data.openrouter_provider_routing_configs.all", "data.#", "1"),
-					resource.TestCheckResourceAttr("data.openrouter_provider_routing_configs.all", "data.0.workspace_id", stubRoutingWorkspaceID),
-					resource.TestCheckResourceAttr("data.openrouter_provider_routing_configs.all", "data.0.default.1.split.0.share", "70"),
-					resource.TestCheckResourceAttr("data.openrouter_provider_routing_configs.all", "data.0.models.%", "1"),
-					resource.TestCheckResourceAttr("data.openrouter_provider_routing_configs.all", "data.0.models.model/slug.entries.1.split.1.share", "30"),
-					resource.TestCheckNoResourceAttr("data.openrouter_provider_routing_configs.all", "data.0.problems"),
+					resource.TestCheckResourceAttr("data.openrouter_workspace_routing_config.one", "workspace_id", stubRoutingWorkspaceSlug),
+					resource.TestCheckResourceAttr("data.openrouter_workspace_routing_config.one", "id", stubRoutingConfigID),
+					resource.TestCheckResourceAttr("data.openrouter_workspace_routing_config.one", "default.1.split.0.share", "70"),
+					resource.TestCheckResourceAttr("data.openrouter_workspace_routing_config.one", "default.1.split.1.share", "30"),
+					resource.TestCheckResourceAttr("data.openrouter_workspace_routing_config.one", "models.%", "1"),
+					resource.TestCheckResourceAttr("data.openrouter_workspace_routing_config.one", "models.model/slug.entries.0.provider", "anthropic"),
+					resource.TestCheckResourceAttr("data.openrouter_workspace_routing_config.one", "models.model/slug.entries.1.split.0.share", "70"),
+					resource.TestCheckResourceAttr("data.openrouter_workspace_routing_config.one", "request_overrides.default_action", "ignore"),
+					resource.TestCheckResourceAttr("data.openrouter_workspace_routing_config.one", "problems.#", "0"),
+					resource.TestCheckResourceAttr("data.openrouter_workspace_routing_config.one", "problems_truncated", "false"),
+					resource.TestCheckResourceAttr("data.openrouter_workspace_routing_configs.all", "data.#", "1"),
+					resource.TestCheckResourceAttr("data.openrouter_workspace_routing_configs.all", "data.0.workspace_id", stubRoutingWorkspaceID),
+					resource.TestCheckResourceAttr("data.openrouter_workspace_routing_configs.all", "data.0.default.1.split.0.share", "70"),
+					resource.TestCheckResourceAttr("data.openrouter_workspace_routing_configs.all", "data.0.models.%", "1"),
+					resource.TestCheckResourceAttr("data.openrouter_workspace_routing_configs.all", "data.0.models.model/slug.entries.1.split.1.share", "30"),
+					resource.TestCheckNoResourceAttr("data.openrouter_workspace_routing_configs.all", "data.0.problems"),
 				),
 			},
 		},
@@ -1102,9 +1102,9 @@ func TestStubProviderRoutingConfigEmptyCollection(t *testing.T) {
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{{
 			Config: routingStubProviderBlock(srv.URL) + `
-data "openrouter_provider_routing_configs" "all" {}
+data "openrouter_workspace_routing_configs" "all" {}
 `,
-			Check: resource.TestCheckResourceAttr("data.openrouter_provider_routing_configs.all", "data.#", "0"),
+			Check: resource.TestCheckResourceAttr("data.openrouter_workspace_routing_configs.all", "data.#", "0"),
 		}},
 	})
 }
@@ -1139,13 +1139,13 @@ func TestStubProviderRoutingConfigWarningUnionsAndTruncation(t *testing.T) {
 			"model": "anthropic/claude-3.7-sonnet",
 		},
 	}, true)
-	addr := "data.openrouter_provider_routing_config.one"
+	addr := "data.openrouter_workspace_routing_config.one"
 
 	resource.Test(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{{
 			Config: routingStubProviderBlock(srv.URL) + fmt.Sprintf(`
-data "openrouter_provider_routing_config" "one" {
+data "openrouter_workspace_routing_config" "one" {
   workspace_id = %q
 }
 `, stubRoutingWorkspaceSlug),
@@ -1180,7 +1180,7 @@ func TestStubProviderRoutingConfigForbiddenIncludesStatusAndReason(t *testing.T)
 		Steps: []resource.TestStep{
 			{
 				Config: routingStubProviderBlock(srv.URL) + fmt.Sprintf(`
-data "openrouter_provider_routing_config" "one" {
+data "openrouter_workspace_routing_config" "one" {
   workspace_id = %q
 }
 `, stubRoutingWorkspaceID),

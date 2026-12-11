@@ -101,15 +101,15 @@ resource "openrouter_workspace_routing_config" "test" {
   }
   request_overrides = { default_action = "ignore", fields = { "provider.order" = "reject" } }`, model, modelProvider)
 	const reads = `
-data "openrouter_provider_routing_config" "one" {
+data "openrouter_workspace_routing_config" "one" {
   workspace_id = openrouter_workspace_routing_config.test.workspace_id
   depends_on   = [openrouter_workspace_routing_config.test]
 }
-data "openrouter_provider_routing_configs" "all" {
+data "openrouter_workspace_routing_configs" "all" {
   depends_on = [openrouter_workspace_routing_config.test]
 }
 output "workspace_listed" {
-  value = contains(data.openrouter_provider_routing_configs.all.data[*].workspace_id, openrouter_workspace_routing_config.test.workspace_id)
+  value = contains(data.openrouter_workspace_routing_configs.all.data[*].workspace_id, openrouter_workspace_routing_config.test.workspace_id)
 }`
 	t.Setenv("OPENROUTER_MANAGEMENT_KEY", key)
 	t.Setenv("TF_ACC", "1") // TestMain has already run; no local sweep is needed.
@@ -123,7 +123,7 @@ output "workspace_listed" {
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr(addr, "default.0.split.0.share", "70"),
 					resource.TestCheckResourceAttr(addr, "models."+model+".entries.0.provider", modelProvider),
-					resource.TestCheckResourceAttrPair(addr, "id", "data.openrouter_provider_routing_config.one", "id"),
+					resource.TestCheckResourceAttrPair(addr, "id", "data.openrouter_workspace_routing_config.one", "id"),
 					resource.TestCheckOutput("workspace_listed", "true"),
 				),
 			},

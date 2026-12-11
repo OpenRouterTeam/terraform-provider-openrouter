@@ -22,7 +22,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 )
 
-const routingConfigName = "_provider_routing_config"
+const routingConfigName = "_workspace_routing_config"
 
 type providerRoutingConfigResource struct{ routingClient }
 
@@ -35,7 +35,7 @@ var (
 func NewProviderRoutingConfigResource() resource.Resource { return &providerRoutingConfigResource{} }
 
 func (r *providerRoutingConfigResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
-	resp.TypeName = req.ProviderTypeName + "_workspace_routing_config"
+	resp.TypeName = req.ProviderTypeName + routingConfigName
 }
 
 func (r *providerRoutingConfigResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
