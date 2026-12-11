@@ -35,7 +35,7 @@ var (
 func NewProviderRoutingConfigResource() resource.Resource { return &providerRoutingConfigResource{} }
 
 func (r *providerRoutingConfigResource) Metadata(_ context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
-	resp.TypeName = req.ProviderTypeName + routingConfigName
+	resp.TypeName = req.ProviderTypeName + "_workspace_routing_config"
 }
 
 func (r *providerRoutingConfigResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
@@ -292,13 +292,14 @@ func (r *providerRoutingConfigResource) apply(ctx context.Context, workspace str
 	if diags.HasError() {
 		return
 	}
-	var opts []operations.Option
-	if prior.IsNull() {
-		// An upsert can overwrite a config created between attempts. Make a
-		// later apply run the existence check again instead of retrying here.
-		opts = append(opts, operations.WithRetries(retry.Config{Strategy: "none"}))
-	}
-	res, err := r.client.ProviderRouting.Update(explicitnull.WithFields(ctx, nulls...), operations.UpdateProviderRoutingConfigRequest{WorkspaceID: workspace, Body: body}, opts...)
+	// After a failed create, the next apply must check for an existing config
+	// again. After an ambiguous update, retrying with the old token can return
+	// 409 even if the first request succeeded. Let Terraform refresh first.
+	res, err := r.client.ProviderRouting.Update(
+		explicitnull.WithFields(ctx, nulls...),
+		operations.UpdateProviderRoutingConfigRequest{WorkspaceID: workspace, Body: body},
+		operations.WithRetries(retry.Config{Strategy: "none"}),
+	)
 	if err != nil {
 		routingCallError(ctx, "write", err, diags)
 		return

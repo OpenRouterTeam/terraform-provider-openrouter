@@ -74,6 +74,7 @@ func routingResourceSchema() schema.Schema {
 			"**Manage an existing configuration.** Import it by workspace UUID. Use one Terraform resource per workspace, even if you use multiple Terraform states. Review the plan after dashboard or API changes. Terraform can overwrite those changes.\n\n" +
 			"**Create a configuration.** Make sure no other tool writes the configuration during creation. The API uses the same request to create or update a configuration. Terraform checks whether a configuration exists before it writes. Another tool can create a configuration between those two requests, and Terraform can then overwrite it.\n\n" +
 			"**Keep overrides under separate control.** If another tool manages `request_overrides`, omit it. Add `lifecycle { ignore_changes = [request_overrides] }` to preserve those rules during Terraform updates. If you omit the attribute without `ignore_changes`, Terraform plans to clear any existing rules.\n\n" +
+			"**Check access errors.** If the API returns `403` during refresh or destroy, Terraform keeps the resource in state. Check the management key and the workspace's access to the private beta.\n\n" +
 			"**Delete or stop managing a configuration.** Terraform deletes all sections when it destroys this resource. This includes overrides that `ignore_changes` protects during updates. The API blocks deletion if a restricted (HIPAA) workspace has override rules. To stop managing the configuration and keep it in OpenRouter, use a Terraform `removed` block with `lifecycle { destroy = false }`. Clear provider lists in the workspace dashboard if needed.",
 		Attributes: map[string]schema.Attribute{
 			"workspace_id": schema.StringAttribute{
@@ -105,14 +106,22 @@ func routingResourceSchema() schema.Schema {
 					"fields": schema.MapAttribute{
 						Required: true, ElementType: types.StringType, MarkdownDescription: "Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `default_action` to every field.",
 						Validators: []validator.Map{
+							// Keep these keys in sync with the API schema. The SDK can only
+							// serialize keys declared in its generated request model.
 							mapvalidator.KeysAre(stringvalidator.OneOf("provider.allow_fallbacks", "provider.ignore", "provider.only", "provider.order", "provider.sort")),
 							mapvalidator.ValueStringsAre(stringvalidator.OneOf("allow", "ignore", "reject")),
 						},
 					},
 				},
 			},
-			"id":                 schema.StringAttribute{Computed: true, Description: "Routing configuration ID."},
-			"created_at":         schema.StringAttribute{Computed: true, Description: "Time when the API created the configuration (RFC 3339)."},
+			"id": schema.StringAttribute{
+				Computed: true, Description: "Routing configuration ID.",
+				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
+			},
+			"created_at": schema.StringAttribute{
+				Computed: true, Description: "Time when the API created the configuration (RFC 3339).",
+				PlanModifiers: []planmodifier.String{stringplanmodifier.UseStateForUnknown()},
+			},
 			"updated_at":         schema.StringAttribute{Computed: true, Description: "Time of the last update (RFC 3339)."},
 			"problems":           schema.ListAttribute{Computed: true, ElementType: routingProblemType, MarkdownDescription: routingProblemsDescription},
 			"problems_truncated": schema.BoolAttribute{Computed: true, Description: "Whether the API omitted additional `model_not_served` warnings."},

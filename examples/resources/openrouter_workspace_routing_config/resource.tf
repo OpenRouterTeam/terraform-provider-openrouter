@@ -1,5 +1,5 @@
 # Route all requests through Anthropic's public endpoints.
-resource "openrouter_provider_routing_config" "anthropic_only" {
+resource "openrouter_workspace_routing_config" "anthropic_only" {
   workspace_id = "550e8400-e29b-41d4-a716-446655440000"
 
   default = [
@@ -11,7 +11,7 @@ resource "openrouter_provider_routing_config" "anthropic_only" {
 }
 
 # Prefer Anthropic's public endpoints, then split fallback traffic across BYOK providers.
-resource "openrouter_provider_routing_config" "split_routing" {
+resource "openrouter_workspace_routing_config" "split_routing" {
   workspace_id = "550e8400-e29b-41d4-a716-446655440001"
 
   default = [

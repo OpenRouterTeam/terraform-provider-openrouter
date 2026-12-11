@@ -19,7 +19,9 @@ import (
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
+	"github.com/hashicorp/terraform-plugin-testing/knownvalue"
 	"github.com/hashicorp/terraform-plugin-testing/plancheck"
+	"github.com/hashicorp/terraform-plugin-testing/tfjsonpath"
 )
 
 const (
@@ -411,7 +413,7 @@ provider "openrouter" {
 
 func routingResourceConfig(serverURL, workspaceID, sections string) string {
 	return routingStubProviderBlock(serverURL) + fmt.Sprintf(`
-resource "openrouter_provider_routing_config" "test" {
+resource "openrouter_workspace_routing_config" "test" {
   workspace_id = %q
 %s}
 `, workspaceID, sections)
@@ -524,7 +526,7 @@ func prepareOfflineRoutingTest(t *testing.T) {
 func TestStubProviderRoutingConfigLifecyclePatchSemanticsAndImport(t *testing.T) {
 	prepareOfflineRoutingTest(t)
 	srv, stub := newProviderRoutingConfigStub(t)
-	addr := "openrouter_provider_routing_config.test"
+	addr := "openrouter_workspace_routing_config.test"
 
 	resource.Test(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
@@ -606,7 +608,7 @@ func TestStubProviderRoutingConfigLifecyclePatchSemanticsAndImport(t *testing.T)
 func TestStubProviderRoutingConfigEmptyOverrideFields(t *testing.T) {
 	prepareOfflineRoutingTest(t)
 	srv, stub := newProviderRoutingConfigStub(t)
-	addr := "openrouter_provider_routing_config.test"
+	addr := "openrouter_workspace_routing_config.test"
 
 	resource.Test(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
@@ -644,6 +646,34 @@ func TestStubProviderRoutingConfigDoesNotRetryCreate(t *testing.T) {
 	})
 	if count := len(stub.patchRecords()); count != 1 {
 		t.Fatalf("create sent %d PATCH requests, want 1", count)
+	}
+}
+
+func TestStubProviderRoutingConfigDoesNotRetryUpdate(t *testing.T) {
+	prepareOfflineRoutingTest(t)
+	srv, stub := newProviderRoutingConfigStub(t)
+	const addr = "openrouter_workspace_routing_config.test"
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{
+			{Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections)},
+			{
+				Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultAndOverridesSections),
+				PreConfig: func() {
+					stub.mu.Lock()
+					defer stub.mu.Unlock()
+					stub.failNextPatch = true
+				},
+				ConfigPlanChecks: resource.ConfigPlanChecks{PreApply: []plancheck.PlanCheck{
+					plancheck.ExpectKnownValue(addr, tfjsonpath.New("id"), knownvalue.StringExact(stubRoutingConfigID)),
+					plancheck.ExpectKnownValue(addr, tfjsonpath.New("created_at"), knownvalue.StringExact(stubRoutingCreatedAt)),
+				}},
+				ExpectError: regexp.MustCompile(`(?s)500.*Temporary routing API failure`),
+			},
+		},
+	})
+	if count := len(stub.patchRecords()); count != 2 {
+		t.Fatalf("create and update sent %d PATCH requests, want 2", count)
 	}
 }
 
@@ -797,7 +827,7 @@ func TestStubProviderRoutingConfigRejectsSlugReplacementWithoutTouchingConfig(t 
 	prepareOfflineRoutingTest(t)
 	srv, stub := newProviderRoutingConfigStub(t)
 	stub.seed(stubRoutingWorkspaceID, map[string]any{"default": routingFullJSONSections()["default"]})
-	addr := "openrouter_provider_routing_config.test"
+	addr := "openrouter_workspace_routing_config.test"
 	valid := routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections)
 
 	resource.Test(t, resource.TestCase{
@@ -825,7 +855,7 @@ func TestStubProviderRoutingConfigRejectsSlugReplacementWithoutTouchingConfig(t 
 			{
 				Config: routingStubProviderBlock(srv.URL) + `
 removed {
-  from = openrouter_provider_routing_config.test
+  from = openrouter_workspace_routing_config.test
   lifecycle { destroy = false }
 }
 `,
@@ -872,7 +902,7 @@ func TestStubProviderRoutingConfigImportRejectsNonCanonicalWorkspaceIDs(t *testi
 				ProtoV6ProviderFactories: protoV6ProviderFactories(),
 				Steps: []resource.TestStep{{
 					Config:        routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections),
-					ResourceName:  "openrouter_provider_routing_config.test",
+					ResourceName:  "openrouter_workspace_routing_config.test",
 					ImportState:   true,
 					ImportStateId: importID,
 					ExpectError:   regexp.MustCompile(`(?is)workspace UUID`),
@@ -895,7 +925,7 @@ func TestStubProviderRoutingConfigImportRejectsNonCanonicalWorkspaceIDs(t *testi
 func TestStubProviderRoutingConfigWorkspaceChangeForcesReplacement(t *testing.T) {
 	prepareOfflineRoutingTest(t)
 	srv, stub := newProviderRoutingConfigStub(t)
-	addr := "openrouter_provider_routing_config.test"
+	addr := "openrouter_workspace_routing_config.test"
 
 	resource.Test(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
@@ -930,7 +960,7 @@ func TestStubProviderRoutingConfigRead404RemovesState(t *testing.T) {
 	prepareOfflineRoutingTest(t)
 	srv, stub := newProviderRoutingConfigStub(t)
 	cfg := routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections)
-	addr := "openrouter_provider_routing_config.test"
+	addr := "openrouter_workspace_routing_config.test"
 
 	resource.Test(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
@@ -952,7 +982,7 @@ func TestStubProviderRoutingConfigRead403PreservesState(t *testing.T) {
 	prepareOfflineRoutingTest(t)
 	srv, stub := newProviderRoutingConfigStub(t)
 	cfg := routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections)
-	addr := "openrouter_provider_routing_config.test"
+	addr := "openrouter_workspace_routing_config.test"
 
 	resource.Test(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),

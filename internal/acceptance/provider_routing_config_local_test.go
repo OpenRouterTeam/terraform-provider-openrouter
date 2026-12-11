@@ -71,13 +71,13 @@ func TestLocalProviderRoutingConfig(t *testing.T) {
 		t.Fatalf("refusing to test with a workspace that has a config or cannot be read: %v", err)
 	}
 
-	const addr = "openrouter_provider_routing_config.test"
+	const addr = "openrouter_workspace_routing_config.test"
 	config := func(sections, reads string) string {
 		return fmt.Sprintf(`
 provider "openrouter" {
   server_url = %q
 }
-resource "openrouter_provider_routing_config" "test" {
+resource "openrouter_workspace_routing_config" "test" {
   workspace_id = %q
 %s
 }
@@ -102,14 +102,14 @@ resource "openrouter_provider_routing_config" "test" {
   request_overrides = { default_action = "ignore", fields = { "provider.order" = "reject" } }`, model, modelProvider)
 	const reads = `
 data "openrouter_provider_routing_config" "one" {
-  workspace_id = openrouter_provider_routing_config.test.workspace_id
-  depends_on   = [openrouter_provider_routing_config.test]
+  workspace_id = openrouter_workspace_routing_config.test.workspace_id
+  depends_on   = [openrouter_workspace_routing_config.test]
 }
 data "openrouter_provider_routing_configs" "all" {
-  depends_on = [openrouter_provider_routing_config.test]
+  depends_on = [openrouter_workspace_routing_config.test]
 }
 output "workspace_listed" {
-  value = contains(data.openrouter_provider_routing_configs.all.data[*].workspace_id, openrouter_provider_routing_config.test.workspace_id)
+  value = contains(data.openrouter_provider_routing_configs.all.data[*].workspace_id, openrouter_workspace_routing_config.test.workspace_id)
 }`
 	t.Setenv("OPENROUTER_MANAGEMENT_KEY", key)
 	t.Setenv("TF_ACC", "1") // TestMain has already run; no local sweep is needed.

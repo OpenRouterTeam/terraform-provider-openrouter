@@ -9,13 +9,13 @@ import (
 func TestStubProviderRoutingConfigPreservesOverridesDuringHandoff(t *testing.T) {
 	prepareOfflineRoutingTest(t)
 	srv, stub := newProviderRoutingConfigStub(t)
-	const config = "openrouter_provider_routing_config.test"
+	const config = "openrouter_workspace_routing_config.test"
 	const handoff = `  default = [{ provider = "openai", type = "public" }]
   lifecycle { ignore_changes = [request_overrides] }
 `
 	const forget = `
 removed {
-  from = openrouter_provider_routing_config.test
+  from = openrouter_workspace_routing_config.test
   lifecycle { destroy = false }
 }
 data "openrouter_provider_routing_config" "existing" {
