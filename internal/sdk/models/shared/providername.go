@@ -112,6 +112,7 @@ const (
 	ProviderNamePhala               ProviderName = "Phala"
 	ProviderNameRecraft             ProviderName = "Recraft"
 	ProviderNameRecursive           ProviderName = "Recursive"
+	ProviderNameReflection          ProviderName = "Reflection"
 	ProviderNameReka                ProviderName = "Reka"
 	ProviderNameRelace              ProviderName = "Relace"
 	ProviderNameRespan              ProviderName = "Respan"
@@ -356,6 +357,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 	case "Recraft":
 		fallthrough
 	case "Recursive":
+		fallthrough
+	case "Reflection":
 		fallthrough
 	case "Reka":
 		fallthrough
