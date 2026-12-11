@@ -37,8 +37,8 @@ terraform:
   version: 0.3.444
   additionalActions: []
   additionalDataSources:
-    - dataSource: NewProviderRoutingConfigDataSource
-    - dataSource: NewProviderRoutingConfigsDataSource
+    - datasource: NewProviderRoutingConfigDataSource
+    - datasource: NewProviderRoutingConfigsDataSource
   additionalDependencies:
     github.com/hashicorp/go-cleanhttp: v0.5.2
     github.com/hashicorp/terraform-plugin-testing: v1.16.0
