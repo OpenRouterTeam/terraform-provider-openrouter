@@ -191,4 +191,5 @@ Read-Only:
 
 - `action` (String)
 - `label` (String)
+- `name` (String)
 - `pattern` (String)

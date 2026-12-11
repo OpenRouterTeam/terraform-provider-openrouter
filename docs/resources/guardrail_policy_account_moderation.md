@@ -204,6 +204,7 @@ Optional:
 
 - `action` (String) Not Null; must be one of ["redact", "block", "flag"]
 - `label` (String)
+- `name` (String)
 - `pattern` (String) Not Null
 
 ## Import

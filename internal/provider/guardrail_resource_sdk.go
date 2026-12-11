@@ -87,6 +87,7 @@ func (r *GuardrailResourceModel) RefreshFromSharedCreateGuardrailResponseData(ct
 			contentFilters.Action = types.StringValue(string(contentFiltersItem.Action))
 			contentFilters.IsEnforced = types.BoolValue(contentFiltersItem.IsEnforced)
 			contentFilters.Label = types.StringPointerValue(contentFiltersItem.Label)
+			contentFilters.Name = types.StringPointerValue(contentFiltersItem.Name)
 			contentFilters.Pattern = types.StringValue(contentFiltersItem.Pattern)
 
 			r.ContentFilters = append(r.ContentFilters, contentFilters)
@@ -212,6 +213,7 @@ func (r *GuardrailResourceModel) RefreshFromSharedGetGuardrailResponseData(ctx c
 			contentFilters.Action = types.StringValue(string(contentFiltersItem.Action))
 			contentFilters.IsEnforced = types.BoolValue(contentFiltersItem.IsEnforced)
 			contentFilters.Label = types.StringPointerValue(contentFiltersItem.Label)
+			contentFilters.Name = types.StringPointerValue(contentFiltersItem.Name)
 			contentFilters.Pattern = types.StringValue(contentFiltersItem.Pattern)
 
 			r.ContentFilters = append(r.ContentFilters, contentFilters)
@@ -337,6 +339,7 @@ func (r *GuardrailResourceModel) RefreshFromSharedUpdateGuardrailResponseData(ct
 			contentFilters.Action = types.StringValue(string(contentFiltersItem.Action))
 			contentFilters.IsEnforced = types.BoolValue(contentFiltersItem.IsEnforced)
 			contentFilters.Label = types.StringPointerValue(contentFiltersItem.Label)
+			contentFilters.Name = types.StringPointerValue(contentFiltersItem.Name)
 			contentFilters.Pattern = types.StringValue(contentFiltersItem.Pattern)
 
 			r.ContentFilters = append(r.ContentFilters, contentFilters)
@@ -519,12 +522,19 @@ func (r *GuardrailResourceModel) ToSharedCreateGuardrailRequest(ctx context.Cont
 			} else {
 				label1 = nil
 			}
+			name := new(string)
+			if !r.ContentFilters[contentFiltersIndex].Name.IsUnknown() && !r.ContentFilters[contentFiltersIndex].Name.IsNull() {
+				*name = r.ContentFilters[contentFiltersIndex].Name.ValueString()
+			} else {
+				name = nil
+			}
 			var pattern string
 			pattern = r.ContentFilters[contentFiltersIndex].Pattern.ValueString()
 
 			contentFilters = append(contentFilters, shared.ContentFilterEntry{
 				Action:  action1,
 				Label:   label1,
+				Name:    name,
 				Pattern: pattern,
 			})
 		}
@@ -621,8 +631,8 @@ func (r *GuardrailResourceModel) ToSharedCreateGuardrailRequest(ctx context.Cont
 	} else {
 		limitUsd = nil
 	}
-	var name string
-	name = r.Name.ValueString()
+	var name1 string
+	name1 = r.Name.ValueString()
 
 	resetInterval := new(shared.GuardrailInterval)
 	if !r.ResetInterval.IsUnknown() && !r.ResetInterval.IsNull() {
@@ -661,7 +671,7 @@ func (r *GuardrailResourceModel) ToSharedCreateGuardrailRequest(ctx context.Cont
 		IgnoredProviders:               ignoredProviders,
 		IncludeByokInBudgets:           includeByokInBudgets,
 		LimitUsd:                       limitUsd,
-		Name:                           name,
+		Name:                           name1,
 		ResetInterval:                  resetInterval,
 		WorkspaceID:                    workspaceID,
 	}
@@ -754,12 +764,19 @@ func (r *GuardrailResourceModel) ToSharedUpdateGuardrailRequest(ctx context.Cont
 			} else {
 				label1 = nil
 			}
+			name := new(string)
+			if !r.ContentFilters[contentFiltersIndex].Name.IsUnknown() && !r.ContentFilters[contentFiltersIndex].Name.IsNull() {
+				*name = r.ContentFilters[contentFiltersIndex].Name.ValueString()
+			} else {
+				name = nil
+			}
 			var pattern string
 			pattern = r.ContentFilters[contentFiltersIndex].Pattern.ValueString()
 
 			contentFilters = append(contentFilters, shared.ContentFilterEntry{
 				Action:  action1,
 				Label:   label1,
+				Name:    name,
 				Pattern: pattern,
 			})
 		}
@@ -856,11 +873,11 @@ func (r *GuardrailResourceModel) ToSharedUpdateGuardrailRequest(ctx context.Cont
 	} else {
 		limitUsd = nil
 	}
-	name := new(string)
+	name1 := new(string)
 	if !r.Name.IsUnknown() && !r.Name.IsNull() {
-		*name = r.Name.ValueString()
+		*name1 = r.Name.ValueString()
 	} else {
-		name = nil
+		name1 = nil
 	}
 	resetInterval := new(shared.GuardrailInterval)
 	if !r.ResetInterval.IsUnknown() && !r.ResetInterval.IsNull() {
@@ -893,7 +910,7 @@ func (r *GuardrailResourceModel) ToSharedUpdateGuardrailRequest(ctx context.Cont
 		IgnoredProviders:               ignoredProviders,
 		IncludeByokInBudgets:           includeByokInBudgets,
 		LimitUsd:                       limitUsd,
-		Name:                           name,
+		Name:                           name1,
 		ResetInterval:                  resetInterval,
 	}
 

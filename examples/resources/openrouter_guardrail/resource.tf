@@ -28,6 +28,7 @@ resource "openrouter_guardrail" "my_guardrail" {
     {
       action  = "block"
       label   = "[API_KEY]"
+      name    = "API key"
       pattern = "\\b(sk-[a-zA-Z0-9]{48})\\b"
     }
   ]

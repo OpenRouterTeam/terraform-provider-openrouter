@@ -109,6 +109,7 @@ Optional:
 
 - `action` (String) Action taken when the pattern matches. Not Null; must be one of ["redact", "block", "flag"]
 - `label` (String) Optional label used in redaction placeholders or error messages
+- `name` (String) Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
 - `pattern` (String) A regex pattern to match against request content. Not Null
 
 Read-Only:
