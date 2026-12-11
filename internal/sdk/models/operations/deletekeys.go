@@ -26,6 +26,8 @@ type DeleteKeysResponseBody struct {
 	// Confirmation that the API key was deleted
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	deleted bool `const:"true" json:"deleted"`
+	// Requests using the deleted key may still succeed for up to this many seconds while the change propagates during normal operation.
+	PropagationSeconds float64 `json:"propagation_seconds"`
 }
 
 func (d DeleteKeysResponseBody) MarshalJSON() ([]byte, error) {
@@ -41,6 +43,13 @@ func (d *DeleteKeysResponseBody) UnmarshalJSON(data []byte) error {
 
 func (d *DeleteKeysResponseBody) GetDeleted() bool {
 	return true
+}
+
+func (d *DeleteKeysResponseBody) GetPropagationSeconds() float64 {
+	if d == nil {
+		return 0.0
+	}
+	return d.PropagationSeconds
 }
 
 type DeleteKeysResponse struct {

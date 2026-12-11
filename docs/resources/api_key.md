@@ -66,6 +66,7 @@ resource "openrouter_api_key" "my_apikey" {
 - `label` (String) Human-readable label for the API key
 - `last_used_at` (String) ISO 8601 UTC timestamp of the most recent usage recorded for the API key, or null if no usage has been recorded since the end of 2025
 - `limit_remaining` (Number) Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
+- `propagation_seconds` (Number) Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
 - `updated_at` (String) ISO 8601 timestamp of when the API key was last updated
 - `usage` (Number) Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
 - `usage_daily` (Number) OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
