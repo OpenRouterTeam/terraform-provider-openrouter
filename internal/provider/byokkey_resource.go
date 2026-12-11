@@ -147,7 +147,7 @@ func (r *ByokKeyResource) Schema(ctx context.Context, req resource.SchemaRequest
 			"key": schema.StringAttribute{
 				Required:    true,
 				Sensitive:   true,
-				Description: `The raw provider API key or credential. This value is encrypted at rest and never returned in API responses.`,
+				Description: `The raw provider API key or credential. This value is encrypted at rest and never returned in API responses. Amazon Bedrock key JSON with an ` + "`" + `authMode` + "`" + ` field (IAM role keys) can only be added in the OpenRouter dashboard, which generates their external ID; this endpoint rejects it with a 400.`,
 				Validators: []validator.String{
 					stringvalidator.UTF8LengthAtLeast(1),
 				},
