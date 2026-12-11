@@ -3,12 +3,12 @@
 page_title: "openrouter_provider_routing_config Data Source - terraform-provider-openrouter"
 subcategory: ""
 description: |-
-  Reads a workspace provider routing configuration and its catalog warnings. This enterprise private beta feature requires a management key.
+  Reads the routing configuration and catalog warnings for one workspace. This enterprise private beta feature requires a management key.
 ---
 
 # openrouter_provider_routing_config (Data Source)
 
-Reads a workspace provider routing configuration and its catalog warnings. This enterprise private beta feature requires a management key.
+Reads the routing configuration and catalog warnings for one workspace. This enterprise private beta feature requires a management key.
 
 ## Example Usage
 
@@ -23,17 +23,17 @@ data "openrouter_provider_routing_config" "production" {
 
 ### Required
 
-- `workspace_id` (String) Workspace UUID or slug. Use the UUID to keep the configuration bound to the same workspace if its slug changes.
+- `workspace_id` (String) Workspace UUID or slug. Use the UUID if the slug can change.
 
 ### Read-Only
 
 - `created_at` (String) Time when the API created the configuration (RFC 3339).
-- `default` (List of Object) Ordered provider list used when no per-model list matches. Use either `provider` and `type`, or `split`, for each entry. A split needs at least two members and shares that total 100. Each list allows up to eight routes, counting each split member separately. (see [below for nested schema](#nestedatt--default))
+- `default` (List of Object) OpenRouter uses this ordered list when the model has no list of its own. (see [below for nested schema](#nestedatt--default))
 - `id` (String) Routing configuration ID.
-- `models` (Map of Object) Provider lists keyed by model permaslug. Set `entries` for each model. The entries use the same format and limits as `default`. An update replaces the entire map. (see [below for nested schema](#nestedatt--models))
-- `problems` (List of Object) Catalog warnings about providers or models that OpenRouter cannot currently route. Each warning includes a code and the affected list. It may include a provider entry or model ID. (see [below for nested schema](#nestedatt--problems))
+- `models` (Map of Object) Lists by model permaslug, the model's permanent API identifier. Each model has an `entries` list. The data source returns an empty map when the workspace has no model lists. (see [below for nested schema](#nestedatt--models))
+- `problems` (List of Object) Warnings about providers or models that OpenRouter cannot route. Each warning identifies a list and provides a warning code. Some warnings also identify a provider or model. (see [below for nested schema](#nestedatt--problems))
 - `problems_truncated` (Boolean) Whether the API omitted additional `model_not_served` warnings.
-- `request_overrides` (Object) Rules for client routing overrides. `default_action` is `ignore` or `reject`. The `fields` map can set `allow`, `ignore`, or `reject` for individual routing fields (for example, `provider.order`). (see [below for nested schema](#nestedatt--request_overrides))
+- `request_overrides` (Object) Rules for routing options that clients send with a request, such as `provider.order`. (see [below for nested schema](#nestedatt--request_overrides))
 - `updated_at` (String) Time of the last update (RFC 3339).
 
 <a id="nestedatt--default"></a>

@@ -22,11 +22,11 @@ var routingWorkspaceValidator = stringvalidator.RegexMatches(regexp.MustCompile(
 var routingWorkspaceUUIDValidator = stringvalidator.RegexMatches(regexp.MustCompile(`^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$`), "Use a canonical lowercase workspace UUID.")
 
 const (
-	routingWorkspaceDescription = "Workspace UUID or slug. Use the UUID to keep the configuration bound to the same workspace if its slug changes."
-	routingDefaultDescription   = "Ordered provider list used when no per-model list matches. Use either `provider` and `type`, or `split`, for each entry. A split needs at least two members and shares that total 100. Each list allows up to eight routes, counting each split member separately."
-	routingModelsDescription    = "Provider lists keyed by model permaslug. Set `entries` for each model. The entries use the same format and limits as `default`. An update replaces the entire map."
-	routingOverridesDescription = "Rules for client routing overrides. `default_action` is `ignore` or `reject`. The `fields` map can set `allow`, `ignore`, or `reject` for individual routing fields (for example, `provider.order`)."
-	routingProblemsDescription  = "Catalog warnings about providers or models that OpenRouter cannot currently route. Each warning includes a code and the affected list. It may include a provider entry or model ID."
+	routingWorkspaceDescription = "Workspace UUID or slug. Use the UUID if the slug can change."
+	routingDefaultDescription   = "OpenRouter uses this ordered list when the model has no list of its own."
+	routingModelsDescription    = "Lists by model permaslug, the model's permanent API identifier. Each model has an `entries` list."
+	routingOverridesDescription = "Rules for routing options that clients send with a request, such as `provider.order`."
+	routingProblemsDescription  = "Warnings about providers or models that OpenRouter cannot route. Each warning identifies a list and provides a warning code. Some warnings also identify a provider or model."
 )
 
 var routingSplitType = types.ObjectType{AttrTypes: map[string]attr.Type{
@@ -69,24 +69,24 @@ func routingResourceSchema() schema.Schema {
 		},
 	}}
 	return schema.Schema{
-		MarkdownDescription: "Manages provider routing for one workspace. This enterprise private beta feature requires a management key.\n\n" +
-			"Set at least one of `default`, `models`, or `request_overrides`. To clear a section, remove it from configuration or set it to `null`. An update sends only changed sections.\n\n" +
-			"To manage an existing configuration, import it by workspace UUID. Use one Terraform resource per workspace across all states. Review the plan after changes in the dashboard or API. Terraform can overwrite those changes.\n\n" +
-			"Avoid concurrent dashboard or API writes when creating a configuration. The API uses an upsert and has no create-only condition. A configuration created by another client after Terraform checks for it can be overwritten.\n\n" +
-			"If another tool manages `request_overrides`, omit the attribute and set `lifecycle { ignore_changes = [request_overrides] }`. This protects the rules during updates. Without `ignore_changes`, leaving the attribute out plans to clear rules that already exist.\n\n" +
-			"Deleting the resource deletes the entire configuration, including `request_overrides` even if you ignore changes to it. The API blocks deletion on restricted (HIPAA) workspaces with override rules. To stop managing a configuration without deleting it, use a Terraform `removed` block with `lifecycle { destroy = false }`. Use the workspace dashboard to clear provider lists separately if needed.",
+		MarkdownDescription: "Manages provider routing for one workspace. This enterprise private beta feature requires a management key. Traffic splits require separate access for the workspace.\n\n" +
+			"**Configure routing.** Set one or more of `default`, `models`, and `request_overrides`. Terraform sends only the sections that change. To clear a section, omit it from the Terraform configuration or set it to `null`. At least one section must remain.\n\n" +
+			"**Manage an existing configuration.** Import it by workspace UUID. Use one Terraform resource per workspace, even if you use multiple Terraform states. Review the plan after dashboard or API changes. Terraform can overwrite those changes.\n\n" +
+			"**Create a configuration.** Make sure no other tool writes the configuration during creation. The API uses the same request to create or update a configuration. Terraform checks whether a configuration exists before it writes. Another tool can create a configuration between those two requests, and Terraform can then overwrite it.\n\n" +
+			"**Keep overrides under separate control.** If another tool manages `request_overrides`, omit it. Add `lifecycle { ignore_changes = [request_overrides] }` to preserve those rules during Terraform updates. If you omit the attribute without `ignore_changes`, Terraform plans to clear any existing rules.\n\n" +
+			"**Delete or stop managing a configuration.** Terraform deletes all sections when it destroys this resource. This includes overrides that `ignore_changes` protects during updates. The API blocks deletion if a restricted (HIPAA) workspace has override rules. To stop managing the configuration and keep it in OpenRouter, use a Terraform `removed` block with `lifecycle { destroy = false }`. Clear provider lists in the workspace dashboard if needed.",
 		Attributes: map[string]schema.Attribute{
 			"workspace_id": schema.StringAttribute{
-				Required: true, MarkdownDescription: "Canonical lowercase workspace UUID. Changing the UUID replaces the resource.",
+				Required: true, MarkdownDescription: "Workspace UUID in lowercase with hyphens. If you change the UUID, Terraform replaces the resource.",
 				Validators: []validator.String{routingWorkspaceUUIDValidator}, PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()},
 			},
 			"default": schema.ListNestedAttribute{
-				Optional: true, MarkdownDescription: routingDefaultDescription,
+				Optional: true, MarkdownDescription: routingDefaultDescription + " Set `provider` and `type` for one route. Set `split` for a traffic split. A split needs at least two members. Their shares must total 100. Each list can contain up to eight routes. Each split member counts as one route.",
 				Validators:   []validator.List{listvalidator.SizeBetween(1, 8), routingEntriesValidator{}},
 				NestedObject: entries,
 			},
 			"models": schema.MapNestedAttribute{
-				Optional: true, MarkdownDescription: routingModelsDescription,
+				Optional: true, MarkdownDescription: routingModelsDescription + " Use the same entry format and limits as `default`. When `models` changes, Terraform replaces the map.",
 				Validators: []validator.Map{mapvalidator.SizeAtLeast(1)},
 				NestedObject: schema.NestedAttributeObject{Attributes: map[string]schema.Attribute{
 					"entries": schema.ListNestedAttribute{
@@ -99,11 +99,11 @@ func routingResourceSchema() schema.Schema {
 				Optional: true, MarkdownDescription: routingOverridesDescription,
 				Attributes: map[string]schema.Attribute{
 					"default_action": schema.StringAttribute{
-						Required: true, Description: "Action for any routing field not listed in `fields`.",
+						Required: true, MarkdownDescription: "Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.",
 						Validators: []validator.String{stringvalidator.OneOf("ignore", "reject")},
 					},
 					"fields": schema.MapAttribute{
-						Required: true, ElementType: types.StringType, Description: "Actions by routing field. Use an empty map to apply `default_action` to every field.",
+						Required: true, ElementType: types.StringType, MarkdownDescription: "Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `default_action` to every field.",
 						Validators: []validator.Map{
 							mapvalidator.KeysAre(stringvalidator.OneOf("provider.allow_fallbacks", "provider.ignore", "provider.only", "provider.order", "provider.sort")),
 							mapvalidator.ValueStringsAre(stringvalidator.OneOf("allow", "ignore", "reject")),

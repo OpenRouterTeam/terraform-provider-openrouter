@@ -3,27 +3,27 @@
 page_title: "openrouter_provider_routing_config Resource - terraform-provider-openrouter"
 subcategory: ""
 description: |-
-  Manages provider routing for one workspace. This enterprise private beta feature requires a management key.
-  Set at least one of default, models, or request_overrides. To clear a section, remove it from configuration or set it to null. An update sends only changed sections.
-  To manage an existing configuration, import it by workspace UUID. Use one Terraform resource per workspace across all states. Review the plan after changes in the dashboard or API. Terraform can overwrite those changes.
-  Avoid concurrent dashboard or API writes when creating a configuration. The API uses an upsert and has no create-only condition. A configuration created by another client after Terraform checks for it can be overwritten.
-  If another tool manages request_overrides, omit the attribute and set lifecycle { ignore_changes = [request_overrides] }. This protects the rules during updates. Without ignore_changes, leaving the attribute out plans to clear rules that already exist.
-  Deleting the resource deletes the entire configuration, including request_overrides even if you ignore changes to it. The API blocks deletion on restricted (HIPAA) workspaces with override rules. To stop managing a configuration without deleting it, use a Terraform removed block with lifecycle { destroy = false }. Use the workspace dashboard to clear provider lists separately if needed.
+  Manages provider routing for one workspace. This enterprise private beta feature requires a management key. Traffic splits require separate access for the workspace.
+  Configure routing. Set one or more of default, models, and request_overrides. Terraform sends only the sections that change. To clear a section, omit it from the Terraform configuration or set it to null. At least one section must remain.
+  Manage an existing configuration. Import it by workspace UUID. Use one Terraform resource per workspace, even if you use multiple Terraform states. Review the plan after dashboard or API changes. Terraform can overwrite those changes.
+  Create a configuration. Make sure no other tool writes the configuration during creation. The API uses the same request to create or update a configuration. Terraform checks whether a configuration exists before it writes. Another tool can create a configuration between those two requests, and Terraform can then overwrite it.
+  Keep overrides under separate control. If another tool manages request_overrides, omit it. Add lifecycle { ignore_changes = [request_overrides] } to preserve those rules during Terraform updates. If you omit the attribute without ignore_changes, Terraform plans to clear any existing rules.
+  Delete or stop managing a configuration. Terraform deletes all sections when it destroys this resource. This includes overrides that ignore_changes protects during updates. The API blocks deletion if a restricted (HIPAA) workspace has override rules. To stop managing the configuration and keep it in OpenRouter, use a Terraform removed block with lifecycle { destroy = false }. Clear provider lists in the workspace dashboard if needed.
 ---
 
 # openrouter_provider_routing_config (Resource)
 
-Manages provider routing for one workspace. This enterprise private beta feature requires a management key.
+Manages provider routing for one workspace. This enterprise private beta feature requires a management key. Traffic splits require separate access for the workspace.
 
-Set at least one of `default`, `models`, or `request_overrides`. To clear a section, remove it from configuration or set it to `null`. An update sends only changed sections.
+**Configure routing.** Set one or more of `default`, `models`, and `request_overrides`. Terraform sends only the sections that change. To clear a section, omit it from the Terraform configuration or set it to `null`. At least one section must remain.
 
-To manage an existing configuration, import it by workspace UUID. Use one Terraform resource per workspace across all states. Review the plan after changes in the dashboard or API. Terraform can overwrite those changes.
+**Manage an existing configuration.** Import it by workspace UUID. Use one Terraform resource per workspace, even if you use multiple Terraform states. Review the plan after dashboard or API changes. Terraform can overwrite those changes.
 
-Avoid concurrent dashboard or API writes when creating a configuration. The API uses an upsert and has no create-only condition. A configuration created by another client after Terraform checks for it can be overwritten.
+**Create a configuration.** Make sure no other tool writes the configuration during creation. The API uses the same request to create or update a configuration. Terraform checks whether a configuration exists before it writes. Another tool can create a configuration between those two requests, and Terraform can then overwrite it.
 
-If another tool manages `request_overrides`, omit the attribute and set `lifecycle { ignore_changes = [request_overrides] }`. This protects the rules during updates. Without `ignore_changes`, leaving the attribute out plans to clear rules that already exist.
+**Keep overrides under separate control.** If another tool manages `request_overrides`, omit it. Add `lifecycle { ignore_changes = [request_overrides] }` to preserve those rules during Terraform updates. If you omit the attribute without `ignore_changes`, Terraform plans to clear any existing rules.
 
-Deleting the resource deletes the entire configuration, including `request_overrides` even if you ignore changes to it. The API blocks deletion on restricted (HIPAA) workspaces with override rules. To stop managing a configuration without deleting it, use a Terraform `removed` block with `lifecycle { destroy = false }`. Use the workspace dashboard to clear provider lists separately if needed.
+**Delete or stop managing a configuration.** Terraform deletes all sections when it destroys this resource. This includes overrides that `ignore_changes` protects during updates. The API blocks deletion if a restricted (HIPAA) workspace has override rules. To stop managing the configuration and keep it in OpenRouter, use a Terraform `removed` block with `lifecycle { destroy = false }`. Clear provider lists in the workspace dashboard if needed.
 
 ## Example Usage
 
@@ -100,19 +100,19 @@ resource "openrouter_provider_routing_config" "split_routing" {
 
 ### Required
 
-- `workspace_id` (String) Canonical lowercase workspace UUID. Changing the UUID replaces the resource.
+- `workspace_id` (String) Workspace UUID in lowercase with hyphens. If you change the UUID, Terraform replaces the resource.
 
 ### Optional
 
-- `default` (Attributes List) Ordered provider list used when no per-model list matches. Use either `provider` and `type`, or `split`, for each entry. A split needs at least two members and shares that total 100. Each list allows up to eight routes, counting each split member separately. (see [below for nested schema](#nestedatt--default))
-- `models` (Attributes Map) Provider lists keyed by model permaslug. Set `entries` for each model. The entries use the same format and limits as `default`. An update replaces the entire map. (see [below for nested schema](#nestedatt--models))
-- `request_overrides` (Attributes) Rules for client routing overrides. `default_action` is `ignore` or `reject`. The `fields` map can set `allow`, `ignore`, or `reject` for individual routing fields (for example, `provider.order`). (see [below for nested schema](#nestedatt--request_overrides))
+- `default` (Attributes List) OpenRouter uses this ordered list when the model has no list of its own. Set `provider` and `type` for one route. Set `split` for a traffic split. A split needs at least two members. Their shares must total 100. Each list can contain up to eight routes. Each split member counts as one route. (see [below for nested schema](#nestedatt--default))
+- `models` (Attributes Map) Lists by model permaslug, the model's permanent API identifier. Each model has an `entries` list. Use the same entry format and limits as `default`. When `models` changes, Terraform replaces the map. (see [below for nested schema](#nestedatt--models))
+- `request_overrides` (Attributes) Rules for routing options that clients send with a request, such as `provider.order`. (see [below for nested schema](#nestedatt--request_overrides))
 
 ### Read-Only
 
 - `created_at` (String) Time when the API created the configuration (RFC 3339).
 - `id` (String) Routing configuration ID.
-- `problems` (List of Object) Catalog warnings about providers or models that OpenRouter cannot currently route. Each warning includes a code and the affected list. It may include a provider entry or model ID. (see [below for nested schema](#nestedatt--problems))
+- `problems` (List of Object) Warnings about providers or models that OpenRouter cannot route. Each warning identifies a list and provides a warning code. Some warnings also identify a provider or model. (see [below for nested schema](#nestedatt--problems))
 - `problems_truncated` (Boolean) Whether the API omitted additional `model_not_served` warnings.
 - `updated_at` (String) Time of the last update (RFC 3339).
 
@@ -169,8 +169,8 @@ Required:
 
 Required:
 
-- `default_action` (String) Action for any routing field not listed in `fields`.
-- `fields` (Map of String) Actions by routing field. Use an empty map to apply `default_action` to every field.
+- `default_action` (String) Action for a routing field that has no rule in `fields`. Use `ignore` or `reject`.
+- `fields` (Map of String) Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `default_action` to every field.
 
 
 <a id="nestedatt--problems"></a>

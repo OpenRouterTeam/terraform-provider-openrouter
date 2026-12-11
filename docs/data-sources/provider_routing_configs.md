@@ -3,12 +3,12 @@
 page_title: "openrouter_provider_routing_configs Data Source - terraform-provider-openrouter"
 subcategory: ""
 description: |-
-  Lists workspace provider routing configurations accessible to the management key. This feature is in enterprise private beta.
+  Lists the workspace routing configurations that the management key can read. This feature is in enterprise private beta.
 ---
 
 # openrouter_provider_routing_configs (Data Source)
 
-Lists workspace provider routing configurations accessible to the management key. This feature is in enterprise private beta.
+Lists the workspace routing configurations that the management key can read. This feature is in enterprise private beta.
 
 ## Example Usage
 
@@ -33,10 +33,10 @@ output "provider_routing_configs" {
 Read-Only:
 
 - `created_at` (String) Time when the API created the configuration (RFC 3339).
-- `default` (List of Object) Ordered provider list used when no per-model list matches. Use either `provider` and `type`, or `split`, for each entry. A split needs at least two members and shares that total 100. Each list allows up to eight routes, counting each split member separately. (see [below for nested schema](#nestedatt--data--default))
+- `default` (List of Object) OpenRouter uses this ordered list when the model has no list of its own. (see [below for nested schema](#nestedatt--data--default))
 - `id` (String) Routing configuration ID.
-- `models` (Map of Object) Provider lists keyed by model permaslug. Set `entries` for each model. The entries use the same format and limits as `default`. An update replaces the entire map. (see [below for nested schema](#nestedatt--data--models))
-- `request_overrides` (Object) Rules for client routing overrides. `default_action` is `ignore` or `reject`. The `fields` map can set `allow`, `ignore`, or `reject` for individual routing fields (for example, `provider.order`). (see [below for nested schema](#nestedatt--data--request_overrides))
+- `models` (Map of Object) Lists by model permaslug, the model's permanent API identifier. Each model has an `entries` list. The data source returns an empty map when the workspace has no model lists. (see [below for nested schema](#nestedatt--data--models))
+- `request_overrides` (Object) Rules for routing options that clients send with a request, such as `provider.order`. (see [below for nested schema](#nestedatt--data--request_overrides))
 - `updated_at` (String) Time of the last update (RFC 3339).
 - `workspace_id` (String) Workspace UUID.
 

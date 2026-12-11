@@ -41,12 +41,12 @@ func (d *providerRoutingConfigDataSource) Schema(_ context.Context, _ datasource
 		"created_at":        schema.StringAttribute{Computed: true, Description: "Time when the API created the configuration (RFC 3339)."},
 		"updated_at":        schema.StringAttribute{Computed: true, Description: "Time of the last update (RFC 3339)."},
 		"default":           schema.ListAttribute{Computed: true, ElementType: routingEntriesType.ElemType, MarkdownDescription: routingDefaultDescription},
-		"models":            schema.MapAttribute{Computed: true, ElementType: routingModelsType.ElemType, MarkdownDescription: routingModelsDescription},
+		"models":            schema.MapAttribute{Computed: true, ElementType: routingModelsType.ElemType, MarkdownDescription: routingModelsDescription + " The data source returns an empty map when the workspace has no model lists."},
 		"request_overrides": schema.ObjectAttribute{Computed: true, AttributeTypes: routingOverridesType.AttrTypes, MarkdownDescription: routingOverridesDescription},
 	}
 	if d.list {
 		resp.Schema = schema.Schema{
-			Description: "Lists workspace provider routing configurations accessible to the management key. This feature is in enterprise private beta.",
+			Description: "Lists the workspace routing configurations that the management key can read. This feature is in enterprise private beta.",
 			Attributes: map[string]schema.Attribute{
 				"data": schema.ListNestedAttribute{
 					Computed: true, Description: "Saved routing configurations. The list does not include catalog warnings.",
@@ -60,7 +60,7 @@ func (d *providerRoutingConfigDataSource) Schema(_ context.Context, _ datasource
 	attrs["problems"] = schema.ListAttribute{Computed: true, ElementType: routingProblemType, MarkdownDescription: routingProblemsDescription}
 	attrs["problems_truncated"] = schema.BoolAttribute{Computed: true, Description: "Whether the API omitted additional `model_not_served` warnings."}
 	resp.Schema = schema.Schema{
-		Description: "Reads a workspace provider routing configuration and its catalog warnings. This enterprise private beta feature requires a management key.",
+		Description: "Reads the routing configuration and catalog warnings for one workspace. This enterprise private beta feature requires a management key.",
 		Attributes:  attrs,
 	}
 }

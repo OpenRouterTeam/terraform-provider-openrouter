@@ -39,7 +39,11 @@ Every test skips cleanly when `TF_ACC` is unset; with `TF_ACC=1` and no key, the
 
 ### Provider routing against the local API
 
-Start the local management API. Use a disposable, non-HIPAA workspace with provider routing and traffic splits enabled and no saved routing configuration. Export a local management key as `OPENROUTER_LOCAL_ROUTING_MANAGEMENT_KEY`. Set the API's loopback URL and replace the example UUID with the workspace UUID.
+1. Start the local Management API.
+2. Choose a disposable, non-HIPAA workspace with no saved routing configuration.
+3. Enable provider routing and traffic splits for that workspace. Each feature requires separate access.
+4. Export the local management key as `OPENROUTER_LOCAL_ROUTING_MANAGEMENT_KEY`.
+5. In the example, set the API's loopback URL and the workspace UUID. Then run the test.
 
 ```sh
 export OPENROUTER_LOCAL_ROUTING_API_URL='http://localhost:8793/api/v1'
@@ -47,9 +51,11 @@ export OPENROUTER_LOCAL_ROUTING_WORKSPACE_ID='550e8400-e29b-41d4-a716-4466554400
 go test ./internal/acceptance -run '^TestLocalProviderRoutingConfig$' -v -count=1
 ```
 
-If your local catalog differs, set `OPENROUTER_LOCAL_ROUTING_MODEL` to a model permaslug in that catalog. Set `OPENROUTER_LOCAL_ROUTING_MODEL_PROVIDER` to a public provider slug that serves it. Traffic split admission is separate from provider routing access.
+If the test model is absent from the local catalog, set `OPENROUTER_LOCAL_ROUTING_MODEL` to a permaslug in that catalog. Set `OPENROUTER_LOCAL_ROUTING_MODEL_PROVIDER` to the slug of a public provider that serves the model.
 
-Do not set `TF_ACC` or `OPENROUTER_MANAGEMENT_KEY` for this run. The test does not need the live suite's sweeper. It checks create, update, import, both data sources, section clearing, and delete. It checks that the configuration is absent after delete. It refuses a non-loopback URL or a workspace with an existing configuration.
+Leave `TF_ACC` and `OPENROUTER_MANAGEMENT_KEY` unset. The test accepts only loopback URLs and refuses to use a workspace with a saved configuration.
+
+The test creates and updates a configuration, reads it through both data sources, and checks import. It also checks that Terraform can clear sections and that the API returns `404` after Terraform destroys the resource.
 
 ### Sweepers and fixture hygiene
 
