@@ -36,7 +36,9 @@ generation:
 terraform:
   version: 0.3.444
   additionalActions: []
-  additionalDataSources: []
+  additionalDataSources:
+    - datasource: NewProviderRoutingConfigDataSource
+    - datasource: NewProviderRoutingConfigsDataSource
   additionalDependencies:
     github.com/hashicorp/go-cleanhttp: v0.5.2
     github.com/hashicorp/terraform-plugin-testing: v1.16.0
@@ -66,6 +68,7 @@ terraform:
     - resource: NewGuardrailPolicyMemberAssignmentResource
     - resource: NewScimOrganizationRoleMappingResource
     - resource: NewGuardrailPolicyScimGroupAssignmentResource
+    - resource: NewProviderRoutingConfigResource
   author: OpenRouterTeam
   baseErrorName: OpenRouterError
   debugLogging: {}
