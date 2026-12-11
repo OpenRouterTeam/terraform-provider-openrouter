@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: fa6d115fc7d2bf5ad6c446b9c88a9ec8
+  docChecksum: 28387f53a9a15d032618c9b3b4dfd9af
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.434
-  configChecksum: 529d6443d2fa9b78a236ab3fac8b9c62
+  releaseVersion: 0.3.435
+  configChecksum: e58c6168f45a0976ee13749d14f1941b
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: e0a84481-b8b1-416a-b794-7b156cbfd4c8
-  pristine_commit_hash: d2f202aaf9750d7d9ff1356555092fa03ba4284d
-  pristine_tree_hash: dd0a34174d9405ac6fc72336d98b281a8f172d0b
+  generation_id: 7fdf19ab-975a-4ee8-86bc-b7b3e5365253
+  pristine_commit_hash: a3e7f50437dccee56b28a9d8702dcdbb3606f8c6
+  pristine_tree_hash: 1048a0f5bb07ef91b9d6cc67c51f8e11237c1aa2
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -189,8 +189,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:20d90f95dd0085f893aa51b6502d8aaf5677ddcc
-    pristine_git_object: a0b1cc2139d11eff524c23a907f997010db50f54
+    last_write_checksum: sha1:5b5719b250a29ae0b5ff138392cb4499d2f8b557
+    pristine_git_object: c58010862b172c0caebecc2d7ab6ffc6c5686e9f
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -493,12 +493,12 @@ trackedFiles:
     pristine_git_object: de051ac2ee6b85377eb22b8323d24f56f32f0917
   internal/provider/apikey_resource.go:
     id: a604d73725a1
-    last_write_checksum: sha1:06d52b2161cb9b8137a3e249797c9d43f5286578
-    pristine_git_object: c22de4193629d4e2a0150521cef3f07e260de340
+    last_write_checksum: sha1:04b51991a846c0180f2d2396f41e0667fe44270e
+    pristine_git_object: c3ff30aab02ffcfb05e249a7ed7bf882b1c58c72
   internal/provider/apikey_resource_sdk.go:
     id: 1d8183b1a1ac
-    last_write_checksum: sha1:0ae86e64af6ebd53f9a094345f49eaa8a40b1304
-    pristine_git_object: d4adb64e49cd3341d6ed9f1b76230abd0fc8ad3a
+    last_write_checksum: sha1:44fef899195d9eebd005967f07e3ca8d7c5737b1
+    pristine_git_object: 45c5daeeb027c2d2abd1719a0f7c496c11fd88d7
   internal/provider/apikeys_data_source.go:
     id: 6a7e4508f03c
     last_write_checksum: sha1:f1463b88a1f8109fb1ec7cfe0a865f5e3b57fb41
@@ -1921,8 +1921,8 @@ trackedFiles:
     pristine_git_object: a96431f59de0793313419a55d4e757efaebe8180
   internal/sdk/models/operations/deletekeys.go:
     id: 2140a482f41c
-    last_write_checksum: sha1:7b8864743488043c4469b29745d658994b9b0199
-    pristine_git_object: 5b2e7be8e0155ffe3e1e2d63a5a7004a2e135717
+    last_write_checksum: sha1:701a21dc90cc9843b7e7086ad311115cebed2a09
+    pristine_git_object: 118cf61dcac12642872399df6f658a7edbd19a31
   internal/sdk/models/operations/deletemodelavailabilitypolicy.go:
     id: 1956b75bb519
     last_write_checksum: sha1:6faafbffc1155d40a877d394e3dc21c984cd20ec
@@ -2429,8 +2429,8 @@ trackedFiles:
     pristine_git_object: e13ef1a7ea5dfd284d1bbad7b2530f1483d477e9
   internal/sdk/models/operations/updatekeys.go:
     id: 84d161c59f3b
-    last_write_checksum: sha1:83edc68e908465d94e9b0b50679300b609e27a04
-    pristine_git_object: 734d49d68fc0f9434f20c46a0720343049b98c00
+    last_write_checksum: sha1:b624df8ce32737f0921be4efbc5d562df04e1303
+    pristine_git_object: c99573de9c11d0d24b29172405e0fd9f2a34d223
   internal/sdk/models/operations/updatemodelavailabilitypolicy.go:
     id: b6cbe8fdd1f6
     last_write_checksum: sha1:07cdc56c256130c1463345433e7bc0cbb8a4e041
@@ -6337,8 +6337,8 @@ trackedFiles:
     pristine_git_object: 56559cdc917d623e8dc39291916d7fcfe8e5d135
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:f6a065eb4549f21efcbaa721e4a506d8399b2d02
-    pristine_git_object: 21c22942d620e71cfb44091964a4d2fb98adbe21
+    last_write_checksum: sha1:f3eefcaecfa96b85aea3e7ccb5b24dce92d94b14
+    pristine_git_object: dc1661dda580e38eb8a16621e7d02797a1b6f383
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
@@ -7495,7 +7495,7 @@ examples:
           hash: "f01d52606dc8f0a8303a7b5cc3fa07109c2e346cec7c0a16b40de462992ce943"
       responses:
         "200":
-          application/json: {"deleted": true}
+          application/json: {"deleted": true, "propagation_seconds": 300}
         "401":
           application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
         "404":
