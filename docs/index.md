@@ -15,7 +15,7 @@ terraform {
   required_providers {
     openrouter = {
       source  = "OpenRouterTeam/openrouter"
-      version = "0.3.446"
+      version = "0.3.447"
     }
   }
 }

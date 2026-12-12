@@ -65,9 +65,11 @@ func (i *InputAudioInputAudio) GetFormat() InputAudioFormat {
 	return i.Format
 }
 
-// InputAudio - Audio input content item
+// InputAudio - Audio input content item. Send either `input_audio` or `audio_url`.
 type InputAudio struct {
-	InputAudio InputAudioInputAudio `json:"input_audio"`
+	// Base64 audio as a `data:audio/wav` or `data:audio/mpeg` data URL
+	AudioURL   *string               `json:"audio_url,omitzero"`
+	InputAudio *InputAudioInputAudio `json:"input_audio,omitzero"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"input_audio" json:"type"`
 }
@@ -83,9 +85,16 @@ func (i *InputAudio) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (i *InputAudio) GetInputAudio() InputAudioInputAudio {
+func (i *InputAudio) GetAudioURL() *string {
 	if i == nil {
-		return InputAudioInputAudio{}
+		return nil
+	}
+	return i.AudioURL
+}
+
+func (i *InputAudio) GetInputAudio() *InputAudioInputAudio {
+	if i == nil {
+		return nil
 	}
 	return i.InputAudio
 }
