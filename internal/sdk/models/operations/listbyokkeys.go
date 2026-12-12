@@ -77,6 +77,7 @@ const (
 	ProviderInflection               Provider = "inflection"
 	ProviderIoNet                    Provider = "io-net"
 	ProviderIonstream                Provider = "ionstream"
+	ProviderJuice                    Provider = "juice"
 	ProviderKrea                     Provider = "krea"
 	ProviderKt                       Provider = "kt"
 	ProviderLangchain                Provider = "langchain"
@@ -284,6 +285,8 @@ func (e *Provider) UnmarshalJSON(data []byte) error {
 	case "io-net":
 		fallthrough
 	case "ionstream":
+		fallthrough
+	case "juice":
 		fallthrough
 	case "krea":
 		fallthrough
