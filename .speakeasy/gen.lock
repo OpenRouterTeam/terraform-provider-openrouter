@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: f0829ce39cb658b5a7e234c3e7384263
+  docChecksum: 69b67ff95716e9e93faebc20f8d6002b
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.450
-  configChecksum: a0b6ecaa3b25df3bf9874faa9f50ab88
+  releaseVersion: 0.3.451
+  configChecksum: ec83d8fdd21c34451d48edfc061a5627
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: 17758252-42a7-4a80-ab0a-d69f46911d48
-  pristine_commit_hash: 106c6c64733e69d6b476d9ae1c6968cd98e912ae
-  pristine_tree_hash: 8de0ce5beb0d7ef5b427480a2b0daf266474cea8
+  generation_id: 9b4a520f-3e70-4cf3-9dc3-d8c87f9f1511
+  pristine_commit_hash: d429e3626b30114afba802fadc98a225e3ad4b93
+  pristine_tree_hash: 1a00993cadd3ebb0b12ffbf4dbb43b34ea07754c
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -189,8 +189,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:79e3354a86235d91108887d6877f5050b3220b06
-    pristine_git_object: a2ebaa5eb52803a8bb42533a43535f783b0570d2
+    last_write_checksum: sha1:d0630c46b4874967c69a41ab3a591885f4851154
+    pristine_git_object: f4ed0cb4bae0758942732bf4073682158a7487f8
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -6217,8 +6217,8 @@ trackedFiles:
     pristine_git_object: f6f68a9171483613b1efe58b6b4ad5d15580c8c7
   internal/sdk/models/shared/videogenerationrequest.go:
     id: 34204038dd87
-    last_write_checksum: sha1:d1a7e6209404b9b9d343a204ebd6f94a73636a4f
-    pristine_git_object: d9972413839b38babaf1f015d01e73a6f817e15a
+    last_write_checksum: sha1:b9b1c5df90d6a57fdbc504006a7ae6d5102a7fa5
+    pristine_git_object: eef3347b3dbb15111c3c4776f63f4f23481d0f7c
   internal/sdk/models/shared/videogenerationresponse.go:
     id: 40b91adbdd71
     last_write_checksum: sha1:4b5a68d1613bcc585439da2b3ce49d82f55a3d9a
@@ -6337,8 +6337,8 @@ trackedFiles:
     pristine_git_object: 56559cdc917d623e8dc39291916d7fcfe8e5d135
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:43c8df25e202ad3d7c34c8030bd5028f4846ee99
-    pristine_git_object: 23a14445338d606e80073db057443fe39c72d854
+    last_write_checksum: sha1:6d062708d4283634319a44cf9349e771da72f541
+    pristine_git_object: 1e70014a6f45a1a62036564f46e6abb6961fe9bb
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
