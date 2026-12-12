@@ -11,6 +11,8 @@ type BaseReasoningConfig struct {
 	// Controls which reasoning is available to the model. `auto` uses the model default (same as omitting); `all_turns` includes reasoning from earlier turns passed in input; `current_turn` limits to the current turn only. Only supported by OpenAI GPT-5.6 and newer.
 	Context *ReasoningContext `json:"context,omitzero"`
 	Effort  *ReasoningEffort  `json:"effort,omitzero"`
+	// Responses-only persistent reasoning. Replay all output items in order, including encrypted reasoning.
+	Experimental *ExperimentalReasoning `json:"experimental,omitzero"`
 	// Selects the reasoning mode. `standard` is the default; `pro` engages deeper reasoning on models that support it, billed at standard token rates. Only supported by OpenAI GPT-5.6 and newer.
 	Mode    *ReasoningMode             `json:"mode,omitzero"`
 	Summary *ReasoningSummaryVerbosity `json:"summary,omitzero"`
@@ -39,6 +41,13 @@ func (b *BaseReasoningConfig) GetEffort() *ReasoningEffort {
 		return nil
 	}
 	return b.Effort
+}
+
+func (b *BaseReasoningConfig) GetExperimental() *ExperimentalReasoning {
+	if b == nil {
+		return nil
+	}
+	return b.Experimental
 }
 
 func (b *BaseReasoningConfig) GetMode() *ReasoningMode {
