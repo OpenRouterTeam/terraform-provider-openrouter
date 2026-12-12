@@ -73,6 +73,7 @@ const (
 	ProviderNameIoNet               ProviderName = "Io Net"
 	ProviderNameInferactVLlm        ProviderName = "Inferact vLLM"
 	ProviderNameInflection          ProviderName = "Inflection"
+	ProviderNameJuice               ProviderName = "Juice"
 	ProviderNameKt                  ProviderName = "KT"
 	ProviderNameLangChain           ProviderName = "LangChain"
 	ProviderNameLiquid              ProviderName = "Liquid"
@@ -279,6 +280,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 	case "Inferact vLLM":
 		fallthrough
 	case "Inflection":
+		fallthrough
+	case "Juice":
 		fallthrough
 	case "KT":
 		fallthrough
