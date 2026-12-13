@@ -45,7 +45,6 @@ const (
 	ChatRequestPluginTypeAlignment          ChatRequestPluginType = "alignment"
 	ChatRequestPluginTypeArmor              ChatRequestPluginType = "armor"
 	ChatRequestPluginTypeAutoBetaRouter     ChatRequestPluginType = "auto-beta-router"
-	ChatRequestPluginTypeAutoParetoRouter   ChatRequestPluginType = "auto-pareto-router"
 	ChatRequestPluginTypeAutoRouter         ChatRequestPluginType = "auto-router"
 	ChatRequestPluginTypeContextCompression ChatRequestPluginType = "context-compression"
 	ChatRequestPluginTypeFileParser         ChatRequestPluginType = "file-parser"
@@ -69,7 +68,6 @@ type ChatRequestPlugin struct {
 	ResponseHealingPlugin    *ResponseHealingPlugin    `queryParam:"inline" union:"member"`
 	ContextCompressionPlugin *ContextCompressionPlugin `queryParam:"inline" union:"member"`
 	ParetoRouterPlugin       *ParetoRouterPlugin       `queryParam:"inline" union:"member"`
-	AutoParetoRouterPlugin   *AutoParetoRouterPlugin   `queryParam:"inline" union:"member"`
 	FusionPlugin             *FusionPlugin             `queryParam:"inline" union:"member"`
 	SwitchyardRouterPlugin   *SwitchyardRouterPlugin   `queryParam:"inline" union:"member"`
 	JevRouterPlugin          *JevRouterPlugin          `queryParam:"inline" union:"member"`
@@ -103,15 +101,6 @@ func CreateChatRequestPluginAutoBetaRouter(autoBetaRouter AutoBetaRouterPlugin) 
 	return ChatRequestPlugin{
 		AutoBetaRouterPlugin: &autoBetaRouter,
 		Type:                 typ,
-	}
-}
-
-func CreateChatRequestPluginAutoParetoRouter(autoParetoRouter AutoParetoRouterPlugin) ChatRequestPlugin {
-	typ := ChatRequestPluginTypeAutoParetoRouter
-
-	return ChatRequestPlugin{
-		AutoParetoRouterPlugin: &autoParetoRouter,
-		Type:                   typ,
 	}
 }
 
@@ -260,15 +249,6 @@ func (u *ChatRequestPlugin) UnmarshalJSON(data []byte) (err error) {
 		u.AutoBetaRouterPlugin = autoBetaRouterPlugin
 		u.Type = ChatRequestPluginTypeAutoBetaRouter
 		return nil
-	case "auto-pareto-router":
-		autoParetoRouterPlugin := new(AutoParetoRouterPlugin)
-		if err := utils.UnmarshalJSON(data, &autoParetoRouterPlugin, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (ID == auto-pareto-router) type AutoParetoRouterPlugin within ChatRequestPlugin: %w", string(data), err)
-		}
-
-		u.AutoParetoRouterPlugin = autoParetoRouterPlugin
-		u.Type = ChatRequestPluginTypeAutoParetoRouter
-		return nil
 	case "auto-router":
 		autoRouterPlugin := new(AutoRouterPlugin)
 		if err := utils.UnmarshalJSON(data, &autoRouterPlugin, "", true, nil); err != nil {
@@ -408,10 +388,6 @@ func (u ChatRequestPlugin) MarshalJSON() ([]byte, error) {
 
 	if u.ParetoRouterPlugin != nil {
 		return utils.MarshalJSON(u.ParetoRouterPlugin, "", true)
-	}
-
-	if u.AutoParetoRouterPlugin != nil {
-		return utils.MarshalJSON(u.AutoParetoRouterPlugin, "", true)
 	}
 
 	if u.FusionPlugin != nil {

@@ -9,18 +9,18 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/internal/utils"
 )
 
-// ParetoRouterPluginPriceSource - Price source for the Pareto frontier cost axis and for enforcing max_price. "prompt" uses catalog list price (endpoint.pricing.prompt). "weighted_avg" uses traffic-weighted effective input price from ClickHouse, falling back to prompt price for models without traffic data. Defaults to "prompt".
-type ParetoRouterPluginPriceSource string
+// PriceSource - Price source for the Pareto frontier cost axis and for enforcing max_price. "prompt" uses catalog list price (endpoint.pricing.prompt). "weighted_avg" uses traffic-weighted effective input price from ClickHouse, falling back to prompt price for models without traffic data. Defaults to "prompt".
+type PriceSource string
 
 const (
-	ParetoRouterPluginPriceSourcePrompt      ParetoRouterPluginPriceSource = "prompt"
-	ParetoRouterPluginPriceSourceWeightedAvg ParetoRouterPluginPriceSource = "weighted_avg"
+	PriceSourcePrompt      PriceSource = "prompt"
+	PriceSourceWeightedAvg PriceSource = "weighted_avg"
 )
 
-func (e ParetoRouterPluginPriceSource) ToPointer() *ParetoRouterPluginPriceSource {
+func (e PriceSource) ToPointer() *PriceSource {
 	return &e
 }
-func (e *ParetoRouterPluginPriceSource) UnmarshalJSON(data []byte) error {
+func (e *PriceSource) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
@@ -29,10 +29,10 @@ func (e *ParetoRouterPluginPriceSource) UnmarshalJSON(data []byte) error {
 	case "prompt":
 		fallthrough
 	case "weighted_avg":
-		*e = ParetoRouterPluginPriceSource(v)
+		*e = PriceSource(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for ParetoRouterPluginPriceSource: %v", v)
+		return fmt.Errorf("invalid value for PriceSource: %v", v)
 	}
 }
 
@@ -46,7 +46,7 @@ type ParetoRouterPlugin struct {
 	// Selects one of three tiers of coding models with a number between 0 and 1. It is not a threshold on a model score: the tiers are groups of the current shortlist of top coding models. >= 0.66 → high (the strongest group), >= 0.33 → medium (the two strongest groups), < 0.33 → low (the whole shortlist). Omit to use the high tier. Not used when max_price is set (price-based selection takes over).
 	MinCodingScore *float64 `json:"min_coding_score,omitzero"`
 	// Price source for the Pareto frontier cost axis and for enforcing max_price. "prompt" uses catalog list price (endpoint.pricing.prompt). "weighted_avg" uses traffic-weighted effective input price from ClickHouse, falling back to prompt price for models without traffic data. Defaults to "prompt".
-	PriceSource *ParetoRouterPluginPriceSource `json:"price_source,omitzero"`
+	PriceSource *PriceSource `json:"price_source,omitzero"`
 }
 
 func (p ParetoRouterPlugin) MarshalJSON() ([]byte, error) {
@@ -85,7 +85,7 @@ func (p *ParetoRouterPlugin) GetMinCodingScore() *float64 {
 	return p.MinCodingScore
 }
 
-func (p *ParetoRouterPlugin) GetPriceSource() *ParetoRouterPluginPriceSource {
+func (p *ParetoRouterPlugin) GetPriceSource() *PriceSource {
 	if p == nil {
 		return nil
 	}
