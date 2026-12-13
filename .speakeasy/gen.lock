@@ -5,17 +5,17 @@ management:
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.455
-  configChecksum: 1429d86cc5aa86cb121ea7a165e71489
+  releaseVersion: 0.3.456
+  configChecksum: 3e77d0c031a11acbd5af133efe8a93f2
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: 30059ccb-1526-493d-bf0b-33c7de30cd53
-  pristine_commit_hash: 6314c6084ccf54d5b7c55943fadecee1e8bd9a25
-  pristine_tree_hash: 954f2d385b3984ad3ef672c55e1637cd98d18e04
+  generation_id: 30fa9264-efdf-4bb6-8c08-2e6d44ff2c9a
+  pristine_commit_hash: 1165d281319f83e0df03ca7c98dfa3b9d5f7fc08
+  pristine_tree_hash: 91ed9084343e4f84ec027e29ac7185664bfbd021
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -189,8 +189,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:f93e67d14bd06ee7e8a5475bfc50e073eed2e3d3
-    pristine_git_object: ce8cb589fdc80352187a3b1a00626b1293a262e6
+    last_write_checksum: sha1:89f754eab18948c4bbdab5e35f846494212ad39d
+    pristine_git_object: 0b2d5927a1a926e6c66938b1f0414484c8185ab9
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -6373,8 +6373,8 @@ trackedFiles:
     pristine_git_object: 56559cdc917d623e8dc39291916d7fcfe8e5d135
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:a88c9432a077f96c1975a974fe07aa56b8373434
-    pristine_git_object: a0fdf1ade70fb6607068322ee4c94bc6381fe700
+    last_write_checksum: sha1:975c0d133b2a8c9c5a9499ab5d766fbd3acb0abe
+    pristine_git_object: da958134a3f080ade9794acea9f3b0e604f1567f
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
