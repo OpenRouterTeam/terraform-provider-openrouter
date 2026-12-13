@@ -18,6 +18,7 @@ const (
 	APITypeDecisions   APIType = "decisions"
 	APITypeExtractions APIType = "extractions"
 	APITypeVideo       APIType = "video"
+	APITypeThreed      APIType = "3d"
 	APITypeTts         APIType = "tts"
 	APITypeStt         APIType = "stt"
 	APITypeImage       APIType = "image"
@@ -45,6 +46,8 @@ func (e *APIType) UnmarshalJSON(data []byte) error {
 	case "extractions":
 		fallthrough
 	case "video":
+		fallthrough
+	case "3d":
 		fallthrough
 	case "tts":
 		fallthrough
