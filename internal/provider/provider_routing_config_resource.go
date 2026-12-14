@@ -12,7 +12,6 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/models/operations"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/models/shared"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/retry"
-	"github.com/hashicorp/terraform-plugin-framework-validators/resourcevalidator"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -20,6 +19,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/tfsdk"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
+	"github.com/hashicorp/terraform-plugin-go/tftypes"
 )
 
 const routingConfigName = "_workspace_routing_config"
@@ -27,9 +27,9 @@ const routingConfigName = "_workspace_routing_config"
 type providerRoutingConfigResource struct{ routingClient }
 
 var (
-	_ resource.ResourceWithConfigure        = (*providerRoutingConfigResource)(nil)
-	_ resource.ResourceWithImportState      = (*providerRoutingConfigResource)(nil)
-	_ resource.ResourceWithConfigValidators = (*providerRoutingConfigResource)(nil)
+	_ resource.ResourceWithConfigure   = (*providerRoutingConfigResource)(nil)
+	_ resource.ResourceWithImportState = (*providerRoutingConfigResource)(nil)
+	_ resource.ResourceWithModifyPlan  = (*providerRoutingConfigResource)(nil)
 )
 
 func NewProviderRoutingConfigResource() resource.Resource { return &providerRoutingConfigResource{} }
@@ -46,8 +46,23 @@ func (r *providerRoutingConfigResource) Configure(_ context.Context, req resourc
 	r.configure(req.ProviderData, &resp.Diagnostics)
 }
 
-func (r *providerRoutingConfigResource) ConfigValidators(context.Context) []resource.ConfigValidator {
-	return []resource.ConfigValidator{resourcevalidator.AtLeastOneOf(path.MatchRoot("default"), path.MatchRoot("models"), path.MatchRoot("request_overrides"))}
+// Validate the effective plan, after Terraform applies ignore_changes. Validating
+// raw configuration would reject an externally managed section that remains in state.
+func (r *providerRoutingConfigResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	if req.Plan.Raw.IsNull() {
+		return
+	}
+	plan := map[string]tftypes.Value{}
+	if err := req.Plan.Raw.As(&plan); err != nil {
+		resp.Diagnostics.AddError("Invalid routing plan", err.Error())
+		return
+	}
+	for _, name := range []string{"default", "models", "request_overrides"} {
+		if !plan[name].IsNull() {
+			return
+		}
+	}
+	resp.Diagnostics.AddError("Missing routing configuration", "At least one of default, models, or request_overrides must be set.")
 }
 
 func (r *providerRoutingConfigResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {

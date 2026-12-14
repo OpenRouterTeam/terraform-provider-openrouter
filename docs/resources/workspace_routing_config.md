@@ -69,7 +69,7 @@ resource "openrouter_workspace_routing_config" "split_routing" {
   ]
 
   models = {
-    "anthropic/claude-sonnet-4.5" = {
+    "anthropic/claude-4.5-sonnet-20250929" = {
       entries = [
         {
           split = [

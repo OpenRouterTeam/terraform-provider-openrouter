@@ -1,17 +1,17 @@
 package acceptance
 
 import (
+	"regexp"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
 
-func TestStubProviderRoutingConfigPreservesOverridesDuringHandoff(t *testing.T) {
+func TestStubProviderRoutingConfigClearsDefaultAndPreservesIgnoredOverrides(t *testing.T) {
 	prepareOfflineRoutingTest(t)
 	srv, stub := newProviderRoutingConfigStub(t)
 	const config = "openrouter_workspace_routing_config.test"
-	const handoff = `  default = [{ provider = "openai", type = "public" }]
-  lifecycle { ignore_changes = [request_overrides] }
+	const overridesOnly = `  lifecycle { ignore_changes = [request_overrides] }
 `
 	const forget = `
 removed {
@@ -27,15 +27,22 @@ data "openrouter_workspace_routing_config" "existing" {
 		Steps: []resource.TestStep{
 			{Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultAndOverridesSections)},
 			{
-				Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceID, handoff),
+				Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceID, overridesOnly),
 				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckResourceAttr(config, "default.0.provider", "openai"),
+					resource.TestCheckResourceAttr(config, "default.#", "0"),
 					resource.TestCheckResourceAttr(config, "request_overrides.fields.provider.order", "reject"),
 				),
 			},
 			{
+				Config:   routingResourceConfig(srv.URL, stubRoutingWorkspaceID, overridesOnly),
+				PlanOnly: true,
+			},
+			{
 				Config: routingStubProviderBlock(srv.URL) + forget,
-				Check:  resource.TestCheckResourceAttr("data.openrouter_workspace_routing_config.existing", "request_overrides.fields.provider.order", "reject"),
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("data.openrouter_workspace_routing_config.existing", "default.#", "0"),
+					resource.TestCheckResourceAttr("data.openrouter_workspace_routing_config.existing", "request_overrides.fields.provider.order", "reject"),
+				),
 			},
 		},
 	})
@@ -43,8 +50,45 @@ data "openrouter_workspace_routing_config" "existing" {
 	if len(patches) != 2 {
 		t.Fatalf("PATCH count = %d, want 2", len(patches))
 	}
+	if value, sent := patches[1].body["default"]; !sent || value != nil {
+		t.Fatalf("update default = %#v (sent %t), want explicit null", value, sent)
+	}
 	if _, sent := patches[1].body["request_overrides"]; sent {
 		t.Fatal("the update sent request_overrides despite ignore_changes")
+	}
+	if len(stub.deleteRecords()) != 0 {
+		t.Fatal("relinquishing Terraform ownership deleted the routing configuration")
+	}
+}
+
+func TestStubProviderRoutingConfigRejectsClearingLastManagedSection(t *testing.T) {
+	prepareOfflineRoutingTest(t)
+	srv, stub := newProviderRoutingConfigStub(t)
+	const forget = `
+removed {
+  from = openrouter_workspace_routing_config.test
+  lifecycle { destroy = false }
+}
+data "openrouter_workspace_routing_config" "existing" {
+  workspace_id = "` + stubRoutingWorkspaceID + `"
+}
+`
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{
+			{Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections)},
+			{
+				Config:      routingResourceConfig(srv.URL, stubRoutingWorkspaceID, ""),
+				ExpectError: regexp.MustCompile(`(?is)at least one.*(default|models|request_overrides)`),
+			},
+			{
+				Config: routingStubProviderBlock(srv.URL) + forget,
+				Check:  resource.TestCheckResourceAttr("data.openrouter_workspace_routing_config.existing", "default.0.provider", "anthropic"),
+			},
+		},
+	})
+	if patches := stub.patchRecords(); len(patches) != 1 {
+		t.Fatalf("rejected update sent PATCH requests: %#v", patches)
 	}
 	if len(stub.deleteRecords()) != 0 {
 		t.Fatal("relinquishing Terraform ownership deleted the routing configuration")
