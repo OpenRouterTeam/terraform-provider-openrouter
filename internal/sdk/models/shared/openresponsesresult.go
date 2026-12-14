@@ -164,6 +164,7 @@ const (
 	OpenResponsesResultToolUnionTypeApplyPatch               OpenResponsesResultToolUnionType = "apply_patch"
 	OpenResponsesResultToolUnionTypeCustom                   OpenResponsesResultToolUnionType = "custom"
 	OpenResponsesResultToolUnionTypeNamespace                OpenResponsesResultToolUnionType = "namespace"
+	OpenResponsesResultToolUnionTypeClock                    OpenResponsesResultToolUnionType = "clock"
 )
 
 type OpenResponsesResultToolUnion struct {
@@ -182,6 +183,7 @@ type OpenResponsesResultToolUnion struct {
 	ApplyPatchServerTool               *ApplyPatchServerTool               `queryParam:"inline" union:"member"`
 	CustomTool                         *CustomTool                         `queryParam:"inline" union:"member"`
 	NamespaceTool                      *NamespaceTool                      `queryParam:"inline" union:"member"`
+	ClockTool                          *ClockTool                          `queryParam:"inline" union:"member"`
 
 	Type OpenResponsesResultToolUnionType
 }
@@ -363,6 +365,18 @@ func CreateOpenResponsesResultToolUnionNamespace(namespace NamespaceTool) OpenRe
 	}
 }
 
+func CreateOpenResponsesResultToolUnionClock(clock ClockTool) OpenResponsesResultToolUnion {
+	typ := OpenResponsesResultToolUnionTypeClock
+
+	typStr := ClockToolType(typ)
+	clock.Type = typStr
+
+	return OpenResponsesResultToolUnion{
+		ClockTool: &clock,
+		Type:      typ,
+	}
+}
+
 func (u *OpenResponsesResultToolUnion) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
 	*u = OpenResponsesResultToolUnion{}
@@ -517,6 +531,15 @@ func (u *OpenResponsesResultToolUnion) UnmarshalJSON(data []byte) (err error) {
 		u.NamespaceTool = namespaceTool
 		u.Type = OpenResponsesResultToolUnionTypeNamespace
 		return nil
+	case "clock":
+		clockTool := new(ClockTool)
+		if err := utils.UnmarshalJSON(data, &clockTool, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == clock) type ClockTool within OpenResponsesResultToolUnion: %w", string(data), err)
+		}
+
+		u.ClockTool = clockTool
+		u.Type = OpenResponsesResultToolUnionTypeClock
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for OpenResponsesResultToolUnion", string(data))
@@ -583,6 +606,10 @@ func (u OpenResponsesResultToolUnion) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.NamespaceTool, "", true)
 	}
 
+	if u.ClockTool != nil {
+		return utils.MarshalJSON(u.ClockTool, "", true)
+	}
+
 	return nil, errors.New("could not marshal union type OpenResponsesResultToolUnion: all fields are null")
 }
 
@@ -644,6 +671,8 @@ type UsageCostDetails struct {
 	UpstreamInferenceCost       *float64 `json:"upstream_inference_cost,omitzero"`
 	UpstreamInferenceInputCost  float64  `json:"upstream_inference_input_cost"`
 	UpstreamInferenceOutputCost float64  `json:"upstream_inference_output_cost"`
+	// Flat per-request fee charged by the endpoint for this request, in USD. Absent when the endpoint has no per-request fee.
+	UpstreamInferenceRequestCost *float64 `json:"upstream_inference_request_cost,omitzero"`
 }
 
 func (u UsageCostDetails) MarshalJSON() ([]byte, error) {
@@ -683,6 +712,13 @@ func (u *UsageCostDetails) GetUpstreamInferenceOutputCost() float64 {
 		return 0.0
 	}
 	return u.UpstreamInferenceOutputCost
+}
+
+func (u *UsageCostDetails) GetUpstreamInferenceRequestCost() *float64 {
+	if u == nil {
+		return nil
+	}
+	return u.UpstreamInferenceRequestCost
 }
 
 type Usage struct {

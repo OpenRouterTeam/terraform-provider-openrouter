@@ -74,6 +74,7 @@ const (
 	BYOKProviderSlugInflection               BYOKProviderSlug = "inflection"
 	BYOKProviderSlugIoNet                    BYOKProviderSlug = "io-net"
 	BYOKProviderSlugIonstream                BYOKProviderSlug = "ionstream"
+	BYOKProviderSlugJuice                    BYOKProviderSlug = "juice"
 	BYOKProviderSlugKrea                     BYOKProviderSlug = "krea"
 	BYOKProviderSlugKt                       BYOKProviderSlug = "kt"
 	BYOKProviderSlugLangchain                BYOKProviderSlug = "langchain"
@@ -114,6 +115,7 @@ const (
 	BYOKProviderSlugQuiver                   BYOKProviderSlug = "quiver"
 	BYOKProviderSlugRecraft                  BYOKProviderSlug = "recraft"
 	BYOKProviderSlugRecursive                BYOKProviderSlug = "recursive"
+	BYOKProviderSlugReflection               BYOKProviderSlug = "reflection"
 	BYOKProviderSlugReka                     BYOKProviderSlug = "reka"
 	BYOKProviderSlugRelace                   BYOKProviderSlug = "relace"
 	BYOKProviderSlugRespan                   BYOKProviderSlug = "respan"
@@ -281,6 +283,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "ionstream":
 		fallthrough
+	case "juice":
+		fallthrough
 	case "krea":
 		fallthrough
 	case "kt":
@@ -360,6 +364,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 	case "recraft":
 		fallthrough
 	case "recursive":
+		fallthrough
+	case "reflection":
 		fallthrough
 	case "reka":
 		fallthrough

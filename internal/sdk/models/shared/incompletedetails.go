@@ -12,8 +12,9 @@ import (
 type IncompleteDetailsReason string
 
 const (
-	IncompleteDetailsReasonMaxOutputTokens IncompleteDetailsReason = "max_output_tokens"
-	IncompleteDetailsReasonContentFilter   IncompleteDetailsReason = "content_filter"
+	IncompleteDetailsReasonMaxOutputTokens           IncompleteDetailsReason = "max_output_tokens"
+	IncompleteDetailsReasonReasoningDeadlineExceeded IncompleteDetailsReason = "reasoning_deadline_exceeded"
+	IncompleteDetailsReasonContentFilter             IncompleteDetailsReason = "content_filter"
 )
 
 func (e IncompleteDetailsReason) ToPointer() *IncompleteDetailsReason {
@@ -26,6 +27,8 @@ func (e *IncompleteDetailsReason) UnmarshalJSON(data []byte) error {
 	}
 	switch v {
 	case "max_output_tokens":
+		fallthrough
+	case "reasoning_deadline_exceeded":
 		fallthrough
 	case "content_filter":
 		*e = IncompleteDetailsReason(v)

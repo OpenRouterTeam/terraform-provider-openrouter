@@ -4269,3 +4269,123 @@ Based on:
 - [terraform v0.3.444] .
 ### Releases
 - [Terraform v0.3.444] https://registry.terraform.io/providers/OpenRouterTeam/openrouter/0.3.444 - .
+
+## 2026-12-11 23:35:33
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.803.1 (2.950.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [terraform v0.3.446] .
+### Releases
+- [Terraform v0.3.446] https://registry.terraform.io/providers/OpenRouterTeam/openrouter/0.3.446 - .
+
+## 2026-12-12 00:52:26
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.803.1 (2.950.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [terraform v0.3.448] .
+### Releases
+- [Terraform v0.3.448] https://registry.terraform.io/providers/OpenRouterTeam/openrouter/0.3.448 - .
+
+## 2026-12-12 03:40:18
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.803.1 (2.950.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [terraform v0.3.450] .
+### Releases
+- [Terraform v0.3.450] https://registry.terraform.io/providers/OpenRouterTeam/openrouter/0.3.450 - .
+
+## 2026-12-12 09:34:24
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.803.1 (2.950.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [terraform v0.3.452] .
+### Releases
+- [Terraform v0.3.452] https://registry.terraform.io/providers/OpenRouterTeam/openrouter/0.3.452 - .
+
+## 2026-12-12 23:33:43
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.803.1 (2.950.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [terraform v0.3.454] .
+### Releases
+- [Terraform v0.3.454] https://registry.terraform.io/providers/OpenRouterTeam/openrouter/0.3.454 - .
+
+## 2026-12-13 13:32:08
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.803.1 (2.950.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [terraform v0.3.456] .
+### Releases
+- [Terraform v0.3.456] https://registry.terraform.io/providers/OpenRouterTeam/openrouter/0.3.456 - .
+
+## 2026-12-13 17:32:44
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.803.1 (2.950.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [terraform v0.3.458] .
+### Releases
+- [Terraform v0.3.458] https://registry.terraform.io/providers/OpenRouterTeam/openrouter/0.3.458 - .
+
+## 2026-12-13 19:32:17
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.803.1 (2.950.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [terraform v0.3.460] .
+### Releases
+- [Terraform v0.3.460] https://registry.terraform.io/providers/OpenRouterTeam/openrouter/0.3.460 - .
+
+## 2026-12-14 17:07:35
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.803.1 (2.950.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [terraform v0.3.462] .
+### Releases
+- [Terraform v0.3.462] https://registry.terraform.io/providers/OpenRouterTeam/openrouter/0.3.462 - .
+
+## 2026-12-14 19:35:03
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.803.1 (2.950.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [terraform v0.3.464] .
+### Releases
+- [Terraform v0.3.464] https://registry.terraform.io/providers/OpenRouterTeam/openrouter/0.3.464 - .
+
+## 2026-12-14 20:33:58
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.803.1 (2.950.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [terraform v0.3.466] .
+### Releases
+- [Terraform v0.3.466] https://registry.terraform.io/providers/OpenRouterTeam/openrouter/0.3.466 - .
+
+## 2026-12-14 21:13:46
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.803.1 (2.950.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [terraform v0.3.468] .
+### Releases
+- [Terraform v0.3.468] https://registry.terraform.io/providers/OpenRouterTeam/openrouter/0.3.468 - .

@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: ba367a7f4fc3cc8e549cbe64c765d9cc
+  docChecksum: 67b7c3260bdb3bd3f0cbfd87c409d8b5
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.444
-  configChecksum: a0e52f03da5138b8c1a462495ee0d999
+  releaseVersion: 0.3.469
+  configChecksum: afce8a9af835278ad37fb39f5a1032ab
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: b56c97e3-f074-4553-9b3b-f6d9e2d20013
-  pristine_commit_hash: 3d55c38d36ae162cd2dc4da5152bd63e17bc8c1c
-  pristine_tree_hash: f7de0c82772a77e3c32000d7b3af0431a696df69
+  generation_id: e1372c95-bf00-49d8-ada1-9ef7de7f31ce
+  pristine_commit_hash: ff7240f812c69dc4673584b4fd845c420a141da8
+  pristine_tree_hash: 03207cfbb106eee0c2b0ee1fcb9047e6c85544ed
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -189,8 +189,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:1303da5b17e6fd5907952d84a3fa2c22ae6140df
-    pristine_git_object: bbee4af80b66f8f105af6c281c9bfb71aa3440f1
+    last_write_checksum: sha1:1637d04eb24f9ce2da5ec76652496d183c971d09
+    pristine_git_object: e79c96342699a4c7ea2f0e58defa4605d0ea8586
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -341,8 +341,8 @@ trackedFiles:
     pristine_git_object: b97ff2ffeff454ededad08f3e0f08373e7b7d156
   go.mod:
     id: c47645c391ad
-    last_write_checksum: sha1:a398b4c5ed0af92a99b0a8cacf842176bf3ade25
-    pristine_git_object: 04243fcc579824ecfa34afe38036ed090f1d12d4
+    last_write_checksum: sha1:59075f4e5bd70d7607d1b7152de4571036c56173
+    pristine_git_object: 731843413fa86b1c5e1eabfcc93ec4694ff9f232
   internal/planmodifiers/boolplanmodifier/suppress_diff.go:
     id: 3cf85b98963e
     last_write_checksum: sha1:69fe11dbe8d6b874d28105fc3de0add7b89f2f23
@@ -517,16 +517,16 @@ trackedFiles:
     pristine_git_object: 2cea6129de5170b3d2c2be34e8760c5ab112d94c
   internal/provider/byokkey_resource.go:
     id: 7c3b6c42a696
-    last_write_checksum: sha1:4be4391cc080e109c665631bc16b0062676fc619
-    pristine_git_object: 1ad016545bb47c9f327c84851f0a377cee5d2bfc
+    last_write_checksum: sha1:b6aab1d2d3e4b2b3a329a9c6fcc16e4fa90fe356
+    pristine_git_object: c75065e079b9c0e92d29e60582a2a4cc8db707f5
   internal/provider/byokkey_resource_sdk.go:
     id: f02d4f42598a
     last_write_checksum: sha1:c21d628e12c59f29fd86cf89d96ed2a12b674014
     pristine_git_object: 5e72e163872aab775e04b8a24b57db2f07f86012
   internal/provider/byokkeys_data_source.go:
     id: d2215df95ba8
-    last_write_checksum: sha1:3e66b489099a577553c3c26c932e10318de5fca4
-    pristine_git_object: 0541d4f5c7acad0231d82a0c58360f523cfc13df
+    last_write_checksum: sha1:f7c1ca7557c508283bd288ce866c66ef6224587b
+    pristine_git_object: da431a50c9ef4976c69e9a12c2b0400010788f7c
   internal/provider/byokkeys_data_source_sdk.go:
     id: 4114084a8f43
     last_write_checksum: sha1:d4f1a159ac32f1a0d650c447928a93caf0746dfe
@@ -669,16 +669,16 @@ trackedFiles:
     pristine_git_object: ded4781e2ae77aba47541c8f02ff9c9fc72b8455
   internal/provider/model_data_source.go:
     id: 4683defe10c4
-    last_write_checksum: sha1:cce40167ef6b00bbb1da4f4774c36d529597df5a
-    pristine_git_object: 04ee2aaab58bb0d9aded66f16036784b49c83368
+    last_write_checksum: sha1:7fc2302703fd6e9bab14b74b1bf36ea57a7afd0f
+    pristine_git_object: 4bf22489a844da6a0ec08f082197a50a9cfa19c5
   internal/provider/model_data_source_sdk.go:
     id: 4f17fde8de80
     last_write_checksum: sha1:c4d6be969c51a55966805bb127b3a67a7dba3c9c
     pristine_git_object: e8aa0effb59688842c28d3491e7e18ce995510df
   internal/provider/models_data_source.go:
     id: 87336c8367e2
-    last_write_checksum: sha1:80a9184721e1bbabb5677dc785a22d7ebd340cf8
-    pristine_git_object: f8fcfe935a0c70337a4421a64cd8ccf93c921922
+    last_write_checksum: sha1:617b3eabaa2b6c255975f4afab5ab11a436039bf
+    pristine_git_object: 2e39b6c1806b6f8d68553dcede2b3576213153ad
   internal/provider/models_data_source_sdk.go:
     id: f3f285ee4b20
     last_write_checksum: sha1:11b431f7584759d616337b785b8dec4a84dbdc6b
@@ -1553,8 +1553,12 @@ trackedFiles:
     pristine_git_object: e6a994416d0f527912d2d272e2583458f4fc9bcb
   internal/sdk/alpha.go:
     id: bcbcb3394fd8
-    last_write_checksum: sha1:a5dc5fc9e713a0f2fbe6359b4d4c97330ec1b5bb
-    pristine_git_object: 5cc93f953b48ade3304178669b4bc5af79deb51c
+    last_write_checksum: sha1:eb64e51a7899eef8b8b77fa56d7710e827963a31
+    pristine_git_object: cb892fa749af1248699c4a7b95c4cd83c2ff3867
+  internal/sdk/alphadecisions.go:
+    id: ac2c46c481fe
+    last_write_checksum: sha1:1e3b024d889cd300b165a1aabea2c785ade750c1
+    pristine_git_object: 5277dc88e263d8e64278563e8bc9b296a3e6a12e
   internal/sdk/analytics.go:
     id: a1bd379d6569
     last_write_checksum: sha1:8735606f245af00c7ceefef9650bb6cbaee571f5
@@ -1593,8 +1597,8 @@ trackedFiles:
     pristine_git_object: 9453d24fee8bf0bb90048511744274bd67e60423
   internal/sdk/decisions.go:
     id: 84d2aaf09651
-    last_write_checksum: sha1:2a0e1a946307537531eb1872600bcba7266ab086
-    pristine_git_object: 6a147d2476ea8d98e093252a4c849cc7ad0dbdae
+    last_write_checksum: sha1:2daea0be477bc04cbce3e3e0b972ca765313ee9f
+    pristine_git_object: d45989c03af1edf12a1118a67d61b90d1ef2ef1a
   internal/sdk/docs/models/operations/option.md:
     id: a35737eb2e35
     last_write_checksum: sha1:0adca2d2d79edbeebacf99fe623f9c8d3ef2738d
@@ -1617,8 +1621,8 @@ trackedFiles:
     pristine_git_object: 6411ded6f384551aa65e2dc2ba1b0a0aa518dced
   internal/sdk/files.go:
     id: 37ef87cd5db4
-    last_write_checksum: sha1:3f78e6ce09c7cd7a347f2e8689998d7c7f6f3b9e
-    pristine_git_object: b13cf9f6192666267bb1c8ed287ed0c7973fd8ac
+    last_write_checksum: sha1:0db01e8edc9f63ee5e7fe721ef66030f382a1b68
+    pristine_git_object: 987e9629c048d2fd81e305570cc93e9009409e75
   internal/sdk/generations.go:
     id: 3af0bc3ca334
     last_write_checksum: sha1:baea8fd4cf1eb2088e49de01947dd762782bd2ec
@@ -1799,6 +1803,10 @@ trackedFiles:
     id: 31517750c2c7
     last_write_checksum: sha1:71c1a866dc7b45c0b909e04ed479c4397bb5ab11
     pristine_git_object: be1b9d7b3acb44a8ebdd33993b417ede5a9e17e5
+  internal/sdk/models/operations/createdecisions.go:
+    id: 9432494c0e31
+    last_write_checksum: sha1:de2bd72529a6f9390956aacb806c880f7882a631
+    pristine_git_object: 9999f7a6ed5c097cd4d6b8efe1f8755cad1f9eae
   internal/sdk/models/operations/createembeddings.go:
     id: db494cf871a8
     last_write_checksum: sha1:925460db140d0175b8cff25972a96e5d083b5bd1
@@ -1829,8 +1837,8 @@ trackedFiles:
     pristine_git_object: 7939c23eb5465f41f8a41a2ba4bd3c4e475b4e46
   internal/sdk/models/operations/createoauthtoken.go:
     id: 563ec2136726
-    last_write_checksum: sha1:defd699b7dad42513464ab1ace00a15bae2bc623
-    pristine_git_object: 6f3a900d1027d8ef1b656df4454cf2f2ac98c827
+    last_write_checksum: sha1:09ea0017ba52e44196823d6eda9a1848021e3b9b
+    pristine_git_object: 9081365776e8a4e93f4be386efd1653af5060d40
   internal/sdk/models/operations/createobservabilitydestination.go:
     id: 83f6f1865e7c
     last_write_checksum: sha1:7843edd407704f0c8ee8e6e28373ec1883cb15b3
@@ -2051,10 +2059,14 @@ trackedFiles:
     id: 641963d1ac41
     last_write_checksum: sha1:965fbbb9ab7332203a8d167d2981b89cf1376da2
     pristine_git_object: afc5c17a0bdc4330a9bb696c3c6b6577d061e019
+  internal/sdk/models/operations/getfilesusage.go:
+    id: 5b57778108d4
+    last_write_checksum: sha1:71514641faafa468c7add851ebd382cd87e8d332
+    pristine_git_object: 4d7de020462d0000cbc88d36ea2d234fa325634b
   internal/sdk/models/operations/getgeneration.go:
     id: 780899aa267c
-    last_write_checksum: sha1:db7c784598059ffe6f4fc50a95c340060c43502a
-    pristine_git_object: ff2ded92c53c2cd79b479c6e1465c9d1289a8a39
+    last_write_checksum: sha1:3d9ed467838fe96efaff4da7a97db788fb3f9bac
+    pristine_git_object: c17c8d1994bcf5e64e5c0f97406d83c3e7c86102
   internal/sdk/models/operations/getguardrail.go:
     id: 9875e3d32ba8
     last_write_checksum: sha1:0738921ae6f5c8f67c426373fa8fd03501063bb4
@@ -2185,8 +2197,8 @@ trackedFiles:
     pristine_git_object: 66fe1a03e229ce068316f0d5056339e3eee425a4
   internal/sdk/models/operations/listbyokkeys.go:
     id: c0c010232a74
-    last_write_checksum: sha1:54c3c7136b8e45cb61dea4e3305a17b6d5aa6ff6
-    pristine_git_object: 38b105c5d7c5b521b0d49181a617d68fd6e6ce82
+    last_write_checksum: sha1:b6815f63aeeb847e1e38903fa691378c94ae8ee3
+    pristine_git_object: b17c1736387bc5840b326fe95779b53160cea52b
   internal/sdk/models/operations/listcapacitypolicies.go:
     id: 826b2341e5f9
     last_write_checksum: sha1:1249e13c3a1980d63e467cebb3cf2a6fd0573760
@@ -2357,8 +2369,8 @@ trackedFiles:
     pristine_git_object: 98b3040ec53fa18dbca354bb3c61dc9305de9dbf
   internal/sdk/models/operations/listvideoscontent.go:
     id: 6cbe469c23e6
-    last_write_checksum: sha1:2cacafb77c40835079326b5941104b443a61bfde
-    pristine_git_object: 60a23a73ce5f7a64390a9069b37a8792cb6c779b
+    last_write_checksum: sha1:c63ac877d80da3267a03c7f43a47b37029e1689e
+    pristine_git_object: 294e009ad549a3055fa5551cea1d5970737e92e5
   internal/sdk/models/operations/listvideosmodels.go:
     id: e064a78745bf
     last_write_checksum: sha1:a5b46cdf6a5366f473520014b5f5ec89a7bcca49
@@ -2509,8 +2521,8 @@ trackedFiles:
     pristine_git_object: 205efb41e10a68208cff26efb70f1fc9ed549e1c
   internal/sdk/models/shared/additionaltoolsitem.go:
     id: 112ff187fbef
-    last_write_checksum: sha1:d320fab3781084a2a6df575cc473cf97d8561e61
-    pristine_git_object: 0f7ac4c78d21d3006e6e06aabfd9b03558596e54
+    last_write_checksum: sha1:5ff61fbd087d57904048069eb29d8c3f8b8f3d81
+    pristine_git_object: 10d67262c5eb73272170935e4ce7b83bbc5900a7
   internal/sdk/models/shared/advisorreasoning.go:
     id: f2de1c1624d4
     last_write_checksum: sha1:a92cf7053ec061f39f878e7f188f31f441fc9b14
@@ -2569,8 +2581,8 @@ trackedFiles:
     pristine_git_object: 51188f85a58f88fbe6753b53551aa78d5c9988ec
   internal/sdk/models/shared/alignmentresponsesrejected.go:
     id: e06e3ca9b225
-    last_write_checksum: sha1:9086ec5a66e5a568d23a9923b8d903c268dc405e
-    pristine_git_object: 5fb9f8ab83d42944f46550e67fb26e237111f9fe
+    last_write_checksum: sha1:24fbe7f32791f475a4f049e4528410b312b3b345
+    pristine_git_object: 60ebab4fda6713c64443a4feb5cc371252cda574
   internal/sdk/models/shared/alignmentrule.go:
     id: 44c23ad7f801
     last_write_checksum: sha1:9fec33c93ddc3b1aeb4e1a874c9ec1281fec1d22
@@ -3097,8 +3109,8 @@ trackedFiles:
     pristine_git_object: 6be84f81e162042f4df1109618a0cbfcc448d679
   internal/sdk/models/shared/basereasoningconfig.go:
     id: 6ce4010671de
-    last_write_checksum: sha1:82cd0c5feb80d16c59146b4dda0405b1de79409a
-    pristine_git_object: 2041a86c112341614e854e28dae7cc7f2b4632ee
+    last_write_checksum: sha1:b8162005cb7d9ce4da158cb491c883c1d0d3ce38
+    pristine_git_object: 2e50f48f89167aa1bc572b603645f80382883aaa
   internal/sdk/models/shared/bashservertool.go:
     id: 94daa6c148b1
     last_write_checksum: sha1:74923473826dd36a46cc196546b8b7a87d4bdc1b
@@ -3273,8 +3285,8 @@ trackedFiles:
     pristine_git_object: 28b51d5c2041227c2889ac32b1f9881816459fc6
   internal/sdk/models/shared/byokproviderslug.go:
     id: a789cd5dbc9d
-    last_write_checksum: sha1:dad584bd8e4fbd251f24e7ddb6b0d64929b152df
-    pristine_git_object: 28a11e9886f45b62fd321d0f65761adbce4d01e9
+    last_write_checksum: sha1:03baef3c7603916719bd957e8d0764cc3aba629a
+    pristine_git_object: 3caf4a569890bf24fd64cb95ca7fe1ebfb19f763
   internal/sdk/models/shared/capabilitydescriptor.go:
     id: 2d8ccd64b122
     last_write_checksum: sha1:5840c1d078c3e202e674755a877a1a0fdbdda806
@@ -3487,6 +3499,18 @@ trackedFiles:
     id: 969192b7d79e
     last_write_checksum: sha1:a0ec793ad9792f6138e29dddb7aa271d41094073
     pristine_git_object: 22871a600a340b7f24ef1932927e1726231923c2
+  internal/sdk/models/shared/clockcallitem.go:
+    id: 2bc37f132370
+    last_write_checksum: sha1:98a4695760f9e00dcdfb7c7fd89e1b31288fbd7a
+    pristine_git_object: 2c82e0f2136c55030a2db9ab9cd591ae39cc1d79
+  internal/sdk/models/shared/clockcalloutputitem.go:
+    id: 75d7f46a3392
+    last_write_checksum: sha1:fdbbcfdf4129224bd18fc06c15bf073a1c147477
+    pristine_git_object: f6baa2e6b69200e39b046f6e161fbdbeb7a20ef8
+  internal/sdk/models/shared/clocktool.go:
+    id: d968480c39d4
+    last_write_checksum: sha1:22fd0b10010b8c1414543c3200cebb56e7fb5df1
+    pristine_git_object: cc7df93b9b900ec2c9d9ea6890e669874dc61af1
   internal/sdk/models/shared/codeinterpreterfileoutput.go:
     id: 71aec1624965
     last_write_checksum: sha1:e8bd026544b095d4b1785d48d588eb6d36b71240
@@ -3629,8 +3653,8 @@ trackedFiles:
     pristine_git_object: 5ec32b939694c2ab5106a0dc01dc0a4f61ea4267
   internal/sdk/models/shared/costdetails.go:
     id: ff38d7982be5
-    last_write_checksum: sha1:a5f1d7826dbb06ebcbfaaa2e4c82ddb91bb9b3c2
-    pristine_git_object: 109e1611081fafee3341c5a2851ffebb2511a361
+    last_write_checksum: sha1:a58f2b82305fb4452b3d8e9875d53449470531f6
+    pristine_git_object: 30b1fc6fe89be71efb9885433cca2a444c2e2b69
   internal/sdk/models/shared/createbudgetguardrailpolicyrequest.go:
     id: 076362dbae20
     last_write_checksum: sha1:3d82444b86996d73d79596143dfd2fe1cfc3ce50
@@ -3719,6 +3743,10 @@ trackedFiles:
     id: aee357718cbf
     last_write_checksum: sha1:ec3e0b65aab3c6209f1bfb7c1652b92f58f9d251
     pristine_git_object: 975b40e5d853ba870e91302a3a64257313cf5b1e
+  internal/sdk/models/shared/currenttimereminderitem.go:
+    id: a6813e1f6c79
+    last_write_checksum: sha1:2de61c3f722960b8ed80913e677dbf51c2e3b213
+    pristine_git_object: eeddaf13e03ceaf2a33f5c22d6b75e8e85327a59
   internal/sdk/models/shared/customtool.go:
     id: 716e54b1a5b5
     last_write_checksum: sha1:6d6b6097ec2fcce725f41e2cd2795f6c85b821a8
@@ -3773,16 +3801,16 @@ trackedFiles:
     pristine_git_object: 8714e1cc67a295a06e49e04e7aae809d379f604f
   internal/sdk/models/shared/decisionsnoulquestion.go:
     id: 230a8f128fc7
-    last_write_checksum: sha1:513be665efcb874a5370ad9d3a9325b15572e7c9
-    pristine_git_object: 96c2a4b1cf019018836df73bb119c4383afc54bd
+    last_write_checksum: sha1:06932fa956d49e0f832c1b8b11571de6e9f798ee
+    pristine_git_object: 8d2587b76c651b8d8aa17a3ef1515a7a397017d3
   internal/sdk/models/shared/decisionsrefusalanswer.go:
     id: 67c395c0ed3b
     last_write_checksum: sha1:b45172ae29706266f4c77b623833900a8db1522b
     pristine_git_object: 109b38918f694e96864a9f758e5c6477d80daa11
   internal/sdk/models/shared/decisionsrequest.go:
     id: 7058612a0f19
-    last_write_checksum: sha1:91df4ea5640a2de1b135f9ca121036e3933eaf8b
-    pristine_git_object: 84c13d25cd75a9af22a32bfafe9538ac818e24a5
+    last_write_checksum: sha1:6921d75b4ee9196387c53c00075eeaa5a38316c2
+    pristine_git_object: ed77de7422bd416f268f1d667f2141ab96fc1062
   internal/sdk/models/shared/decisionsresponse.go:
     id: 0cb95799651f
     last_write_checksum: sha1:31e0da1fd0a03606fa5944fa5e64ffc42bbd7c9e
@@ -3803,6 +3831,106 @@ trackedFiles:
     id: 1a0d3934f3d3
     last_write_checksum: sha1:5d3e0f38a1cbd05424ef83f673212185c8328f09
     pristine_git_object: 021c97017d335475c29060e35c6aca63c9788498
+  internal/sdk/models/shared/decisionsv1extractdateanswer.go:
+    id: e25bc76481c2
+    last_write_checksum: sha1:aaf2ded5588682a63fe08962d5675ec806c2a4ff
+    pristine_git_object: 1d1df073f9a02186f2341c6c9a3ba416d2e02d68
+  internal/sdk/models/shared/decisionsv1extractdatequestion.go:
+    id: ea9842a3c0da
+    last_write_checksum: sha1:3b9ae9bab1a16de7313f0d1c3aca1b25aca2f8cf
+    pristine_git_object: cb6ba77f43d5648f3579f253b0192975099874a4
+  internal/sdk/models/shared/decisionsv1extractdatetimeanswer.go:
+    id: 4464f22c4eef
+    last_write_checksum: sha1:1bfdbc4b5966334961478f3ee13e54b242ca62d8
+    pristine_git_object: cfc88b5bb7b6fff8464300a1a627267730687509
+  internal/sdk/models/shared/decisionsv1extractdatetimequestion.go:
+    id: ea976b05920d
+    last_write_checksum: sha1:7071bb8238fcc4382bc58a4b2af04193d983cce9
+    pristine_git_object: 6c7fdfc975f1e69f9ca925da92e6c9551e86a9e4
+  internal/sdk/models/shared/decisionsv1extractdurationanswer.go:
+    id: 0edb789f5bbb
+    last_write_checksum: sha1:03289eecd60a924d82c918466362443b2e016708
+    pristine_git_object: 8fedcbd19ef7a4a0907bf9f1f95431f263a51a5f
+  internal/sdk/models/shared/decisionsv1extractdurationquestion.go:
+    id: 073d39149194
+    last_write_checksum: sha1:9aa6c48b16297e5f25c2f85e709a184999f0a4d5
+    pristine_git_object: 7cdc688253779f627125cbb8c0fb9536f57a1e7c
+  internal/sdk/models/shared/decisionsv1extractestimateanswer.go:
+    id: cd1c39af9ed8
+    last_write_checksum: sha1:df1ca925efdb901321b0ea724f4e4d07c9510595
+    pristine_git_object: f371b81449600af5d051163bf3ecc5f7a034f9b0
+  internal/sdk/models/shared/decisionsv1extractestimatequestion.go:
+    id: f6693df50d0a
+    last_write_checksum: sha1:1f2bb594bc056423c64c0bc136e84c3b0c37676d
+    pristine_git_object: a1e8e183055019497d89e35271773a2d810819fc
+  internal/sdk/models/shared/decisionsv1extractforecastanswer.go:
+    id: b3f40f8c41a3
+    last_write_checksum: sha1:b864b5e3e40e9ad03d4de1e4a865804349ce5c37
+    pristine_git_object: 7575fb44081f0f1a3962fd47fb9326f369af7732
+  internal/sdk/models/shared/decisionsv1extractforecastquestion.go:
+    id: 77b8ccb0403c
+    last_write_checksum: sha1:ac41f6e21aca4863a279fe229d3f98ae2bf656fd
+    pristine_git_object: 65f4f5c3f8b04518faf59118efef1bb94dde4a11
+  internal/sdk/models/shared/decisionsv1extractnumberanswer.go:
+    id: 33e2d3a79565
+    last_write_checksum: sha1:c48db8282275dbcd4ed1bd928fe52b2b25ecab13
+    pristine_git_object: 409ae094581f9cf90491c16e1c1fc361a961f0ba
+  internal/sdk/models/shared/decisionsv1extractnumberquestion.go:
+    id: 1116a6d528d7
+    last_write_checksum: sha1:04ba956aca2dc3ca8e8e9b541eb275e3a7db7eac
+    pristine_git_object: 8e5db9e1a5f63bafe8e53b554eedf0feea21992b
+  internal/sdk/models/shared/decisionsv1extracttextanswer.go:
+    id: ce31395a6ccd
+    last_write_checksum: sha1:a0edd5fc9329895293d3aa64b3e1ffc6bc72edde
+    pristine_git_object: ad84812f321345f67ac89edaa894dc95e8e3d135
+  internal/sdk/models/shared/decisionsv1extracttextquestion.go:
+    id: b932604976cf
+    last_write_checksum: sha1:1e241074467ffbd364f2b8dad93924f4a8658563
+    pristine_git_object: 6ae0701fd311b3b8bd42c341bed75afe7224673b
+  internal/sdk/models/shared/decisionsv1extracttimeanswer.go:
+    id: 9d6e81d72b54
+    last_write_checksum: sha1:c571e933df9db0c1fbd60c4d58a79b07b7129637
+    pristine_git_object: fdc3261446d2125f0567e6c9a3e2a65f5326014d
+  internal/sdk/models/shared/decisionsv1extracttimequestion.go:
+    id: 3adcbfa527fd
+    last_write_checksum: sha1:c4fabdf8a2b6d9d0b7bf81dde7c76d2f3d5c8b00
+    pristine_git_object: 33a8e4ce324d6ba602e50bfd95db024a82163fa3
+  internal/sdk/models/shared/decisionsv1multiextractdateanswer.go:
+    id: 6dbdc5b1f15c
+    last_write_checksum: sha1:069454b5239547b8494b1b473b31661870cc3a68
+    pristine_git_object: 2ab1479367a66f4b14bd4ba48266ea43a8726a61
+  internal/sdk/models/shared/decisionsv1multiextractdatequestion.go:
+    id: 29931d232d7b
+    last_write_checksum: sha1:5ef9ebc742cc35fceb0d45a5a22ab45a94ff114e
+    pristine_git_object: 986bb8aa44b669c0eafd4b9e44c9412141133ac5
+  internal/sdk/models/shared/decisionsv1multiextractnumberanswer.go:
+    id: 832091351b59
+    last_write_checksum: sha1:7e47628229dbf7bd62f1ce19b4a1de566d028ab6
+    pristine_git_object: 9506f453530edfc34fc68a037a78b2f51cb35708
+  internal/sdk/models/shared/decisionsv1multiextractnumberquestion.go:
+    id: 74ade3e174b9
+    last_write_checksum: sha1:722e4365714a983a0c5693948131a43a9a988311
+    pristine_git_object: c93369d44beced358b42032d5f749f59302659de
+  internal/sdk/models/shared/decisionsv1multiextracttextanswer.go:
+    id: b4ee2f569ea1
+    last_write_checksum: sha1:672482bed84267d73e3882e0a761013109f3328c
+    pristine_git_object: dda77df79ab8295af25f1ba602a0db931e33feaf
+  internal/sdk/models/shared/decisionsv1multiextracttextquestion.go:
+    id: 7b55a84202be
+    last_write_checksum: sha1:c5f7852956e832dc82e2d343ed4cf96ec72e2d45
+    pristine_git_object: d2f2fffb6e9d8cf48f98fe9152ab6a3a76eb4204
+  internal/sdk/models/shared/decisionsv1predicatequestion.go:
+    id: 8b9353ae60c4
+    last_write_checksum: sha1:d77dc605f4dbe5d420530f48ffad16a3b4af55b2
+    pristine_git_object: 438be539322c04e1375959196bdd3582030af99f
+  internal/sdk/models/shared/decisionsv1request.go:
+    id: 5e144a105ab9
+    last_write_checksum: sha1:e91ff8e9dfb31d2e57edf105ad1d0e0c75535530
+    pristine_git_object: 1992e34d74b7aee2fa4372e6a595fa68dc62202b
+  internal/sdk/models/shared/decisionsv1response.go:
+    id: 622e6ef81d36
+    last_write_checksum: sha1:0e196afe1a06fa2e261ba60f281f15789020153f
+    pristine_git_object: 754531abb514110b23a08e34d31ae438ffbf9e92
   internal/sdk/models/shared/defaultparameters.go:
     id: f2fe94de82a0
     last_write_checksum: sha1:1a6f969842fe65399656c83c262a74c7fb10ebd9
@@ -3915,6 +4043,10 @@ trackedFiles:
     id: 7b1eb3d697fd
     last_write_checksum: sha1:956a9f5c393da1dc7e1216f4242dac4a99d23eef
     pristine_git_object: 5e2df69b835f50a5ec74d2a103b18fbcf73c23a0
+  internal/sdk/models/shared/experimentalreasoning.go:
+    id: 49f3cc4e377d
+    last_write_checksum: sha1:d8e5f12941a22d513fcf2429d73f60160945f2ab
+    pristine_git_object: 0461abea7badacc0bcd4a076afa4f1ed1fb6fe15
   internal/sdk/models/shared/externaluser.go:
     id: c2a07e63407e
     last_write_checksum: sha1:98acbf1ecc302451313de1c691fd836c06e8e15d
@@ -3965,8 +4097,8 @@ trackedFiles:
     pristine_git_object: 58b1ca2ce2faed2db2843b3e12ca05984e329a0b
   internal/sdk/models/shared/extractionforecastfield.go:
     id: 917175a0f163
-    last_write_checksum: sha1:95ab5c97b454af28754ca52f9ee86ad21ff97fbe
-    pristine_git_object: 0787f0978c47dd1ce3fff2a8ee9e63ef8686b72d
+    last_write_checksum: sha1:a35a86e7eb09df7b92f9401b36441e6a57bd6464
+    pristine_git_object: 218a858193e9f3630656b36298e86334774b8651
   internal/sdk/models/shared/extractionforecaststep.go:
     id: c9d71843a5b4
     last_write_checksum: sha1:73674b34902da1b07a9b4ab339f2ff15de5a1ac8
@@ -4157,8 +4289,8 @@ trackedFiles:
     pristine_git_object: 1c36ecaa3a3ecd50c3d322295c393fa8dd131cde
   internal/sdk/models/shared/generationresponse.go:
     id: 6450b4f51a48
-    last_write_checksum: sha1:7d34dcf356fd5af020545a3a1c1b550d4b69cb3f
-    pristine_git_object: 3b90217eeb99bda59253e598c58336cd3820412c
+    last_write_checksum: sha1:f576ff6240d5cd184b713aacd80606caae343b18
+    pristine_git_object: 48842262cd4f0eb0234b7162980b17573b306fbd
   internal/sdk/models/shared/getbyokkeyresponse.go:
     id: 4f2a5d8663e9
     last_write_checksum: sha1:c027106292178d2f55e36dabf274140de4202493
@@ -4289,8 +4421,8 @@ trackedFiles:
     pristine_git_object: 04120f95b44f0e4ab77dde712624c5268a728692
   internal/sdk/models/shared/imagegenerationproviderpreferences.go:
     id: 76d64e7e7917
-    last_write_checksum: sha1:de8a19c983343b453cae50db76f928bef96d93d4
-    pristine_git_object: 01926675df561e733b949c23606e1c8c241bb333
+    last_write_checksum: sha1:38d8ec5e84d83b72bc1fefb78fbf31088b58c4d4
+    pristine_git_object: 741f8e3a0c9b631e8a4406914f51cdbac9f7152c
   internal/sdk/models/shared/imagegenerationrequest.go:
     id: 577d2a98db82
     last_write_checksum: sha1:746c3aea7f7d7f547e3d49a1888281a45d420334
@@ -4349,12 +4481,12 @@ trackedFiles:
     pristine_git_object: bab5dd4bc84f6c7b509172ec7f9128a9d7942a06
   internal/sdk/models/shared/incompletedetails.go:
     id: a07365e5cac6
-    last_write_checksum: sha1:cdc549ab98fda6c02f369ddd23a6749a2b291edd
-    pristine_git_object: 3559cf0e3bf6290b1a3f04de63206bbd0bbc9489
+    last_write_checksum: sha1:32df371b81ab89f40e1c651812e68a2c95af09f2
+    pristine_git_object: 280d36e6196a8f04e6350c9b25b7bf95ae161acb
   internal/sdk/models/shared/inputaudio.go:
     id: e781403fb334
-    last_write_checksum: sha1:010829dc569c2ca1efade20201c174668d625652
-    pristine_git_object: 2cdbf06141815a11b24e7bb49a83db613e6c1c5c
+    last_write_checksum: sha1:32e7b9065ee5d1db2e733f07b74dd3cf241a1a1d
+    pristine_git_object: a129bc1b263700eb9971f2d3c078009184ac65ea
   internal/sdk/models/shared/inputfile.go:
     id: 4a90718fc36b
     last_write_checksum: sha1:51d054fc6ebbcc866de3e86dc39c16e7487a92b9
@@ -4377,8 +4509,8 @@ trackedFiles:
     pristine_git_object: 56a4d126ca54c13b8d5d5a35e3ec908283e89a60
   internal/sdk/models/shared/inputsunion.go:
     id: e458559161f3
-    last_write_checksum: sha1:5662bbd640a60c32b384af954b8f1c73a24901df
-    pristine_git_object: 4ea5464755042d8846923c710f2e387bdd774585
+    last_write_checksum: sha1:7594acb866a559f9335409879128a22c44ba496a
+    pristine_git_object: 133e3ad72fc4bd779c66e9237fe2470a2dd263a0
   internal/sdk/models/shared/inputtext.go:
     id: 3ee055f0ed3f
     last_write_checksum: sha1:61384ff4efc17087e43d430738eb72cc7b37e791
@@ -4801,8 +4933,8 @@ trackedFiles:
     pristine_git_object: 1ee5ce6063df361e387379a59c6ba08ab345be6c
   internal/sdk/models/shared/oautherrorresponse.go:
     id: d673d2bb10d1
-    last_write_checksum: sha1:9c44c18fb51ef55c4b8495c2ebc0a45846813eb1
-    pristine_git_object: 0bd4ca4d75c1b16f7466dc3711e80864978af857
+    last_write_checksum: sha1:9418696fe2da12fce38cef6bcddead202f47a0e6
+    pristine_git_object: 3dbacb7d2febbf26c555e41271d73032394dc3b4
   internal/sdk/models/shared/oauthjwks.go:
     id: 129a23efe6f3
     last_write_checksum: sha1:cc5b84a88fefd2e5cbb28073e8c60de926c6de9f
@@ -4897,8 +5029,8 @@ trackedFiles:
     pristine_git_object: f357d730d2d7d3d564192aeb18094140a6b0f165
   internal/sdk/models/shared/openresponsesresult.go:
     id: f5e882f58844
-    last_write_checksum: sha1:744a22432d9b50d8b82b78565d4c27b4371193ab
-    pristine_git_object: d9aba624206a7c3ec590a3e0da536e284ad81acc
+    last_write_checksum: sha1:3b5ace235717ccbe70563389330cf8ff4fbfff30
+    pristine_git_object: 530c0c20b3a49fb983202b96d8a55a92674b191c
   internal/sdk/models/shared/openrouterfile.go:
     id: 776877f6bad1
     last_write_checksum: sha1:1c966f668a6b50263f71243293fd9f8e885b667b
@@ -5085,8 +5217,8 @@ trackedFiles:
     pristine_git_object: acd1b6f06b61e92158ccff1a3cbcae16832e54c3
   internal/sdk/models/shared/outputitems.go:
     id: 371a1d76a8d4
-    last_write_checksum: sha1:c34352768ddda39b6aa20d78dcb0013dec352154
-    pristine_git_object: e9f5202eb09e536cd67f79881b19631dd871557b
+    last_write_checksum: sha1:2ba8ab9dc8696dbf2b6acfd3c1b2151efbd13565
+    pristine_git_object: e2e8c252cd0cd87a6d218a4c6f3bb632b48c0bf0
   internal/sdk/models/shared/outputitemtoolsearchcall.go:
     id: 01f84ac9d36a
     last_write_checksum: sha1:35e02b5233346675468548916b12b6aa4bee13f9
@@ -5219,6 +5351,18 @@ trackedFiles:
     id: 73ca45cadd4a
     last_write_checksum: sha1:0ea45c179ba2d8de43654d3b4af5c2a29a063e51
     pristine_git_object: c84b7317976d4029f87870cad39d40610fa2cc48
+  internal/sdk/models/shared/persistentconfigurationupdateitem.go:
+    id: cd60061dcc75
+    last_write_checksum: sha1:cebb77f5ab6e278a368dc60cce2dccf0475a024f
+    pristine_git_object: d8d19dd162dd19494ef979d3dd3deae5aae08de5
+  internal/sdk/models/shared/persistentreasoning.go:
+    id: 7c3281c70eeb
+    last_write_checksum: sha1:8ef7e27b769cf6cc53b336031c204fd7e2fdceb3
+    pristine_git_object: 817a9dcadd1e7fa25d6e987bddd0821e8c17b841
+  internal/sdk/models/shared/persistentreasoningupdate.go:
+    id: 4142b43a03df
+    last_write_checksum: sha1:7e8d592ba56ac92dbe1e105618931e61fb11b03c
+    pristine_git_object: 16194939d37df0223da149f2e62d6eb633bb2a35
   internal/sdk/models/shared/pipelinestage.go:
     id: 7ca312b946a4
     last_write_checksum: sha1:5fa05be016a5074cf841d1026672b0be537ddcaa
@@ -5273,12 +5417,12 @@ trackedFiles:
     pristine_git_object: 29b1ad969fc9d0cb8d828a15e75d90868812bf48
   internal/sdk/models/shared/pricing.go:
     id: e4edc4a0b9f2
-    last_write_checksum: sha1:fca34607d13e028b76f41dadd9fd6bd6356302c5
-    pristine_git_object: 9fa30a7d0009e4e5479894a08fc51d75db1d86c4
+    last_write_checksum: sha1:0c012d41f2bdea4d2f535e4b0888f2dfe20bab5b
+    pristine_git_object: 1cd4ee838bff5c23159b193341429f1713f7471f
   internal/sdk/models/shared/pricingoverride.go:
     id: 31c4cbb13656
-    last_write_checksum: sha1:952f792e755532f72dda4e4cdc083fe67fb5488a
-    pristine_git_object: 20ba503c71a5704d2b2ed8eb512f9c24da49b596
+    last_write_checksum: sha1:4cc93463cd00f0cf0e797dfdd730faaaff8f1b42
+    pristine_git_object: c02eec08efc1d690b99dd55ab3a7064ce1729ed5
   internal/sdk/models/shared/privateendpoint.go:
     id: b6fcddcd7d1b
     last_write_checksum: sha1:13cda86c5c8390391f9b569ae1bcf752795dd0dc
@@ -5369,12 +5513,12 @@ trackedFiles:
     pristine_git_object: 8603f8974a13f8dd8ac76c8a6f2724549a5a28ec
   internal/sdk/models/shared/providername.go:
     id: a46a24e9a977
-    last_write_checksum: sha1:885d445c4161fee932f9f498aaaceb22291ceab8
-    pristine_git_object: 2cb9921e1c50f408da6a1bd2a26aab01dcc522f0
+    last_write_checksum: sha1:59cd2cff98cedb5928c8b48567d624eb31a35cf1
+    pristine_git_object: 663d7c9bc67a0de7171811e7376c8a6cfaf6a987
   internal/sdk/models/shared/provideroptions.go:
     id: 08ee62c5beac
-    last_write_checksum: sha1:d060d29a010db6adc285de70dad820fdf6e96159
-    pristine_git_object: b1a03e19795db839fc811fa922a68d3be6768ea1
+    last_write_checksum: sha1:92c4adb4dd970ca65c026537f7ae62424821d5cf
+    pristine_git_object: 50e38e4087014ce47024fb3721e57ac5bdc4e9ca
   internal/sdk/models/shared/provideroverloadedresponse.go:
     id: ad4cd9b9c5e0
     last_write_checksum: sha1:a183154a063776d4d77735a52b1251ef160f7da0
@@ -5389,8 +5533,8 @@ trackedFiles:
     pristine_git_object: 90951216f384334e777b1b0a3ee6b5d329cf1cbb
   internal/sdk/models/shared/providerresponse.go:
     id: c31039ddf051
-    last_write_checksum: sha1:fab932817ddbc7465dfd106b289da3c89fca8929
-    pristine_git_object: 37408ee0f3d866db81e7cc3d311ce4dec5092a72
+    last_write_checksum: sha1:d3477da3dc2a7c9ee88320be66f256966a9e3ed5
+    pristine_git_object: 56399d29532a5bb4eef60707d4568f537fbd7d5a
   internal/sdk/models/shared/providerroutingconfig.go:
     id: a78f6c6436e9
     last_write_checksum: sha1:5d493efb8cebf9d41976fa79afd76b0699939afd
@@ -5425,8 +5569,8 @@ trackedFiles:
     pristine_git_object: 48507a304268afa1421c7571fcff77a132286b29
   internal/sdk/models/shared/publicpricing.go:
     id: f154ccfcc480
-    last_write_checksum: sha1:b8bf5c907f97d628f21455da31ea30567a142ff0
-    pristine_git_object: 9b1f9653d42f149a75b426e30886be7833b6b590
+    last_write_checksum: sha1:c5b3b78a452457eea8e18b5742092bf15040efc2
+    pristine_git_object: 93603ef62e7acfc68f179e621675249bdd0e2354
   internal/sdk/models/shared/publicservicetier.go:
     id: a81b2bea673e
     last_write_checksum: sha1:3493ea0cf3882d52940767edf4f45e4f1e9dce67
@@ -5459,6 +5603,10 @@ trackedFiles:
     id: 3bdf7271c991
     last_write_checksum: sha1:1c2b0a28aefe3dae56e9189ca60974553191610c
     pristine_git_object: ea544e2babb24b6ffd4b0090aa10410205f08c98
+  internal/sdk/models/shared/reasoningdeadlineitem.go:
+    id: 3599b76c230f
+    last_write_checksum: sha1:6b984a202fd53b54fe40b994f9ae563f6dbb313a
+    pristine_git_object: a97dc2340a5fdc8e61433346b222ac7501b103a8
   internal/sdk/models/shared/reasoningdetailencrypted.go:
     id: e395250f2914
     last_write_checksum: sha1:f2ad45e7d59f46573dacef78563cd8cdeb546b42
@@ -5545,8 +5693,8 @@ trackedFiles:
     pristine_git_object: 87c5d3ed8e6ce398a39fe927f0f1c1698fea7dec
   internal/sdk/models/shared/responsesrequest.go:
     id: f640a3b91a94
-    last_write_checksum: sha1:76154a41995d145b585c51b1d2873d2b8859fa07
-    pristine_git_object: 2fe703239eda03ed1b8c7cd60dd5cdd0f916cd65
+    last_write_checksum: sha1:f3b9fbdf1d8c1fe19e94a1971699ddee05fb2028
+    pristine_git_object: 911c99d99be7bd6ff83d83cc2ec7823942124954
   internal/sdk/models/shared/routerattempt.go:
     id: c36b0f8e50e3
     last_write_checksum: sha1:2c5f4ae860ae60f708083d1dd0b2d0e8065291d7
@@ -5945,8 +6093,8 @@ trackedFiles:
     pristine_git_object: 95492f479e1a8778b76a3ace5ddf322eb29a3f79
   internal/sdk/models/shared/tokenexchangerequest.go:
     id: 1aff6ddf745f
-    last_write_checksum: sha1:8e0952b46d52c8586ccc559703b8feee4607adca
-    pristine_git_object: cac469ef14ff1cabe225ca62070934891eccd4a7
+    last_write_checksum: sha1:6e6842cfeb0bb99fba47fa0dc2c239ede302088f
+    pristine_git_object: aec6ff428ad25463a44dc59ffb2bc7f2f30151b3
   internal/sdk/models/shared/tokenexchangeresponse.go:
     id: 8e53a584498a
     last_write_checksum: sha1:47b9d7ae6fffc752f12a23dd45f5f52c752d015e
@@ -5973,8 +6121,8 @@ trackedFiles:
     pristine_git_object: 73da350ec1dbc5da9e742af312aeb674234df434
   internal/sdk/models/shared/toolsearchoutputitem.go:
     id: 8a85a0a14ab1
-    last_write_checksum: sha1:f8b889e51f14c7b724f87b65130bb2161f491e68
-    pristine_git_object: 82477cf0e3ccf6c53a4d7d6ebe036b844e4d00f6
+    last_write_checksum: sha1:3d81c5077a180526de36df0c6455b4b2c747351e
+    pristine_git_object: c255dd521d9ee3a3f5e943a26f7d6c1f16880b61
   internal/sdk/models/shared/toolsearchservertool.go:
     id: ecf1790ffbbc
     last_write_checksum: sha1:165552e0455c66e88ea6ff120dd920602ce47b7a
@@ -6217,8 +6365,8 @@ trackedFiles:
     pristine_git_object: f6f68a9171483613b1efe58b6b4ad5d15580c8c7
   internal/sdk/models/shared/videogenerationrequest.go:
     id: 34204038dd87
-    last_write_checksum: sha1:5b043a732df93147fbf9d73c59967881d570d6e6
-    pristine_git_object: 1ee720b29a2898e08e05cd24dbaebf15b8aaef2a
+    last_write_checksum: sha1:b9b1c5df90d6a57fdbc504006a7ae6d5102a7fa5
+    pristine_git_object: eef3347b3dbb15111c3c4776f63f4f23481d0f7c
   internal/sdk/models/shared/videogenerationresponse.go:
     id: 40b91adbdd71
     last_write_checksum: sha1:4b5a68d1613bcc585439da2b3ce49d82f55a3d9a
@@ -6337,8 +6485,8 @@ trackedFiles:
     pristine_git_object: 56559cdc917d623e8dc39291916d7fcfe8e5d135
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:ace61c7649f4da717350b67721324a26cda5dac7
-    pristine_git_object: 7cb4f29bacd9dbee4875b1c47254fa54642b8f86
+    last_write_checksum: sha1:b7cf4d2630faceda3d9dc0222d7bc8bbf47eea71
+    pristine_git_object: eb71e286ca1499dd33269d00255c7f56dcf9cff0
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
@@ -6425,8 +6573,8 @@ trackedFiles:
     pristine_git_object: bbaed2115814fcc421b41abcf788fb791558ac22
   internal/sdk/videogeneration.go:
     id: ef76c19a17c2
-    last_write_checksum: sha1:e2f4a9e5f2968e210e4e18e814b17b36eb4f1a5d
-    pristine_git_object: 68226cf9205bdb32a8c68a6defbe015fe4210edc
+    last_write_checksum: sha1:a620f4e4250fc4e2512c36da6002037fe5490c65
+    pristine_git_object: c98f49170c55d6b3478ef16a66fae7510c39df2c
   internal/sdk/videos.go:
     id: 1628317e94bf
     last_write_checksum: sha1:7c55475bd4d6a9d5211c7832a8536dd8f7dc62bf
@@ -9859,7 +10007,7 @@ examples:
         application/json: {"model": "Grand Cherokee", "provider": {"allow_fallbacks": true}, "questions": {}, "session_id": "session-1234", "state": "Maine", "trace": {"trace_id": "trace-abc123", "trace_name": "my-app-trace"}}
       responses:
         "200":
-          application/json: {"answers": {}, "model": "Element", "usage": {"cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008}, "input_tokens": 214632, "output_tokens": 408438}}
+          application/json: {"answers": {}, "model": "Element", "usage": {"cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008, "upstream_inference_request_cost": 0.0005}, "input_tokens": 214632, "output_tokens": 408438}}
         "400":
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
         "401":
@@ -9890,7 +10038,7 @@ examples:
         application/json: {"model": "Taurus", "provider": {"allow_fallbacks": true}, "questions": {}, "session_id": "session-1234", "state": {"key": "Utah", "key1": "Alaska", "key2": "Ohio"}, "trace": {"trace_id": "trace-abc123", "trace_name": "my-app-trace"}}
       responses:
         "200":
-          application/json: {"answers": {"key": {"score": 9690, "type": "score"}}, "model": "Model Y", "usage": {"cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008}, "input_tokens": 514823, "output_tokens": 883118}}
+          application/json: {"answers": {"key": {"score": 9690, "type": "score"}}, "model": "Model Y", "usage": {"cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008, "upstream_inference_request_cost": 0.0005}, "input_tokens": 514823, "output_tokens": 883118}}
         "400":
           application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
         "401":
@@ -10185,7 +10333,7 @@ examples:
         application/json: {"completion_window": "24h", "endpoint": "/v1/chat/completions", "model": "openai/gpt-4o", "requests": [{"body": {"messages": [{"content": "Summarize ...", "role": "user"}], "model": "openai/gpt-4o"}, "custom_id": "req-0001"}]}
       responses:
         "202":
-          application/json: {"completion_window": "24h", "created_at": 511243, "endpoint": "<value>", "error": {"message": "<value>"}, "expires_at": 239149, "finalized_at": 665164, "id": "<id>", "model": "CX-9", "object": "batch", "output": {"uri": "gs://my-bucket/openrouter-batch/output/org_abc/batch_123/batch_123/prediction-model-2026-01-01T00:00:00.000000Z"}, "provider": "<value>", "request_counts": {"completed": 719289, "failed": 238478, "total": 928444}, "results": [{"custom_id": "<id>", "error": {"error_type": "rate_limit_exceeded", "message": "<value>", "param": "<value>", "type": "<value>"}, "id": "<id>", "response": {"body": {"completed_at": 1704067210, "created_at": 1704067200, "error": null, "frequency_penalty": null, "id": "resp-abc123", "incomplete_details": null, "instructions": null, "max_output_tokens": null, "metadata": null, "model": "gpt-4", "object": "response", "output": [{"content": [{"annotations": [], "text": "Hello! How can I help you today?", "type": "output_text"}], "id": "msg-abc123", "role": "assistant", "status": "completed", "type": "message"}], "parallel_tool_calls": true, "presence_penalty": null, "status": "completed", "temperature": null, "tool_choice": "auto", "tools": [], "top_p": null, "usage": {"input_tokens": 10, "input_tokens_details": {"cached_tokens": 0}, "output_tokens": 25, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 35}, "access_programs": {"cyber": "standard"}}, "request_id": "<id>", "status_code": 296735}}], "status": "in_progress", "usage": {"cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 100}, "completion_tokens": 323461, "cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008}, "iterations": [{"cache_creation": null, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "input_tokens": 100, "output_tokens": 50, "type": "message"}], "prompt_tokens": 757531, "speed": "standard", "total_tokens": 374496}}
+          application/json: {"completion_window": "24h", "created_at": 511243, "endpoint": "<value>", "error": {"message": "<value>"}, "expires_at": 239149, "finalized_at": 665164, "id": "<id>", "model": "CX-9", "object": "batch", "output": {"uri": "gs://my-bucket/openrouter-batch/output/org_abc/batch_123/batch_123/prediction-model-2026-01-01T00:00:00.000000Z"}, "provider": "<value>", "request_counts": {"completed": 719289, "failed": 238478, "total": 928444}, "results": [{"custom_id": "<id>", "error": {"error_type": "rate_limit_exceeded", "message": "<value>", "param": "<value>", "type": "<value>"}, "id": "<id>", "response": {"body": {"completed_at": 1704067210, "created_at": 1704067200, "error": null, "frequency_penalty": null, "id": "resp-abc123", "incomplete_details": null, "instructions": null, "max_output_tokens": null, "metadata": null, "model": "gpt-4", "object": "response", "output": [{"content": [{"annotations": [], "text": "Hello! How can I help you today?", "type": "output_text"}], "id": "msg-abc123", "role": "assistant", "status": "completed", "type": "message"}], "parallel_tool_calls": true, "presence_penalty": null, "status": "completed", "temperature": null, "tool_choice": "auto", "tools": [], "top_p": null, "usage": {"input_tokens": 10, "input_tokens_details": {"cached_tokens": 0}, "output_tokens": 25, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 35}, "access_programs": {"cyber": "standard"}}, "request_id": "<id>", "status_code": 296735}}], "status": "in_progress", "usage": {"cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 100}, "completion_tokens": 323461, "cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008, "upstream_inference_request_cost": 0.0005}, "iterations": [{"cache_creation": null, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "input_tokens": 100, "output_tokens": 50, "type": "message"}], "prompt_tokens": 757531, "speed": "standard", "total_tokens": 374496}}
         "400":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
         "500":
@@ -10195,7 +10343,7 @@ examples:
         application/json: {"completion_window": "24h", "endpoint": "/v1/messages", "model": "openai/gpt-5-nano", "requests": [{"body": {"max_tokens": 1024, "messages": [{"content": "Summarize ...", "role": "user"}], "model": "openai/gpt-5-nano"}, "custom_id": "req-0001"}]}
       responses:
         "202":
-          application/json: {"completion_window": "24h", "created_at": 511243, "endpoint": "<value>", "error": {"message": "<value>"}, "expires_at": 239149, "finalized_at": 665164, "id": "<id>", "model": "CX-9", "object": "batch", "output": {"uri": "gs://my-bucket/openrouter-batch/output/org_abc/batch_123/batch_123/prediction-model-2026-01-01T00:00:00.000000Z"}, "provider": "<value>", "request_counts": {"completed": 719289, "failed": 238478, "total": 928444}, "results": [{"custom_id": "<id>", "error": {"error_type": "rate_limit_exceeded", "message": "<value>", "param": "<value>", "type": "<value>"}, "id": "<id>", "response": {"body": {"completed_at": 1704067210, "created_at": 1704067200, "error": null, "frequency_penalty": null, "id": "resp-abc123", "incomplete_details": null, "instructions": null, "max_output_tokens": null, "metadata": null, "model": "gpt-4", "object": "response", "output": [{"content": [{"annotations": [], "text": "Hello! How can I help you today?", "type": "output_text"}], "id": "msg-abc123", "role": "assistant", "status": "completed", "type": "message"}], "parallel_tool_calls": true, "presence_penalty": null, "status": "completed", "temperature": null, "tool_choice": "auto", "tools": [], "top_p": null, "usage": {"input_tokens": 10, "input_tokens_details": {"cached_tokens": 0}, "output_tokens": 25, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 35}, "access_programs": {"cyber": "standard"}}, "request_id": "<id>", "status_code": 296735}}], "status": "in_progress", "usage": {"cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 100}, "completion_tokens": 323461, "cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008}, "iterations": [{"cache_creation": null, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "input_tokens": 100, "output_tokens": 50, "type": "message"}], "prompt_tokens": 757531, "speed": "standard", "total_tokens": 374496}}
+          application/json: {"completion_window": "24h", "created_at": 511243, "endpoint": "<value>", "error": {"message": "<value>"}, "expires_at": 239149, "finalized_at": 665164, "id": "<id>", "model": "CX-9", "object": "batch", "output": {"uri": "gs://my-bucket/openrouter-batch/output/org_abc/batch_123/batch_123/prediction-model-2026-01-01T00:00:00.000000Z"}, "provider": "<value>", "request_counts": {"completed": 719289, "failed": 238478, "total": 928444}, "results": [{"custom_id": "<id>", "error": {"error_type": "rate_limit_exceeded", "message": "<value>", "param": "<value>", "type": "<value>"}, "id": "<id>", "response": {"body": {"completed_at": 1704067210, "created_at": 1704067200, "error": null, "frequency_penalty": null, "id": "resp-abc123", "incomplete_details": null, "instructions": null, "max_output_tokens": null, "metadata": null, "model": "gpt-4", "object": "response", "output": [{"content": [{"annotations": [], "text": "Hello! How can I help you today?", "type": "output_text"}], "id": "msg-abc123", "role": "assistant", "status": "completed", "type": "message"}], "parallel_tool_calls": true, "presence_penalty": null, "status": "completed", "temperature": null, "tool_choice": "auto", "tools": [], "top_p": null, "usage": {"input_tokens": 10, "input_tokens_details": {"cached_tokens": 0}, "output_tokens": 25, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 35}, "access_programs": {"cyber": "standard"}}, "request_id": "<id>", "status_code": 296735}}], "status": "in_progress", "usage": {"cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 100}, "completion_tokens": 323461, "cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008, "upstream_inference_request_cost": 0.0005}, "iterations": [{"cache_creation": null, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "input_tokens": 100, "output_tokens": 50, "type": "message"}], "prompt_tokens": 757531, "speed": "standard", "total_tokens": 374496}}
         "400":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
         "500":
@@ -10205,7 +10353,7 @@ examples:
         application/json: {"completion_window": "24h", "endpoint": "/v1/chat/completions", "model": "google/gemini-3.6-flash", "provider": {"only": ["google-vertex"]}, "requests": [{"body": {"messages": [{"content": "Summarize ...", "role": "user"}], "model": "google/gemini-3.6-flash"}, "custom_id": "req-0001"}]}
       responses:
         "202":
-          application/json: {"completion_window": "24h", "created_at": 511243, "endpoint": "<value>", "error": {"message": "<value>"}, "expires_at": 239149, "finalized_at": 665164, "id": "<id>", "model": "CX-9", "object": "batch", "output": {"uri": "gs://my-bucket/openrouter-batch/output/org_abc/batch_123/batch_123/prediction-model-2026-01-01T00:00:00.000000Z"}, "provider": "<value>", "request_counts": {"completed": 719289, "failed": 238478, "total": 928444}, "results": [{"custom_id": "<id>", "error": {"error_type": "rate_limit_exceeded", "message": "<value>", "param": "<value>", "type": "<value>"}, "id": "<id>", "response": {"body": {"completed_at": 1704067210, "created_at": 1704067200, "error": null, "frequency_penalty": null, "id": "resp-abc123", "incomplete_details": null, "instructions": null, "max_output_tokens": null, "metadata": null, "model": "gpt-4", "object": "response", "output": [{"content": [{"annotations": [], "text": "Hello! How can I help you today?", "type": "output_text"}], "id": "msg-abc123", "role": "assistant", "status": "completed", "type": "message"}], "parallel_tool_calls": true, "presence_penalty": null, "status": "completed", "temperature": null, "tool_choice": "auto", "tools": [], "top_p": null, "usage": {"input_tokens": 10, "input_tokens_details": {"cached_tokens": 0}, "output_tokens": 25, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 35}, "access_programs": {"cyber": "standard"}}, "request_id": "<id>", "status_code": 296735}}], "status": "in_progress", "usage": {"cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 100}, "completion_tokens": 323461, "cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008}, "iterations": [{"cache_creation": null, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "input_tokens": 100, "output_tokens": 50, "type": "message"}], "prompt_tokens": 757531, "speed": "standard", "total_tokens": 374496}}
+          application/json: {"completion_window": "24h", "created_at": 511243, "endpoint": "<value>", "error": {"message": "<value>"}, "expires_at": 239149, "finalized_at": 665164, "id": "<id>", "model": "CX-9", "object": "batch", "output": {"uri": "gs://my-bucket/openrouter-batch/output/org_abc/batch_123/batch_123/prediction-model-2026-01-01T00:00:00.000000Z"}, "provider": "<value>", "request_counts": {"completed": 719289, "failed": 238478, "total": 928444}, "results": [{"custom_id": "<id>", "error": {"error_type": "rate_limit_exceeded", "message": "<value>", "param": "<value>", "type": "<value>"}, "id": "<id>", "response": {"body": {"completed_at": 1704067210, "created_at": 1704067200, "error": null, "frequency_penalty": null, "id": "resp-abc123", "incomplete_details": null, "instructions": null, "max_output_tokens": null, "metadata": null, "model": "gpt-4", "object": "response", "output": [{"content": [{"annotations": [], "text": "Hello! How can I help you today?", "type": "output_text"}], "id": "msg-abc123", "role": "assistant", "status": "completed", "type": "message"}], "parallel_tool_calls": true, "presence_penalty": null, "status": "completed", "temperature": null, "tool_choice": "auto", "tools": [], "top_p": null, "usage": {"input_tokens": 10, "input_tokens_details": {"cached_tokens": 0}, "output_tokens": 25, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 35}, "access_programs": {"cyber": "standard"}}, "request_id": "<id>", "status_code": 296735}}], "status": "in_progress", "usage": {"cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 100}, "completion_tokens": 323461, "cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008, "upstream_inference_request_cost": 0.0005}, "iterations": [{"cache_creation": null, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "input_tokens": 100, "output_tokens": 50, "type": "message"}], "prompt_tokens": 757531, "speed": "standard", "total_tokens": 374496}}
         "400":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
         "500":
@@ -10215,7 +10363,7 @@ examples:
         application/json: {"completion_window": "24h", "endpoint": "/v1/responses", "model": "openai/gpt-4o", "requests": [{"body": {"input": [{"content": [{"text": "Summarize ...", "type": "input_text"}], "role": "user"}], "model": "openai/gpt-4o"}, "custom_id": "req-0001"}]}
       responses:
         "202":
-          application/json: {"completion_window": "24h", "created_at": 511243, "endpoint": "<value>", "error": {"message": "<value>"}, "expires_at": 239149, "finalized_at": 665164, "id": "<id>", "model": "CX-9", "object": "batch", "output": {"uri": "gs://my-bucket/openrouter-batch/output/org_abc/batch_123/batch_123/prediction-model-2026-01-01T00:00:00.000000Z"}, "provider": "<value>", "request_counts": {"completed": 719289, "failed": 238478, "total": 928444}, "results": [{"custom_id": "<id>", "error": {"error_type": "rate_limit_exceeded", "message": "<value>", "param": "<value>", "type": "<value>"}, "id": "<id>", "response": {"body": {"completed_at": 1704067210, "created_at": 1704067200, "error": null, "frequency_penalty": null, "id": "resp-abc123", "incomplete_details": null, "instructions": null, "max_output_tokens": null, "metadata": null, "model": "gpt-4", "object": "response", "output": [{"content": [{"annotations": [], "text": "Hello! How can I help you today?", "type": "output_text"}], "id": "msg-abc123", "role": "assistant", "status": "completed", "type": "message"}], "parallel_tool_calls": true, "presence_penalty": null, "status": "completed", "temperature": null, "tool_choice": "auto", "tools": [], "top_p": null, "usage": {"input_tokens": 10, "input_tokens_details": {"cached_tokens": 0}, "output_tokens": 25, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 35}, "access_programs": {"cyber": "standard"}}, "request_id": "<id>", "status_code": 296735}}], "status": "in_progress", "usage": {"cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 100}, "completion_tokens": 323461, "cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008}, "iterations": [{"cache_creation": null, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "input_tokens": 100, "output_tokens": 50, "type": "message"}], "prompt_tokens": 757531, "speed": "standard", "total_tokens": 374496}}
+          application/json: {"completion_window": "24h", "created_at": 511243, "endpoint": "<value>", "error": {"message": "<value>"}, "expires_at": 239149, "finalized_at": 665164, "id": "<id>", "model": "CX-9", "object": "batch", "output": {"uri": "gs://my-bucket/openrouter-batch/output/org_abc/batch_123/batch_123/prediction-model-2026-01-01T00:00:00.000000Z"}, "provider": "<value>", "request_counts": {"completed": 719289, "failed": 238478, "total": 928444}, "results": [{"custom_id": "<id>", "error": {"error_type": "rate_limit_exceeded", "message": "<value>", "param": "<value>", "type": "<value>"}, "id": "<id>", "response": {"body": {"completed_at": 1704067210, "created_at": 1704067200, "error": null, "frequency_penalty": null, "id": "resp-abc123", "incomplete_details": null, "instructions": null, "max_output_tokens": null, "metadata": null, "model": "gpt-4", "object": "response", "output": [{"content": [{"annotations": [], "text": "Hello! How can I help you today?", "type": "output_text"}], "id": "msg-abc123", "role": "assistant", "status": "completed", "type": "message"}], "parallel_tool_calls": true, "presence_penalty": null, "status": "completed", "temperature": null, "tool_choice": "auto", "tools": [], "top_p": null, "usage": {"input_tokens": 10, "input_tokens_details": {"cached_tokens": 0}, "output_tokens": 25, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 35}, "access_programs": {"cyber": "standard"}}, "request_id": "<id>", "status_code": 296735}}], "status": "in_progress", "usage": {"cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 100}, "completion_tokens": 323461, "cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008, "upstream_inference_request_cost": 0.0005}, "iterations": [{"cache_creation": null, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "input_tokens": 100, "output_tokens": 50, "type": "message"}], "prompt_tokens": 757531, "speed": "standard", "total_tokens": 374496}}
         "400":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
         "500":
@@ -10225,7 +10373,7 @@ examples:
         application/json: {"completion_window": "24h", "endpoint": "/v1/messages", "input": {"uri": "gs://my-bucket/batches/input.jsonl"}, "model": "Grand Cherokee", "provider": {"only": ["google-vertex"]}}
       responses:
         "202":
-          application/json: {"completion_window": "24h", "created_at": 511243, "endpoint": "<value>", "error": {"message": "<value>"}, "expires_at": 239149, "finalized_at": 665164, "id": "<id>", "model": "CX-9", "object": "batch", "output": {"uri": "gs://my-bucket/openrouter-batch/output/org_abc/batch_123/batch_123/prediction-model-2026-01-01T00:00:00.000000Z"}, "provider": "<value>", "request_counts": {"completed": 719289, "failed": 238478, "total": 928444}, "results": [{"custom_id": "<id>", "error": {"error_type": "rate_limit_exceeded", "message": "<value>", "param": "<value>", "type": "<value>"}, "id": "<id>", "response": {"body": {"completed_at": 1704067210, "created_at": 1704067200, "error": null, "frequency_penalty": null, "id": "resp-abc123", "incomplete_details": null, "instructions": null, "max_output_tokens": null, "metadata": null, "model": "gpt-4", "object": "response", "output": [{"content": [{"annotations": [], "text": "Hello! How can I help you today?", "type": "output_text"}], "id": "msg-abc123", "role": "assistant", "status": "completed", "type": "message"}], "parallel_tool_calls": true, "presence_penalty": null, "status": "completed", "temperature": null, "tool_choice": "auto", "tools": [], "top_p": null, "usage": {"input_tokens": 10, "input_tokens_details": {"cached_tokens": 0}, "output_tokens": 25, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 35}, "access_programs": {"cyber": "standard"}}, "request_id": "<id>", "status_code": 296735}}], "status": "in_progress", "usage": {"cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 100}, "completion_tokens": 323461, "cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008}, "iterations": [{"cache_creation": null, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "input_tokens": 100, "output_tokens": 50, "type": "message"}], "prompt_tokens": 757531, "speed": "standard", "total_tokens": 374496}}
+          application/json: {"completion_window": "24h", "created_at": 511243, "endpoint": "<value>", "error": {"message": "<value>"}, "expires_at": 239149, "finalized_at": 665164, "id": "<id>", "model": "CX-9", "object": "batch", "output": {"uri": "gs://my-bucket/openrouter-batch/output/org_abc/batch_123/batch_123/prediction-model-2026-01-01T00:00:00.000000Z"}, "provider": "<value>", "request_counts": {"completed": 719289, "failed": 238478, "total": 928444}, "results": [{"custom_id": "<id>", "error": {"error_type": "rate_limit_exceeded", "message": "<value>", "param": "<value>", "type": "<value>"}, "id": "<id>", "response": {"body": {"completed_at": 1704067210, "created_at": 1704067200, "error": null, "frequency_penalty": null, "id": "resp-abc123", "incomplete_details": null, "instructions": null, "max_output_tokens": null, "metadata": null, "model": "gpt-4", "object": "response", "output": [{"content": [{"annotations": [], "text": "Hello! How can I help you today?", "type": "output_text"}], "id": "msg-abc123", "role": "assistant", "status": "completed", "type": "message"}], "parallel_tool_calls": true, "presence_penalty": null, "status": "completed", "temperature": null, "tool_choice": "auto", "tools": [], "top_p": null, "usage": {"input_tokens": 10, "input_tokens_details": {"cached_tokens": 0}, "output_tokens": 25, "output_tokens_details": {"reasoning_tokens": 0}, "total_tokens": 35}, "access_programs": {"cyber": "standard"}}, "request_id": "<id>", "status_code": 296735}}], "status": "in_progress", "usage": {"cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 100}, "completion_tokens": 323461, "cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008, "upstream_inference_request_cost": 0.0005}, "iterations": [{"cache_creation": null, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "input_tokens": 100, "output_tokens": 50, "type": "message"}], "prompt_tokens": 757531, "speed": "standard", "total_tokens": 374496}}
         "400":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
         "500":
@@ -10249,9 +10397,9 @@ examples:
           id: "batch_abc123"
       responses:
         "200":
-          application/json: {"completion_window": "24h", "created_at": 503378, "endpoint": "<value>", "error": {"message": "<value>"}, "expires_at": 631751, "finalized_at": 354647, "id": "<id>", "model": "Challenger", "object": "batch", "output": {"uri": "gs://my-bucket/openrouter-batch/output/org_abc/batch_123/batch_123/prediction-model-2026-01-01T00:00:00.000000Z"}, "provider": "<value>", "request_counts": {"completed": 781860, "failed": 146323, "total": 565365}, "results": null, "status": "failed", "usage": {"cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 100}, "completion_tokens": 871340, "cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008}, "iterations": [{"cache_creation": null, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "input_tokens": 100, "output_tokens": 50, "type": "message"}], "prompt_tokens": 553781, "speed": "standard", "total_tokens": 852840}}
+          application/json: {"completion_window": "24h", "created_at": 503378, "endpoint": "<value>", "error": {"message": "<value>"}, "expires_at": 631751, "finalized_at": 354647, "id": "<id>", "model": "Challenger", "object": "batch", "output": {"uri": "gs://my-bucket/openrouter-batch/output/org_abc/batch_123/batch_123/prediction-model-2026-01-01T00:00:00.000000Z"}, "provider": "<value>", "request_counts": {"completed": 781860, "failed": 146323, "total": 565365}, "results": null, "status": "failed", "usage": {"cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 100}, "completion_tokens": 871340, "cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008, "upstream_inference_request_cost": 0.0005}, "iterations": [{"cache_creation": null, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "input_tokens": 100, "output_tokens": 50, "type": "message"}], "prompt_tokens": 553781, "speed": "standard", "total_tokens": 852840}}
         "402":
-          application/json: {"completion_window": "24h", "created_at": 991646, "endpoint": "<value>", "error": {"code": 800342, "message": "<value>"}, "expires_at": 254986, "finalized_at": 708673, "id": "<id>", "model": "Roadster", "object": "batch", "output": {"uri": "gs://my-bucket/openrouter-batch/output/org_abc/batch_123/batch_123/prediction-model-2026-01-01T00:00:00.000000Z"}, "provider": "<value>", "request_counts": {"completed": 962054, "failed": 811028, "total": 210701}, "results": "<value>", "status": "cancelled", "usage": {"cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 100}, "completion_tokens": 726701, "cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008}, "iterations": [{"cache_creation": null, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "input_tokens": 100, "output_tokens": 50, "type": "message"}], "prompt_tokens": 343181, "speed": "standard", "total_tokens": 114876}}
+          application/json: {"completion_window": "24h", "created_at": 991646, "endpoint": "<value>", "error": {"code": 800342, "message": "<value>"}, "expires_at": 254986, "finalized_at": 708673, "id": "<id>", "model": "Roadster", "object": "batch", "output": {"uri": "gs://my-bucket/openrouter-batch/output/org_abc/batch_123/batch_123/prediction-model-2026-01-01T00:00:00.000000Z"}, "provider": "<value>", "request_counts": {"completed": 962054, "failed": 811028, "total": 210701}, "results": "<value>", "status": "cancelled", "usage": {"cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 100}, "completion_tokens": 726701, "cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008, "upstream_inference_request_cost": 0.0005}, "iterations": [{"cache_creation": null, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "input_tokens": 100, "output_tokens": 50, "type": "message"}], "prompt_tokens": 343181, "speed": "standard", "total_tokens": 114876}}
         "401":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
         "500":
@@ -11642,7 +11790,7 @@ examples:
         "200":
           application/json: {"data": [], "has_more": false, "next_cursor": null, "object": "list"}
         "402":
-          application/json: {"completion_window": "24h", "created_at": 408348, "endpoint": "<value>", "error": {"code": 455974, "message": "<value>"}, "expires_at": 419566, "finalized_at": 282040, "id": "<id>", "model": "Model S", "object": "batch", "output": {"uri": "gs://my-bucket/openrouter-batch/output/org_abc/batch_123/batch_123/prediction-model-2026-01-01T00:00:00.000000Z"}, "provider": "<value>", "request_counts": {"completed": 944277, "failed": 227610, "total": 745536}, "results": "<value>", "status": "completed", "usage": {"cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 100}, "completion_tokens": 648763, "cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008}, "iterations": [{"cache_creation": null, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "input_tokens": 100, "output_tokens": 50, "type": "message"}], "prompt_tokens": 861032, "speed": "standard", "total_tokens": 712859}}
+          application/json: {"completion_window": "24h", "created_at": 408348, "endpoint": "<value>", "error": {"code": 455974, "message": "<value>"}, "expires_at": 419566, "finalized_at": 282040, "id": "<id>", "model": "Model S", "object": "batch", "output": {"uri": "gs://my-bucket/openrouter-batch/output/org_abc/batch_123/batch_123/prediction-model-2026-01-01T00:00:00.000000Z"}, "provider": "<value>", "request_counts": {"completed": 944277, "failed": 227610, "total": 745536}, "results": "<value>", "status": "completed", "usage": {"cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 100}, "completion_tokens": 648763, "cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008, "upstream_inference_request_cost": 0.0005}, "iterations": [{"cache_creation": null, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "input_tokens": 100, "output_tokens": 50, "type": "message"}], "prompt_tokens": 861032, "speed": "standard", "total_tokens": 712859}}
         "400":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
         "500":
@@ -11747,7 +11895,7 @@ examples:
           id: "batch_abc123"
       responses:
         "200":
-          application/json: {"completion_window": "24h", "created_at": 532952, "endpoint": "<value>", "error": {"message": "<value>"}, "expires_at": 340450, "finalized_at": 285267, "id": "<id>", "model": "Taurus", "object": "batch", "output": {"uri": "gs://my-bucket/openrouter-batch/output/org_abc/batch_123/batch_123/prediction-model-2026-01-01T00:00:00.000000Z"}, "provider": "<value>", "request_counts": {"completed": 228691, "failed": 283504, "total": 213468}, "results": [], "status": "expired", "usage": {"cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 100}, "completion_tokens": 41402, "cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008}, "iterations": [{"cache_creation": null, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "input_tokens": 100, "output_tokens": 50, "type": "message"}], "prompt_tokens": 34931, "speed": "standard", "total_tokens": 968854}}
+          application/json: {"completion_window": "24h", "created_at": 532952, "endpoint": "<value>", "error": {"message": "<value>"}, "expires_at": 340450, "finalized_at": 285267, "id": "<id>", "model": "Taurus", "object": "batch", "output": {"uri": "gs://my-bucket/openrouter-batch/output/org_abc/batch_123/batch_123/prediction-model-2026-01-01T00:00:00.000000Z"}, "provider": "<value>", "request_counts": {"completed": 228691, "failed": 283504, "total": 213468}, "results": [], "status": "expired", "usage": {"cache_creation": {"ephemeral_1h_input_tokens": 0, "ephemeral_5m_input_tokens": 100}, "completion_tokens": 41402, "cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008, "upstream_inference_request_cost": 0.0005}, "iterations": [{"cache_creation": null, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, "input_tokens": 100, "output_tokens": 50, "type": "message"}], "prompt_tokens": 34931, "speed": "standard", "total_tokens": 968854}}
         "400":
           application/json: {"error": {"code": 400, "message": "custom_id is required on requests[0]."}}
         "500":
@@ -12114,4 +12262,67 @@ examples:
           application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  createDecisions:
+    speakeasy-default-create-decisions:
+      requestBody:
+        application/json: {"model": "Model X", "provider": {"allow_fallbacks": true}, "questions": {"key": {"type": "multi_extract_text"}}, "session_id": "session-1234", "trace": {"trace_id": "trace-abc123", "trace_name": "my-app-trace"}}
+      responses:
+        "200":
+          application/json: {"answers": {}, "model": "2", "usage": {"cost_details": {"upstream_inference_completions_cost": 0.0004, "upstream_inference_cost": null, "upstream_inference_prompt_cost": 0.0008, "upstream_inference_request_cost": 0.0005}, "input_tokens": 463553, "output_tokens": 659676}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "402":
+          application/json: {"error": {"code": 402, "message": "Insufficient credits. Add more using https://openrouter.ai/credits"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "413":
+          application/json: {"error": {"code": 413, "message": "Request payload too large"}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "502":
+          application/json: {"error": {"code": 502, "message": "Provider returned error"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
+        "524":
+          application/json: {"error": {"code": 524, "message": "Request timed out. Please try again later."}}
+        "529":
+          application/json: {"error": {"code": 529, "message": "Provider returned error"}}
+    judgment_and_value:
+      requestBody:
+        application/json: {"model": "liquid/d1.2", "questions": {"invoice_number": {"criteria": {"null_threshold": 0.5}, "instructions": "The invoice the customer refers to", "type": "extract_text"}, "is_churn_risk": {"instructions": "Is the customer threatening to cancel or leave?", "type": "noul"}}, "state": "Ticket from Dana Ruiz: my card was charged twice for invoice INV-2291 ($1080). Please refund the duplicate charge or I will cancel my subscription."}
+      responses:
+        "200":
+          application/json: {"answers": {"invoice_number": {"confidence": 0.98, "p_null": 0.01, "type": "extract_text", "value": "INV-2291"}, "is_churn_risk": {"noul": 0.91, "type": "noul"}}, "id": "gen-dec-1789741022-Qm4tVb7LkP2sXe9RhW1a", "model": "liquid/d1.2", "provider": "Liquid", "usage": {"cost": 0.0000318, "input_tokens": 212, "output_tokens": 0}}
+    judgments:
+      requestBody:
+        application/json: {"model": "typesafe/jev-1.13", "questions": {"is_bug": {"criteria": {"false": "The customer is asking a question or requesting a feature.", "true": "The customer describes broken or unexpected product behavior."}, "instructions": "Is the customer reporting a software defect?", "type": "noul"}, "team": {"criteria": {"account": "Login, permissions, or profile issues.", "frontend": "Rendering, layout, or browser compatibility issues.", "payments": "Checkout, billing, or payment processing issues."}, "instructions": "Which team should own this ticket?", "type": "choice"}, "urgency": {"criteria": ["Can wait for the next release", "Should be fixed this week", "Blocking revenue right now"], "instructions": "How urgent is this ticket?", "type": "score"}}, "state": {"customer_tier": "enterprise", "ticket": "My checkout page shows a blank screen after I click Pay. I have tried two browsers."}}
+      responses:
+        "200":
+          application/json: {"answers": {"is_bug": {"noul": 0.96, "type": "noul"}, "team": {"choice": "payments", "confidence": 0.75, "probabilities": {"account": 0, "frontend": 0.16, "payments": 0.84}, "type": "choice"}, "urgency": {"confidence": 0.99, "legend": {"0": "Can wait for the next release", "1": "Should be fixed this week", "2": "Blocking revenue right now"}, "probabilities": {"0": 0, "1": 0.01, "2": 0.99}, "score": 1.99, "type": "score"}}, "id": "gen-dec-1789738314-X5e5eKGQdvR9rblyX250", "model": "typesafe/jev-1.13-20260917", "provider": "TypeSafe", "usage": {"cost": 0.000019992, "input_tokens": 476, "output_tokens": 70}}
+  getFilesUsage:
+    speakeasy-default-get-files-usage:
+      parameters:
+        query:
+          workspace_id: "a103d8b6-42f0-4e50-9a3c-bf41e2c3c1a7"
+      responses:
+        "200":
+          application/json: {"limit_bytes": 10737418240, "used_bytes": 1048576, "workspace": {"file_bytes": 1024000, "session_bytes": 24576, "workspace_id": "11111111-1111-4111-8111-111111111111"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2

@@ -73,6 +73,7 @@ const (
 	ProviderNameIoNet               ProviderName = "Io Net"
 	ProviderNameInferactVLlm        ProviderName = "Inferact vLLM"
 	ProviderNameInflection          ProviderName = "Inflection"
+	ProviderNameJuice               ProviderName = "Juice"
 	ProviderNameKt                  ProviderName = "KT"
 	ProviderNameLangChain           ProviderName = "LangChain"
 	ProviderNameLiquid              ProviderName = "Liquid"
@@ -112,6 +113,7 @@ const (
 	ProviderNamePhala               ProviderName = "Phala"
 	ProviderNameRecraft             ProviderName = "Recraft"
 	ProviderNameRecursive           ProviderName = "Recursive"
+	ProviderNameReflection          ProviderName = "Reflection"
 	ProviderNameReka                ProviderName = "Reka"
 	ProviderNameRelace              ProviderName = "Relace"
 	ProviderNameRespan              ProviderName = "Respan"
@@ -279,6 +281,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "Inflection":
 		fallthrough
+	case "Juice":
+		fallthrough
 	case "KT":
 		fallthrough
 	case "LangChain":
@@ -356,6 +360,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 	case "Recraft":
 		fallthrough
 	case "Recursive":
+		fallthrough
+	case "Reflection":
 		fallthrough
 	case "Reka":
 		fallthrough
