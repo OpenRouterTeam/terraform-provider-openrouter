@@ -6,16 +6,16 @@ management:
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
   releaseVersion: 0.3.468
-  configChecksum: a7f9a22dda62b6641ce0bd58ca2e9127
+  configChecksum: b22f0221558c90e71b40e57120f7e4c0
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: cdcaf069-7e39-49ac-8836-b3c8d9937f53
-  pristine_commit_hash: ee5463e76ea073264bc75ccb1a8b890d5676fae9
-  pristine_tree_hash: 78df6812ec9238acf4be41cb1c3d9f0b1eec5dfd
+  generation_id: ff24b792-3a2e-4de5-bff0-5e4ba5231d4e
+  pristine_commit_hash: 508894b08f78464ebfb6e3056ffd1227415e094d
+  pristine_tree_hash: c9fca4d6d75c8d8bc4e371c37472cfb28a72876d
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -341,8 +341,8 @@ trackedFiles:
     pristine_git_object: b97ff2ffeff454ededad08f3e0f08373e7b7d156
   go.mod:
     id: c47645c391ad
-    last_write_checksum: sha1:59075f4e5bd70d7607d1b7152de4571036c56173
-    pristine_git_object: 731843413fa86b1c5e1eabfcc93ec4694ff9f232
+    last_write_checksum: sha1:a398b4c5ed0af92a99b0a8cacf842176bf3ade25
+    pristine_git_object: 04243fcc579824ecfa34afe38036ed090f1d12d4
   internal/planmodifiers/boolplanmodifier/suppress_diff.go:
     id: 3cf85b98963e
     last_write_checksum: sha1:69fe11dbe8d6b874d28105fc3de0add7b89f2f23
