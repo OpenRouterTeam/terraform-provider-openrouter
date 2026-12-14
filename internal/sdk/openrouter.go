@@ -81,6 +81,8 @@ type OpenRouter struct {
 	Credits *Credits
 	// Public OpenRouter usage datasets. Data returned by these endpoints is licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/): reuse and republish it, including commercially, with attribution to OpenRouter.
 	Datasets *Datasets
+	// Decisions endpoints
+	Decisions *Decisions
 	// Text embedding endpoints
 	Embeddings *Embeddings
 	// Endpoint information
@@ -242,6 +244,7 @@ func New(opts ...SDKOption) *OpenRouter {
 	sdk.Containers = newContainers(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Credits = newCredits(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Datasets = newDatasets(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Decisions = newDecisions(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Embeddings = newEmbeddings(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Endpoints = newEndpoints(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ExternalUsers = newExternalUsers(sdk, sdk.sdkConfiguration, sdk.hooks)
