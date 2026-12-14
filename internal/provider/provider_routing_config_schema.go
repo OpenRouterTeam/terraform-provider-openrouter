@@ -106,9 +106,8 @@ func routingResourceSchema() schema.Schema {
 					"fields": schema.MapAttribute{
 						Required: true, ElementType: types.StringType, MarkdownDescription: "Action for each named routing field. Use `allow`, `ignore`, or `reject`. Use an empty map to apply `default_action` to every field.",
 						Validators: []validator.Map{
-							// Keep these keys in sync with the API schema. The SDK can only
-							// serialize keys declared in its generated request model.
-							mapvalidator.KeysAre(stringvalidator.OneOf("provider.allow_fallbacks", "provider.ignore", "provider.only", "provider.order", "provider.sort")),
+							// Terraform defers unknown keys to apply, where routingPatch checks them.
+							mapvalidator.KeysAre(stringvalidator.OneOf(routingOverrideFields...)),
 							mapvalidator.ValueStringsAre(stringvalidator.OneOf("allow", "ignore", "reject")),
 						},
 					},

@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/explicitnull"
@@ -23,6 +24,8 @@ import (
 )
 
 const routingConfigName = "_workspace_routing_config"
+
+var routingOverrideFields = []string{"provider.allow_fallbacks", "provider.ignore", "provider.only", "provider.order", "provider.sort"}
 
 type providerRoutingConfigResource struct{ routingClient }
 
@@ -271,6 +274,11 @@ func routingPatch(ctx context.Context, plan, prior types.Object, diags *diag.Dia
 		case "request_overrides":
 			var overrides routingOverrides
 			diags.Append(value.(types.Object).As(ctx, &overrides, basetypes.ObjectAsOptions{})...)
+			for field := range overrides.Fields {
+				if !containsOverrideField(field) {
+					diags.AddAttributeError(path.Root(name).AtName("fields").AtMapKey(field), "Unsupported routing override field", fmt.Sprintf("Terraform supports %s.", strings.Join(routingOverrideFields, ", ")))
+				}
+			}
 			payload[name] = overrides
 		}
 	}
@@ -287,6 +295,15 @@ func routingPatch(ctx context.Context, plan, prior types.Object, diags *diag.Dia
 	}
 	body.UpdatedAt = routingUpdatedAt(prior, diags)
 	return body, nulls
+}
+
+func containsOverrideField(field string) bool {
+	for _, value := range routingOverrideFields {
+		if value == field {
+			return true
+		}
+	}
+	return false
 }
 
 func routingUpdatedAt(prior types.Object, diags *diag.Diagnostics) *time.Time {

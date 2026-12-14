@@ -749,6 +749,43 @@ func TestStubProviderRoutingConfigRejectsAllOptionalSectionsOmitted(t *testing.T
 	}
 }
 
+func TestStubProviderRoutingConfigRejectsUnsupportedOverrideResolvedDuringApplyBeforePatch(t *testing.T) {
+	prepareOfflineRoutingTest(t)
+	srv, stub := newProviderRoutingConfigStub(t)
+	config := routingStubProviderBlock(srv.URL) + fmt.Sprintf(`
+variable "override_field" {
+  type    = string
+  default = "provider.unsupported"
+}
+
+resource "terraform_data" "override" {
+  input = var.override_field
+}
+
+resource "openrouter_workspace_routing_config" "test" {
+  workspace_id = %q
+  request_overrides = {
+    default_action = "ignore"
+    fields = {
+      (terraform_data.override.output) = "reject"
+    }
+  }
+}
+`, stubRoutingWorkspaceID)
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{{
+			Config:      config,
+			ExpectError: regexp.MustCompile(`Invalid Attribute Value Match|Unsupported routing override field`),
+		}},
+	})
+
+	if patches := stub.patchRecords(); len(patches) != 0 {
+		t.Fatalf("unsupported override resolved during apply sent PATCH requests: %#v", patches)
+	}
+}
+
 func TestStubProviderRoutingConfigRejectsInvalidRoutesAndEmptyModels(t *testing.T) {
 	tests := map[string]struct {
 		sections string
