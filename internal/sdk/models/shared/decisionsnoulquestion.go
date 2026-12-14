@@ -9,53 +9,53 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/internal/utils"
 )
 
-type FalseType string
+type DecisionsNoulQuestionFalseType string
 
 const (
-	FalseTypeStr        FalseType = "str"
-	FalseTypeMapOfAny   FalseType = "mapOfAny"
-	FalseTypeArrayOfAny FalseType = "arrayOfAny"
+	DecisionsNoulQuestionFalseTypeStr        DecisionsNoulQuestionFalseType = "str"
+	DecisionsNoulQuestionFalseTypeMapOfAny   DecisionsNoulQuestionFalseType = "mapOfAny"
+	DecisionsNoulQuestionFalseTypeArrayOfAny DecisionsNoulQuestionFalseType = "arrayOfAny"
 )
 
-// False - A plain string, or a JSON object or array of structured guidance.
-type False struct {
+// DecisionsNoulQuestionFalse - A plain string, or a JSON object or array of structured guidance.
+type DecisionsNoulQuestionFalse struct {
 	Str        *string        `queryParam:"inline" union:"member"`
 	MapOfAny   map[string]any `queryParam:"inline" union:"member"`
 	ArrayOfAny []any          `queryParam:"inline" union:"member"`
 
-	Type FalseType
+	Type DecisionsNoulQuestionFalseType
 }
 
-func CreateFalseStr(str string) False {
-	typ := FalseTypeStr
+func CreateDecisionsNoulQuestionFalseStr(str string) DecisionsNoulQuestionFalse {
+	typ := DecisionsNoulQuestionFalseTypeStr
 
-	return False{
+	return DecisionsNoulQuestionFalse{
 		Str:  &str,
 		Type: typ,
 	}
 }
 
-func CreateFalseMapOfAny(mapOfAny map[string]any) False {
-	typ := FalseTypeMapOfAny
+func CreateDecisionsNoulQuestionFalseMapOfAny(mapOfAny map[string]any) DecisionsNoulQuestionFalse {
+	typ := DecisionsNoulQuestionFalseTypeMapOfAny
 
-	return False{
+	return DecisionsNoulQuestionFalse{
 		MapOfAny: mapOfAny,
 		Type:     typ,
 	}
 }
 
-func CreateFalseArrayOfAny(arrayOfAny []any) False {
-	typ := FalseTypeArrayOfAny
+func CreateDecisionsNoulQuestionFalseArrayOfAny(arrayOfAny []any) DecisionsNoulQuestionFalse {
+	typ := DecisionsNoulQuestionFalseTypeArrayOfAny
 
-	return False{
+	return DecisionsNoulQuestionFalse{
 		ArrayOfAny: arrayOfAny,
 		Type:       typ,
 	}
 }
 
-func (u *False) UnmarshalJSON(data []byte) (err error) {
+func (u *DecisionsNoulQuestionFalse) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
-	*u = False{}
+	*u = DecisionsNoulQuestionFalse{}
 	defer func() {
 		if err != nil {
 			*u = previous
@@ -68,7 +68,7 @@ func (u *False) UnmarshalJSON(data []byte) (err error) {
 	var str string = ""
 	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  FalseTypeStr,
+			Type:  DecisionsNoulQuestionFalseTypeStr,
 			Value: &str,
 		})
 	}
@@ -76,7 +76,7 @@ func (u *False) UnmarshalJSON(data []byte) (err error) {
 	var mapOfAny map[string]any = map[string]any{}
 	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  FalseTypeMapOfAny,
+			Type:  DecisionsNoulQuestionFalseTypeMapOfAny,
 			Value: mapOfAny,
 		})
 	}
@@ -84,39 +84,39 @@ func (u *False) UnmarshalJSON(data []byte) (err error) {
 	var arrayOfAny []any = []any{}
 	if err := utils.UnmarshalJSON(data, &arrayOfAny, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  FalseTypeArrayOfAny,
+			Type:  DecisionsNoulQuestionFalseTypeArrayOfAny,
 			Value: arrayOfAny,
 		})
 	}
 
 	if len(candidates) == 0 {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for False", string(data))
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for DecisionsNoulQuestionFalse", string(data))
 	}
 
 	// Pick the best candidate using multi-stage filtering
 	best := utils.PickBestUnionCandidate(candidates, data)
 	if best == nil {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for False", string(data))
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for DecisionsNoulQuestionFalse", string(data))
 	}
 
 	// Set the union type and value based on the best candidate
-	u.Type = best.Type.(FalseType)
+	u.Type = best.Type.(DecisionsNoulQuestionFalseType)
 	switch best.Type {
-	case FalseTypeStr:
+	case DecisionsNoulQuestionFalseTypeStr:
 		u.Str = best.Value.(*string)
 		return nil
-	case FalseTypeMapOfAny:
+	case DecisionsNoulQuestionFalseTypeMapOfAny:
 		u.MapOfAny = best.Value.(map[string]any)
 		return nil
-	case FalseTypeArrayOfAny:
+	case DecisionsNoulQuestionFalseTypeArrayOfAny:
 		u.ArrayOfAny = best.Value.([]any)
 		return nil
 	}
 
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for False", string(data))
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DecisionsNoulQuestionFalse", string(data))
 }
 
-func (u False) MarshalJSON() ([]byte, error) {
+func (u DecisionsNoulQuestionFalse) MarshalJSON() ([]byte, error) {
 	if u.Str != nil {
 		return utils.MarshalJSON(u.Str, "", true)
 	}
@@ -129,56 +129,56 @@ func (u False) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.ArrayOfAny, "", true)
 	}
 
-	return nil, errors.New("could not marshal union type False: all fields are null")
+	return nil, errors.New("could not marshal union type DecisionsNoulQuestionFalse: all fields are null")
 }
 
-type TrueType string
+type DecisionsNoulQuestionTrueType string
 
 const (
-	TrueTypeStr        TrueType = "str"
-	TrueTypeMapOfAny   TrueType = "mapOfAny"
-	TrueTypeArrayOfAny TrueType = "arrayOfAny"
+	DecisionsNoulQuestionTrueTypeStr        DecisionsNoulQuestionTrueType = "str"
+	DecisionsNoulQuestionTrueTypeMapOfAny   DecisionsNoulQuestionTrueType = "mapOfAny"
+	DecisionsNoulQuestionTrueTypeArrayOfAny DecisionsNoulQuestionTrueType = "arrayOfAny"
 )
 
-// True - A plain string, or a JSON object or array of structured guidance.
-type True struct {
+// DecisionsNoulQuestionTrue - A plain string, or a JSON object or array of structured guidance.
+type DecisionsNoulQuestionTrue struct {
 	Str        *string        `queryParam:"inline" union:"member"`
 	MapOfAny   map[string]any `queryParam:"inline" union:"member"`
 	ArrayOfAny []any          `queryParam:"inline" union:"member"`
 
-	Type TrueType
+	Type DecisionsNoulQuestionTrueType
 }
 
-func CreateTrueStr(str string) True {
-	typ := TrueTypeStr
+func CreateDecisionsNoulQuestionTrueStr(str string) DecisionsNoulQuestionTrue {
+	typ := DecisionsNoulQuestionTrueTypeStr
 
-	return True{
+	return DecisionsNoulQuestionTrue{
 		Str:  &str,
 		Type: typ,
 	}
 }
 
-func CreateTrueMapOfAny(mapOfAny map[string]any) True {
-	typ := TrueTypeMapOfAny
+func CreateDecisionsNoulQuestionTrueMapOfAny(mapOfAny map[string]any) DecisionsNoulQuestionTrue {
+	typ := DecisionsNoulQuestionTrueTypeMapOfAny
 
-	return True{
+	return DecisionsNoulQuestionTrue{
 		MapOfAny: mapOfAny,
 		Type:     typ,
 	}
 }
 
-func CreateTrueArrayOfAny(arrayOfAny []any) True {
-	typ := TrueTypeArrayOfAny
+func CreateDecisionsNoulQuestionTrueArrayOfAny(arrayOfAny []any) DecisionsNoulQuestionTrue {
+	typ := DecisionsNoulQuestionTrueTypeArrayOfAny
 
-	return True{
+	return DecisionsNoulQuestionTrue{
 		ArrayOfAny: arrayOfAny,
 		Type:       typ,
 	}
 }
 
-func (u *True) UnmarshalJSON(data []byte) (err error) {
+func (u *DecisionsNoulQuestionTrue) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
-	*u = True{}
+	*u = DecisionsNoulQuestionTrue{}
 	defer func() {
 		if err != nil {
 			*u = previous
@@ -191,7 +191,7 @@ func (u *True) UnmarshalJSON(data []byte) (err error) {
 	var str string = ""
 	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  TrueTypeStr,
+			Type:  DecisionsNoulQuestionTrueTypeStr,
 			Value: &str,
 		})
 	}
@@ -199,7 +199,7 @@ func (u *True) UnmarshalJSON(data []byte) (err error) {
 	var mapOfAny map[string]any = map[string]any{}
 	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  TrueTypeMapOfAny,
+			Type:  DecisionsNoulQuestionTrueTypeMapOfAny,
 			Value: mapOfAny,
 		})
 	}
@@ -207,39 +207,39 @@ func (u *True) UnmarshalJSON(data []byte) (err error) {
 	var arrayOfAny []any = []any{}
 	if err := utils.UnmarshalJSON(data, &arrayOfAny, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  TrueTypeArrayOfAny,
+			Type:  DecisionsNoulQuestionTrueTypeArrayOfAny,
 			Value: arrayOfAny,
 		})
 	}
 
 	if len(candidates) == 0 {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for True", string(data))
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for DecisionsNoulQuestionTrue", string(data))
 	}
 
 	// Pick the best candidate using multi-stage filtering
 	best := utils.PickBestUnionCandidate(candidates, data)
 	if best == nil {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for True", string(data))
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for DecisionsNoulQuestionTrue", string(data))
 	}
 
 	// Set the union type and value based on the best candidate
-	u.Type = best.Type.(TrueType)
+	u.Type = best.Type.(DecisionsNoulQuestionTrueType)
 	switch best.Type {
-	case TrueTypeStr:
+	case DecisionsNoulQuestionTrueTypeStr:
 		u.Str = best.Value.(*string)
 		return nil
-	case TrueTypeMapOfAny:
+	case DecisionsNoulQuestionTrueTypeMapOfAny:
 		u.MapOfAny = best.Value.(map[string]any)
 		return nil
-	case TrueTypeArrayOfAny:
+	case DecisionsNoulQuestionTrueTypeArrayOfAny:
 		u.ArrayOfAny = best.Value.([]any)
 		return nil
 	}
 
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for True", string(data))
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DecisionsNoulQuestionTrue", string(data))
 }
 
-func (u True) MarshalJSON() ([]byte, error) {
+func (u DecisionsNoulQuestionTrue) MarshalJSON() ([]byte, error) {
 	if u.Str != nil {
 		return utils.MarshalJSON(u.Str, "", true)
 	}
@@ -252,14 +252,14 @@ func (u True) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.ArrayOfAny, "", true)
 	}
 
-	return nil, errors.New("could not marshal union type True: all fields are null")
+	return nil, errors.New("could not marshal union type DecisionsNoulQuestionTrue: all fields are null")
 }
 
 type DecisionsNoulQuestionCriteria struct {
 	// A plain string, or a JSON object or array of structured guidance.
-	False *False `json:"false,omitzero"`
+	False *DecisionsNoulQuestionFalse `json:"false,omitzero"`
 	// A plain string, or a JSON object or array of structured guidance.
-	True *True `json:"true,omitzero"`
+	True *DecisionsNoulQuestionTrue `json:"true,omitzero"`
 }
 
 func (d DecisionsNoulQuestionCriteria) MarshalJSON() ([]byte, error) {
@@ -273,14 +273,14 @@ func (d *DecisionsNoulQuestionCriteria) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (d *DecisionsNoulQuestionCriteria) GetFalse() *False {
+func (d *DecisionsNoulQuestionCriteria) GetFalse() *DecisionsNoulQuestionFalse {
 	if d == nil {
 		return nil
 	}
 	return d.False
 }
 
-func (d *DecisionsNoulQuestionCriteria) GetTrue() *True {
+func (d *DecisionsNoulQuestionCriteria) GetTrue() *DecisionsNoulQuestionTrue {
 	if d == nil {
 		return nil
 	}

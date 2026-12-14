@@ -10,64 +10,64 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/internal/utils"
 )
 
-type QuestionsType string
+type DecisionsRequestQuestionsType string
 
 const (
-	QuestionsTypeBox    QuestionsType = "box"
-	QuestionsTypeChoice QuestionsType = "choice"
-	QuestionsTypeNoul   QuestionsType = "noul"
-	QuestionsTypeScore  QuestionsType = "score"
+	DecisionsRequestQuestionsTypeBox    DecisionsRequestQuestionsType = "box"
+	DecisionsRequestQuestionsTypeChoice DecisionsRequestQuestionsType = "choice"
+	DecisionsRequestQuestionsTypeNoul   DecisionsRequestQuestionsType = "noul"
+	DecisionsRequestQuestionsTypeScore  DecisionsRequestQuestionsType = "score"
 )
 
-// Questions - A Decisions question using a boolean, choice, ordered score, or image bounding-box evaluation.
-type Questions struct {
+// DecisionsRequestQuestions - A Decisions question using a boolean, choice, ordered score, or image bounding-box evaluation.
+type DecisionsRequestQuestions struct {
 	DecisionsNoulQuestion   *DecisionsNoulQuestion   `queryParam:"inline" union:"member"`
 	DecisionsChoiceQuestion *DecisionsChoiceQuestion `queryParam:"inline" union:"member"`
 	DecisionsScoreQuestion  *DecisionsScoreQuestion  `queryParam:"inline" union:"member"`
 	DecisionsBoxQuestion    *DecisionsBoxQuestion    `queryParam:"inline" union:"member"`
 
-	Type QuestionsType
+	Type DecisionsRequestQuestionsType
 }
 
-func CreateQuestionsBox(box DecisionsBoxQuestion) Questions {
-	typ := QuestionsTypeBox
+func CreateDecisionsRequestQuestionsBox(box DecisionsBoxQuestion) DecisionsRequestQuestions {
+	typ := DecisionsRequestQuestionsTypeBox
 
-	return Questions{
+	return DecisionsRequestQuestions{
 		DecisionsBoxQuestion: &box,
 		Type:                 typ,
 	}
 }
 
-func CreateQuestionsChoice(choice DecisionsChoiceQuestion) Questions {
-	typ := QuestionsTypeChoice
+func CreateDecisionsRequestQuestionsChoice(choice DecisionsChoiceQuestion) DecisionsRequestQuestions {
+	typ := DecisionsRequestQuestionsTypeChoice
 
-	return Questions{
+	return DecisionsRequestQuestions{
 		DecisionsChoiceQuestion: &choice,
 		Type:                    typ,
 	}
 }
 
-func CreateQuestionsNoul(noul DecisionsNoulQuestion) Questions {
-	typ := QuestionsTypeNoul
+func CreateDecisionsRequestQuestionsNoul(noul DecisionsNoulQuestion) DecisionsRequestQuestions {
+	typ := DecisionsRequestQuestionsTypeNoul
 
-	return Questions{
+	return DecisionsRequestQuestions{
 		DecisionsNoulQuestion: &noul,
 		Type:                  typ,
 	}
 }
 
-func CreateQuestionsScore(score DecisionsScoreQuestion) Questions {
-	typ := QuestionsTypeScore
+func CreateDecisionsRequestQuestionsScore(score DecisionsScoreQuestion) DecisionsRequestQuestions {
+	typ := DecisionsRequestQuestionsTypeScore
 
-	return Questions{
+	return DecisionsRequestQuestions{
 		DecisionsScoreQuestion: &score,
 		Type:                   typ,
 	}
 }
 
-func (u *Questions) UnmarshalJSON(data []byte) (err error) {
+func (u *DecisionsRequestQuestions) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
-	*u = Questions{}
+	*u = DecisionsRequestQuestions{}
 	defer func() {
 		if err != nil {
 			*u = previous
@@ -87,45 +87,45 @@ func (u *Questions) UnmarshalJSON(data []byte) (err error) {
 	case "box":
 		decisionsBoxQuestion := new(DecisionsBoxQuestion)
 		if err := utils.UnmarshalJSON(data, &decisionsBoxQuestion, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == box) type DecisionsBoxQuestion within Questions: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == box) type DecisionsBoxQuestion within DecisionsRequestQuestions: %w", string(data), err)
 		}
 
 		u.DecisionsBoxQuestion = decisionsBoxQuestion
-		u.Type = QuestionsTypeBox
+		u.Type = DecisionsRequestQuestionsTypeBox
 		return nil
 	case "choice":
 		decisionsChoiceQuestion := new(DecisionsChoiceQuestion)
 		if err := utils.UnmarshalJSON(data, &decisionsChoiceQuestion, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == choice) type DecisionsChoiceQuestion within Questions: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == choice) type DecisionsChoiceQuestion within DecisionsRequestQuestions: %w", string(data), err)
 		}
 
 		u.DecisionsChoiceQuestion = decisionsChoiceQuestion
-		u.Type = QuestionsTypeChoice
+		u.Type = DecisionsRequestQuestionsTypeChoice
 		return nil
 	case "noul":
 		decisionsNoulQuestion := new(DecisionsNoulQuestion)
 		if err := utils.UnmarshalJSON(data, &decisionsNoulQuestion, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == noul) type DecisionsNoulQuestion within Questions: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == noul) type DecisionsNoulQuestion within DecisionsRequestQuestions: %w", string(data), err)
 		}
 
 		u.DecisionsNoulQuestion = decisionsNoulQuestion
-		u.Type = QuestionsTypeNoul
+		u.Type = DecisionsRequestQuestionsTypeNoul
 		return nil
 	case "score":
 		decisionsScoreQuestion := new(DecisionsScoreQuestion)
 		if err := utils.UnmarshalJSON(data, &decisionsScoreQuestion, "", true, nil); err != nil {
-			return fmt.Errorf("could not unmarshal `%s` into expected (Type == score) type DecisionsScoreQuestion within Questions: %w", string(data), err)
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == score) type DecisionsScoreQuestion within DecisionsRequestQuestions: %w", string(data), err)
 		}
 
 		u.DecisionsScoreQuestion = decisionsScoreQuestion
-		u.Type = QuestionsTypeScore
+		u.Type = DecisionsRequestQuestionsTypeScore
 		return nil
 	}
 
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for Questions", string(data))
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DecisionsRequestQuestions", string(data))
 }
 
-func (u Questions) MarshalJSON() ([]byte, error) {
+func (u DecisionsRequestQuestions) MarshalJSON() ([]byte, error) {
 	if u.DecisionsNoulQuestion != nil {
 		return utils.MarshalJSON(u.DecisionsNoulQuestion, "", true)
 	}
@@ -142,56 +142,56 @@ func (u Questions) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.DecisionsBoxQuestion, "", true)
 	}
 
-	return nil, errors.New("could not marshal union type Questions: all fields are null")
+	return nil, errors.New("could not marshal union type DecisionsRequestQuestions: all fields are null")
 }
 
-type StateType string
+type DecisionsRequestStateType string
 
 const (
-	StateTypeStr        StateType = "str"
-	StateTypeMapOfAny   StateType = "mapOfAny"
-	StateTypeArrayOfAny StateType = "arrayOfAny"
+	DecisionsRequestStateTypeStr        DecisionsRequestStateType = "str"
+	DecisionsRequestStateTypeMapOfAny   DecisionsRequestStateType = "mapOfAny"
+	DecisionsRequestStateTypeArrayOfAny DecisionsRequestStateType = "arrayOfAny"
 )
 
-// State - The content to evaluate: a plain string, or a JSON object or array of related context.
-type State struct {
+// DecisionsRequestState - The content to evaluate: a plain string, or a JSON object or array of related context.
+type DecisionsRequestState struct {
 	Str        *string        `queryParam:"inline" union:"member"`
 	MapOfAny   map[string]any `queryParam:"inline" union:"member"`
 	ArrayOfAny []any          `queryParam:"inline" union:"member"`
 
-	Type StateType
+	Type DecisionsRequestStateType
 }
 
-func CreateStateStr(str string) State {
-	typ := StateTypeStr
+func CreateDecisionsRequestStateStr(str string) DecisionsRequestState {
+	typ := DecisionsRequestStateTypeStr
 
-	return State{
+	return DecisionsRequestState{
 		Str:  &str,
 		Type: typ,
 	}
 }
 
-func CreateStateMapOfAny(mapOfAny map[string]any) State {
-	typ := StateTypeMapOfAny
+func CreateDecisionsRequestStateMapOfAny(mapOfAny map[string]any) DecisionsRequestState {
+	typ := DecisionsRequestStateTypeMapOfAny
 
-	return State{
+	return DecisionsRequestState{
 		MapOfAny: mapOfAny,
 		Type:     typ,
 	}
 }
 
-func CreateStateArrayOfAny(arrayOfAny []any) State {
-	typ := StateTypeArrayOfAny
+func CreateDecisionsRequestStateArrayOfAny(arrayOfAny []any) DecisionsRequestState {
+	typ := DecisionsRequestStateTypeArrayOfAny
 
-	return State{
+	return DecisionsRequestState{
 		ArrayOfAny: arrayOfAny,
 		Type:       typ,
 	}
 }
 
-func (u *State) UnmarshalJSON(data []byte) (err error) {
+func (u *DecisionsRequestState) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
-	*u = State{}
+	*u = DecisionsRequestState{}
 	defer func() {
 		if err != nil {
 			*u = previous
@@ -204,7 +204,7 @@ func (u *State) UnmarshalJSON(data []byte) (err error) {
 	var str string = ""
 	if err := utils.UnmarshalJSON(data, &str, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  StateTypeStr,
+			Type:  DecisionsRequestStateTypeStr,
 			Value: &str,
 		})
 	}
@@ -212,7 +212,7 @@ func (u *State) UnmarshalJSON(data []byte) (err error) {
 	var mapOfAny map[string]any = map[string]any{}
 	if err := utils.UnmarshalJSON(data, &mapOfAny, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  StateTypeMapOfAny,
+			Type:  DecisionsRequestStateTypeMapOfAny,
 			Value: mapOfAny,
 		})
 	}
@@ -220,39 +220,39 @@ func (u *State) UnmarshalJSON(data []byte) (err error) {
 	var arrayOfAny []any = []any{}
 	if err := utils.UnmarshalJSON(data, &arrayOfAny, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
-			Type:  StateTypeArrayOfAny,
+			Type:  DecisionsRequestStateTypeArrayOfAny,
 			Value: arrayOfAny,
 		})
 	}
 
 	if len(candidates) == 0 {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for State", string(data))
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for DecisionsRequestState", string(data))
 	}
 
 	// Pick the best candidate using multi-stage filtering
 	best := utils.PickBestUnionCandidate(candidates, data)
 	if best == nil {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for State", string(data))
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for DecisionsRequestState", string(data))
 	}
 
 	// Set the union type and value based on the best candidate
-	u.Type = best.Type.(StateType)
+	u.Type = best.Type.(DecisionsRequestStateType)
 	switch best.Type {
-	case StateTypeStr:
+	case DecisionsRequestStateTypeStr:
 		u.Str = best.Value.(*string)
 		return nil
-	case StateTypeMapOfAny:
+	case DecisionsRequestStateTypeMapOfAny:
 		u.MapOfAny = best.Value.(map[string]any)
 		return nil
-	case StateTypeArrayOfAny:
+	case DecisionsRequestStateTypeArrayOfAny:
 		u.ArrayOfAny = best.Value.([]any)
 		return nil
 	}
 
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for State", string(data))
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for DecisionsRequestState", string(data))
 }
 
-func (u State) MarshalJSON() ([]byte, error) {
+func (u DecisionsRequestState) MarshalJSON() ([]byte, error) {
 	if u.Str != nil {
 		return utils.MarshalJSON(u.Str, "", true)
 	}
@@ -265,19 +265,19 @@ func (u State) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.ArrayOfAny, "", true)
 	}
 
-	return nil, errors.New("could not marshal union type State: all fields are null")
+	return nil, errors.New("could not marshal union type DecisionsRequestState: all fields are null")
 }
 
 type DecisionsRequest struct {
 	// Images keyed by reference string, as in TypeSafe's API. Write a reference wherever the image belongs in `state`, `instructions`, or `criteria`; every asset must be referenced at least once, or the request fails with `400` naming the unused key. TypeSafe Jev endpoints receive `assets` as written and read a reference as a whole string value or inside longer text. Every other provider has each whole-string reference resolved to an `image_url` part before the request is sent, so it is accepted only where that provider reads `image_url` parts (top-level `state` items), and a reference inside longer text fails with `400`. `image_url` parts and `assets` can be mixed in one request.
-	Assets    map[string]DecisionsImageAsset `json:"assets,omitzero"`
-	Model     string                         `json:"model"`
-	Provider  *ProviderPreferences           `json:"provider,omitzero"`
-	Questions map[string]Questions           `json:"questions"`
+	Assets    map[string]DecisionsImageAsset       `json:"assets,omitzero"`
+	Model     string                               `json:"model"`
+	Provider  *ProviderPreferences                 `json:"provider,omitzero"`
+	Questions map[string]DecisionsRequestQuestions `json:"questions"`
 	// A unique identifier for grouping related requests (e.g., a conversation or agent workflow). Used for observability grouping in Broadcast and private logging; never sent to the provider. If provided in both the request body and the x-session-id header, the body value takes precedence. Maximum of 256 characters.
 	SessionID *string `json:"session_id,omitzero"`
 	// The content to evaluate: a plain string, or a JSON object or array of related context.
-	State State `json:"state"`
+	State DecisionsRequestState `json:"state"`
 	// Metadata for observability and tracing. Known keys (trace_id, trace_name, span_name, generation_name, parent_span_id) have special handling. Additional keys are passed through as custom metadata to configured broadcast destinations.
 	Trace *TraceConfig `json:"trace,omitzero"`
 	User  *string      `json:"user,omitzero"`
@@ -315,9 +315,9 @@ func (d *DecisionsRequest) GetProvider() *ProviderPreferences {
 	return d.Provider
 }
 
-func (d *DecisionsRequest) GetQuestions() map[string]Questions {
+func (d *DecisionsRequest) GetQuestions() map[string]DecisionsRequestQuestions {
 	if d == nil {
-		return map[string]Questions{}
+		return map[string]DecisionsRequestQuestions{}
 	}
 	return d.Questions
 }
@@ -329,9 +329,9 @@ func (d *DecisionsRequest) GetSessionID() *string {
 	return d.SessionID
 }
 
-func (d *DecisionsRequest) GetState() State {
+func (d *DecisionsRequest) GetState() DecisionsRequestState {
 	if d == nil {
-		return State{}
+		return DecisionsRequestState{}
 	}
 	return d.State
 }
