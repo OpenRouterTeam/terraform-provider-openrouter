@@ -22,7 +22,7 @@ data "openrouter_workspace_routing_config" "existing" {
   workspace_id = "` + stubRoutingWorkspaceID + `"
 }
 `
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{
 			{Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultAndOverridesSections)},
@@ -73,7 +73,7 @@ data "openrouter_workspace_routing_config" "existing" {
   workspace_id = "` + stubRoutingWorkspaceID + `"
 }
 `
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{
 			{Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections)},

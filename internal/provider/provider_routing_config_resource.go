@@ -55,6 +55,25 @@ func (r *providerRoutingConfigResource) ModifyPlan(ctx context.Context, req reso
 	if req.Plan.Raw.IsNull() {
 		return
 	}
+	if !req.State.Raw.IsNull() && r.client != nil {
+		var oldWorkspace, newWorkspace types.String
+		resp.Diagnostics.Append(req.State.GetAttribute(ctx, path.Root("workspace_id"), &oldWorkspace)...)
+		resp.Diagnostics.Append(req.Plan.GetAttribute(ctx, path.Root("workspace_id"), &newWorkspace)...)
+		if resp.Diagnostics.HasError() {
+			return
+		}
+		if !newWorkspace.IsUnknown() && !newWorkspace.IsNull() && !newWorkspace.Equal(oldWorkspace) {
+			if existing := r.get(ctx, newWorkspace.ValueString(), &resp.Diagnostics); existing != nil {
+				resp.Diagnostics.AddError(
+					"Provider routing configuration already exists",
+					fmt.Sprintf("Import the existing configuration using workspace_id %q before managing it, or remove it before replacing this resource.", newWorkspace.ValueString()),
+				)
+			}
+			if resp.Diagnostics.HasError() {
+				return
+			}
+		}
+	}
 	plan := map[string]tftypes.Value{}
 	if err := req.Plan.Raw.As(&plan); err != nil {
 		resp.Diagnostics.AddError("Invalid routing plan", err.Error())

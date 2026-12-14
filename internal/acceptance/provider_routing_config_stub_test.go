@@ -5,7 +5,7 @@ package acceptance
 // versus null, optimistic concurrency, create preflight, import, drift, and
 // workspace-selector behavior without credentials or network access.
 //
-// Run: go test ./internal/acceptance -run TestStubProviderRoutingConfig -v
+// Run: env -u TF_ACC -u OPENROUTER_MANAGEMENT_KEY go test ./internal/acceptance -run TestStubProviderRoutingConfig -v
 
 import (
 	"encoding/json"
@@ -519,7 +519,6 @@ func routingFullJSONSections() map[string]any {
 
 func prepareOfflineRoutingTest(t *testing.T) {
 	t.Helper()
-	t.Setenv("TF_ACC", "1")
 	t.Setenv("OPENROUTER_MANAGEMENT_KEY", "")
 }
 
@@ -528,7 +527,7 @@ func TestStubProviderRoutingConfigLifecyclePatchSemanticsAndImport(t *testing.T)
 	srv, stub := newProviderRoutingConfigStub(t)
 	addr := "openrouter_workspace_routing_config.test"
 
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{
 			{
@@ -610,7 +609,7 @@ func TestStubProviderRoutingConfigEmptyOverrideFields(t *testing.T) {
 	srv, stub := newProviderRoutingConfigStub(t)
 	addr := "openrouter_workspace_routing_config.test"
 
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{{
 			Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingEmptyOverridesSections),
@@ -637,7 +636,7 @@ func TestStubProviderRoutingConfigDoesNotRetryCreate(t *testing.T) {
 	stub.mu.Lock()
 	stub.failNextPatch = true
 	stub.mu.Unlock()
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{{
 			Config:      routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections),
@@ -653,7 +652,7 @@ func TestStubProviderRoutingConfigDoesNotRetryUpdate(t *testing.T) {
 	prepareOfflineRoutingTest(t)
 	srv, stub := newProviderRoutingConfigStub(t)
 	const addr = "openrouter_workspace_routing_config.test"
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{
 			{Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections)},
@@ -692,7 +691,7 @@ output "detail_model_count" {
 output "list_model_count" {
   value = length(keys(data.openrouter_workspace_routing_configs.all.data[0].models))
 }`, stubRoutingWorkspaceID)
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{{
 			Config: config,
@@ -709,7 +708,7 @@ func TestStubProviderRoutingConfigCreatePreflightsAndRefusesExisting(t *testing.
 	srv, stub := newProviderRoutingConfigStub(t)
 	stub.seed(stubRoutingWorkspaceID, map[string]any{"default": routingFullJSONSections()["default"]})
 
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{
 			{
@@ -731,7 +730,7 @@ func TestStubProviderRoutingConfigRejectsAllOptionalSectionsOmitted(t *testing.T
 	prepareOfflineRoutingTest(t)
 	srv, stub := newProviderRoutingConfigStub(t)
 
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{
 			{
@@ -773,7 +772,7 @@ resource "openrouter_workspace_routing_config" "test" {
 }
 `, stubRoutingWorkspaceID)
 
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{{
 			Config:      config,
@@ -842,7 +841,7 @@ func TestStubProviderRoutingConfigRejectsInvalidRoutesAndEmptyModels(t *testing.
 		t.Run(name, func(t *testing.T) {
 			prepareOfflineRoutingTest(t)
 			srv, stub := newProviderRoutingConfigStub(t)
-			resource.Test(t, resource.TestCase{
+			resource.UnitTest(t, resource.TestCase{
 				ProtoV6ProviderFactories: protoV6ProviderFactories(),
 				Steps: []resource.TestStep{{
 					Config:      routingResourceConfig(srv.URL, stubRoutingWorkspaceID, tc.sections),
@@ -867,7 +866,7 @@ func TestStubProviderRoutingConfigRejectsSlugReplacementWithoutTouchingConfig(t 
 	addr := "openrouter_workspace_routing_config.test"
 	valid := routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections)
 
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{
 			{
@@ -911,7 +910,7 @@ removed {
 func TestStubProviderRoutingConfigResourceRejectsUppercaseWorkspaceID(t *testing.T) {
 	prepareOfflineRoutingTest(t)
 	srv, stub := newProviderRoutingConfigStub(t)
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{{
 			Config:      routingResourceConfig(srv.URL, stubRoutingWorkspaceUpperID, routingDefaultOnlySections),
@@ -935,7 +934,7 @@ func TestStubProviderRoutingConfigImportRejectsNonCanonicalWorkspaceIDs(t *testi
 		t.Run(name, func(t *testing.T) {
 			prepareOfflineRoutingTest(t)
 			srv, stub := newProviderRoutingConfigStub(t)
-			resource.Test(t, resource.TestCase{
+			resource.UnitTest(t, resource.TestCase{
 				ProtoV6ProviderFactories: protoV6ProviderFactories(),
 				Steps: []resource.TestStep{{
 					Config:        routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections),
@@ -959,12 +958,36 @@ func TestStubProviderRoutingConfigImportRejectsNonCanonicalWorkspaceIDs(t *testi
 	}
 }
 
+func TestStubProviderRoutingConfigReplacementRefusesExistingDestinationWithoutDeletingOriginal(t *testing.T) {
+	prepareOfflineRoutingTest(t)
+	srv, stub := newProviderRoutingConfigStub(t)
+	stub.seed(stubRoutingWorkspaceBID, map[string]any{"default": routingFullJSONSections()["default"]})
+
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{
+			{Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections)},
+			{
+				Config:      routingResourceConfig(srv.URL, stubRoutingWorkspaceBID, routingDefaultOnlySections),
+				ExpectError: regexp.MustCompile(`Provider routing configuration already exists`),
+			},
+		},
+	})
+
+	if patches := stub.patchRecords(); len(patches) != 1 || patches[0].workspaceID != stubRoutingWorkspaceID {
+		t.Fatalf("PATCH records = %#v, want only initial create on %q", patches, stubRoutingWorkspaceID)
+	}
+	if deletes := stub.deleteRecords(); len(deletes) != 1 || deletes[0].workspaceID != stubRoutingWorkspaceID {
+		t.Fatalf("DELETE records = %#v, want only final TestCase cleanup on %q", deletes, stubRoutingWorkspaceID)
+	}
+}
+
 func TestStubProviderRoutingConfigWorkspaceChangeForcesReplacement(t *testing.T) {
 	prepareOfflineRoutingTest(t)
 	srv, stub := newProviderRoutingConfigStub(t)
 	addr := "openrouter_workspace_routing_config.test"
 
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{
 			{Config: routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections)},
@@ -999,7 +1022,7 @@ func TestStubProviderRoutingConfigRead404RemovesState(t *testing.T) {
 	cfg := routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections)
 	addr := "openrouter_workspace_routing_config.test"
 
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{
 			{Config: cfg},
@@ -1021,7 +1044,7 @@ func TestStubProviderRoutingConfigRead403PreservesState(t *testing.T) {
 	cfg := routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections)
 	addr := "openrouter_workspace_routing_config.test"
 
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{
 			{Config: cfg},
@@ -1048,7 +1071,7 @@ func TestStubProviderRoutingConfigDelete404IsIdempotent(t *testing.T) {
 	srv, stub := newProviderRoutingConfigStub(t)
 	cfg := routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections)
 
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{
 			{Config: cfg},
@@ -1066,7 +1089,7 @@ func TestStubProviderRoutingConfigDelete409PreservesStateWithoutRetry(t *testing
 	srv, stub := newProviderRoutingConfigStub(t)
 	cfg := routingResourceConfig(srv.URL, stubRoutingWorkspaceID, routingDefaultOnlySections)
 
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{
 			{Config: cfg},
@@ -1103,7 +1126,7 @@ data "openrouter_workspace_routing_config" "one" {
 data "openrouter_workspace_routing_configs" "all" {}
 `, stubRoutingWorkspaceSlug)
 
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{
 			{
@@ -1135,7 +1158,7 @@ func TestStubProviderRoutingConfigEmptyCollection(t *testing.T) {
 	prepareOfflineRoutingTest(t)
 	srv, _ := newProviderRoutingConfigStub(t)
 
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{{
 			Config: routingStubProviderBlock(srv.URL) + `
@@ -1178,7 +1201,7 @@ func TestStubProviderRoutingConfigWarningUnionsAndTruncation(t *testing.T) {
 	}, true)
 	addr := "data.openrouter_workspace_routing_config.one"
 
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{{
 			Config: routingStubProviderBlock(srv.URL) + fmt.Sprintf(`
@@ -1212,7 +1235,7 @@ func TestStubProviderRoutingConfigForbiddenIncludesStatusAndReason(t *testing.T)
 	srv, stub := newProviderRoutingConfigStub(t)
 	stub.forbidGets = true
 
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{
 			{
@@ -1236,7 +1259,7 @@ func TestStubProviderRoutingConfigConflictIncludesReasonAndReplan(t *testing.T) 
   ]
 `)
 
-	resource.Test(t, resource.TestCase{
+	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: protoV6ProviderFactories(),
 		Steps: []resource.TestStep{
 			{Config: initial},
