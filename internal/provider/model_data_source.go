@@ -145,7 +145,7 @@ func (r *ModelDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 									},
 									"multilingual_index": schema.Float64Attribute{
 										Computed:    true,
-										Description: `Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.`,
+										Description: `Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.`,
 									},
 									"openness_index": schema.Float64Attribute{
 										Computed:    true,
@@ -245,6 +245,10 @@ func (r *ModelDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 					"id": schema.StringAttribute{
 						Computed:    true,
 						Description: `Unique identifier for the model`,
+					},
+					"is_open_weight": schema.BoolAttribute{
+						Computed:    true,
+						Description: `Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.`,
 					},
 					"knowledge_cutoff": schema.StringAttribute{
 						Computed:    true,
@@ -380,7 +384,7 @@ func (r *ModelDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 										},
 									},
 								},
-								Description: `Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.`,
+								Description: `Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.`,
 							},
 							"prompt": schema.StringAttribute{
 								Computed:    true,
@@ -388,7 +392,7 @@ func (r *ModelDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 							},
 							"request": schema.StringAttribute{
 								Computed:    true,
-								Description: `Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.`,
+								Description: `Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.`,
 							},
 							"web_search": schema.StringAttribute{
 								Computed:    true,

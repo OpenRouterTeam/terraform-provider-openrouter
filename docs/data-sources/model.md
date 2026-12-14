@@ -48,6 +48,7 @@ Read-Only:
 - `expiration_date` (String) The date after which the model may be removed. ISO 8601 date string (YYYY-MM-DD) or null if no expiration.
 - `hugging_face_id` (String) Hugging Face model identifier, if applicable
 - `id` (String) Unique identifier for the model
+- `is_open_weight` (Boolean) Whether the model has publicly released weights. A preset reports true only when every listed model is known to be open-weight; routing presets report false.
 - `knowledge_cutoff` (String) The date up to which the model was trained on data. ISO 8601 date string (YYYY-MM-DD) or null if unknown.
 - `links` (Attributes) Related API endpoints and resources for this model. (see [below for nested schema](#nestedatt--data--links))
 - `name` (String) Display name of the model
@@ -102,7 +103,7 @@ Read-Only:
 - `healthcare_and_medical_index` (Number) Artificial Analysis Healthcare & Medical Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
 - `intelligence_index` (Number) Artificial Analysis Intelligence Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 - `legal_index` (Number) Artificial Analysis Legal Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
-- `multilingual_index` (Number) Artificial Analysis Multilingual Index score, as a fraction from 0 to 1: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
+- `multilingual_index` (Number) Artificial Analysis Multilingual Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 - `openness_index` (Number) Artificial Analysis Openness Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 - `strategy_and_ops_index` (Number) Artificial Analysis Strategy & Ops Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. One of the six Artificial Analysis Capability Indexes. Null when Artificial Analysis has not published a score for the model.
 
@@ -167,9 +168,9 @@ Read-Only:
 - `input_cache_write` (String) Price per cache-write token, in USD per token. For providers with multiple cache TTLs (e.g. Anthropic), this is the default (5-minute) cache-write rate.
 - `input_cache_write_1h` (String) Price per 1-hour cache-write token, in USD per token. Only present for providers that price an extended (1-hour) cache TTL separately, such as Anthropic.
 - `internal_reasoning` (String) Price in USD per internal reasoning token
-- `overrides` (Attributes List) Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; among applicable entries, later entries win per key; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions. (see [below for nested schema](#nestedatt--data--pricing--overrides))
+- `overrides` (Attributes List) Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions. (see [below for nested schema](#nestedatt--data--pricing--overrides))
 - `prompt` (String) Price in USD per token for prompt (input) processing
-- `request` (String) Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
+- `request` (String) Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 - `web_search` (String) Price in USD per web search
 
 <a id="nestedatt--data--pricing--overrides"></a>

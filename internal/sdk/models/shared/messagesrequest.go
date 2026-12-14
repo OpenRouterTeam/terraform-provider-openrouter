@@ -700,26 +700,26 @@ func (u Edit) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type Edit: all fields are null")
 }
 
-type ContextManagement struct {
+type MessagesRequestContextManagement struct {
 	Edits []Edit `json:"edits,omitzero"`
 }
 
-func (c ContextManagement) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(c, "", false)
+func (m MessagesRequestContextManagement) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(m, "", false)
 }
 
-func (c *ContextManagement) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &c, "", false, nil); err != nil {
+func (m *MessagesRequestContextManagement) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
 		return err
 	}
 	return nil
 }
 
-func (c *ContextManagement) GetEdits() []Edit {
-	if c == nil {
+func (m *MessagesRequestContextManagement) GetEdits() []Edit {
+	if m == nil {
 		return nil
 	}
-	return c.Edits
+	return m.Edits
 }
 
 type MessagesRequestMetadata struct {
@@ -2941,17 +2941,19 @@ func (u MessagesRequestToolUnion) MarshalJSON() ([]byte, error) {
 // MessagesRequest - Request schema for Anthropic Messages API endpoint
 type MessagesRequest struct {
 	// Enable automatic prompt caching. When set at the top level, the system automatically applies cache breakpoints to the last cacheable block in the request. When set on an individual content block, it marks an explicit cache breakpoint; block-level markers also work on OpenAI models that support explicit prompt caching — OpenRouter converts them to the provider's native format.
-	CacheControl      *AnthropicCacheControlDirective `json:"cache_control,omitzero"`
-	ContextManagement *ContextManagement              `json:"context_management,omitzero"`
+	CacheControl      *AnthropicCacheControlDirective   `json:"cache_control,omitzero"`
+	ContextManagement *MessagesRequestContextManagement `json:"context_management,omitzero"`
 	// Opt-in versioned router-level deferred-tool protocol. Replay assistant reasoning unchanged on continuation. The portable profile needs the catalog unchanged across a continuation; the universal profile accepts a changed catalog and, with `announce_catalog_changes`, tells the model about it.
 	DeferredTools *DeferredToolsControl `json:"deferred_tools,omitzero"`
 	// Fallback models to try if the primary model fails or refuses, in order. Handled by OpenRouter multi-model routing rather than Anthropic server-side fallbacks; cannot be combined with `models`. Each entry accepts only `model`. Maximum of 3 entries.
-	Fallbacks []MessagesFallbackParam  `json:"fallbacks,omitzero"`
-	MaxTokens *int64                   `json:"max_tokens,omitzero"`
-	Messages  []MessagesMessageParam   `json:"messages"`
-	Metadata  *MessagesRequestMetadata `json:"metadata,omitzero"`
-	Model     string                   `json:"model"`
-	Models    []string                 `json:"models,omitzero"`
+	Fallbacks []MessagesFallbackParam `json:"fallbacks,omitzero"`
+	MaxTokens *int64                  `json:"max_tokens,omitzero"`
+	// MCP servers whose tools the model can call. Used only with deferred_tools: OpenRouter runs them as openrouter:mcp server tools in its own loop, so the response carries no mcp_tool_use or mcp_tool_result blocks for their calls. Without deferred_tools, entries without a connection_id are ignored.
+	McpServers []MessagesMcpServer      `json:"mcp_servers,omitzero"`
+	Messages   []MessagesMessageParam   `json:"messages"`
+	Metadata   *MessagesRequestMetadata `json:"metadata,omitzero"`
+	Model      string                   `json:"model"`
+	Models     []string                 `json:"models,omitzero"`
 	// Configuration for controlling output behavior. Supports the effort parameter and structured output format.
 	OutputConfig *MessagesOutputConfig `json:"output_config,omitzero"`
 	// Plugins you want to enable for this request, including their settings.
@@ -2998,7 +3000,7 @@ func (m *MessagesRequest) GetCacheControl() *AnthropicCacheControlDirective {
 	return m.CacheControl
 }
 
-func (m *MessagesRequest) GetContextManagement() *ContextManagement {
+func (m *MessagesRequest) GetContextManagement() *MessagesRequestContextManagement {
 	if m == nil {
 		return nil
 	}
@@ -3024,6 +3026,13 @@ func (m *MessagesRequest) GetMaxTokens() *int64 {
 		return nil
 	}
 	return m.MaxTokens
+}
+
+func (m *MessagesRequest) GetMcpServers() []MessagesMcpServer {
+	if m == nil {
+		return nil
+	}
+	return m.McpServers
 }
 
 func (m *MessagesRequest) GetMessages() []MessagesMessageParam {

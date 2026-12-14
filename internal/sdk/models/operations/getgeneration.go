@@ -10,7 +10,7 @@ import (
 )
 
 type GetGenerationRequest struct {
-	// The generation ID
+	// The generation ID, including a 3D generation job ID
 	ID string `queryParam:"style=form,explode=true,name=id"`
 }
 

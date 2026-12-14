@@ -164,6 +164,7 @@ const (
 	OpenResponsesResultToolUnionTypeApplyPatch               OpenResponsesResultToolUnionType = "apply_patch"
 	OpenResponsesResultToolUnionTypeCustom                   OpenResponsesResultToolUnionType = "custom"
 	OpenResponsesResultToolUnionTypeNamespace                OpenResponsesResultToolUnionType = "namespace"
+	OpenResponsesResultToolUnionTypeClock                    OpenResponsesResultToolUnionType = "clock"
 )
 
 type OpenResponsesResultToolUnion struct {
@@ -182,6 +183,7 @@ type OpenResponsesResultToolUnion struct {
 	ApplyPatchServerTool               *ApplyPatchServerTool               `queryParam:"inline" union:"member"`
 	CustomTool                         *CustomTool                         `queryParam:"inline" union:"member"`
 	NamespaceTool                      *NamespaceTool                      `queryParam:"inline" union:"member"`
+	ClockTool                          *ClockTool                          `queryParam:"inline" union:"member"`
 
 	Type OpenResponsesResultToolUnionType
 }
@@ -363,6 +365,18 @@ func CreateOpenResponsesResultToolUnionNamespace(namespace NamespaceTool) OpenRe
 	}
 }
 
+func CreateOpenResponsesResultToolUnionClock(clock ClockTool) OpenResponsesResultToolUnion {
+	typ := OpenResponsesResultToolUnionTypeClock
+
+	typStr := ClockToolType(typ)
+	clock.Type = typStr
+
+	return OpenResponsesResultToolUnion{
+		ClockTool: &clock,
+		Type:      typ,
+	}
+}
+
 func (u *OpenResponsesResultToolUnion) UnmarshalJSON(data []byte) (err error) {
 	previous := *u
 	*u = OpenResponsesResultToolUnion{}
@@ -517,6 +531,15 @@ func (u *OpenResponsesResultToolUnion) UnmarshalJSON(data []byte) (err error) {
 		u.NamespaceTool = namespaceTool
 		u.Type = OpenResponsesResultToolUnionTypeNamespace
 		return nil
+	case "clock":
+		clockTool := new(ClockTool)
+		if err := utils.UnmarshalJSON(data, &clockTool, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == clock) type ClockTool within OpenResponsesResultToolUnion: %w", string(data), err)
+		}
+
+		u.ClockTool = clockTool
+		u.Type = OpenResponsesResultToolUnionTypeClock
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for OpenResponsesResultToolUnion", string(data))
@@ -583,6 +606,10 @@ func (u OpenResponsesResultToolUnion) MarshalJSON() ([]byte, error) {
 		return utils.MarshalJSON(u.NamespaceTool, "", true)
 	}
 
+	if u.ClockTool != nil {
+		return utils.MarshalJSON(u.ClockTool, "", true)
+	}
+
 	return nil, errors.New("could not marshal union type OpenResponsesResultToolUnion: all fields are null")
 }
 
@@ -644,6 +671,8 @@ type UsageCostDetails struct {
 	UpstreamInferenceCost       *float64 `json:"upstream_inference_cost,omitzero"`
 	UpstreamInferenceInputCost  float64  `json:"upstream_inference_input_cost"`
 	UpstreamInferenceOutputCost float64  `json:"upstream_inference_output_cost"`
+	// Flat per-request fee charged by the endpoint for this request, in USD. Absent when the endpoint has no per-request fee.
+	UpstreamInferenceRequestCost *float64 `json:"upstream_inference_request_cost,omitzero"`
 }
 
 func (u UsageCostDetails) MarshalJSON() ([]byte, error) {
@@ -683,6 +712,13 @@ func (u *UsageCostDetails) GetUpstreamInferenceOutputCost() float64 {
 		return 0.0
 	}
 	return u.UpstreamInferenceOutputCost
+}
+
+func (u *UsageCostDetails) GetUpstreamInferenceRequestCost() *float64 {
+	if u == nil {
+		return nil
+	}
+	return u.UpstreamInferenceRequestCost
 }
 
 type Usage struct {
@@ -835,6 +871,102 @@ func (o *OpenResponsesResultAccessPrograms) GetCyber() OpenResponsesResultCyber 
 	return o.Cyber
 }
 
+type OpenResponsesResultSafeguardResultType string
+
+const (
+	OpenResponsesResultSafeguardResultTypeAnthropicSafeguardResult OpenResponsesResultSafeguardResultType = "AnthropicSafeguardResult"
+	OpenResponsesResultSafeguardResultTypeArmorSafeguardResult     OpenResponsesResultSafeguardResultType = "ArmorSafeguardResult"
+)
+
+type OpenResponsesResultSafeguardResult struct {
+	AnthropicSafeguardResult *AnthropicSafeguardResult `queryParam:"inline" union:"member"`
+	ArmorSafeguardResult     *ArmorSafeguardResult     `queryParam:"inline" union:"member"`
+
+	Type OpenResponsesResultSafeguardResultType
+}
+
+func CreateOpenResponsesResultSafeguardResultAnthropicSafeguardResult(anthropicSafeguardResult AnthropicSafeguardResult) OpenResponsesResultSafeguardResult {
+	typ := OpenResponsesResultSafeguardResultTypeAnthropicSafeguardResult
+
+	return OpenResponsesResultSafeguardResult{
+		AnthropicSafeguardResult: &anthropicSafeguardResult,
+		Type:                     typ,
+	}
+}
+
+func CreateOpenResponsesResultSafeguardResultArmorSafeguardResult(armorSafeguardResult ArmorSafeguardResult) OpenResponsesResultSafeguardResult {
+	typ := OpenResponsesResultSafeguardResultTypeArmorSafeguardResult
+
+	return OpenResponsesResultSafeguardResult{
+		ArmorSafeguardResult: &armorSafeguardResult,
+		Type:                 typ,
+	}
+}
+
+func (u *OpenResponsesResultSafeguardResult) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = OpenResponsesResultSafeguardResult{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var candidates []utils.UnionCandidate
+
+	// Collect all valid candidates
+	var anthropicSafeguardResult AnthropicSafeguardResult = AnthropicSafeguardResult{}
+	if err := utils.UnmarshalJSON(data, &anthropicSafeguardResult, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  OpenResponsesResultSafeguardResultTypeAnthropicSafeguardResult,
+			Value: &anthropicSafeguardResult,
+		})
+	}
+
+	var armorSafeguardResult ArmorSafeguardResult = ArmorSafeguardResult{}
+	if err := utils.UnmarshalJSON(data, &armorSafeguardResult, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  OpenResponsesResultSafeguardResultTypeArmorSafeguardResult,
+			Value: &armorSafeguardResult,
+		})
+	}
+
+	if len(candidates) == 0 {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for OpenResponsesResultSafeguardResult", string(data))
+	}
+
+	// Pick the best candidate using multi-stage filtering
+	best := utils.PickBestUnionCandidate(candidates, data)
+	if best == nil {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for OpenResponsesResultSafeguardResult", string(data))
+	}
+
+	// Set the union type and value based on the best candidate
+	u.Type = best.Type.(OpenResponsesResultSafeguardResultType)
+	switch best.Type {
+	case OpenResponsesResultSafeguardResultTypeAnthropicSafeguardResult:
+		u.AnthropicSafeguardResult = best.Value.(*AnthropicSafeguardResult)
+		return nil
+	case OpenResponsesResultSafeguardResultTypeArmorSafeguardResult:
+		u.ArmorSafeguardResult = best.Value.(*ArmorSafeguardResult)
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for OpenResponsesResultSafeguardResult", string(data))
+}
+
+func (u OpenResponsesResultSafeguardResult) MarshalJSON() ([]byte, error) {
+	if u.AnthropicSafeguardResult != nil {
+		return utils.MarshalJSON(u.AnthropicSafeguardResult, "", true)
+	}
+
+	if u.ArmorSafeguardResult != nil {
+		return utils.MarshalJSON(u.ArmorSafeguardResult, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type OpenResponsesResultSafeguardResult: all fields are null")
+}
+
 // OpenResponsesResult - Complete non-streaming response from the Responses API
 type OpenResponsesResult struct {
 	Background  *bool  `json:"background,omitzero"`
@@ -886,8 +1018,8 @@ type OpenResponsesResult struct {
 	// Input items the upstream provider changed before inference (OpenAI `input_transformations`). Present only when the provider reported the field; empty when it changed nothing.
 	InputTransformations []ResponsesInputTransformation `json:"input_transformations,omitzero"`
 	OpenrouterMetadata   *OpenRouterMetadata            `json:"openrouter_metadata,omitzero"`
-	// OpenRouter Armor's verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
-	SafeguardResults []ArmorSafeguardResult `json:"safeguard_results,omitzero"`
+	// The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
+	SafeguardResults []OpenResponsesResultSafeguardResult `json:"safeguard_results,omitzero"`
 }
 
 func (o OpenResponsesResult) MarshalJSON() ([]byte, error) {
@@ -1181,7 +1313,7 @@ func (o *OpenResponsesResult) GetOpenrouterMetadata() *OpenRouterMetadata {
 	return o.OpenrouterMetadata
 }
 
-func (o *OpenResponsesResult) GetSafeguardResults() []ArmorSafeguardResult {
+func (o *OpenResponsesResult) GetSafeguardResults() []OpenResponsesResultSafeguardResult {
 	if o == nil {
 		return nil
 	}

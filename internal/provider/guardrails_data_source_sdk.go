@@ -90,6 +90,7 @@ func (r *GuardrailsDataSourceModel) RefreshFromSharedListGuardrailsResponse(ctx 
 					contentFilters.Action = types.StringValue(string(contentFiltersItem.Action))
 					contentFilters.IsEnforced = types.BoolValue(contentFiltersItem.IsEnforced)
 					contentFilters.Label = types.StringPointerValue(contentFiltersItem.Label)
+					contentFilters.Name = types.StringPointerValue(contentFiltersItem.Name)
 					contentFilters.Pattern = types.StringValue(contentFiltersItem.Pattern)
 
 					data.ContentFilters = append(data.ContentFilters, contentFilters)

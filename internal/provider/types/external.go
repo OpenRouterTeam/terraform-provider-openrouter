@@ -8,6 +8,5 @@ import (
 )
 
 type External struct {
-	APIKey types.String `tfsdk:"api_key"`
-	User   types.String `tfsdk:"user"`
+	User types.String `tfsdk:"user"`
 }

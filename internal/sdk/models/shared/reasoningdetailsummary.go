@@ -9,10 +9,11 @@ import (
 
 // ReasoningDetailSummary - Reasoning detail summary schema
 type ReasoningDetailSummary struct {
-	Format  *ReasoningFormat `json:"format,omitzero"`
-	ID      *string          `json:"id,omitzero"`
-	Index   *int64           `json:"index,omitzero"`
-	Summary string           `json:"summary"`
+	// Deprecated: This will be removed in a future release, please migrate away from it as soon as possible.
+	Format  *string `json:"format,omitzero"`
+	ID      *string `json:"id,omitzero"`
+	Index   *int64  `json:"index,omitzero"`
+	Summary string  `json:"summary"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"reasoning.summary" json:"type"`
 }
@@ -28,7 +29,7 @@ func (r *ReasoningDetailSummary) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
-func (r *ReasoningDetailSummary) GetFormat() *ReasoningFormat {
+func (r *ReasoningDetailSummary) GetFormat() *string {
 	if r == nil {
 		return nil
 	}

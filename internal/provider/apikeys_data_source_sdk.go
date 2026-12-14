@@ -40,6 +40,18 @@ func (r *APIKeysDataSourceModel) RefreshFromOperationsListResponseBody(ctx conte
 			data.LimitRemaining = types.Float64PointerValue(dataItem.LimitRemaining)
 			data.LimitReset = types.StringPointerValue(dataItem.LimitReset)
 			data.Name = types.StringValue(dataItem.Name)
+			if data.Tags == nil {
+				data.Tags = []tfTypes.ListTag{}
+			}
+
+			for _, tagsItem := range dataItem.Tags {
+				var tags tfTypes.ListTag
+
+				tags.Key = types.StringValue(tagsItem.Key)
+				tags.Value = types.StringPointerValue(tagsItem.Value)
+
+				data.Tags = append(data.Tags, tags)
+			}
 			data.UpdatedAt = types.StringPointerValue(dataItem.UpdatedAt)
 			data.Usage = types.Float64Value(dataItem.Usage)
 			data.UsageDaily = types.Float64Value(dataItem.UsageDaily)
@@ -75,6 +87,12 @@ func (r *APIKeysDataSourceModel) ToOperationsListRequest(ctx context.Context) (*
 	} else {
 		workspaceID = nil
 	}
+	tag := new(string)
+	if !r.Tag.IsUnknown() && !r.Tag.IsNull() {
+		*tag = r.Tag.ValueString()
+	} else {
+		tag = nil
+	}
 	creatorUserID := new(string)
 	if !r.CreatorUserID.IsUnknown() && !r.CreatorUserID.IsNull() {
 		*creatorUserID = r.CreatorUserID.ValueString()
@@ -85,6 +103,7 @@ func (r *APIKeysDataSourceModel) ToOperationsListRequest(ctx context.Context) (*
 		IncludeDisabled: includeDisabled,
 		IncludeExpired:  includeExpired,
 		WorkspaceID:     workspaceID,
+		Tag:             tag,
 		CreatorUserID:   creatorUserID,
 	}
 

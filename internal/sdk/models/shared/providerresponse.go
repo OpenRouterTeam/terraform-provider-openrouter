@@ -12,7 +12,6 @@ import (
 type ProviderResponseProviderName string
 
 const (
-	ProviderResponseProviderNameAnyScale            ProviderResponseProviderName = "AnyScale"
 	ProviderResponseProviderNameAtoma               ProviderResponseProviderName = "Atoma"
 	ProviderResponseProviderNameCentMl              ProviderResponseProviderName = "Cent-ML"
 	ProviderResponseProviderNameCrofAi              ProviderResponseProviderName = "CrofAI"
@@ -33,7 +32,6 @@ const (
 	ProviderResponseProviderNameNineteen            ProviderResponseProviderName = "Nineteen"
 	ProviderResponseProviderNameOctoAi              ProviderResponseProviderName = "OctoAI"
 	ProviderResponseProviderNameRecursal            ProviderResponseProviderName = "Recursal"
-	ProviderResponseProviderNameReflection          ProviderResponseProviderName = "Reflection"
 	ProviderResponseProviderNameReplicate           ProviderResponseProviderName = "Replicate"
 	ProviderResponseProviderNameSambaNova2          ProviderResponseProviderName = "SambaNova 2"
 	ProviderResponseProviderNameSfCompute           ProviderResponseProviderName = "SF Compute"
@@ -51,6 +49,7 @@ const (
 	ProviderResponseProviderNameAmazonBedrock       ProviderResponseProviderName = "Amazon Bedrock"
 	ProviderResponseProviderNameAmazonNova          ProviderResponseProviderName = "Amazon Nova"
 	ProviderResponseProviderNameAnthropic           ProviderResponseProviderName = "Anthropic"
+	ProviderResponseProviderNameAnyScale            ProviderResponseProviderName = "AnyScale"
 	ProviderResponseProviderNameArceeAi             ProviderResponseProviderName = "Arcee AI"
 	ProviderResponseProviderNameAssemblyAi          ProviderResponseProviderName = "AssemblyAI"
 	ProviderResponseProviderNameAtlasCloud          ProviderResponseProviderName = "AtlasCloud"
@@ -59,6 +58,7 @@ const (
 	ProviderResponseProviderNameBaseTen             ProviderResponseProviderName = "BaseTen"
 	ProviderResponseProviderNameBytePlus            ProviderResponseProviderName = "BytePlus"
 	ProviderResponseProviderNameBlackForestLabs     ProviderResponseProviderName = "Black Forest Labs"
+	ProviderResponseProviderNameCeleris             ProviderResponseProviderName = "Celeris"
 	ProviderResponseProviderNameCerebras            ProviderResponseProviderName = "Cerebras"
 	ProviderResponseProviderNameChutes              ProviderResponseProviderName = "Chutes"
 	ProviderResponseProviderNameCirrascale          ProviderResponseProviderName = "Cirrascale"
@@ -66,6 +66,7 @@ const (
 	ProviderResponseProviderNameClarifai            ProviderResponseProviderName = "Clarifai"
 	ProviderResponseProviderNameCloudflare          ProviderResponseProviderName = "Cloudflare"
 	ProviderResponseProviderNameCohere              ProviderResponseProviderName = "Cohere"
+	ProviderResponseProviderNameConfidentialAi      ProviderResponseProviderName = "Confidential AI"
 	ProviderResponseProviderNameCoreWeave           ProviderResponseProviderName = "CoreWeave"
 	ProviderResponseProviderNameCosine              ProviderResponseProviderName = "Cosine"
 	ProviderResponseProviderNameCrucible            ProviderResponseProviderName = "Crucible"
@@ -80,6 +81,7 @@ const (
 	ProviderResponseProviderNameDigitalOcean        ProviderResponseProviderName = "DigitalOcean"
 	ProviderResponseProviderNameDoubleword          ProviderResponseProviderName = "Doubleword"
 	ProviderResponseProviderNameElevenLabs          ProviderResponseProviderName = "ElevenLabs"
+	ProviderResponseProviderNameFal                 ProviderResponseProviderName = "Fal"
 	ProviderResponseProviderNameFeatherless         ProviderResponseProviderName = "Featherless"
 	ProviderResponseProviderNameFireworks           ProviderResponseProviderName = "Fireworks"
 	ProviderResponseProviderNameFishAudio           ProviderResponseProviderName = "Fish Audio"
@@ -97,6 +99,7 @@ const (
 	ProviderResponseProviderNameIoNet               ProviderResponseProviderName = "Io Net"
 	ProviderResponseProviderNameInferactVLlm        ProviderResponseProviderName = "Inferact vLLM"
 	ProviderResponseProviderNameInflection          ProviderResponseProviderName = "Inflection"
+	ProviderResponseProviderNameJuice               ProviderResponseProviderName = "Juice"
 	ProviderResponseProviderNameKt                  ProviderResponseProviderName = "KT"
 	ProviderResponseProviderNameLangChain           ProviderResponseProviderName = "LangChain"
 	ProviderResponseProviderNameLiquid              ProviderResponseProviderName = "Liquid"
@@ -116,6 +119,7 @@ const (
 	ProviderResponseProviderNameNebius              ProviderResponseProviderName = "Nebius"
 	ProviderResponseProviderNameNexAgi              ProviderResponseProviderName = "Nex AGI"
 	ProviderResponseProviderNameNextBit             ProviderResponseProviderName = "NextBit"
+	ProviderResponseProviderNameNscale              ProviderResponseProviderName = "Nscale"
 	ProviderResponseProviderNameNovita              ProviderResponseProviderName = "Novita"
 	ProviderResponseProviderNameNvidia              ProviderResponseProviderName = "Nvidia"
 	ProviderResponseProviderNameOllama              ProviderResponseProviderName = "Ollama"
@@ -135,6 +139,7 @@ const (
 	ProviderResponseProviderNamePhala               ProviderResponseProviderName = "Phala"
 	ProviderResponseProviderNameRecraft             ProviderResponseProviderName = "Recraft"
 	ProviderResponseProviderNameRecursive           ProviderResponseProviderName = "Recursive"
+	ProviderResponseProviderNameReflection          ProviderResponseProviderName = "Reflection"
 	ProviderResponseProviderNameReka                ProviderResponseProviderName = "Reka"
 	ProviderResponseProviderNameRelace              ProviderResponseProviderName = "Relace"
 	ProviderResponseProviderNameRespan              ProviderResponseProviderName = "Respan"
@@ -177,7 +182,7 @@ func (e ProviderResponseProviderName) ToPointer() *ProviderResponseProviderName 
 func (e *ProviderResponseProviderName) IsExact() bool {
 	if e != nil {
 		switch *e {
-		case "AnyScale", "Atoma", "Cent-ML", "CrofAI", "Enfer", "GoPomelo", "HuggingFace", "Hyperbolic", "Hyperbolic 2", "InoCloud", "Kluster", "Lambda", "Lepton", "Lynn 2", "Lynn", "Mancer", "Modal", "NCompass", "Nineteen", "OctoAI", "Recursal", "Reflection", "Replicate", "SambaNova 2", "SF Compute", "Targon", "Together 2", "Ubicloud", "01.AI", "AkashML", "AI21", "AionLabs", "Alibaba", "Ambient", "Ant Digital", "Baidu", "Amazon Bedrock", "Amazon Nova", "Anthropic", "Arcee AI", "AssemblyAI", "AtlasCloud", "Avian", "Azure", "BaseTen", "BytePlus", "Black Forest Labs", "Cerebras", "Chutes", "Cirrascale", "Claude Platform on AWS", "Clarifai", "Cloudflare", "Cohere", "CoreWeave", "Cosine", "Crucible", "Crusoe", "Darkbloom", "Databricks", "Decart", "Deepgram", "DeepInfra", "DeepSeek", "DekaLLM", "DigitalOcean", "Doubleword", "ElevenLabs", "Featherless", "Fireworks", "Fish Audio", "Friendli", "GMICloud", "Google", "Google AI Studio", "Groq", "HeyGen", "Inception", "Inceptron", "InferenceNet", "Ionstream", "Infermatic", "Io Net", "Inferact vLLM", "Inflection", "KT", "LangChain", "Liquid", "Makora", "Mara", "Mancer 2", "Meta", "Minimax", "ModelRun", "Mistral", "Modular", "Moonshot AI", "Morph", "VoyageAI by MongoDB", "TypeSafe", "Near AI", "Nebius", "Nex AGI", "NextBit", "Novita", "Nvidia", "Ollama", "OpenAI", "OpenInference", "Parallel", "Parasail", "ParetoAlpha", "Pareto Inference", "Particle AI", "Pearl Research", "Poolside", "PrimaLabs", "PrimeIntellect", "Perceptron", "Perplexity", "Phala", "Recraft", "Recursive", "Reka", "Relace", "Respan", "River", "Sail Research", "Sakana AI", "SambaNova", "ScaleDown", "Seed", "SiliconFlow", "Sourceful", "Speechify", "StepFun", "Stealth", "StreamLake", "Switchpoint", "Tencent", "Tenstorrent", "Thinking Machines", "Together", "Unbiased", "Upstage", "Venice", "Wafer", "WandB", "Quiver", "Krea", "Runway", "Xiaomi", "xAI", "Z.AI", "FakeProvider":
+		case "Atoma", "Cent-ML", "CrofAI", "Enfer", "GoPomelo", "HuggingFace", "Hyperbolic", "Hyperbolic 2", "InoCloud", "Kluster", "Lambda", "Lepton", "Lynn 2", "Lynn", "Mancer", "Modal", "NCompass", "Nineteen", "OctoAI", "Recursal", "Replicate", "SambaNova 2", "SF Compute", "Targon", "Together 2", "Ubicloud", "01.AI", "AkashML", "AI21", "AionLabs", "Alibaba", "Ambient", "Ant Digital", "Baidu", "Amazon Bedrock", "Amazon Nova", "Anthropic", "AnyScale", "Arcee AI", "AssemblyAI", "AtlasCloud", "Avian", "Azure", "BaseTen", "BytePlus", "Black Forest Labs", "Celeris", "Cerebras", "Chutes", "Cirrascale", "Claude Platform on AWS", "Clarifai", "Cloudflare", "Cohere", "Confidential AI", "CoreWeave", "Cosine", "Crucible", "Crusoe", "Darkbloom", "Databricks", "Decart", "Deepgram", "DeepInfra", "DeepSeek", "DekaLLM", "DigitalOcean", "Doubleword", "ElevenLabs", "Fal", "Featherless", "Fireworks", "Fish Audio", "Friendli", "GMICloud", "Google", "Google AI Studio", "Groq", "HeyGen", "Inception", "Inceptron", "InferenceNet", "Ionstream", "Infermatic", "Io Net", "Inferact vLLM", "Inflection", "Juice", "KT", "LangChain", "Liquid", "Makora", "Mara", "Mancer 2", "Meta", "Minimax", "ModelRun", "Mistral", "Modular", "Moonshot AI", "Morph", "VoyageAI by MongoDB", "TypeSafe", "Near AI", "Nebius", "Nex AGI", "NextBit", "Nscale", "Novita", "Nvidia", "Ollama", "OpenAI", "OpenInference", "Parallel", "Parasail", "ParetoAlpha", "Pareto Inference", "Particle AI", "Pearl Research", "Poolside", "PrimaLabs", "PrimeIntellect", "Perceptron", "Perplexity", "Phala", "Recraft", "Recursive", "Reflection", "Reka", "Relace", "Respan", "River", "Sail Research", "Sakana AI", "SambaNova", "ScaleDown", "Seed", "SiliconFlow", "Sourceful", "Speechify", "StepFun", "Stealth", "StreamLake", "Switchpoint", "Tencent", "Tenstorrent", "Thinking Machines", "Together", "Unbiased", "Upstage", "Venice", "Wafer", "WandB", "Quiver", "Krea", "Runway", "Xiaomi", "xAI", "Z.AI", "FakeProvider":
 			return true
 		}
 	}

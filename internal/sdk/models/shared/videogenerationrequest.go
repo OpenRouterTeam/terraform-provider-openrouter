@@ -311,6 +311,7 @@ type VideoGenerationRequestOptions struct {
 	Baseten                  map[string]any `json:"baseten,omitzero"`
 	BlackForestLabs          map[string]any `json:"black-forest-labs,omitzero"`
 	Byteplus                 map[string]any `json:"byteplus,omitzero"`
+	Celeris                  map[string]any `json:"celeris,omitzero"`
 	Centml                   map[string]any `json:"centml,omitzero"`
 	Cerebras                 map[string]any `json:"cerebras,omitzero"`
 	Chutes                   map[string]any `json:"chutes,omitzero"`
@@ -319,6 +320,7 @@ type VideoGenerationRequestOptions struct {
 	ClaudeOnAws              map[string]any `json:"claude-on-aws,omitzero"`
 	Cloudflare               map[string]any `json:"cloudflare,omitzero"`
 	Cohere                   map[string]any `json:"cohere,omitzero"`
+	ConfidentialAi           map[string]any `json:"confidential-ai,omitzero"`
 	Coreweave                map[string]any `json:"coreweave,omitzero"`
 	Cosine                   map[string]any `json:"cosine,omitzero"`
 	Crofai                   map[string]any `json:"crofai,omitzero"`
@@ -336,6 +338,7 @@ type VideoGenerationRequestOptions struct {
 	Elevenlabs               map[string]any `json:"elevenlabs,omitzero"`
 	Enfer                    map[string]any `json:"enfer,omitzero"`
 	FakeProvider             map[string]any `json:"fake-provider,omitzero"`
+	Fal                      map[string]any `json:"fal,omitzero"`
 	Featherless              map[string]any `json:"featherless,omitzero"`
 	Fireworks                map[string]any `json:"fireworks,omitzero"`
 	FishAudio                map[string]any `json:"fish-audio,omitzero"`
@@ -358,6 +361,7 @@ type VideoGenerationRequestOptions struct {
 	Inocloud                 map[string]any `json:"inocloud,omitzero"`
 	IoNet                    map[string]any `json:"io-net,omitzero"`
 	Ionstream                map[string]any `json:"ionstream,omitzero"`
+	Juice                    map[string]any `json:"juice,omitzero"`
 	Klusterai                map[string]any `json:"klusterai,omitzero"`
 	Krea                     map[string]any `json:"krea,omitzero"`
 	Kt                       map[string]any `json:"kt,omitzero"`
@@ -386,6 +390,7 @@ type VideoGenerationRequestOptions struct {
 	Nextbit                  map[string]any `json:"nextbit,omitzero"`
 	Nineteen                 map[string]any `json:"nineteen,omitzero"`
 	Novita                   map[string]any `json:"novita,omitzero"`
+	Nscale                   map[string]any `json:"nscale,omitzero"`
 	Nvidia                   map[string]any `json:"nvidia,omitzero"`
 	Octoai                   map[string]any `json:"octoai,omitzero"`
 	Ollama                   map[string]any `json:"ollama,omitzero"`
@@ -621,6 +626,13 @@ func (v *VideoGenerationRequestOptions) GetByteplus() map[string]any {
 	return v.Byteplus
 }
 
+func (v *VideoGenerationRequestOptions) GetCeleris() map[string]any {
+	if v == nil {
+		return nil
+	}
+	return v.Celeris
+}
+
 func (v *VideoGenerationRequestOptions) GetCentml() map[string]any {
 	if v == nil {
 		return nil
@@ -675,6 +687,13 @@ func (v *VideoGenerationRequestOptions) GetCohere() map[string]any {
 		return nil
 	}
 	return v.Cohere
+}
+
+func (v *VideoGenerationRequestOptions) GetConfidentialAi() map[string]any {
+	if v == nil {
+		return nil
+	}
+	return v.ConfidentialAi
 }
 
 func (v *VideoGenerationRequestOptions) GetCoreweave() map[string]any {
@@ -794,6 +813,13 @@ func (v *VideoGenerationRequestOptions) GetFakeProvider() map[string]any {
 		return nil
 	}
 	return v.FakeProvider
+}
+
+func (v *VideoGenerationRequestOptions) GetFal() map[string]any {
+	if v == nil {
+		return nil
+	}
+	return v.Fal
 }
 
 func (v *VideoGenerationRequestOptions) GetFeatherless() map[string]any {
@@ -948,6 +974,13 @@ func (v *VideoGenerationRequestOptions) GetIonstream() map[string]any {
 		return nil
 	}
 	return v.Ionstream
+}
+
+func (v *VideoGenerationRequestOptions) GetJuice() map[string]any {
+	if v == nil {
+		return nil
+	}
+	return v.Juice
 }
 
 func (v *VideoGenerationRequestOptions) GetKlusterai() map[string]any {
@@ -1144,6 +1177,13 @@ func (v *VideoGenerationRequestOptions) GetNovita() map[string]any {
 		return nil
 	}
 	return v.Novita
+}
+
+func (v *VideoGenerationRequestOptions) GetNscale() map[string]any {
+	if v == nil {
+		return nil
+	}
+	return v.Nscale
 }
 
 func (v *VideoGenerationRequestOptions) GetNvidia() map[string]any {
@@ -1669,8 +1709,10 @@ func (u VideoGenerationRequestOrder) MarshalJSON() ([]byte, error) {
 	return nil, errors.New("could not marshal union type VideoGenerationRequestOrder: all fields are null")
 }
 
-// VideoGenerationRequestProvider - Provider routing preferences (order, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic provider fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so `zdr: true` fails routing.
+// VideoGenerationRequestProvider - Provider routing preferences (order, allow_fallbacks, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic retry fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so `zdr: true` fails routing.
 type VideoGenerationRequestProvider struct {
+	// Whether to allow routing to providers outside `provider.order` when none of the listed providers is eligible. Video generation submits to one endpoint and is not retried on a backup provider if submission fails. Setting `false` with `provider.order` fails with a routing 404 if none of the listed providers can serve the request.
+	AllowFallbacks *bool `json:"allow_fallbacks,omitzero"`
 	// Data collection setting. If no available model provider meets the requirement, your request will return an error.
 	// - allow: (default) allow providers that may train on user data
 	//
@@ -1696,6 +1738,13 @@ func (v *VideoGenerationRequestProvider) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (v *VideoGenerationRequestProvider) GetAllowFallbacks() *bool {
+	if v == nil {
+		return nil
+	}
+	return v.AllowFallbacks
 }
 
 func (v *VideoGenerationRequestProvider) GetDataCollection() *VideoGenerationRequestDataCollection {
@@ -1738,6 +1787,33 @@ func (v *VideoGenerationRequestProvider) GetZdr() *bool {
 		return nil
 	}
 	return v.Zdr
+}
+
+// VideoGenerationRequestQuality - Rendering quality tier for models that support speed vs. quality modes (e.g. low = fast, high = quality). Only accepted by models that advertise supported_qualities.
+type VideoGenerationRequestQuality string
+
+const (
+	VideoGenerationRequestQualityLow  VideoGenerationRequestQuality = "low"
+	VideoGenerationRequestQualityHigh VideoGenerationRequestQuality = "high"
+)
+
+func (e VideoGenerationRequestQuality) ToPointer() *VideoGenerationRequestQuality {
+	return &e
+}
+func (e *VideoGenerationRequestQuality) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "low":
+		fallthrough
+	case "high":
+		*e = VideoGenerationRequestQuality(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for VideoGenerationRequestQuality: %v", v)
+	}
 }
 
 // VideoGenerationRequestResolution - Resolution of the generated video
@@ -1785,6 +1861,36 @@ func (e *VideoGenerationRequestResolution) UnmarshalJSON(data []byte) error {
 	}
 }
 
+// Task - What to do with the request. `generate` makes a new video, and treats any `video_url` input reference as a reference; omit `task` to keep each model's earlier behavior, where some models (such as Gemini Omni) treat a lone `video_url` as the source to edit; `edit` transforms the source video passed as a `video_url` input reference; `extend` continues it (or the `previous_job_id` video, on models that support continuation), and `duration` sets the length of the added segment. Only models that list the value in supported_tasks accept `edit` or `extend`.
+type Task string
+
+const (
+	TaskGenerate Task = "generate"
+	TaskEdit     Task = "edit"
+	TaskExtend   Task = "extend"
+)
+
+func (e Task) ToPointer() *Task {
+	return &e
+}
+func (e *Task) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "generate":
+		fallthrough
+	case "edit":
+		fallthrough
+	case "extend":
+		*e = Task(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for Task: %v", v)
+	}
+}
+
 type VideoGenerationRequest struct {
 	// Aspect ratio of the generated video. Omit it to use the model default, which on models with adaptive aspect ratio (e.g. BytePlus Seedance) follows the input image or video.
 	AspectRatio *VideoGenerationRequestAspectRatio `json:"aspect_ratio,omitzero"`
@@ -1796,7 +1902,7 @@ type VideoGenerationRequest struct {
 	Duration *int64 `json:"duration,omitzero"`
 	// Images to use as the first and/or last frame of the generated video. Each image must specify a frame_type of first_frame or last_frame, and each frame_type may appear at most once. Combining frame_images with input_references is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors).
 	FrameImages []FrameImage `json:"frame_images,omitzero"`
-	// Whether to generate audio alongside the video. Defaults to the endpoint's generate_audio capability flag, false if not set. When neither is set, some providers (such as xAI) apply their own default and generate audio, so send false to request a silent video. Some models always include audio and ignore false. POST /videos returns 400 for true if every otherwise eligible endpoint explicitly disables audio generation.
+	// Whether to generate audio alongside the video. For endpoints where audio is optional, omitting this field uses the endpoint's declared default. If none is declared, audio defaults to off unless the provider applies its own default, as xAI does. Set false to request a silent video; this excludes endpoints that always generate audio. Set true to request audio; this excludes endpoints that explicitly disable audio generation. POST /videos returns 400 if no otherwise eligible endpoint accepts the requested value.
 	GenerateAudio *bool `json:"generate_audio,omitzero"`
 	// Reference assets to guide video generation. Accepts image, audio, and video references. POST /videos rejects the request with a 400 when the model or its provider integration does not support a supplied reference modality. Combining input_references with frame_images is provider-specific: some models reject the combination (as a 400 on submit or as a failed job), some use the frame images alone, and some use both (e.g. Runway applies image references as style/guidance alongside the frame anchors).
 	InputReferences []InputReference `json:"input_references,omitzero"`
@@ -1805,8 +1911,10 @@ type VideoGenerationRequest struct {
 	PreviousJobID *string `json:"previous_job_id,omitzero"`
 	// Text prompt describing the video to generate. Optional for models that support generating a video from image input alone; required by all other models.
 	Prompt *string `json:"prompt,omitzero"`
-	// Provider routing preferences (order, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic provider fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so `zdr: true` fails routing.
+	// Provider routing preferences (order, allow_fallbacks, only, ignore), request-level data policy (zdr, data_collection) and provider-specific passthrough configuration. Sorting by price, latency, or throughput and automatic retry fallbacks are not supported. No video endpoint currently offers Zero Data Retention, so `zdr: true` fails routing.
 	Provider *VideoGenerationRequestProvider `json:"provider,omitzero"`
+	// Rendering quality tier for models that support speed vs. quality modes (e.g. low = fast, high = quality). Only accepted by models that advertise supported_qualities.
+	Quality *VideoGenerationRequestQuality `json:"quality,omitzero"`
 	// Resolution of the generated video
 	Resolution *VideoGenerationRequestResolution `json:"resolution,omitzero"`
 	// If specified, the generation will sample deterministically, such that repeated requests with the same seed and parameters should return the same result. Determinism is not guaranteed for all providers. POST /videos returns 400 if every otherwise eligible endpoint explicitly declares seed unsupported.
@@ -1815,6 +1923,8 @@ type VideoGenerationRequest struct {
 	SessionID *string `json:"session_id,omitzero"`
 	// Exact pixel dimensions of the generated video in "WIDTHxHEIGHT" format (e.g. "1280x720"). Interchangeable with resolution + aspect_ratio.
 	Size *string `json:"size,omitzero"`
+	// What to do with the request. `generate` makes a new video, and treats any `video_url` input reference as a reference; omit `task` to keep each model's earlier behavior, where some models (such as Gemini Omni) treat a lone `video_url` as the source to edit; `edit` transforms the source video passed as a `video_url` input reference; `extend` continues it (or the `previous_job_id` video, on models that support continuation), and `duration` sets the length of the added segment. Only models that list the value in supported_tasks accept `edit` or `extend`.
+	Task *Task `json:"task,omitzero"`
 	// Metadata for observability and tracing. Known keys (trace_id, trace_name, span_name, generation_name, parent_span_id) have special handling. Additional keys are passed through as custom metadata to configured broadcast destinations.
 	Trace *TraceConfig `json:"trace,omitzero"`
 	// Upscale factor for video upscaling models only. This parameter is not supported by video generation models.
@@ -1911,6 +2021,13 @@ func (v *VideoGenerationRequest) GetProvider() *VideoGenerationRequestProvider {
 	return v.Provider
 }
 
+func (v *VideoGenerationRequest) GetQuality() *VideoGenerationRequestQuality {
+	if v == nil {
+		return nil
+	}
+	return v.Quality
+}
+
 func (v *VideoGenerationRequest) GetResolution() *VideoGenerationRequestResolution {
 	if v == nil {
 		return nil
@@ -1937,6 +2054,13 @@ func (v *VideoGenerationRequest) GetSize() *string {
 		return nil
 	}
 	return v.Size
+}
+
+func (v *VideoGenerationRequest) GetTask() *Task {
+	if v == nil {
+		return nil
+	}
+	return v.Task
 }
 
 func (v *VideoGenerationRequest) GetTrace() *TraceConfig {

@@ -503,6 +503,12 @@ func (r *GuardrailPolicyModelAvailabilityResourceModel) ToSharedCreateModelAvail
 	for memberIdsIndex := range r.MemberIds {
 		memberIds = append(memberIds, r.MemberIds[memberIdsIndex].ValueString())
 	}
+	moveExistingAssignments := new(bool)
+	if !r.MoveExistingAssignments.IsUnknown() && !r.MoveExistingAssignments.IsNull() {
+		*moveExistingAssignments = r.MoveExistingAssignments.ValueBool()
+	} else {
+		moveExistingAssignments = nil
+	}
 	var name string
 	name = r.Name.ValueString()
 
@@ -522,15 +528,16 @@ func (r *GuardrailPolicyModelAvailabilityResourceModel) ToSharedCreateModelAvail
 		workspaceID = nil
 	}
 	out := shared.CreateModelAvailabilityGuardrailPolicyRequest{
-		APIKeyHashes:         apiKeyHashes,
-		Config:               config,
-		IsWorkspaceDefault:   isWorkspaceDefault,
-		MemberIds:            memberIds,
-		Name:                 name,
-		OptedOutAPIKeyHashes: optedOutAPIKeyHashes,
-		OptedOutMemberIds:    optedOutMemberIds,
-		PolicyType:           policyType,
-		WorkspaceID:          workspaceID,
+		APIKeyHashes:            apiKeyHashes,
+		Config:                  config,
+		IsWorkspaceDefault:      isWorkspaceDefault,
+		MemberIds:               memberIds,
+		MoveExistingAssignments: moveExistingAssignments,
+		Name:                    name,
+		OptedOutAPIKeyHashes:    optedOutAPIKeyHashes,
+		OptedOutMemberIds:       optedOutMemberIds,
+		PolicyType:              policyType,
+		WorkspaceID:             workspaceID,
 	}
 
 	return &out, diags

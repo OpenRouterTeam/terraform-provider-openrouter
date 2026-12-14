@@ -11,7 +11,8 @@ resource "openrouter_guardrail_policy_budget" "my_guardrailpolicybudget" {
   member_ids = [
     "user_2abcDEFghiJKLmnoPQRstu",
   ]
-  name = "Engineering monthly budget"
+  move_existing_assignments = true
+  name                      = "Engineering monthly budget"
   opted_out_api_key_hashes = [
     "c56454edb818d6b14bc0d61c46025f1450b0f4012d12304ab40aacb519fcbc93",
   ]

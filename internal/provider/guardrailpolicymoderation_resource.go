@@ -20,6 +20,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/boolplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
@@ -44,22 +45,23 @@ type GuardrailPolicyModerationResource struct {
 
 // GuardrailPolicyModerationResourceModel describes the resource data model.
 type GuardrailPolicyModerationResourceModel struct {
-	APIKeyHashes           []types.String                           `tfsdk:"api_key_hashes"`
-	Config                 *tfTypes.GuardrailModerationPolicyConfig `tfsdk:"config"`
-	ID                     types.String                             `tfsdk:"id"`
-	IsAccountPolicy        types.Bool                               `tfsdk:"is_account_policy"`
-	IsWorkspaceDefault     types.Bool                               `tfsdk:"is_workspace_default"`
-	MemberIds              []types.String                           `tfsdk:"member_ids"`
-	Name                   types.String                             `tfsdk:"name"`
-	OptedOutAPIKeyHashes   []types.String                           `tfsdk:"opted_out_api_key_hashes"`
-	OptedOutMemberIds      []types.String                           `tfsdk:"opted_out_member_ids"`
-	OverriddenAPIKeyHashes []types.String                           `tfsdk:"overridden_api_key_hashes"`
-	OverriddenMemberIds    []types.String                           `tfsdk:"overridden_member_ids"`
-	PolicyType             types.String                             `tfsdk:"policy_type"`
-	Reference              types.String                             `tfsdk:"reference"`
-	ReplacesLegacyDefault  types.Bool                               `tfsdk:"replaces_legacy_default"`
-	UpdatedAt              types.String                             `tfsdk:"updated_at"`
-	WorkspaceID            types.String                             `tfsdk:"workspace_id"`
+	APIKeyHashes            []types.String                           `tfsdk:"api_key_hashes"`
+	Config                  *tfTypes.GuardrailModerationPolicyConfig `tfsdk:"config"`
+	ID                      types.String                             `tfsdk:"id"`
+	IsAccountPolicy         types.Bool                               `tfsdk:"is_account_policy"`
+	IsWorkspaceDefault      types.Bool                               `tfsdk:"is_workspace_default"`
+	MemberIds               []types.String                           `tfsdk:"member_ids"`
+	MoveExistingAssignments types.Bool                               `tfsdk:"move_existing_assignments"`
+	Name                    types.String                             `tfsdk:"name"`
+	OptedOutAPIKeyHashes    []types.String                           `tfsdk:"opted_out_api_key_hashes"`
+	OptedOutMemberIds       []types.String                           `tfsdk:"opted_out_member_ids"`
+	OverriddenAPIKeyHashes  []types.String                           `tfsdk:"overridden_api_key_hashes"`
+	OverriddenMemberIds     []types.String                           `tfsdk:"overridden_member_ids"`
+	PolicyType              types.String                             `tfsdk:"policy_type"`
+	Reference               types.String                             `tfsdk:"reference"`
+	ReplacesLegacyDefault   types.Bool                               `tfsdk:"replaces_legacy_default"`
+	UpdatedAt               types.String                             `tfsdk:"updated_at"`
+	WorkspaceID             types.String                             `tfsdk:"workspace_id"`
 }
 
 func (r *GuardrailPolicyModerationResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -467,6 +469,14 @@ func (r *GuardrailPolicyModerationResource) Schema(ctx context.Context, req reso
 										stringvalidator.UTF8LengthAtMost(100),
 									},
 								},
+								"name": schema.StringAttribute{
+									Computed: true,
+									Optional: true,
+									Validators: []validator.String{
+										stringvalidator.UTF8LengthBetween(1, 50),
+										stringvalidator.RegexMatches(regexp.MustCompile(`^[\p{L}\p{N} _.-]+$`), "must match pattern "+regexp.MustCompile(`^[\p{L}\p{N} _.-]+$`).String()),
+									},
+								},
 								"pattern": schema.StringAttribute{
 									Computed:    true,
 									Optional:    true,
@@ -547,6 +557,13 @@ func (r *GuardrailPolicyModerationResource) Schema(ctx context.Context, req reso
 				Optional:    true,
 				ElementType: types.StringType,
 				Description: `Organization member user IDs`,
+			},
+			"move_existing_assignments": schema.BoolAttribute{
+				Optional: true,
+				PlanModifiers: []planmodifier.Bool{
+					boolplanmodifier.RequiresReplaceIfConfigured(),
+				},
+				Description: `When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to ` + "`" + `false` + "`" + `. Requires replacement if changed.`,
 			},
 			"name": schema.StringAttribute{
 				Required:    true,

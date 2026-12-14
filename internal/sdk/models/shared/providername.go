@@ -11,6 +11,7 @@ import (
 type ProviderName string
 
 const (
+	ProviderNameHyperbolic          ProviderName = "Hyperbolic"
 	ProviderNameModal               ProviderName = "Modal"
 	ProviderNameAkashMl             ProviderName = "AkashML"
 	ProviderNameAi21                ProviderName = "AI21"
@@ -22,6 +23,7 @@ const (
 	ProviderNameAmazonBedrock       ProviderName = "Amazon Bedrock"
 	ProviderNameAmazonNova          ProviderName = "Amazon Nova"
 	ProviderNameAnthropic           ProviderName = "Anthropic"
+	ProviderNameAnyScale            ProviderName = "AnyScale"
 	ProviderNameArceeAi             ProviderName = "Arcee AI"
 	ProviderNameAssemblyAi          ProviderName = "AssemblyAI"
 	ProviderNameAtlasCloud          ProviderName = "AtlasCloud"
@@ -30,6 +32,7 @@ const (
 	ProviderNameBaseTen             ProviderName = "BaseTen"
 	ProviderNameBytePlus            ProviderName = "BytePlus"
 	ProviderNameBlackForestLabs     ProviderName = "Black Forest Labs"
+	ProviderNameCeleris             ProviderName = "Celeris"
 	ProviderNameCerebras            ProviderName = "Cerebras"
 	ProviderNameChutes              ProviderName = "Chutes"
 	ProviderNameCirrascale          ProviderName = "Cirrascale"
@@ -37,6 +40,7 @@ const (
 	ProviderNameClarifai            ProviderName = "Clarifai"
 	ProviderNameCloudflare          ProviderName = "Cloudflare"
 	ProviderNameCohere              ProviderName = "Cohere"
+	ProviderNameConfidentialAi      ProviderName = "Confidential AI"
 	ProviderNameCoreWeave           ProviderName = "CoreWeave"
 	ProviderNameCosine              ProviderName = "Cosine"
 	ProviderNameCrucible            ProviderName = "Crucible"
@@ -51,6 +55,7 @@ const (
 	ProviderNameDigitalOcean        ProviderName = "DigitalOcean"
 	ProviderNameDoubleword          ProviderName = "Doubleword"
 	ProviderNameElevenLabs          ProviderName = "ElevenLabs"
+	ProviderNameFal                 ProviderName = "Fal"
 	ProviderNameFeatherless         ProviderName = "Featherless"
 	ProviderNameFireworks           ProviderName = "Fireworks"
 	ProviderNameFishAudio           ProviderName = "Fish Audio"
@@ -68,6 +73,7 @@ const (
 	ProviderNameIoNet               ProviderName = "Io Net"
 	ProviderNameInferactVLlm        ProviderName = "Inferact vLLM"
 	ProviderNameInflection          ProviderName = "Inflection"
+	ProviderNameJuice               ProviderName = "Juice"
 	ProviderNameKt                  ProviderName = "KT"
 	ProviderNameLangChain           ProviderName = "LangChain"
 	ProviderNameLiquid              ProviderName = "Liquid"
@@ -87,6 +93,7 @@ const (
 	ProviderNameNebius              ProviderName = "Nebius"
 	ProviderNameNexAgi              ProviderName = "Nex AGI"
 	ProviderNameNextBit             ProviderName = "NextBit"
+	ProviderNameNscale              ProviderName = "Nscale"
 	ProviderNameNovita              ProviderName = "Novita"
 	ProviderNameNvidia              ProviderName = "Nvidia"
 	ProviderNameOllama              ProviderName = "Ollama"
@@ -106,6 +113,7 @@ const (
 	ProviderNamePhala               ProviderName = "Phala"
 	ProviderNameRecraft             ProviderName = "Recraft"
 	ProviderNameRecursive           ProviderName = "Recursive"
+	ProviderNameReflection          ProviderName = "Reflection"
 	ProviderNameReka                ProviderName = "Reka"
 	ProviderNameRelace              ProviderName = "Relace"
 	ProviderNameRespan              ProviderName = "Respan"
@@ -149,6 +157,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	switch v {
+	case "Hyperbolic":
+		fallthrough
 	case "Modal":
 		fallthrough
 	case "AkashML":
@@ -171,6 +181,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "Anthropic":
 		fallthrough
+	case "AnyScale":
+		fallthrough
 	case "Arcee AI":
 		fallthrough
 	case "AssemblyAI":
@@ -187,6 +199,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "Black Forest Labs":
 		fallthrough
+	case "Celeris":
+		fallthrough
 	case "Cerebras":
 		fallthrough
 	case "Chutes":
@@ -200,6 +214,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 	case "Cloudflare":
 		fallthrough
 	case "Cohere":
+		fallthrough
+	case "Confidential AI":
 		fallthrough
 	case "CoreWeave":
 		fallthrough
@@ -228,6 +244,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 	case "Doubleword":
 		fallthrough
 	case "ElevenLabs":
+		fallthrough
+	case "Fal":
 		fallthrough
 	case "Featherless":
 		fallthrough
@@ -262,6 +280,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 	case "Inferact vLLM":
 		fallthrough
 	case "Inflection":
+		fallthrough
+	case "Juice":
 		fallthrough
 	case "KT":
 		fallthrough
@@ -301,6 +321,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "NextBit":
 		fallthrough
+	case "Nscale":
+		fallthrough
 	case "Novita":
 		fallthrough
 	case "Nvidia":
@@ -338,6 +360,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 	case "Recraft":
 		fallthrough
 	case "Recursive":
+		fallthrough
+	case "Reflection":
 		fallthrough
 	case "Reka":
 		fallthrough

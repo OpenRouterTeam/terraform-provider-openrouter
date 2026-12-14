@@ -10,5 +10,6 @@ import (
 type ContentFilter struct {
 	Action  types.String `tfsdk:"action"`
 	Label   types.String `tfsdk:"label"`
+	Name    types.String `tfsdk:"name"`
 	Pattern types.String `tfsdk:"pattern"`
 }

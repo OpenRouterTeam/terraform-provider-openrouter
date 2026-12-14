@@ -76,4 +76,5 @@ Read-Only:
 - `action` (String) Action taken when the pattern matches
 - `is_enforced` (Boolean) Whether inference applies this pattern. False for a pattern saved before pattern validation that is too complex to run safely; it is kept but skipped until replaced.
 - `label` (String) Optional label used in redaction placeholders or error messages
+- `name` (String) Optional name for this pattern, reported in guardrail events as `custom_patterns_detected` so you can tell which pattern matched. The entity type stays `CUSTOM`. Up to 50 letters, numbers, spaces, underscores, hyphens or periods.
 - `pattern` (String) A regex pattern to match against request content

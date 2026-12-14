@@ -293,6 +293,7 @@ func (e *GuardrailModerationPolicyConfigContentFilterAction) UnmarshalJSON(data 
 type ContentFilter struct {
 	Action  GuardrailModerationPolicyConfigContentFilterAction `json:"action"`
 	Label   *string                                            `json:"label,omitzero"`
+	Name    *string                                            `json:"name,omitzero"`
 	Pattern string                                             `json:"pattern"`
 }
 
@@ -319,6 +320,13 @@ func (c *ContentFilter) GetLabel() *string {
 		return nil
 	}
 	return c.Label
+}
+
+func (c *ContentFilter) GetName() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Name
 }
 
 func (c *ContentFilter) GetPattern() string {

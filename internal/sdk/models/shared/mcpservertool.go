@@ -451,8 +451,10 @@ func (e *McpServerToolType) UnmarshalJSON(data []byte) error {
 
 // McpServerTool - MCP (Model Context Protocol) tool configuration
 type McpServerTool struct {
-	AllowedTools         *McpServerToolAllowedToolsUnion    `json:"allowed_tools,omitzero"`
-	Authorization        *string                            `json:"authorization,omitzero"`
+	AllowedTools  *McpServerToolAllowedToolsUnion `json:"allowed_tools,omitzero"`
+	Authorization *string                         `json:"authorization,omitzero"`
+	// ID (a UUID) of an MCP connection stored in the caller's workspace, used instead of server_url, authorization and headers. OpenRouter reaches the connection's server with its stored credential, which never leaves OpenRouter's vault. Needs deferred_tools. Not yet available: a request naming one is refused until stored connections are enabled.
+	ConnectionID         *string                            `json:"connection_id,omitzero"`
 	ConnectorID          *string                            `json:"connector_id,omitzero"`
 	Headers              map[string]string                  `json:"headers,omitzero"`
 	RequireApproval      *McpServerToolRequireApprovalUnion `json:"require_approval,omitzero"`
@@ -486,6 +488,13 @@ func (m *McpServerTool) GetAuthorization() *string {
 		return nil
 	}
 	return m.Authorization
+}
+
+func (m *McpServerTool) GetConnectionID() *string {
+	if m == nil {
+		return nil
+	}
+	return m.ConnectionID
 }
 
 func (m *McpServerTool) GetConnectorID() *string {

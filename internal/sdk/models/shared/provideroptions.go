@@ -32,6 +32,7 @@ type ProviderOptions struct {
 	Baseten                  map[string]any `json:"baseten,omitzero"`
 	BlackForestLabs          map[string]any `json:"black-forest-labs,omitzero"`
 	Byteplus                 map[string]any `json:"byteplus,omitzero"`
+	Celeris                  map[string]any `json:"celeris,omitzero"`
 	Centml                   map[string]any `json:"centml,omitzero"`
 	Cerebras                 map[string]any `json:"cerebras,omitzero"`
 	Chutes                   map[string]any `json:"chutes,omitzero"`
@@ -40,6 +41,7 @@ type ProviderOptions struct {
 	ClaudeOnAws              map[string]any `json:"claude-on-aws,omitzero"`
 	Cloudflare               map[string]any `json:"cloudflare,omitzero"`
 	Cohere                   map[string]any `json:"cohere,omitzero"`
+	ConfidentialAi           map[string]any `json:"confidential-ai,omitzero"`
 	Coreweave                map[string]any `json:"coreweave,omitzero"`
 	Cosine                   map[string]any `json:"cosine,omitzero"`
 	Crofai                   map[string]any `json:"crofai,omitzero"`
@@ -57,6 +59,7 @@ type ProviderOptions struct {
 	Elevenlabs               map[string]any `json:"elevenlabs,omitzero"`
 	Enfer                    map[string]any `json:"enfer,omitzero"`
 	FakeProvider             map[string]any `json:"fake-provider,omitzero"`
+	Fal                      map[string]any `json:"fal,omitzero"`
 	Featherless              map[string]any `json:"featherless,omitzero"`
 	Fireworks                map[string]any `json:"fireworks,omitzero"`
 	FishAudio                map[string]any `json:"fish-audio,omitzero"`
@@ -79,6 +82,7 @@ type ProviderOptions struct {
 	Inocloud                 map[string]any `json:"inocloud,omitzero"`
 	IoNet                    map[string]any `json:"io-net,omitzero"`
 	Ionstream                map[string]any `json:"ionstream,omitzero"`
+	Juice                    map[string]any `json:"juice,omitzero"`
 	Klusterai                map[string]any `json:"klusterai,omitzero"`
 	Krea                     map[string]any `json:"krea,omitzero"`
 	Kt                       map[string]any `json:"kt,omitzero"`
@@ -107,6 +111,7 @@ type ProviderOptions struct {
 	Nextbit                  map[string]any `json:"nextbit,omitzero"`
 	Nineteen                 map[string]any `json:"nineteen,omitzero"`
 	Novita                   map[string]any `json:"novita,omitzero"`
+	Nscale                   map[string]any `json:"nscale,omitzero"`
 	Nvidia                   map[string]any `json:"nvidia,omitzero"`
 	Octoai                   map[string]any `json:"octoai,omitzero"`
 	Ollama                   map[string]any `json:"ollama,omitzero"`
@@ -342,6 +347,13 @@ func (p *ProviderOptions) GetByteplus() map[string]any {
 	return p.Byteplus
 }
 
+func (p *ProviderOptions) GetCeleris() map[string]any {
+	if p == nil {
+		return nil
+	}
+	return p.Celeris
+}
+
 func (p *ProviderOptions) GetCentml() map[string]any {
 	if p == nil {
 		return nil
@@ -396,6 +408,13 @@ func (p *ProviderOptions) GetCohere() map[string]any {
 		return nil
 	}
 	return p.Cohere
+}
+
+func (p *ProviderOptions) GetConfidentialAi() map[string]any {
+	if p == nil {
+		return nil
+	}
+	return p.ConfidentialAi
 }
 
 func (p *ProviderOptions) GetCoreweave() map[string]any {
@@ -515,6 +534,13 @@ func (p *ProviderOptions) GetFakeProvider() map[string]any {
 		return nil
 	}
 	return p.FakeProvider
+}
+
+func (p *ProviderOptions) GetFal() map[string]any {
+	if p == nil {
+		return nil
+	}
+	return p.Fal
 }
 
 func (p *ProviderOptions) GetFeatherless() map[string]any {
@@ -669,6 +695,13 @@ func (p *ProviderOptions) GetIonstream() map[string]any {
 		return nil
 	}
 	return p.Ionstream
+}
+
+func (p *ProviderOptions) GetJuice() map[string]any {
+	if p == nil {
+		return nil
+	}
+	return p.Juice
 }
 
 func (p *ProviderOptions) GetKlusterai() map[string]any {
@@ -865,6 +898,13 @@ func (p *ProviderOptions) GetNovita() map[string]any {
 		return nil
 	}
 	return p.Novita
+}
+
+func (p *ProviderOptions) GetNscale() map[string]any {
+	if p == nil {
+		return nil
+	}
+	return p.Nscale
 }
 
 func (p *ProviderOptions) GetNvidia() map[string]any {

@@ -17,6 +17,7 @@ data "openrouter_api_keys" "my_apikeys" {
   creator_user_id  = "user_2dHFtVWx2n56w6HkM0000000000"
   include_disabled = "false"
   include_expired  = "false"
+  tag              = "team:billing"
   workspace_id     = "0df9e665-d932-5740-b2c7-b52af166bc11"
 }
 ```
@@ -29,6 +30,7 @@ data "openrouter_api_keys" "my_apikeys" {
 - `creator_user_id` (String) Only return API keys created by this user ID (the `creator_user_id` on each key). Requires a management key that can view key creators.
 - `include_disabled` (String) Whether to include disabled API keys in the response
 - `include_expired` (String) Whether to include expired API keys in the response. Expired keys are excluded by default and returned only when this is true.
+- `tag` (String) Only return API keys with this tag: `team` matches the tag key with any value, `team:billing` that exact value (case-insensitive).
 - `workspace_id` (String) Filter API keys by workspace ID. By default an organization-scoped management key gets the default workspace; a workspace-scoped management key always gets its own workspace and cannot list another.
 
 ### Read-Only
@@ -57,9 +59,18 @@ Read-Only:
 - `limit_remaining` (Number) Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
 - `limit_reset` (String) Type of limit reset for the API key
 - `name` (String) Name of the API key
+- `tags` (Attributes List) Custom key-value tags attached to this API key. (see [below for nested schema](#nestedatt--data--tags))
 - `updated_at` (String) ISO 8601 timestamp of when the API key was last updated
 - `usage` (Number) Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
 - `usage_daily` (Number) OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
 - `usage_monthly` (Number) OpenRouter credit usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st. Excludes external BYOK inference cost.
 - `usage_weekly` (Number) OpenRouter credit usage (in USD) for the current UTC week (Monday-Sunday). Excludes external BYOK inference cost.
 - `workspace_id` (String) The workspace ID this API key belongs to.
+
+<a id="nestedatt--data--tags"></a>
+### Nested Schema for `data.tags`
+
+Read-Only:
+
+- `key` (String) Tag key, as it was entered.
+- `value` (String) Tag value, as it was entered, or null when the tag is just a key.

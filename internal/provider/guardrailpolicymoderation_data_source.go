@@ -249,6 +249,9 @@ func (r *GuardrailPolicyModerationDataSource) Schema(ctx context.Context, req da
 								"label": schema.StringAttribute{
 									Computed: true,
 								},
+								"name": schema.StringAttribute{
+									Computed: true,
+								},
 								"pattern": schema.StringAttribute{
 									Computed: true,
 								},

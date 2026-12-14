@@ -18,14 +18,19 @@ resource "openrouter_api_key" "my_apikey" {
   disabled        = false
   expires_at      = "2027-12-31T23:59:59Z"
   external = {
-    api_key = "...my_api_key..."
-    user    = "partner-user-123"
+    user = "partner-user-123"
   }
   include_byok_in_limit = true
   limit                 = 50
   limit_reset           = "monthly"
   name                  = "My New API Key"
-  workspace_id          = "0df9e665-d932-5740-b2c7-b52af166bc11"
+  tags = [
+    {
+      key   = "team"
+      value = "billing"
+    }
+  ]
+  workspace_id = "0df9e665-d932-5740-b2c7-b52af166bc11"
 }
 ```
 
@@ -45,6 +50,7 @@ resource "openrouter_api_key" "my_apikey" {
 - `include_byok_in_limit` (Boolean) Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
 - `limit` (Number) New spending limit for the API key in USD
 - `limit_reset` (String) New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
+- `tags` (Attributes List) Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags. (see [below for nested schema](#nestedatt--tags))
 - `workspace_id` (String) Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.
 
 ### Read-Only
@@ -60,6 +66,7 @@ resource "openrouter_api_key" "my_apikey" {
 - `label` (String) Human-readable label for the API key
 - `last_used_at` (String) ISO 8601 UTC timestamp of the most recent usage recorded for the API key, or null if no usage has been recorded since the end of 2025
 - `limit_remaining` (Number) Remaining spending limit in USD. Credit usage always counts toward `limit`; BYOK usage counts only when `include_byok_in_limit` is true.
+- `propagation_seconds` (Number) Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.
 - `updated_at` (String) ISO 8601 timestamp of when the API key was last updated
 - `usage` (Number) Total OpenRouter credit usage (in USD) for the API key: the spend allocated to this key, including requests funded from a credit pool. It is not a debit total for the account balance. It excludes external BYOK inference cost, which is reported separately in `byok_usage`, but a BYOK platform fee, where charged, is credit spend and is included here.
 - `usage_daily` (Number) OpenRouter credit usage (in USD) for the current UTC day. Excludes external BYOK inference cost.
@@ -73,9 +80,14 @@ Required:
 
 - `user` (String) Partner's external user identifier for attribution: 1 to 512 characters after surrounding whitespace is trimmed, well-formed Unicode, no NUL. For organization keys outside HIPAA workspaces, the value is registered as an external user if it does not exist yet, and the key is linked to it. Requires replacement if changed.
 
+
+<a id="nestedatt--tags"></a>
+### Nested Schema for `tags`
+
 Optional:
 
-- `api_key` (String) Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.
+- `key` (String) Tag key, as it was entered. Not Null
+- `value` (String) Tag value, as it was entered, or null when the tag is just a key.
 
 ## Import
 

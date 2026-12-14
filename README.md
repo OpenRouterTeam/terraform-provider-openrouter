@@ -23,7 +23,7 @@ terraform {
   required_providers {
     openrouter = {
       source  = "OpenRouterTeam/openrouter"
-      version = "0.3.342"
+      version = "0.3.459"
     }
   }
 }
@@ -89,6 +89,7 @@ Available configuration:
 * [openrouter_byok_key](docs/resources/byok_key.md)
 * [openrouter_guardrail](docs/resources/guardrail.md)
 * [openrouter_guardrail_policy_budget](docs/resources/guardrail_policy_budget.md)
+* [openrouter_guardrail_policy_capacity](docs/resources/guardrail_policy_capacity.md)
 * [openrouter_guardrail_policy_model_availability](docs/resources/guardrail_policy_model_availability.md)
 * [openrouter_guardrail_policy_moderation](docs/resources/guardrail_policy_moderation.md)
 * [openrouter_observability_destination](docs/resources/observability_destination.md)
@@ -109,8 +110,12 @@ Available configuration:
 * [openrouter_guardrail_key_assignments](docs/data-sources/guardrail_key_assignments.md)
 * [openrouter_guardrail_member_assignments](docs/data-sources/guardrail_member_assignments.md)
 * [openrouter_guardrail_policy_budget](docs/data-sources/guardrail_policy_budget.md)
+* [openrouter_guardrail_policy_capacity](docs/data-sources/guardrail_policy_capacity.md)
 * [openrouter_guardrail_policy_model_availability](docs/data-sources/guardrail_policy_model_availability.md)
 * [openrouter_guardrail_policy_moderation](docs/data-sources/guardrail_policy_moderation.md)
+* [openrouter_guardrail_policy_scim_group_assignment](docs/data-sources/guardrail_policy_scim_group_assignment.md)
+* [openrouter_guardrail_policy_scim_group_assignments](docs/data-sources/guardrail_policy_scim_group_assignments.md)
+* [openrouter_guardrail_policy_scim_group_opt_outs](docs/data-sources/guardrail_policy_scim_group_opt_outs.md)
 * [openrouter_guardrails](docs/data-sources/guardrails.md)
 * [openrouter_model](docs/data-sources/model.md)
 * [openrouter_models](docs/data-sources/models.md)
@@ -123,7 +128,9 @@ Available configuration:
 * [openrouter_private_endpoint](docs/data-sources/private_endpoint.md)
 * [openrouter_providers](docs/data-sources/providers.md)
 * [openrouter_scim_group_mapping](docs/data-sources/scim_group_mapping.md)
+* [openrouter_scim_group_mappings](docs/data-sources/scim_group_mappings.md)
 * [openrouter_scim_groups](docs/data-sources/scim_groups.md)
+* [openrouter_scim_organization_role_mappings](docs/data-sources/scim_organization_role_mappings.md)
 * [openrouter_workspace](docs/data-sources/workspace.md)
 * [openrouter_workspace_budget](docs/data-sources/workspace_budget.md)
 * [openrouter_workspace_budgets](docs/data-sources/workspace_budgets.md)

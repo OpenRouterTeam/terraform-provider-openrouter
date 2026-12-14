@@ -10,7 +10,10 @@ import (
 	tfTypes "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/provider/types"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/validators"
+	speakeasy_objectvalidators "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/validators/objectvalidators"
+	speakeasy_stringvalidators "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/validators/stringvalidators"
 	"github.com/hashicorp/terraform-plugin-framework-validators/float64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -39,31 +42,33 @@ type APIKeyResource struct {
 
 // APIKeyResourceModel describes the resource data model.
 type APIKeyResourceModel struct {
-	ByokUsage          types.Float64     `tfsdk:"byok_usage"`
-	ByokUsageDaily     types.Float64     `tfsdk:"byok_usage_daily"`
-	ByokUsageMonthly   types.Float64     `tfsdk:"byok_usage_monthly"`
-	ByokUsageWeekly    types.Float64     `tfsdk:"byok_usage_weekly"`
-	CreatedAt          types.String      `tfsdk:"created_at"`
-	CreatorUserID      types.String      `tfsdk:"creator_user_id"`
-	Disabled           types.Bool        `tfsdk:"disabled"`
-	ExpiresAt          types.String      `tfsdk:"expires_at"`
-	External           *tfTypes.External `tfsdk:"external"`
-	ExternalUser       types.String      `tfsdk:"external_user"`
-	Hash               types.String      `tfsdk:"hash"`
-	IncludeByokInLimit types.Bool        `tfsdk:"include_byok_in_limit"`
-	Key                types.String      `tfsdk:"key"`
-	Label              types.String      `tfsdk:"label"`
-	LastUsedAt         types.String      `tfsdk:"last_used_at"`
-	Limit              types.Float64     `tfsdk:"limit"`
-	LimitRemaining     types.Float64     `tfsdk:"limit_remaining"`
-	LimitReset         types.String      `tfsdk:"limit_reset"`
-	Name               types.String      `tfsdk:"name"`
-	UpdatedAt          types.String      `tfsdk:"updated_at"`
-	Usage              types.Float64     `tfsdk:"usage"`
-	UsageDaily         types.Float64     `tfsdk:"usage_daily"`
-	UsageMonthly       types.Float64     `tfsdk:"usage_monthly"`
-	UsageWeekly        types.Float64     `tfsdk:"usage_weekly"`
-	WorkspaceID        types.String      `tfsdk:"workspace_id"`
+	ByokUsage          types.Float64       `tfsdk:"byok_usage"`
+	ByokUsageDaily     types.Float64       `tfsdk:"byok_usage_daily"`
+	ByokUsageMonthly   types.Float64       `tfsdk:"byok_usage_monthly"`
+	ByokUsageWeekly    types.Float64       `tfsdk:"byok_usage_weekly"`
+	CreatedAt          types.String        `tfsdk:"created_at"`
+	CreatorUserID      types.String        `tfsdk:"creator_user_id"`
+	Disabled           types.Bool          `tfsdk:"disabled"`
+	ExpiresAt          types.String        `tfsdk:"expires_at"`
+	External           *tfTypes.External   `tfsdk:"external"`
+	ExternalUser       types.String        `tfsdk:"external_user"`
+	Hash               types.String        `tfsdk:"hash"`
+	IncludeByokInLimit types.Bool          `tfsdk:"include_byok_in_limit"`
+	Key                types.String        `tfsdk:"key"`
+	Label              types.String        `tfsdk:"label"`
+	LastUsedAt         types.String        `tfsdk:"last_used_at"`
+	Limit              types.Float64       `tfsdk:"limit"`
+	LimitRemaining     types.Float64       `tfsdk:"limit_remaining"`
+	LimitReset         types.String        `tfsdk:"limit_reset"`
+	Name               types.String        `tfsdk:"name"`
+	PropagationSeconds types.Float64       `tfsdk:"propagation_seconds"`
+	Tags               []tfTypes.GetKeyTag `tfsdk:"tags"`
+	UpdatedAt          types.String        `tfsdk:"updated_at"`
+	Usage              types.Float64       `tfsdk:"usage"`
+	UsageDaily         types.Float64       `tfsdk:"usage_daily"`
+	UsageMonthly       types.Float64       `tfsdk:"usage_monthly"`
+	UsageWeekly        types.Float64       `tfsdk:"usage_weekly"`
+	WorkspaceID        types.String        `tfsdk:"workspace_id"`
 }
 
 func (r *APIKeyResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -129,16 +134,6 @@ func (r *APIKeyResource) Schema(ctx context.Context, req resource.SchemaRequest,
 					objectplanmodifier.RequiresReplaceIfConfigured(),
 				},
 				Attributes: map[string]schema.Attribute{
-					"api_key": schema.StringAttribute{
-						Optional: true,
-						PlanModifiers: []planmodifier.String{
-							stringplanmodifier.RequiresReplaceIfConfigured(),
-						},
-						Description: `Optional partner-supplied API key with a minimum length of 32 characters and sufficient entropy. Stored as a SHA-256 hash and never returned. Requires replacement if changed.`,
-						Validators: []validator.String{
-							stringvalidator.UTF8LengthBetween(32, 512),
-						},
-					},
 					"user": schema.StringAttribute{
 						Required: true,
 						PlanModifiers: []planmodifier.String{
@@ -207,6 +202,38 @@ func (r *APIKeyResource) Schema(ctx context.Context, req resource.SchemaRequest,
 				Description: `New name for the API key`,
 				Validators: []validator.String{
 					stringvalidator.UTF8LengthBetween(1, 256),
+				},
+			},
+			"propagation_seconds": schema.Float64Attribute{
+				Computed:    true,
+				Description: `Present when the request disabled the key. Requests using the key may still succeed for up to this many seconds while the change propagates during normal operation.`,
+			},
+			"tags": schema.ListNestedAttribute{
+				Computed: true,
+				Optional: true,
+				NestedObject: schema.NestedAttributeObject{
+					Validators: []validator.Object{
+						speakeasy_objectvalidators.NotNull(),
+					},
+					Attributes: map[string]schema.Attribute{
+						"key": schema.StringAttribute{
+							Computed:    true,
+							Optional:    true,
+							Description: `Tag key, as it was entered. Not Null`,
+							Validators: []validator.String{
+								speakeasy_stringvalidators.NotNull(),
+							},
+						},
+						"value": schema.StringAttribute{
+							Computed:    true,
+							Optional:    true,
+							Description: `Tag value, as it was entered, or null when the tag is just a key.`,
+						},
+					},
+				},
+				Description: `Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags.`,
+				Validators: []validator.List{
+					listvalidator.SizeAtMost(5),
 				},
 			},
 			"updated_at": schema.StringAttribute{

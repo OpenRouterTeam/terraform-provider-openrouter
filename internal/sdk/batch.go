@@ -37,7 +37,7 @@ func newBatch(rootSDK *OpenRouter, sdkConfig config.SDKConfiguration, hooks *hoo
 }
 
 // List batches
-// Lists batches in the workspace of the authenticating API key, newest first. To fetch the next page, pass the previous page's `last_id` as `after`. List items omit `results`. Use `GET /batches/{id}` to get them. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).
+// Lists batches in the workspace of the authenticating API key, newest first. To fetch the next page, pass the previous page's `last_id` as `after`. In list items, `results` is always `null`. Use `GET /batches/{id}` to retrieve results. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).
 func (s *Batch) List(ctx context.Context, request operations.ListBatchesRequest, opts ...operations.Option) (*operations.ListBatchesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -347,7 +347,7 @@ func (s *Batch) List(ctx context.Context, request operations.ListBatchesRequest,
 }
 
 // CreateBatches - Create a batch
-// Creates a batch of requests that run asynchronously against a single endpoint (`/v1/chat/completions`, `/v1/responses`, `/v1/messages`, `/v1/embeddings`, `/v1/audio/speech`, `/v1/images/generations`). Returns `202` with `status: "validating"`. Poll `GET /batches/{id}` for progress and results. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).
+// Creates a batch of requests that run asynchronously against a single endpoint (`/v1/chat/completions`, `/v1/responses`, `/v1/messages`, `/v1/embeddings`, `/v1/audio/speech`, `/v1/audio/transcriptions`, `/v1/images/generations`). Returns `202` with `status: "validating"`. Poll `GET /batches/{id}` for progress and results. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).
 func (s *Batch) CreateBatches(ctx context.Context, request shared.BatchSubmitBody, opts ...operations.Option) (*operations.CreateBatchesResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1099,6 +1099,8 @@ func (s *Batch) GetBatches(ctx context.Context, request operations.GetBatchesReq
 	case httpRes.StatusCode == 500:
 		fallthrough
 	case httpRes.StatusCode == 502:
+		fallthrough
+	case httpRes.StatusCode == 503:
 		switch {
 		case utils.MatchContentType(httpRes.Header.Get("Content-Type"), `application/json`):
 			rawBody, err := utils.ConsumeRawBody(httpRes)
@@ -1132,7 +1134,7 @@ func (s *Batch) GetBatches(ctx context.Context, request operations.GetBatchesReq
 }
 
 // Cancel a batch
-// Asks the provider to stop a batch that is still running. Cancellation is enabled per organization; other organizations get `403`. The response is the batch in its current status: it stays `in_progress` until the provider confirms, then becomes `cancelled`, or `completed`, `failed`, or `expired` when the provider job ended first. Poll until the batch has any final status. Repeating the call is safe while the batch is still `in_progress`; once it has a final status the call returns `409`. OpenRouter returns no result rows for a cancelled batch, and the provider still charges for the requests that finished before the cancellation. When the batch wrote its output to your own storage, retrieving the batch can still return that location, and the rows the provider wrote there stay yours to read. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).
+// Asks the provider to stop a batch that is still running. Cancellation is enabled per organization; other organizations get `403`. The response is the batch in its current status: it stays `in_progress` until the provider confirms, then becomes `cancelled`, or `completed`, `failed`, or `expired` when the provider job ended first. Poll until the batch has any final status. Repeating the call is safe while the batch is still `in_progress`; once it has a final status the call returns `409`. On OpenAI a cancelled batch keeps the requests that finished before the cancellation when OpenAI returns them: they are in `results` and billed like the rows of a completed batch. On every other provider OpenRouter returns no result rows for a cancelled batch, and the provider still charges for the requests that finished. When the batch wrote its output to your own storage, retrieving the batch can still return that location, and the rows the provider wrote there stay yours to read. See the [Batch API Quickstart](https://openrouter.ai/docs/batch-quickstart).
 func (s *Batch) Cancel(ctx context.Context, request operations.CancelBatchRequest, opts ...operations.Option) (*operations.CancelBatchResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
@@ -1693,6 +1695,8 @@ func (s *Batch) GetResults(ctx context.Context, request operations.GetBatchResul
 	case httpRes.StatusCode == 500:
 		fallthrough
 	case httpRes.StatusCode == 502:
+		fallthrough
+	case httpRes.StatusCode == 503:
 		switch {
 		case utils.MatchContentType(httpRes.Header.Get("Content-Type"), `application/json`):
 			rawBody, err := utils.ConsumeRawBody(httpRes)

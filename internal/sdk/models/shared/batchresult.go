@@ -808,6 +808,58 @@ func (b *BodyList) GetUsage() *BatchResultUsage3 {
 	return b.Usage
 }
 
+type AppliedEdit struct {
+	Type                 string         `json:"type"`
+	AdditionalProperties map[string]any `additionalProperties:"true" json:"-"`
+}
+
+func (a AppliedEdit) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *AppliedEdit) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *AppliedEdit) GetType() string {
+	if a == nil {
+		return ""
+	}
+	return a.Type
+}
+
+func (a *AppliedEdit) GetAdditionalProperties() map[string]any {
+	if a == nil {
+		return nil
+	}
+	return a.AdditionalProperties
+}
+
+type BatchResultContextManagement struct {
+	AppliedEdits []AppliedEdit `json:"applied_edits"`
+}
+
+func (b BatchResultContextManagement) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
+}
+
+func (b *BatchResultContextManagement) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (b *BatchResultContextManagement) GetAppliedEdits() []AppliedEdit {
+	if b == nil {
+		return []AppliedEdit{}
+	}
+	return b.AppliedEdits
+}
+
 type BatchResultRole string
 
 const (
@@ -854,18 +906,73 @@ func (e *BatchResultTypeMessage) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type BatchResultDeferredToolsDetails struct {
+	// Completion tokens summed over every upstream call
+	CompletionTokens int64 `json:"completion_tokens"`
+	// Prompt tokens summed over every upstream call
+	PromptTokens int64 `json:"prompt_tokens"`
+	// Sum of the above two fields
+	TotalTokens int64 `json:"total_tokens"`
+	// Upstream model calls the run made
+	Turns int64 `json:"turns"`
+}
+
+func (b BatchResultDeferredToolsDetails) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
+}
+
+func (b *BatchResultDeferredToolsDetails) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (b *BatchResultDeferredToolsDetails) GetCompletionTokens() int64 {
+	if b == nil {
+		return 0
+	}
+	return b.CompletionTokens
+}
+
+func (b *BatchResultDeferredToolsDetails) GetPromptTokens() int64 {
+	if b == nil {
+		return 0
+	}
+	return b.PromptTokens
+}
+
+func (b *BatchResultDeferredToolsDetails) GetTotalTokens() int64 {
+	if b == nil {
+		return 0
+	}
+	return b.TotalTokens
+}
+
+func (b *BatchResultDeferredToolsDetails) GetTurns() int64 {
+	if b == nil {
+		return 0
+	}
+	return b.Turns
+}
+
 type BatchResultUsage2 struct {
-	CacheCreation            *AnthropicCacheCreation       `json:"cache_creation"`
-	CacheCreationInputTokens *int64                        `json:"cache_creation_input_tokens"`
-	CacheReadInputTokens     *int64                        `json:"cache_read_input_tokens"`
-	InferenceGeo             *string                       `json:"inference_geo"`
-	InputTokens              int64                         `json:"input_tokens"`
-	OutputTokens             int64                         `json:"output_tokens"`
-	OutputTokensDetails      *AnthropicOutputTokensDetails `json:"output_tokens_details"`
-	ServerToolUse            *AnthropicServerToolUsage     `json:"server_tool_use"`
-	ServiceTier              *AnthropicServiceTier         `json:"service_tier"`
-	Iterations               []AnthropicUsageIteration     `json:"iterations,omitzero"`
-	Speed                    *AnthropicSpeed               `json:"speed,omitzero"`
+	CacheCreation            *AnthropicCacheCreation `json:"cache_creation"`
+	CacheCreationInputTokens *int64                  `json:"cache_creation_input_tokens"`
+	CacheReadInputTokens     *int64                  `json:"cache_read_input_tokens"`
+	Cost                     *float64                `json:"cost,omitzero"`
+	// Breakdown of upstream inference costs
+	CostDetails          *CostDetails                     `json:"cost_details,omitzero"`
+	DeferredToolsDetails *BatchResultDeferredToolsDetails `json:"deferred_tools_details,omitzero"`
+	InferenceGeo         *string                          `json:"inference_geo"`
+	InputTokens          int64                            `json:"input_tokens"`
+	IsByok               *bool                            `json:"is_byok,omitzero"`
+	Iterations           []AnthropicUsageIteration        `json:"iterations,omitzero"`
+	OutputTokens         int64                            `json:"output_tokens"`
+	OutputTokensDetails  *AnthropicOutputTokensDetails    `json:"output_tokens_details"`
+	ServerToolUse        *ORAnthropicServerToolUsage      `json:"server_tool_use"`
+	ServiceTier          *string                          `json:"service_tier"`
+	Speed                *AnthropicSpeed                  `json:"speed,omitzero"`
 }
 
 func (b BatchResultUsage2) MarshalJSON() ([]byte, error) {
@@ -900,6 +1007,27 @@ func (b *BatchResultUsage2) GetCacheReadInputTokens() *int64 {
 	return b.CacheReadInputTokens
 }
 
+func (b *BatchResultUsage2) GetCost() *float64 {
+	if b == nil {
+		return nil
+	}
+	return b.Cost
+}
+
+func (b *BatchResultUsage2) GetCostDetails() *CostDetails {
+	if b == nil {
+		return nil
+	}
+	return b.CostDetails
+}
+
+func (b *BatchResultUsage2) GetDeferredToolsDetails() *BatchResultDeferredToolsDetails {
+	if b == nil {
+		return nil
+	}
+	return b.DeferredToolsDetails
+}
+
 func (b *BatchResultUsage2) GetInferenceGeo() *string {
 	if b == nil {
 		return nil
@@ -912,6 +1040,20 @@ func (b *BatchResultUsage2) GetInputTokens() int64 {
 		return 0
 	}
 	return b.InputTokens
+}
+
+func (b *BatchResultUsage2) GetIsByok() *bool {
+	if b == nil {
+		return nil
+	}
+	return b.IsByok
+}
+
+func (b *BatchResultUsage2) GetIterations() []AnthropicUsageIteration {
+	if b == nil {
+		return nil
+	}
+	return b.Iterations
 }
 
 func (b *BatchResultUsage2) GetOutputTokens() int64 {
@@ -928,25 +1070,18 @@ func (b *BatchResultUsage2) GetOutputTokensDetails() *AnthropicOutputTokensDetai
 	return b.OutputTokensDetails
 }
 
-func (b *BatchResultUsage2) GetServerToolUse() *AnthropicServerToolUsage {
+func (b *BatchResultUsage2) GetServerToolUse() *ORAnthropicServerToolUsage {
 	if b == nil {
 		return nil
 	}
 	return b.ServerToolUse
 }
 
-func (b *BatchResultUsage2) GetServiceTier() *AnthropicServiceTier {
+func (b *BatchResultUsage2) GetServiceTier() *string {
 	if b == nil {
 		return nil
 	}
 	return b.ServiceTier
-}
-
-func (b *BatchResultUsage2) GetIterations() []AnthropicUsageIteration {
-	if b == nil {
-		return nil
-	}
-	return b.Iterations
 }
 
 func (b *BatchResultUsage2) GetSpeed() *AnthropicSpeed {
@@ -962,10 +1097,14 @@ func (b *BatchResultUsage2) GetSpeed() *AnthropicSpeed {
 type BodyMessage struct {
 	Container            *AnthropicContainer            `json:"container"`
 	Content              []ORAnthropicContentBlock      `json:"content"`
+	ContextManagement    *BatchResultContextManagement  `json:"context_management,omitzero"`
 	ID                   string                         `json:"id"`
 	InputTransformations []AnthropicInputTransformation `json:"input_transformations,omitzero"`
 	Model                string                         `json:"model"`
+	OpenrouterMetadata   *OpenRouterMetadata            `json:"openrouter_metadata,omitzero"`
+	Provider             *string                        `json:"provider,omitzero"`
 	Role                 BatchResultRole                `json:"role"`
+	SafeguardResults     []AnthropicSafeguardResult     `json:"safeguard_results,omitzero"`
 	// Structured information about a refusal
 	StopDetails  *AnthropicRefusalStopDetails `json:"stop_details"`
 	StopReason   *ORAnthropicStopReason       `json:"stop_reason"`
@@ -999,6 +1138,13 @@ func (b *BodyMessage) GetContent() []ORAnthropicContentBlock {
 	return b.Content
 }
 
+func (b *BodyMessage) GetContextManagement() *BatchResultContextManagement {
+	if b == nil {
+		return nil
+	}
+	return b.ContextManagement
+}
+
 func (b *BodyMessage) GetID() string {
 	if b == nil {
 		return ""
@@ -1020,11 +1166,32 @@ func (b *BodyMessage) GetModel() string {
 	return b.Model
 }
 
+func (b *BodyMessage) GetOpenrouterMetadata() *OpenRouterMetadata {
+	if b == nil {
+		return nil
+	}
+	return b.OpenrouterMetadata
+}
+
+func (b *BodyMessage) GetProvider() *string {
+	if b == nil {
+		return nil
+	}
+	return b.Provider
+}
+
 func (b *BodyMessage) GetRole() BatchResultRole {
 	if b == nil {
 		return BatchResultRole("")
 	}
 	return b.Role
+}
+
+func (b *BodyMessage) GetSafeguardResults() []AnthropicSafeguardResult {
+	if b == nil {
+		return nil
+	}
+	return b.SafeguardResults
 }
 
 func (b *BodyMessage) GetStopDetails() *AnthropicRefusalStopDetails {
@@ -1854,6 +2021,102 @@ func (e *BatchResultObjectChatCompletion) UnmarshalJSON(data []byte) error {
 	}
 }
 
+type BatchResultSafeguardResultType string
+
+const (
+	BatchResultSafeguardResultTypeAnthropicSafeguardResult BatchResultSafeguardResultType = "AnthropicSafeguardResult"
+	BatchResultSafeguardResultTypeArmorSafeguardResult     BatchResultSafeguardResultType = "ArmorSafeguardResult"
+)
+
+type BatchResultSafeguardResult struct {
+	AnthropicSafeguardResult *AnthropicSafeguardResult `queryParam:"inline" union:"member"`
+	ArmorSafeguardResult     *ArmorSafeguardResult     `queryParam:"inline" union:"member"`
+
+	Type BatchResultSafeguardResultType
+}
+
+func CreateBatchResultSafeguardResultAnthropicSafeguardResult(anthropicSafeguardResult AnthropicSafeguardResult) BatchResultSafeguardResult {
+	typ := BatchResultSafeguardResultTypeAnthropicSafeguardResult
+
+	return BatchResultSafeguardResult{
+		AnthropicSafeguardResult: &anthropicSafeguardResult,
+		Type:                     typ,
+	}
+}
+
+func CreateBatchResultSafeguardResultArmorSafeguardResult(armorSafeguardResult ArmorSafeguardResult) BatchResultSafeguardResult {
+	typ := BatchResultSafeguardResultTypeArmorSafeguardResult
+
+	return BatchResultSafeguardResult{
+		ArmorSafeguardResult: &armorSafeguardResult,
+		Type:                 typ,
+	}
+}
+
+func (u *BatchResultSafeguardResult) UnmarshalJSON(data []byte) (err error) {
+	previous := *u
+	*u = BatchResultSafeguardResult{}
+	defer func() {
+		if err != nil {
+			*u = previous
+		}
+	}()
+
+	var candidates []utils.UnionCandidate
+
+	// Collect all valid candidates
+	var anthropicSafeguardResult AnthropicSafeguardResult = AnthropicSafeguardResult{}
+	if err := utils.UnmarshalJSON(data, &anthropicSafeguardResult, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  BatchResultSafeguardResultTypeAnthropicSafeguardResult,
+			Value: &anthropicSafeguardResult,
+		})
+	}
+
+	var armorSafeguardResult ArmorSafeguardResult = ArmorSafeguardResult{}
+	if err := utils.UnmarshalJSON(data, &armorSafeguardResult, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  BatchResultSafeguardResultTypeArmorSafeguardResult,
+			Value: &armorSafeguardResult,
+		})
+	}
+
+	if len(candidates) == 0 {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for BatchResultSafeguardResult", string(data))
+	}
+
+	// Pick the best candidate using multi-stage filtering
+	best := utils.PickBestUnionCandidate(candidates, data)
+	if best == nil {
+		return fmt.Errorf("could not unmarshal `%s` into any supported union types for BatchResultSafeguardResult", string(data))
+	}
+
+	// Set the union type and value based on the best candidate
+	u.Type = best.Type.(BatchResultSafeguardResultType)
+	switch best.Type {
+	case BatchResultSafeguardResultTypeAnthropicSafeguardResult:
+		u.AnthropicSafeguardResult = best.Value.(*AnthropicSafeguardResult)
+		return nil
+	case BatchResultSafeguardResultTypeArmorSafeguardResult:
+		u.ArmorSafeguardResult = best.Value.(*ArmorSafeguardResult)
+		return nil
+	}
+
+	return fmt.Errorf("could not unmarshal `%s` into any supported union types for BatchResultSafeguardResult", string(data))
+}
+
+func (u BatchResultSafeguardResult) MarshalJSON() ([]byte, error) {
+	if u.AnthropicSafeguardResult != nil {
+		return utils.MarshalJSON(u.AnthropicSafeguardResult, "", true)
+	}
+
+	if u.ArmorSafeguardResult != nil {
+		return utils.MarshalJSON(u.ArmorSafeguardResult, "", true)
+	}
+
+	return nil, errors.New("could not marshal union type BatchResultSafeguardResult: all fields are null")
+}
+
 type BatchResultCompletionTokensDetails struct {
 	// Tokens generated by the model for audio output.
 	AudioTokens *int64 `json:"audio_tokens,omitzero"`
@@ -2132,11 +2395,11 @@ type BodyChatCompletion struct {
 	Object             BatchResultObjectChatCompletion `json:"object"`
 	OpenrouterMetadata *OpenRouterMetadata             `json:"openrouter_metadata,omitzero"`
 	Provider           *string                         `json:"provider,omitzero"`
-	// OpenRouter Armor's verdict for each client tool call of this response, present whenever Armor evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
-	SafeguardResults  []ArmorSafeguardResult `json:"safeguard_results,omitzero"`
-	ServiceTier       *string                `json:"service_tier,omitzero"`
-	SystemFingerprint *string                `json:"system_fingerprint,omitzero"`
-	Usage             *BatchResultUsage1     `json:"usage,omitzero"`
+	// The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
+	SafeguardResults  []BatchResultSafeguardResult `json:"safeguard_results,omitzero"`
+	ServiceTier       *string                      `json:"service_tier,omitzero"`
+	SystemFingerprint *string                      `json:"system_fingerprint,omitzero"`
+	Usage             *BatchResultUsage1           `json:"usage,omitzero"`
 }
 
 func (b BodyChatCompletion) MarshalJSON() ([]byte, error) {
@@ -2213,7 +2476,7 @@ func (b *BodyChatCompletion) GetProvider() *string {
 	return b.Provider
 }
 
-func (b *BodyChatCompletion) GetSafeguardResults() []ArmorSafeguardResult {
+func (b *BodyChatCompletion) GetSafeguardResults() []BatchResultSafeguardResult {
 	if b == nil {
 		return nil
 	}
@@ -2249,6 +2512,7 @@ const (
 	BodyTypeBodyMessage                  BodyType = "body_Message"
 	BodyTypeBodyList                     BodyType = "body_List"
 	BodyTypeBodyAudioSpeech              BodyType = "body_AudioSpeech"
+	BodyTypeSTTResponse                  BodyType = "STTResponse"
 	BodyTypeBatchImageGenerationResponse BodyType = "BatchImageGenerationResponse"
 )
 
@@ -2258,6 +2522,7 @@ type Body struct {
 	BodyMessage                  *BodyMessage                  `queryParam:"inline" union:"member"`
 	BodyList                     *BodyList                     `queryParam:"inline" union:"member"`
 	BodyAudioSpeech              *BodyAudioSpeech              `queryParam:"inline" union:"member"`
+	STTResponse                  *STTResponse                  `queryParam:"inline" union:"member"`
 	BatchImageGenerationResponse *BatchImageGenerationResponse `queryParam:"inline" union:"member"`
 
 	Type BodyType
@@ -2305,6 +2570,15 @@ func CreateBodyBodyAudioSpeech(bodyAudioSpeech BodyAudioSpeech) Body {
 	return Body{
 		BodyAudioSpeech: &bodyAudioSpeech,
 		Type:            typ,
+	}
+}
+
+func CreateBodySTTResponse(sttResponse STTResponse) Body {
+	typ := BodyTypeSTTResponse
+
+	return Body{
+		STTResponse: &sttResponse,
+		Type:        typ,
 	}
 }
 
@@ -2369,6 +2643,14 @@ func (u *Body) UnmarshalJSON(data []byte) (err error) {
 		})
 	}
 
+	var sttResponse STTResponse = STTResponse{}
+	if err := utils.UnmarshalJSON(data, &sttResponse, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  BodyTypeSTTResponse,
+			Value: &sttResponse,
+		})
+	}
+
 	var batchImageGenerationResponse BatchImageGenerationResponse = BatchImageGenerationResponse{}
 	if err := utils.UnmarshalJSON(data, &batchImageGenerationResponse, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
@@ -2405,6 +2687,9 @@ func (u *Body) UnmarshalJSON(data []byte) (err error) {
 	case BodyTypeBodyAudioSpeech:
 		u.BodyAudioSpeech = best.Value.(*BodyAudioSpeech)
 		return nil
+	case BodyTypeSTTResponse:
+		u.STTResponse = best.Value.(*STTResponse)
+		return nil
 	case BodyTypeBatchImageGenerationResponse:
 		u.BatchImageGenerationResponse = best.Value.(*BatchImageGenerationResponse)
 		return nil
@@ -2432,6 +2717,10 @@ func (u Body) MarshalJSON() ([]byte, error) {
 
 	if u.BodyAudioSpeech != nil {
 		return utils.MarshalJSON(u.BodyAudioSpeech, "", true)
+	}
+
+	if u.STTResponse != nil {
+		return utils.MarshalJSON(u.STTResponse, "", true)
 	}
 
 	if u.BatchImageGenerationResponse != nil {

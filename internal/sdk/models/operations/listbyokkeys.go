@@ -26,6 +26,7 @@ const (
 	ProviderAntdigital               Provider = "antdigital"
 	ProviderAnthropic                Provider = "anthropic"
 	ProviderAnthropic2               Provider = "anthropic/2"
+	ProviderAnyscale                 Provider = "anyscale"
 	ProviderArceeAi                  Provider = "arcee-ai"
 	ProviderAssemblyai               Provider = "assemblyai"
 	ProviderAtlasCloud               Provider = "atlas-cloud"
@@ -35,6 +36,7 @@ const (
 	ProviderBaseten                  Provider = "baseten"
 	ProviderBlackForestLabs          Provider = "black-forest-labs"
 	ProviderByteplus                 Provider = "byteplus"
+	ProviderCeleris                  Provider = "celeris"
 	ProviderCerebras                 Provider = "cerebras"
 	ProviderChutes                   Provider = "chutes"
 	ProviderCirrascale               Provider = "cirrascale"
@@ -42,6 +44,7 @@ const (
 	ProviderClaudeOnAws              Provider = "claude-on-aws"
 	ProviderCloudflare               Provider = "cloudflare"
 	ProviderCohere                   Provider = "cohere"
+	ProviderConfidentialAi           Provider = "confidential-ai"
 	ProviderCoreweave                Provider = "coreweave"
 	ProviderCosine                   Provider = "cosine"
 	ProviderCrusoe                   Provider = "crusoe"
@@ -55,6 +58,7 @@ const (
 	ProviderDigitalocean             Provider = "digitalocean"
 	ProviderDoubleword               Provider = "doubleword"
 	ProviderElevenlabs               Provider = "elevenlabs"
+	ProviderFal                      Provider = "fal"
 	ProviderFeatherless              Provider = "featherless"
 	ProviderFireworks                Provider = "fireworks"
 	ProviderFishAudio                Provider = "fish-audio"
@@ -64,6 +68,7 @@ const (
 	ProviderGoogleVertex             Provider = "google-vertex"
 	ProviderGroq                     Provider = "groq"
 	ProviderHeygen                   Provider = "heygen"
+	ProviderHyperbolic               Provider = "hyperbolic"
 	ProviderInception                Provider = "inception"
 	ProviderInceptron                Provider = "inceptron"
 	ProviderInferactVllm             Provider = "inferact-vllm"
@@ -72,6 +77,7 @@ const (
 	ProviderInflection               Provider = "inflection"
 	ProviderIoNet                    Provider = "io-net"
 	ProviderIonstream                Provider = "ionstream"
+	ProviderJuice                    Provider = "juice"
 	ProviderKrea                     Provider = "krea"
 	ProviderKt                       Provider = "kt"
 	ProviderLangchain                Provider = "langchain"
@@ -92,6 +98,7 @@ const (
 	ProviderNexAgi                   Provider = "nex-agi"
 	ProviderNextbit                  Provider = "nextbit"
 	ProviderNovita                   Provider = "novita"
+	ProviderNscale                   Provider = "nscale"
 	ProviderNvidia                   Provider = "nvidia"
 	ProviderOllama                   Provider = "ollama"
 	ProviderOpenInference            Provider = "open-inference"
@@ -111,6 +118,7 @@ const (
 	ProviderQuiver                   Provider = "quiver"
 	ProviderRecraft                  Provider = "recraft"
 	ProviderRecursive                Provider = "recursive"
+	ProviderReflection               Provider = "reflection"
 	ProviderReka                     Provider = "reka"
 	ProviderRelace                   Provider = "relace"
 	ProviderRespan                   Provider = "respan"
@@ -176,6 +184,8 @@ func (e *Provider) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "anthropic/2":
 		fallthrough
+	case "anyscale":
+		fallthrough
 	case "arcee-ai":
 		fallthrough
 	case "assemblyai":
@@ -194,6 +204,8 @@ func (e *Provider) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "byteplus":
 		fallthrough
+	case "celeris":
+		fallthrough
 	case "cerebras":
 		fallthrough
 	case "chutes":
@@ -207,6 +219,8 @@ func (e *Provider) UnmarshalJSON(data []byte) error {
 	case "cloudflare":
 		fallthrough
 	case "cohere":
+		fallthrough
+	case "confidential-ai":
 		fallthrough
 	case "coreweave":
 		fallthrough
@@ -234,6 +248,8 @@ func (e *Provider) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "elevenlabs":
 		fallthrough
+	case "fal":
+		fallthrough
 	case "featherless":
 		fallthrough
 	case "fireworks":
@@ -252,6 +268,8 @@ func (e *Provider) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "heygen":
 		fallthrough
+	case "hyperbolic":
+		fallthrough
 	case "inception":
 		fallthrough
 	case "inceptron":
@@ -267,6 +285,8 @@ func (e *Provider) UnmarshalJSON(data []byte) error {
 	case "io-net":
 		fallthrough
 	case "ionstream":
+		fallthrough
+	case "juice":
 		fallthrough
 	case "krea":
 		fallthrough
@@ -308,6 +328,8 @@ func (e *Provider) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "novita":
 		fallthrough
+	case "nscale":
+		fallthrough
 	case "nvidia":
 		fallthrough
 	case "ollama":
@@ -345,6 +367,8 @@ func (e *Provider) UnmarshalJSON(data []byte) error {
 	case "recraft":
 		fallthrough
 	case "recursive":
+		fallthrough
+	case "reflection":
 		fallthrough
 	case "reka":
 		fallthrough

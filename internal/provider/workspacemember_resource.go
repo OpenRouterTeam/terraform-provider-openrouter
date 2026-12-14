@@ -349,3 +349,13 @@ func apiErrorMessageWithForbidden(raw *http.Response, badRequest *shared.BadRequ
 	}
 	return apiErrorMessage(raw, badRequest, notFound, unauthorized, internalServer)
 }
+
+// apiErrorMessageWithConflict is apiErrorMessageWithForbidden for routes whose
+// 409 carries the explanation the user needs, such as the SCIM routes' "last
+// admin" and "role mapping not enabled" conflicts.
+func apiErrorMessageWithConflict(raw *http.Response, badRequest *shared.BadRequestResponse, conflict *shared.ConflictResponse, forbidden *shared.ForbiddenResponse, notFound *shared.NotFoundResponse, unauthorized *shared.UnauthorizedResponse, internalServer *shared.InternalServerResponse) string {
+	if conflict != nil && conflict.Error.Message != "" {
+		return conflict.Error.Message
+	}
+	return apiErrorMessageWithForbidden(raw, badRequest, forbidden, notFound, unauthorized, internalServer)
+}

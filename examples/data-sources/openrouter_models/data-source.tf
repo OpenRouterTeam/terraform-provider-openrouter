@@ -16,7 +16,7 @@ data "openrouter_models" "my_models" {
   max_healthcare_and_medical_index = 100
   max_intelligence_index           = 100
   max_legal_index                  = 100
-  max_multilingual_index           = 1
+  max_multilingual_index           = 100
   max_openness_index               = 100
   max_output_price                 = 10
   max_price                        = 10
@@ -33,7 +33,7 @@ data "openrouter_models" "my_models" {
   min_healthcare_and_medical_index = 50
   min_intelligence_index           = 50
   min_legal_index                  = 50
-  min_multilingual_index           = 0.5
+  min_multilingual_index           = 50
   min_openness_index               = 50
   min_output_price                 = 0
   min_price                        = 0

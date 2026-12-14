@@ -23,6 +23,7 @@ const (
 	BYOKProviderSlugAntdigital               BYOKProviderSlug = "antdigital"
 	BYOKProviderSlugAnthropic                BYOKProviderSlug = "anthropic"
 	BYOKProviderSlugAnthropic2               BYOKProviderSlug = "anthropic/2"
+	BYOKProviderSlugAnyscale                 BYOKProviderSlug = "anyscale"
 	BYOKProviderSlugArceeAi                  BYOKProviderSlug = "arcee-ai"
 	BYOKProviderSlugAssemblyai               BYOKProviderSlug = "assemblyai"
 	BYOKProviderSlugAtlasCloud               BYOKProviderSlug = "atlas-cloud"
@@ -32,6 +33,7 @@ const (
 	BYOKProviderSlugBaseten                  BYOKProviderSlug = "baseten"
 	BYOKProviderSlugBlackForestLabs          BYOKProviderSlug = "black-forest-labs"
 	BYOKProviderSlugByteplus                 BYOKProviderSlug = "byteplus"
+	BYOKProviderSlugCeleris                  BYOKProviderSlug = "celeris"
 	BYOKProviderSlugCerebras                 BYOKProviderSlug = "cerebras"
 	BYOKProviderSlugChutes                   BYOKProviderSlug = "chutes"
 	BYOKProviderSlugCirrascale               BYOKProviderSlug = "cirrascale"
@@ -39,6 +41,7 @@ const (
 	BYOKProviderSlugClaudeOnAws              BYOKProviderSlug = "claude-on-aws"
 	BYOKProviderSlugCloudflare               BYOKProviderSlug = "cloudflare"
 	BYOKProviderSlugCohere                   BYOKProviderSlug = "cohere"
+	BYOKProviderSlugConfidentialAi           BYOKProviderSlug = "confidential-ai"
 	BYOKProviderSlugCoreweave                BYOKProviderSlug = "coreweave"
 	BYOKProviderSlugCosine                   BYOKProviderSlug = "cosine"
 	BYOKProviderSlugCrusoe                   BYOKProviderSlug = "crusoe"
@@ -52,6 +55,7 @@ const (
 	BYOKProviderSlugDigitalocean             BYOKProviderSlug = "digitalocean"
 	BYOKProviderSlugDoubleword               BYOKProviderSlug = "doubleword"
 	BYOKProviderSlugElevenlabs               BYOKProviderSlug = "elevenlabs"
+	BYOKProviderSlugFal                      BYOKProviderSlug = "fal"
 	BYOKProviderSlugFeatherless              BYOKProviderSlug = "featherless"
 	BYOKProviderSlugFireworks                BYOKProviderSlug = "fireworks"
 	BYOKProviderSlugFishAudio                BYOKProviderSlug = "fish-audio"
@@ -61,6 +65,7 @@ const (
 	BYOKProviderSlugGoogleVertex             BYOKProviderSlug = "google-vertex"
 	BYOKProviderSlugGroq                     BYOKProviderSlug = "groq"
 	BYOKProviderSlugHeygen                   BYOKProviderSlug = "heygen"
+	BYOKProviderSlugHyperbolic               BYOKProviderSlug = "hyperbolic"
 	BYOKProviderSlugInception                BYOKProviderSlug = "inception"
 	BYOKProviderSlugInceptron                BYOKProviderSlug = "inceptron"
 	BYOKProviderSlugInferactVllm             BYOKProviderSlug = "inferact-vllm"
@@ -69,6 +74,7 @@ const (
 	BYOKProviderSlugInflection               BYOKProviderSlug = "inflection"
 	BYOKProviderSlugIoNet                    BYOKProviderSlug = "io-net"
 	BYOKProviderSlugIonstream                BYOKProviderSlug = "ionstream"
+	BYOKProviderSlugJuice                    BYOKProviderSlug = "juice"
 	BYOKProviderSlugKrea                     BYOKProviderSlug = "krea"
 	BYOKProviderSlugKt                       BYOKProviderSlug = "kt"
 	BYOKProviderSlugLangchain                BYOKProviderSlug = "langchain"
@@ -89,6 +95,7 @@ const (
 	BYOKProviderSlugNexAgi                   BYOKProviderSlug = "nex-agi"
 	BYOKProviderSlugNextbit                  BYOKProviderSlug = "nextbit"
 	BYOKProviderSlugNovita                   BYOKProviderSlug = "novita"
+	BYOKProviderSlugNscale                   BYOKProviderSlug = "nscale"
 	BYOKProviderSlugNvidia                   BYOKProviderSlug = "nvidia"
 	BYOKProviderSlugOllama                   BYOKProviderSlug = "ollama"
 	BYOKProviderSlugOpenInference            BYOKProviderSlug = "open-inference"
@@ -108,6 +115,7 @@ const (
 	BYOKProviderSlugQuiver                   BYOKProviderSlug = "quiver"
 	BYOKProviderSlugRecraft                  BYOKProviderSlug = "recraft"
 	BYOKProviderSlugRecursive                BYOKProviderSlug = "recursive"
+	BYOKProviderSlugReflection               BYOKProviderSlug = "reflection"
 	BYOKProviderSlugReka                     BYOKProviderSlug = "reka"
 	BYOKProviderSlugRelace                   BYOKProviderSlug = "relace"
 	BYOKProviderSlugRespan                   BYOKProviderSlug = "respan"
@@ -173,6 +181,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "anthropic/2":
 		fallthrough
+	case "anyscale":
+		fallthrough
 	case "arcee-ai":
 		fallthrough
 	case "assemblyai":
@@ -191,6 +201,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "byteplus":
 		fallthrough
+	case "celeris":
+		fallthrough
 	case "cerebras":
 		fallthrough
 	case "chutes":
@@ -204,6 +216,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 	case "cloudflare":
 		fallthrough
 	case "cohere":
+		fallthrough
+	case "confidential-ai":
 		fallthrough
 	case "coreweave":
 		fallthrough
@@ -231,6 +245,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "elevenlabs":
 		fallthrough
+	case "fal":
+		fallthrough
 	case "featherless":
 		fallthrough
 	case "fireworks":
@@ -249,6 +265,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "heygen":
 		fallthrough
+	case "hyperbolic":
+		fallthrough
 	case "inception":
 		fallthrough
 	case "inceptron":
@@ -264,6 +282,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 	case "io-net":
 		fallthrough
 	case "ionstream":
+		fallthrough
+	case "juice":
 		fallthrough
 	case "krea":
 		fallthrough
@@ -305,6 +325,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "novita":
 		fallthrough
+	case "nscale":
+		fallthrough
 	case "nvidia":
 		fallthrough
 	case "ollama":
@@ -342,6 +364,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 	case "recraft":
 		fallthrough
 	case "recursive":
+		fallthrough
+	case "reflection":
 		fallthrough
 	case "reka":
 		fallthrough
