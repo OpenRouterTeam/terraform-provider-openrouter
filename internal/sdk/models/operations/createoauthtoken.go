@@ -18,7 +18,7 @@ type CreateOauthTokenResponse struct {
 	RawResponse *http.Response
 	// Access token issued
 	TokenExchangeResponse *shared.TokenExchangeResponse
-	// Malformed request, unsupported grant, or the subject token was not accepted
+	// Malformed request, unsupported grant, a resource that names no workspace, or the subject token was not accepted
 	OAuthErrorResponse *shared.OAuthErrorResponse
 }
 

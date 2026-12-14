@@ -15,6 +15,7 @@ const (
 	ErrorEnumInvalidGrant           ErrorEnum = "invalid_grant"
 	ErrorEnumUnsupportedGrantType   ErrorEnum = "unsupported_grant_type"
 	ErrorEnumInvalidScope           ErrorEnum = "invalid_scope"
+	ErrorEnumInvalidTarget          ErrorEnum = "invalid_target"
 	ErrorEnumServerError            ErrorEnum = "server_error"
 	ErrorEnumTemporarilyUnavailable ErrorEnum = "temporarily_unavailable"
 )
@@ -35,6 +36,8 @@ func (e *ErrorEnum) UnmarshalJSON(data []byte) error {
 	case "unsupported_grant_type":
 		fallthrough
 	case "invalid_scope":
+		fallthrough
+	case "invalid_target":
 		fallthrough
 	case "server_error":
 		fallthrough
