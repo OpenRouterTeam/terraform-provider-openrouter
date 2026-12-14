@@ -46,7 +46,7 @@ type ListVideosContentResponse struct {
 	StatusCode int
 	// Raw HTTP response; suitable for custom response parsing
 	RawResponse *http.Response
-	// Video content stream. The body is the raw video bytes proxied from the upstream provider, and the Content-Type reflects the provider media type (video/mp4).
+	// Video content stream. The body is the raw video bytes proxied from the upstream provider, and the Content-Type reflects the provider media type (video/mp4). A request with a single `Range: bytes=` range usually gets `206 Partial Content` with that span of the bytes, and `Content-Range` gives the span served. Providers that cannot serve ranges return the full video with `200`.
 	Bytes []byte
 	// Bad Request - Invalid request parameters or malformed input
 	BadRequestResponse *shared.BadRequestResponse
