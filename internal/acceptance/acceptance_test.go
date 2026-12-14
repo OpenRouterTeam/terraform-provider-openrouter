@@ -193,8 +193,9 @@ resource "openrouter_api_key" "test" {
 					// disabled=true only applies via the create->update chain.
 					resource.TestCheckResourceAttr("openrouter_api_key.test", "disabled", "true"),
 					resource.TestCheckResourceAttrSet("openrouter_api_key.test", "hash"),
-					// One-time secret must be captured at create time.
+					// These values come from the create and disable responses, not GET.
 					resource.TestCheckResourceAttrSet("openrouter_api_key.test", "key"),
+					resource.TestCheckResourceAttrSet("openrouter_api_key.test", "propagation_seconds"),
 				),
 			},
 			{
@@ -212,9 +213,9 @@ resource "openrouter_api_key" "test" {
 					}
 					return rs.Primary.Attributes["hash"], nil
 				},
-				// key: never returned by GET; only present from the create
-				// response.
-				ImportStateVerifyIgnore: []string{"key"},
+				// GET cannot reconstruct the one-time secret or the propagation
+				// window returned by the request that disabled the key.
+				ImportStateVerifyIgnore: []string{"key", "propagation_seconds"},
 			},
 			{
 				Config: providerConfig() + fmt.Sprintf(`

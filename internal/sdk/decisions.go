@@ -18,7 +18,7 @@ import (
 	"net/url"
 )
 
-// Decisions - Alpha feature endpoints for Decisions requests
+// Decisions endpoints
 type Decisions struct {
 	rootSDK          *OpenRouter
 	sdkConfiguration config.SDKConfiguration
@@ -34,8 +34,39 @@ func newDecisions(rootSDK *OpenRouter, sdkConfig config.SDKConfiguration, hooks 
 }
 
 // Create - Submit a Decisions request
-// Asks a Decisions model typed questions (`noul`, `choice`, `score`, `box`) about the content in `state` and returns one typed answer per question with its probabilities. Images, audio and video go in `state` as `image_url`, `input_audio` and `video_url` parts; PNG and JPEG images can instead go once in `assets` and be referenced by key. Which question types, media parts and asset references an endpoint accepts depends on the provider; a request an endpoint cannot serve fails with `400` before anything is sent upstream. See the [Multimodal Decisions guide](/docs/guides/community/multimodal-decisions) for the per-provider table. Typed fields (text, numbers, dates, lists, estimates, forecasts) come from [`POST /api/alpha/extractions`](/docs/guides/community/extractions), which takes the same envelope with `fields` in place of `questions` (text `state` only; images and PDFs go in `assets`). Alpha: the shape may change.
-func (s *Decisions) Create(ctx context.Context, request shared.DecisionsRequest, opts ...operations.Option) (*operations.CreateAPIAlphaDecisionsResponse, error) {
+// Asks a Decisions model typed questions about the content in `state` and returns one typed answer per question. Every `/api/alpha/decisions` body works here unchanged; the [Decisions v1 guide](/docs/guides/features/decisions-v1) walks through each question type.
+//
+// ### Question types
+//
+// | `type` | Answer |
+// | --- | --- |
+// | `noul` | Probability the statement is true |
+// | `predicate` | Same as `noul` |
+// | `choice` | Winning key and probabilities |
+// | `score` | Expected score and probabilities |
+// | `box` | Bounding box in an image |
+// | `extract_text` | String |
+// | `extract_number` | Number |
+// | `extract_date` | ISO date |
+// | `extract_time` | Time of day |
+// | `extract_datetime` | ISO date and time |
+// | `extract_duration` | Length of time |
+// | `extract_estimate` | Number or date distribution |
+// | `extract_forecast` | One estimate per step |
+// | `multi_extract_text` | List of strings |
+// | `multi_extract_number` | List of numbers |
+// | `multi_extract_date` | List of ISO dates |
+//
+// `extract_*` and `multi_extract_*` questions take their settings in `criteria`. A value answer's `value` is `null` when the probability of no answer passes `criteria.null_threshold`, and `choice` and `score` answers can omit `probabilities`.
+//
+// ### Mixed requests
+//
+// A request that mixes value questions with `noul`, `predicate`, `choice`, `score` or `box` runs as one generation on an endpoint that serves both. The answers are merged, usage is summed, and the request succeeds or fails as a whole. See [Mixed requests](/docs/guides/features/decisions-v1#mixed-requests).
+//
+// ### Errors
+//
+// A question type, setting or asset the endpoint cannot serve fails with `400` before anything is sent upstream. A failed request is not billed. See [Capability errors](/docs/guides/features/decisions-v1#capability-errors).
+func (s *Decisions) Create(ctx context.Context, request shared.DecisionsV1Request, opts ...operations.Option) (*operations.CreateDecisionsResponse, error) {
 	o := operations.Options{}
 	supportedOptions := []string{
 		operations.SupportedOptionRetries,
@@ -48,12 +79,13 @@ func (s *Decisions) Create(ctx context.Context, request shared.DecisionsRequest,
 		}
 	}
 
-	baseURL := utils.ReplaceParameters(operations.CreateAPIAlphaDecisionsServerList[0], map[string]string{})
-	if o.ServerURL != nil {
+	var baseURL string
+	if o.ServerURL == nil {
+		baseURL = utils.ReplaceParameters(s.sdkConfiguration.GetServerDetails())
+	} else {
 		baseURL = *o.ServerURL
 	}
-
-	opURL, err := url.JoinPath(baseURL, "/api/alpha/decisions")
+	opURL, err := url.JoinPath(baseURL, "/decisions")
 	if err != nil {
 		return nil, fmt.Errorf("error generating URL: %w", err)
 	}
@@ -63,7 +95,7 @@ func (s *Decisions) Create(ctx context.Context, request shared.DecisionsRequest,
 		SDKConfiguration: s.sdkConfiguration,
 		BaseURL:          baseURL,
 		Context:          ctx,
-		OperationID:      "createApiAlphaDecisions",
+		OperationID:      "createDecisions",
 		OAuth2Scopes:     nil,
 		SecuritySource:   s.sdkConfiguration.Security,
 	}
@@ -114,7 +146,7 @@ func (s *Decisions) Create(ctx context.Context, request shared.DecisionsRequest,
 					Exponent:        1.5,
 					MaxElapsedTime:  3600000,
 				},
-				RetryConnectionErrors: true,
+				RetryConnectionErrors: false,
 			}
 		}
 	}
@@ -124,7 +156,7 @@ func (s *Decisions) Create(ctx context.Context, request shared.DecisionsRequest,
 		httpRes, err = utils.Retry(ctx, utils.Retries{
 			Config: retryConfig,
 			StatusCodes: []string{
-				"5XX",
+				"429",
 			},
 		}, func() (*http.Response, error) {
 			if req.Body != nil && req.Body != http.NoBody && req.GetBody != nil {
@@ -198,7 +230,7 @@ func (s *Decisions) Create(ctx context.Context, request shared.DecisionsRequest,
 		}
 	}
 
-	res := &operations.CreateAPIAlphaDecisionsResponse{
+	res := &operations.CreateDecisionsResponse{
 		StatusCode:  httpRes.StatusCode,
 		ContentType: httpRes.Header.Get("Content-Type"),
 		RawResponse: httpRes,
@@ -213,12 +245,12 @@ func (s *Decisions) Create(ctx context.Context, request shared.DecisionsRequest,
 				return nil, err
 			}
 
-			var out shared.DecisionsResponse
+			var out shared.DecisionsV1Response
 			if err := utils.UnmarshalJsonFromResponseBody(bytes.NewBuffer(rawBody), &out, ""); err != nil {
 				return nil, err
 			}
 
-			res.DecisionsResponse = &out
+			res.DecisionsV1Response = &out
 		default:
 			rawBody, err := utils.ConsumeRawBody(httpRes)
 			if err != nil {
