@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: 41c09ae606304c775d74eedc8e16aeac
+  docChecksum: 8cdb442940d2d8325dbf0e7dae543938
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.462
-  configChecksum: 615e0f0e9d6ad7d2c57dcb38def07c71
+  releaseVersion: 0.3.463
+  configChecksum: c11048d7ed8cf7711a5b34d27e859297
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: 3914e7f6-8aa8-496a-914e-e6eec5c286ac
-  pristine_commit_hash: 4f163d797c5acfc08af376f69a659cc6eec3557f
-  pristine_tree_hash: 204b1e2b9e5256bd4dea7eeb7632e2217af3ede8
+  generation_id: e6930b2b-4d5b-48df-bd1f-a620ed2d3bb8
+  pristine_commit_hash: 8847e780fc0fd352261605ca4a3079a35eedf61d
+  pristine_tree_hash: 76d8c1dd0a7b94e03caae60d6c0e0276ee5afc55
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -189,8 +189,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:0ac9bd6685c740f3561f9f8b541f205e38d58945
-    pristine_git_object: 5be06ab5fe0e2873f33ae8f5d0482578260ce998
+    last_write_checksum: sha1:2a9ffbc9ffc3468523e9b8b34be9a45248740ab8
+    pristine_git_object: 02a641562f6943719e57d8dfd352f63ca6f5b440
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -1621,8 +1621,8 @@ trackedFiles:
     pristine_git_object: 6411ded6f384551aa65e2dc2ba1b0a0aa518dced
   internal/sdk/files.go:
     id: 37ef87cd5db4
-    last_write_checksum: sha1:3f78e6ce09c7cd7a347f2e8689998d7c7f6f3b9e
-    pristine_git_object: b13cf9f6192666267bb1c8ed287ed0c7973fd8ac
+    last_write_checksum: sha1:0db01e8edc9f63ee5e7fe721ef66030f382a1b68
+    pristine_git_object: 987e9629c048d2fd81e305570cc93e9009409e75
   internal/sdk/generations.go:
     id: 3af0bc3ca334
     last_write_checksum: sha1:baea8fd4cf1eb2088e49de01947dd762782bd2ec
@@ -1837,8 +1837,8 @@ trackedFiles:
     pristine_git_object: 7939c23eb5465f41f8a41a2ba4bd3c4e475b4e46
   internal/sdk/models/operations/createoauthtoken.go:
     id: 563ec2136726
-    last_write_checksum: sha1:defd699b7dad42513464ab1ace00a15bae2bc623
-    pristine_git_object: 6f3a900d1027d8ef1b656df4454cf2f2ac98c827
+    last_write_checksum: sha1:09ea0017ba52e44196823d6eda9a1848021e3b9b
+    pristine_git_object: 9081365776e8a4e93f4be386efd1653af5060d40
   internal/sdk/models/operations/createobservabilitydestination.go:
     id: 83f6f1865e7c
     last_write_checksum: sha1:7843edd407704f0c8ee8e6e28373ec1883cb15b3
@@ -2059,6 +2059,10 @@ trackedFiles:
     id: 641963d1ac41
     last_write_checksum: sha1:965fbbb9ab7332203a8d167d2981b89cf1376da2
     pristine_git_object: afc5c17a0bdc4330a9bb696c3c6b6577d061e019
+  internal/sdk/models/operations/getfilesusage.go:
+    id: 5b57778108d4
+    last_write_checksum: sha1:71514641faafa468c7add851ebd382cd87e8d332
+    pristine_git_object: 4d7de020462d0000cbc88d36ea2d234fa325634b
   internal/sdk/models/operations/getgeneration.go:
     id: 780899aa267c
     last_write_checksum: sha1:3d9ed467838fe96efaff4da7a97db788fb3f9bac
@@ -4929,8 +4933,8 @@ trackedFiles:
     pristine_git_object: 1ee5ce6063df361e387379a59c6ba08ab345be6c
   internal/sdk/models/shared/oautherrorresponse.go:
     id: d673d2bb10d1
-    last_write_checksum: sha1:9c44c18fb51ef55c4b8495c2ebc0a45846813eb1
-    pristine_git_object: 0bd4ca4d75c1b16f7466dc3711e80864978af857
+    last_write_checksum: sha1:9418696fe2da12fce38cef6bcddead202f47a0e6
+    pristine_git_object: 3dbacb7d2febbf26c555e41271d73032394dc3b4
   internal/sdk/models/shared/oauthjwks.go:
     id: 129a23efe6f3
     last_write_checksum: sha1:cc5b84a88fefd2e5cbb28073e8c60de926c6de9f
@@ -6089,8 +6093,8 @@ trackedFiles:
     pristine_git_object: 95492f479e1a8778b76a3ace5ddf322eb29a3f79
   internal/sdk/models/shared/tokenexchangerequest.go:
     id: 1aff6ddf745f
-    last_write_checksum: sha1:8e0952b46d52c8586ccc559703b8feee4607adca
-    pristine_git_object: cac469ef14ff1cabe225ca62070934891eccd4a7
+    last_write_checksum: sha1:6e6842cfeb0bb99fba47fa0dc2c239ede302088f
+    pristine_git_object: aec6ff428ad25463a44dc59ffb2bc7f2f30151b3
   internal/sdk/models/shared/tokenexchangeresponse.go:
     id: 8e53a584498a
     last_write_checksum: sha1:47b9d7ae6fffc752f12a23dd45f5f52c752d015e
@@ -6481,8 +6485,8 @@ trackedFiles:
     pristine_git_object: 56559cdc917d623e8dc39291916d7fcfe8e5d135
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:712f617fbb3d20441b8dddd68cc9eb351c29c3b0
-    pristine_git_object: 304294255ffc0b565b942882d36352bef630e58f
+    last_write_checksum: sha1:ecc8d206e128737b2765892bfb0ed39899f33064
+    pristine_git_object: 7dfede488b63cbb71ba6d242f92a92e467e25a6d
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
@@ -12289,4 +12293,24 @@ examples:
           application/json: {"error": {"code": 524, "message": "Request timed out. Please try again later."}}
         "529":
           application/json: {"error": {"code": 529, "message": "Provider returned error"}}
+  getFilesUsage:
+    speakeasy-default-get-files-usage:
+      parameters:
+        query:
+          workspace_id: "a103d8b6-42f0-4e50-9a3c-bf41e2c3c1a7"
+      responses:
+        "200":
+          application/json: {"limit_bytes": 10737418240, "used_bytes": 1048576, "workspace": {"file_bytes": 1024000, "session_bytes": 24576, "workspace_id": "11111111-1111-4111-8111-111111111111"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
 examplesVersion: 1.0.2
