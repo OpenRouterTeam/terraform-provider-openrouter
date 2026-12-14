@@ -7,6 +7,7 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/internal/utils"
 )
 
+// DecisionsV1ExtractNumberQuestionCriteria - Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
 type DecisionsV1ExtractNumberQuestionCriteria struct {
 	// Decimal places kept in `value`.
 	Decimals *int64 `json:"decimals,omitzero"`
@@ -62,6 +63,7 @@ func (d *DecisionsV1ExtractNumberQuestionCriteria) GetUnit() *string {
 
 // DecisionsV1ExtractNumberQuestion - A number read or computed from the state.
 type DecisionsV1ExtractNumberQuestion struct {
+	// Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
 	Criteria *DecisionsV1ExtractNumberQuestionCriteria `json:"criteria,omitzero"`
 	// What the answer should contain.
 	Instructions *string `json:"instructions,omitzero"`
