@@ -11,6 +11,7 @@ type ModelReasoning struct {
 	DefaultEffort     types.String   `tfsdk:"default_effort"`
 	DefaultEnabled    types.Bool     `tfsdk:"default_enabled"`
 	Mandatory         types.Bool     `tfsdk:"mandatory"`
+	Persistent        types.Bool     `tfsdk:"persistent"`
 	SupportedEfforts  []types.String `tfsdk:"supported_efforts"`
 	SupportsMaxTokens types.Bool     `tfsdk:"supports_max_tokens"`
 }

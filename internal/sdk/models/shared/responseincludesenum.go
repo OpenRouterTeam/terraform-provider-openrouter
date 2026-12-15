@@ -19,6 +19,7 @@ const (
 	ResponseIncludesEnumCodeInterpreterCallOutputs       ResponseIncludesEnum = "code_interpreter_call.outputs"
 	ResponseIncludesEnumWebSearchCallResults             ResponseIncludesEnum = "web_search_call.results"
 	ResponseIncludesEnumWebSearchCallActionSources       ResponseIncludesEnum = "web_search_call.action.sources"
+	ResponseIncludesEnumMessageOutputTextLogprobs        ResponseIncludesEnum = "message.output_text.logprobs"
 )
 
 func (e ResponseIncludesEnum) ToPointer() *ResponseIncludesEnum {
@@ -45,6 +46,8 @@ func (e *ResponseIncludesEnum) UnmarshalJSON(data []byte) error {
 	case "web_search_call.results":
 		fallthrough
 	case "web_search_call.action.sources":
+		fallthrough
+	case "message.output_text.logprobs":
 		*e = ResponseIncludesEnum(v)
 		return nil
 	default:
