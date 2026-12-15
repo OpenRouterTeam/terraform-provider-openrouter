@@ -41,6 +41,7 @@ var _ resource.ResourceWithValidateConfig = &ObservabilityDestinationResource{}
 // that never carry a credential.
 var observabilityPublicConfigFields = map[string]bool{
 	"account":                           true,
+	"auth_mode":                         true,
 	"bucket_name":                       true,
 	"database":                          true,
 	"entity":                            true,

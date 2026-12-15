@@ -28289,7 +28289,6 @@ components:
                     - ''
               x-speakeasy-param-sensitive: true
             authMode:
-              default: 'access_keys'
               description: 'IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don''t share long-lived keys.'
               enum:
                 - 'access_keys'

@@ -963,7 +963,7 @@ func (e *UpdateObservabilityDestinationResponseProvider) UnmarshalJSON(data []by
 type UpdateObservabilityDestinationResponseConfigS3 struct {
 	AccessKeyID *string `json:"accessKeyId,omitzero"`
 	// IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.
-	AuthMode   *UpdateObservabilityDestinationResponseAuthMode `default:"access_keys" json:"authMode"`
+	AuthMode   *UpdateObservabilityDestinationResponseAuthMode `json:"authMode,omitzero"`
 	BucketName string                                          `json:"bucketName"`
 	// Only for S3-compatible services like Cloudflare R2 (https://account-id.r2.cloudflarestorage.com) or MinIO. Leave blank for standard AWS S3.
 	Endpoint *string `json:"endpoint,omitzero"`

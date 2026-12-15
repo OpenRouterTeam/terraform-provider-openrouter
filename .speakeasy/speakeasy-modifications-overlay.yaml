@@ -635,3 +635,11 @@ actions:
   - target: $["paths"]["/keys"]["get"]
     update:
       x-speakeasy-max-method-params: 1
+
+  # The S3 destination's response `authMode` carries a spec default of
+  # `access_keys`. On the computed-only `s3.config.auth_mode` attribute that
+  # default lands in every plan, whose config value is always null, so an
+  # `iam_role` destination plans `"iam_role" -> (known after apply)` on every
+  # run. Without the default the attribute takes the value the API returns.
+  - target: $["components"]["schemas"]["ObservabilityS3Destination"]["properties"]["config"]["properties"]["authMode"]["default"]
+    remove: true

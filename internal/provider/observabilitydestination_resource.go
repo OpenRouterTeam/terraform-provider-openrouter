@@ -1852,8 +1852,7 @@ func (r *ObservabilityDestinationResource) Schema(ctx context.Context, req resou
 							},
 							"auth_mode": schema.StringAttribute{
 								Computed:    true,
-								Default:     stringdefault.StaticString(`access_keys`),
-								Description: `IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys. Default: "access_keys"`,
+								Description: `IAM role: OpenRouter assumes a role in your AWS account with short-lived STS credentials, so you don't share long-lived keys.`,
 							},
 							"bucket_name": schema.StringAttribute{
 								Computed: true,
