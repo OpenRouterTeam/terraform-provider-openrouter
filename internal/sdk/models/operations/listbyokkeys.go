@@ -139,6 +139,7 @@ const (
 	ProviderTencent                  Provider = "tencent"
 	ProviderTenstorrent              Provider = "tenstorrent"
 	ProviderThinkingmachines         Provider = "thinkingmachines"
+	ProviderTinfoil                  Provider = "tinfoil"
 	ProviderTogether                 Provider = "together"
 	ProviderTypesafe                 Provider = "typesafe"
 	ProviderUnbiased                 Provider = "unbiased"
@@ -409,6 +410,8 @@ func (e *Provider) UnmarshalJSON(data []byte) error {
 	case "tenstorrent":
 		fallthrough
 	case "thinkingmachines":
+		fallthrough
+	case "tinfoil":
 		fallthrough
 	case "together":
 		fallthrough

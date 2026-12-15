@@ -7,7 +7,7 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/internal/utils"
 )
 
-// DecisionsV1ExtractDurationQuestionCriteria - Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
+// DecisionsV1ExtractDurationQuestionCriteria - Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.
 type DecisionsV1ExtractDurationQuestionCriteria struct {
 	// Decimal places kept in `value`.
 	Decimals *int64 `json:"decimals,omitzero"`
@@ -63,7 +63,7 @@ func (d *DecisionsV1ExtractDurationQuestionCriteria) GetUnit() *string {
 
 // DecisionsV1ExtractDurationQuestion - A length of time.
 type DecisionsV1ExtractDurationQuestion struct {
-	// Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
+	// Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.
 	Criteria *DecisionsV1ExtractDurationQuestionCriteria `json:"criteria,omitzero"`
 	// What the answer should contain.
 	Instructions *string `json:"instructions,omitzero"`
