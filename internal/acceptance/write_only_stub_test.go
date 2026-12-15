@@ -917,8 +917,9 @@ func TestStubWriteOnlyBroadcastS3KeepsAuthMode(t *testing.T) {
 	})
 }
 
-// An IAM role destination keeps the auth_mode the API returns; a schema
-// default on the computed attribute would plan it back to access_keys.
+// An IAM role destination keeps the auth_mode the API returns. A schema default
+// on the computed attribute makes every plan propose an unknown value for it,
+// which is the churn this pins.
 func TestStubBroadcastS3IamRolePlansClean(t *testing.T) {
 	_, srv := newWriteOnlyStub(t)
 	cfg := s3DestConfig(srv.URL, `  config = {
