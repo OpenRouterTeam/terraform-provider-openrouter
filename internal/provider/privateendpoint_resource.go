@@ -97,7 +97,7 @@ func (r *PrivateEndpointResource) Schema(ctx context.Context, req resource.Schem
 				Computed:    true,
 				Optional:    true,
 				ElementType: types.StringType,
-				Description: `Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested parameters stay. Order and repeated names are ignored, but the list holds at most as many entries as there are declarable parameters, repeats included. ` + "`" + `tool_choice` + "`" + ` requires ` + "`" + `tools` + "`" + ` to be tested or declared.`,
+				Description: `Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. Order and repeated names are ignored, but the list holds at most as many entries as there are declarable parameters, repeats included. ` + "`" + `tool_choice` + "`" + ` requires ` + "`" + `tools` + "`" + ` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add ` + "`" + `tools` + "`" + ` to an endpoint that lacks it.`,
 				Validators: []validator.List{
 					listvalidator.SizeAtMost(26),
 				},
