@@ -41,6 +41,7 @@ var _ resource.ResourceWithValidateConfig = &ObservabilityDestinationResource{}
 // that never carry a credential.
 var observabilityPublicConfigFields = map[string]bool{
 	"account":                           true,
+	"auth_mode":                         true,
 	"bucket_name":                       true,
 	"database":                          true,
 	"entity":                            true,
@@ -95,7 +96,8 @@ func addObservabilityWriteOnlyAttributes(s *schema.Schema) {
 		ElementType: types.StringType,
 		Description: "Write-only credentials for the destination, as JSON-encoded values keyed like `config`. They are merged into `config` in the API request " +
 			"and never stored in Terraform state or plans. Requires Terraform 1.11 or later and `config_secrets_wo_version`. " +
-			"A key may appear in `config` or `config_secrets_wo`, not both, and keys the API returns in plain text (such as `username` or `region`) must go in `config`. " +
+			"A key may appear in `config` or `config_secrets_wo`, not both, and keys the API returns in plain text (such as `username`, `region` or `authMode`) must go in `config`. " +
+			"If an existing destination sets `authMode` here, move it into `config` before upgrading: the provider now rejects it at plan time. " +
 			"Each non-empty string in a value must be at least 4 characters long. While this is set, the computed `config` blocks in the response " +
 			"omit credentials, headers, and URLs not declared in `config`. " + writeOnlyMigrationNote,
 		Validators: []validator.Map{

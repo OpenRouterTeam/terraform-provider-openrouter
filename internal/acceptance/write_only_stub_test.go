@@ -58,7 +58,36 @@ type writeOnlyStub struct {
 }
 
 func (s *writeOnlyStub) record(r *http.Request, body map[string]any) {
-	s.requests = append(s.requests, recordedRequest{Method: r.Method, Path: r.URL.Path, Body: body})
+	s.requests = append(s.requests, recordedRequest{Method: r.Method, Path: r.URL.Path, Body: cloneBody(body)})
+}
+
+// cloneBody copies a decoded request body deeply, so the stub can apply its
+// defaults (the S3 authMode default, the fields it fills in on create) without
+// changing what the request is recorded as having sent.
+func cloneBody(in map[string]any) map[string]any {
+	if in == nil {
+		return nil
+	}
+	out := make(map[string]any, len(in))
+	for k, v := range in {
+		out[k] = cloneBodyValue(v)
+	}
+	return out
+}
+
+func cloneBodyValue(v any) any {
+	switch t := v.(type) {
+	case map[string]any:
+		return cloneBody(t)
+	case []any:
+		out := make([]any, len(t))
+		for i, e := range t {
+			out[i] = cloneBodyValue(e)
+		}
+		return out
+	default:
+		return v
+	}
 }
 
 // bodies returns the recorded request bodies for a method and path prefix.
@@ -146,6 +175,12 @@ func newWriteOnlyStub(t *testing.T) (*writeOnlyStub, *httptest.Server) {
 		s.mu.Lock()
 		defer s.mu.Unlock()
 		s.record(r, body)
+		// The API stores S3 configs with the schema default for authMode applied.
+		if cfg, ok := body["config"].(map[string]any); ok && body["type"] == "s3" {
+			if _, ok := cfg["authMode"]; !ok {
+				cfg["authMode"] = "access_keys"
+			}
+		}
 		body["id"] = "dest_stub_1"
 		body["workspace_id"] = "ws_stub"
 		body["created_at"] = "2026-08-19T00:00:00Z"
@@ -860,5 +895,85 @@ func TestStubWriteOnlyBroadcastImportFiltersRawEcho(t *testing.T) {
 				return nil
 			},
 		},
+	})
+}
+
+func s3DestConfig(serverURL, body string) string {
+	return fmt.Sprintf(`
+variable "secret" {
+  type      = string
+  sensitive = true
+  ephemeral = true
+}
+provider "openrouter" {
+  api_key    = "sk-or-stub"
+  server_url = %q
+}
+resource "openrouter_observability_destination" "test" {
+  name    = "tf-stub-s3"
+  type    = "s3"
+  enabled = false
+%s
+}
+`, serverURL, body)
+}
+
+// auth_mode is public metadata: write-only mode keeps it in state, so an
+// unchanged configuration plans clean instead of re-planning the s3 block.
+func TestStubWriteOnlyBroadcastS3KeepsAuthMode(t *testing.T) {
+	stub, srv := newWriteOnlyStub(t)
+	cfg := s3DestConfig(srv.URL, `  config = {
+    bucketName = jsonencode("bucket")
+    region     = jsonencode("us-east-1")
+  }
+  config_secrets_wo = {
+    accessKeyId     = jsonencode("AKIA${var.secret}")
+    secretAccessKey = jsonencode(var.secret)
+  }
+  config_secrets_wo_version = 1
+`)
+
+	woTestCase(t, []resource.TestStep{
+		{
+			Config:          cfg,
+			ConfigVariables: secretVar(woMarker),
+			Check: resource.ComposeTestCheckFunc(stateMarker(woMarker, false),
+				resource.TestCheckResourceAttr(destAddr, "s3.config.auth_mode", "access_keys"),
+				resource.TestCheckNoResourceAttr(destAddr, "s3.config.access_key_id"),
+				resource.TestCheckNoResourceAttr(destAddr, "s3.config.secret_access_key"),
+				// auth_mode in state comes from the response, not from the
+				// request: the recorded create body must not carry it.
+				requestHas(stub, http.MethodPost, "/observability/destinations", func(b map[string]any) error {
+					cfg, _ := b["config"].(map[string]any)
+					if _, ok := cfg["authMode"]; ok {
+						return fmt.Errorf("create request config = %v, want no authMode", cfg)
+					}
+					return nil
+				})),
+		},
+		{Config: cfg, ConfigVariables: secretVar(woMarker), PlanOnly: true},
+	})
+}
+
+// An IAM role destination keeps the auth_mode the API returns. A schema default
+// on the computed attribute makes every plan propose an unknown value for it,
+// which is the churn this pins.
+func TestStubBroadcastS3IamRolePlansClean(t *testing.T) {
+	_, srv := newWriteOnlyStub(t)
+	cfg := s3DestConfig(srv.URL, `  config = {
+    bucketName = jsonencode("bucket")
+    region     = jsonencode("us-east-1")
+    authMode   = jsonencode("iam_role")
+    roleArn    = jsonencode("arn:aws:iam::123456789012:role/openrouter-broadcast")
+  }
+`)
+
+	woTestCase(t, []resource.TestStep{
+		{
+			Config:          cfg,
+			ConfigVariables: secretVar(woMarker),
+			Check:           resource.TestCheckResourceAttr(destAddr, "s3.config.auth_mode", "iam_role"),
+		},
+		{Config: cfg, ConfigVariables: secretVar(woMarker), PlanOnly: true},
 	})
 }
