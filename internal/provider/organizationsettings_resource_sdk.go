@@ -5,6 +5,7 @@ package provider
 
 import (
 	"context"
+	tfTypes "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/provider/types"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/models/operations"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/models/shared"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -44,6 +45,17 @@ func (r *OrganizationSettingsResourceModel) RefreshFromOperationsUpdateOrganizat
 func (r *OrganizationSettingsResourceModel) RefreshFromSharedOrganizationSettings(ctx context.Context, resp *shared.OrganizationSettings) diag.Diagnostics {
 	var diags diag.Diagnostics
 
+	if resp.APIKeyTagPolicy == nil {
+		r.APIKeyTagPolicy = nil
+	} else {
+		r.APIKeyTagPolicy = &tfTypes.APIKeyTagPolicyRequest{}
+		r.APIKeyTagPolicy.IsAdminDefinedKeysOnly = types.BoolValue(resp.APIKeyTagPolicy.IsAdminDefinedKeysOnly)
+		r.APIKeyTagPolicy.IsTagsRequiredOnNewKeys = types.BoolValue(resp.APIKeyTagPolicy.IsTagsRequiredOnNewKeys)
+		r.APIKeyTagPolicy.RequiredTagKeys = make([]types.String, 0, len(resp.APIKeyTagPolicy.RequiredTagKeys))
+		for _, v := range resp.APIKeyTagPolicy.RequiredTagKeys {
+			r.APIKeyTagPolicy.RequiredTagKeys = append(r.APIKeyTagPolicy.RequiredTagKeys, types.StringValue(v))
+		}
+	}
 	r.ID = types.StringValue(resp.ID)
 	r.IsFilteredModelCatalogEnabled = types.BoolValue(resp.IsFilteredModelCatalogEnabled)
 
@@ -53,10 +65,32 @@ func (r *OrganizationSettingsResourceModel) RefreshFromSharedOrganizationSetting
 func (r *OrganizationSettingsResourceModel) ToSharedUpdateOrganizationSettingsRequest(ctx context.Context) (*shared.UpdateOrganizationSettingsRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
-	var isFilteredModelCatalogEnabled bool
-	isFilteredModelCatalogEnabled = r.IsFilteredModelCatalogEnabled.ValueBool()
+	var apiKeyTagPolicy *shared.APIKeyTagPolicyRequest
+	if r.APIKeyTagPolicy != nil {
+		var isAdminDefinedKeysOnly bool
+		isAdminDefinedKeysOnly = r.APIKeyTagPolicy.IsAdminDefinedKeysOnly.ValueBool()
 
+		var isTagsRequiredOnNewKeys bool
+		isTagsRequiredOnNewKeys = r.APIKeyTagPolicy.IsTagsRequiredOnNewKeys.ValueBool()
+
+		requiredTagKeys := make([]string, 0, len(r.APIKeyTagPolicy.RequiredTagKeys))
+		for requiredTagKeysIndex := range r.APIKeyTagPolicy.RequiredTagKeys {
+			requiredTagKeys = append(requiredTagKeys, r.APIKeyTagPolicy.RequiredTagKeys[requiredTagKeysIndex].ValueString())
+		}
+		apiKeyTagPolicy = &shared.APIKeyTagPolicyRequest{
+			IsAdminDefinedKeysOnly:  isAdminDefinedKeysOnly,
+			IsTagsRequiredOnNewKeys: isTagsRequiredOnNewKeys,
+			RequiredTagKeys:         requiredTagKeys,
+		}
+	}
+	isFilteredModelCatalogEnabled := new(bool)
+	if !r.IsFilteredModelCatalogEnabled.IsUnknown() && !r.IsFilteredModelCatalogEnabled.IsNull() {
+		*isFilteredModelCatalogEnabled = r.IsFilteredModelCatalogEnabled.ValueBool()
+	} else {
+		isFilteredModelCatalogEnabled = nil
+	}
 	out := shared.UpdateOrganizationSettingsRequest{
+		APIKeyTagPolicy:               apiKeyTagPolicy,
 		IsFilteredModelCatalogEnabled: isFilteredModelCatalogEnabled,
 	}
 
