@@ -176,7 +176,7 @@ func (r *APIKeyResource) Schema(ctx context.Context, req resource.SchemaRequest,
 			"limit": schema.Float64Attribute{
 				Computed:    true,
 				Optional:    true,
-				Description: `New spending limit for the API key in USD`,
+				Description: `New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.`,
 				Validators: []validator.Float64{
 					float64validator.AtLeast(0),
 				},
