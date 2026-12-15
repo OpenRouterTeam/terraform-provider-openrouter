@@ -136,6 +136,7 @@ const (
 	BYOKProviderSlugTencent                  BYOKProviderSlug = "tencent"
 	BYOKProviderSlugTenstorrent              BYOKProviderSlug = "tenstorrent"
 	BYOKProviderSlugThinkingmachines         BYOKProviderSlug = "thinkingmachines"
+	BYOKProviderSlugTinfoil                  BYOKProviderSlug = "tinfoil"
 	BYOKProviderSlugTogether                 BYOKProviderSlug = "together"
 	BYOKProviderSlugTypesafe                 BYOKProviderSlug = "typesafe"
 	BYOKProviderSlugUnbiased                 BYOKProviderSlug = "unbiased"
@@ -406,6 +407,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 	case "tenstorrent":
 		fallthrough
 	case "thinkingmachines":
+		fallthrough
+	case "tinfoil":
 		fallthrough
 	case "together":
 		fallthrough
