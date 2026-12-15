@@ -132,10 +132,12 @@ const (
 	BYOKProviderSlugSpeechify                BYOKProviderSlug = "speechify"
 	BYOKProviderSlugStepfun                  BYOKProviderSlug = "stepfun"
 	BYOKProviderSlugStreamlake               BYOKProviderSlug = "streamlake"
+	BYOKProviderSlugSubquadratic             BYOKProviderSlug = "subquadratic"
 	BYOKProviderSlugSwitchpoint              BYOKProviderSlug = "switchpoint"
 	BYOKProviderSlugTencent                  BYOKProviderSlug = "tencent"
 	BYOKProviderSlugTenstorrent              BYOKProviderSlug = "tenstorrent"
 	BYOKProviderSlugThinkingmachines         BYOKProviderSlug = "thinkingmachines"
+	BYOKProviderSlugTinfoil                  BYOKProviderSlug = "tinfoil"
 	BYOKProviderSlugTogether                 BYOKProviderSlug = "together"
 	BYOKProviderSlugTypesafe                 BYOKProviderSlug = "typesafe"
 	BYOKProviderSlugUnbiased                 BYOKProviderSlug = "unbiased"
@@ -399,6 +401,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "streamlake":
 		fallthrough
+	case "subquadratic":
+		fallthrough
 	case "switchpoint":
 		fallthrough
 	case "tencent":
@@ -406,6 +410,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 	case "tenstorrent":
 		fallthrough
 	case "thinkingmachines":
+		fallthrough
+	case "tinfoil":
 		fallthrough
 	case "together":
 		fallthrough

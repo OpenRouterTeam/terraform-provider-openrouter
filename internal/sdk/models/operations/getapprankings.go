@@ -15,10 +15,12 @@ import (
 type GetAppRankingsCategory string
 
 const (
-	GetAppRankingsCategoryCoding        GetAppRankingsCategory = "coding"
-	GetAppRankingsCategoryCreative      GetAppRankingsCategory = "creative"
-	GetAppRankingsCategoryProductivity  GetAppRankingsCategory = "productivity"
-	GetAppRankingsCategoryEntertainment GetAppRankingsCategory = "entertainment"
+	GetAppRankingsCategoryCoding         GetAppRankingsCategory = "coding"
+	GetAppRankingsCategoryCreative       GetAppRankingsCategory = "creative"
+	GetAppRankingsCategoryProductivity   GetAppRankingsCategory = "productivity"
+	GetAppRankingsCategoryEntertainment  GetAppRankingsCategory = "entertainment"
+	GetAppRankingsCategoryBusiness       GetAppRankingsCategory = "business"
+	GetAppRankingsCategoryDeveloperTools GetAppRankingsCategory = "developer-tools"
 )
 
 func (e GetAppRankingsCategory) ToPointer() *GetAppRankingsCategory {
@@ -37,6 +39,10 @@ func (e *GetAppRankingsCategory) UnmarshalJSON(data []byte) error {
 	case "productivity":
 		fallthrough
 	case "entertainment":
+		fallthrough
+	case "business":
+		fallthrough
+	case "developer-tools":
 		*e = GetAppRankingsCategory(v)
 		return nil
 	default:
@@ -48,21 +54,30 @@ func (e *GetAppRankingsCategory) UnmarshalJSON(data []byte) error {
 type Subcategory string
 
 const (
-	SubcategoryCliAgent         Subcategory = "cli-agent"
-	SubcategoryIdeExtension     Subcategory = "ide-extension"
-	SubcategoryCloudAgent       Subcategory = "cloud-agent"
-	SubcategoryProgrammingApp   Subcategory = "programming-app"
-	SubcategoryNativeAppBuilder Subcategory = "native-app-builder"
-	SubcategoryCreativeWriting  Subcategory = "creative-writing"
-	SubcategoryVideoGen         Subcategory = "video-gen"
-	SubcategoryImageGen         Subcategory = "image-gen"
-	SubcategoryAudioGen         Subcategory = "audio-gen"
-	SubcategoryRoleplay         Subcategory = "roleplay"
-	SubcategoryGame             Subcategory = "game"
-	SubcategoryWritingAssistant Subcategory = "writing-assistant"
-	SubcategoryGeneralChat      Subcategory = "general-chat"
-	SubcategoryPersonalAgent    Subcategory = "personal-agent"
-	SubcategoryLegal            Subcategory = "legal"
+	SubcategoryCliAgent           Subcategory = "cli-agent"
+	SubcategoryIdeExtension       Subcategory = "ide-extension"
+	SubcategoryCloudAgent         Subcategory = "cloud-agent"
+	SubcategoryProgrammingApp     Subcategory = "programming-app"
+	SubcategoryNativeAppBuilder   Subcategory = "native-app-builder"
+	SubcategoryAgentFramework     Subcategory = "agent-framework"
+	SubcategorySecurity           Subcategory = "security"
+	SubcategoryCreativeWriting    Subcategory = "creative-writing"
+	SubcategoryVideoGen           Subcategory = "video-gen"
+	SubcategoryImageGen           Subcategory = "image-gen"
+	SubcategoryAudioGen           Subcategory = "audio-gen"
+	SubcategoryDesign             Subcategory = "design"
+	SubcategoryRoleplay           Subcategory = "roleplay"
+	SubcategoryGame               Subcategory = "game"
+	SubcategoryWritingAssistant   Subcategory = "writing-assistant"
+	SubcategoryGeneralChat        Subcategory = "general-chat"
+	SubcategoryPersonalAgent      Subcategory = "personal-agent"
+	SubcategoryLegal              Subcategory = "legal"
+	SubcategoryResearch           Subcategory = "research"
+	SubcategoryEducation          Subcategory = "education"
+	SubcategoryWorkflowAutomation Subcategory = "workflow-automation"
+	SubcategoryMeetingAssistant   Subcategory = "meeting-assistant"
+	SubcategorySalesMarketing     Subcategory = "sales-marketing"
+	SubcategoryCustomerSupport    Subcategory = "customer-support"
 )
 
 func (e Subcategory) ToPointer() *Subcategory {
@@ -84,6 +99,10 @@ func (e *Subcategory) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "native-app-builder":
 		fallthrough
+	case "agent-framework":
+		fallthrough
+	case "security":
+		fallthrough
 	case "creative-writing":
 		fallthrough
 	case "video-gen":
@@ -91,6 +110,8 @@ func (e *Subcategory) UnmarshalJSON(data []byte) error {
 	case "image-gen":
 		fallthrough
 	case "audio-gen":
+		fallthrough
+	case "design":
 		fallthrough
 	case "roleplay":
 		fallthrough
@@ -103,6 +124,18 @@ func (e *Subcategory) UnmarshalJSON(data []byte) error {
 	case "personal-agent":
 		fallthrough
 	case "legal":
+		fallthrough
+	case "research":
+		fallthrough
+	case "education":
+		fallthrough
+	case "workflow-automation":
+		fallthrough
+	case "meeting-assistant":
+		fallthrough
+	case "sales-marketing":
+		fallthrough
+	case "customer-support":
 		*e = Subcategory(v)
 		return nil
 	default:

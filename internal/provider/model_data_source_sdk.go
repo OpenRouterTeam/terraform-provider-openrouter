@@ -163,6 +163,7 @@ func (r *ModelDataSourceModel) RefreshFromSharedModelResponse(ctx context.Contex
 			}
 			r.Data.Reasoning.DefaultEnabled = types.BoolPointerValue(resp.Data.Reasoning.DefaultEnabled)
 			r.Data.Reasoning.Mandatory = types.BoolValue(resp.Data.Reasoning.Mandatory)
+			r.Data.Reasoning.Persistent = types.BoolPointerValue(resp.Data.Reasoning.Persistent)
 			if resp.Data.Reasoning.SupportedEfforts != nil {
 				r.Data.Reasoning.SupportedEfforts = make([]types.String, 0, len(resp.Data.Reasoning.SupportedEfforts))
 				for _, v := range resp.Data.Reasoning.SupportedEfforts {

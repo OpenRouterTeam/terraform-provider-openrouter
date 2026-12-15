@@ -135,10 +135,12 @@ const (
 	ProviderSpeechify                Provider = "speechify"
 	ProviderStepfun                  Provider = "stepfun"
 	ProviderStreamlake               Provider = "streamlake"
+	ProviderSubquadratic             Provider = "subquadratic"
 	ProviderSwitchpoint              Provider = "switchpoint"
 	ProviderTencent                  Provider = "tencent"
 	ProviderTenstorrent              Provider = "tenstorrent"
 	ProviderThinkingmachines         Provider = "thinkingmachines"
+	ProviderTinfoil                  Provider = "tinfoil"
 	ProviderTogether                 Provider = "together"
 	ProviderTypesafe                 Provider = "typesafe"
 	ProviderUnbiased                 Provider = "unbiased"
@@ -402,6 +404,8 @@ func (e *Provider) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "streamlake":
 		fallthrough
+	case "subquadratic":
+		fallthrough
 	case "switchpoint":
 		fallthrough
 	case "tencent":
@@ -409,6 +413,8 @@ func (e *Provider) UnmarshalJSON(data []byte) error {
 	case "tenstorrent":
 		fallthrough
 	case "thinkingmachines":
+		fallthrough
+	case "tinfoil":
 		fallthrough
 	case "together":
 		fallthrough
