@@ -23,6 +23,25 @@ func (r *WorkspacesDataSourceModel) RefreshFromSharedListWorkspacesResponse(ctx 
 		for _, dataItem := range resp.Data {
 			var data tfTypes.Workspace
 
+			if dataItem.APIKeyTagPolicy == nil {
+				data.APIKeyTagPolicy = nil
+			} else {
+				data.APIKeyTagPolicy = &tfTypes.WorkspaceAPIKeyTagPolicy{}
+				if data.APIKeyTagPolicy.EffectiveRequiredTagKeys == nil {
+					data.APIKeyTagPolicy.EffectiveRequiredTagKeys = make([]types.String, 0, len(dataItem.APIKeyTagPolicy.EffectiveRequiredTagKeys))
+				}
+				for _, v := range dataItem.APIKeyTagPolicy.EffectiveRequiredTagKeys {
+					data.APIKeyTagPolicy.EffectiveRequiredTagKeys = append(data.APIKeyTagPolicy.EffectiveRequiredTagKeys, types.StringValue(v))
+				}
+				data.APIKeyTagPolicy.IsAdminDefinedKeysOnly = types.BoolValue(dataItem.APIKeyTagPolicy.IsAdminDefinedKeysOnly)
+				data.APIKeyTagPolicy.IsTagsRequiredOnNewKeys = types.BoolValue(dataItem.APIKeyTagPolicy.IsTagsRequiredOnNewKeys)
+				if data.APIKeyTagPolicy.RequiredTagKeys == nil {
+					data.APIKeyTagPolicy.RequiredTagKeys = make([]types.String, 0, len(dataItem.APIKeyTagPolicy.RequiredTagKeys))
+				}
+				for _, v := range dataItem.APIKeyTagPolicy.RequiredTagKeys {
+					data.APIKeyTagPolicy.RequiredTagKeys = append(data.APIKeyTagPolicy.RequiredTagKeys, types.StringValue(v))
+				}
+			}
 			data.CreatedAt = types.StringValue(dataItem.CreatedAt)
 			data.CreatedBy = types.StringPointerValue(dataItem.CreatedBy)
 			data.DefaultGuardrailID = types.StringValue(dataItem.DefaultGuardrailID)
