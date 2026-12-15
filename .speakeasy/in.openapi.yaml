@@ -3472,6 +3472,112 @@ components:
         - 'unmapped'
       example: 'rate_limit_exceeded'
       type: 'string'
+    ApiKeyTag:
+      description: 'An organization-wide tag key definition. It sets which values API keys may carry for the key; the tags on a single API key are set with `PATCH /api/v1/keys/{hash}`.'
+      example:
+        allowed_values:
+          - 'ads'
+          - 'infra'
+          - 'search'
+        is_values_locked: true
+        key: 'team'
+      properties:
+        allowed_values:
+          description: 'Approved values for the key, sorted.'
+          example:
+            - 'ads'
+            - 'infra'
+            - 'search'
+          items:
+            type: 'string'
+          type: 'array'
+        is_values_locked:
+          description: 'When true, members may give this key only a value from `allowed_values`. Locking a key applies across the whole organization.'
+          example: true
+          type: 'boolean'
+        key:
+          description: 'The tag key, as API keys carry it (for example `team` in `team:search`). Matched case-insensitively.'
+          example: 'team'
+          type: 'string'
+      required:
+        - 'key'
+        - 'is_values_locked'
+        - 'allowed_values'
+      type: 'object'
+    ApiKeyTagPolicy:
+      description: 'Rules for the tags on every API key in the organization. Each workspace''s own rules apply on top. Present only when the management key can view organization settings.'
+      example:
+        is_admin_defined_keys_only: false
+        is_tags_required_on_new_keys: true
+        required_tag_keys:
+          - 'team'
+      properties:
+        is_admin_defined_keys_only:
+          description: 'When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization''s API keys.'
+          example: false
+          type: 'boolean'
+        is_tags_required_on_new_keys:
+          description: 'When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.'
+          example: true
+          type: 'boolean'
+        required_tag_keys:
+          description: 'Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization''s own required keys.'
+          example:
+            - 'team'
+          items:
+            type: 'string'
+          maxItems: 5
+          type: 'array'
+      required:
+        - 'is_tags_required_on_new_keys'
+        - 'required_tag_keys'
+        - 'is_admin_defined_keys_only'
+      type: 'object'
+    ApiKeyTagPolicyRequest:
+      additionalProperties: false
+      description: 'Rules for the tags on every API key in the organization. Each workspace''s own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.'
+      example:
+        is_admin_defined_keys_only: false
+        is_tags_required_on_new_keys: true
+        required_tag_keys:
+          - 'team'
+      properties:
+        is_admin_defined_keys_only:
+          description: 'When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization''s API keys.'
+          example: false
+          type: 'boolean'
+        is_tags_required_on_new_keys:
+          description: 'When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.'
+          example: true
+          type: 'boolean'
+        required_tag_keys:
+          description: 'Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization''s own required keys.'
+          example:
+            - 'team'
+          items:
+            type: 'string'
+          maxItems: 5
+          type: 'array'
+      required:
+        - 'is_tags_required_on_new_keys'
+        - 'required_tag_keys'
+        - 'is_admin_defined_keys_only'
+      type: 'object'
+    ApiKeyTagResponse:
+      example:
+        data:
+          allowed_values:
+            - 'ads'
+            - 'infra'
+            - 'search'
+          is_values_locked: true
+          key: 'team'
+      properties:
+        data:
+          $ref: '#/components/schemas/ApiKeyTag'
+      required:
+        - 'data'
+      type: 'object'
     ApplyPatchCallItem:
       description: 'A tool call emitted by the model requesting a V4A patch operation. The client applies the patch and echoes an `apply_patch_call_output` on the next turn.'
       example:
@@ -7808,6 +7914,7 @@ components:
         - 'tencent'
         - 'tenstorrent'
         - 'thinkingmachines'
+        - 'tinfoil'
         - 'together'
         - 'typesafe'
         - 'unbiased'
@@ -11024,6 +11131,40 @@ components:
       type:
         - 'object'
         - 'null'
+    CreateApiKeyTagRequest:
+      additionalProperties: false
+      example:
+        allowed_values:
+          - 'ads'
+          - 'infra'
+          - 'search'
+        is_values_locked: true
+        key: 'team'
+      properties:
+        allowed_values:
+          default: []
+          description: 'Approved values for the key, at most 100. Replaces the stored list as a whole.'
+          example:
+            - 'ads'
+            - 'infra'
+            - 'search'
+          items:
+            type: 'string'
+          maxItems: 100
+          type: 'array'
+        is_values_locked:
+          default: false
+          description: 'When true, members may give this key only a value from `allowed_values`. Locking a key applies across the whole organization. Defaults to false.'
+          example: true
+          type: 'boolean'
+        key:
+          description: 'The tag key, as API keys carry it (for example `team` in `team:search`). Matched case-insensitively. Must not consist only of periods, so the key works as a URL path segment.'
+          example: 'team'
+          minLength: 1
+          type: 'string'
+      required:
+        - 'key'
+      type: 'object'
     CreateBudgetGuardrailPolicyRequest:
       properties:
         api_key_hashes:
@@ -11541,7 +11682,9 @@ components:
         limit_usd:
           description: 'Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.'
           example: 50
+          exclusiveMaximum: 1000000
           format: 'double'
+          minimum: 0.000001
           type:
             - 'number'
             - 'null'
@@ -11917,7 +12060,7 @@ components:
           minLength: 1
           type: 'string'
         declared_parameters:
-          description: 'Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested parameters stay. Order and repeated names are ignored, but the list holds at most as many entries as there are declarable parameters, repeats included. `tool_choice` requires `tools` to be tested or declared.'
+          description: 'Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. Order and repeated names are ignored, but the list holds at most as many entries as there are declarable parameters, repeats included. `tool_choice` requires `tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `tools` to an endpoint that lacks it.'
           example:
             - 'temperature'
             - 'seed'
@@ -13051,7 +13194,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             null_threshold:
               description: 'Probability of null above which `value` is null. Default 0.5.'
@@ -13121,7 +13264,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             null_threshold:
               description: 'Probability of null above which `value` is null. Default 0.5.'
@@ -13196,7 +13339,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             decimals:
               description: 'Decimal places kept in `value`.'
@@ -13308,7 +13451,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             max:
               anyOf:
@@ -13443,7 +13586,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             horizon:
               description: 'Number of forecast steps.'
@@ -13563,7 +13706,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             decimals:
               description: 'Decimal places kept in `value`.'
@@ -13641,7 +13784,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             null_threshold:
               description: 'Probability of null above which `value` is null. Default 0.5.'
@@ -13711,7 +13854,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             null_threshold:
               description: 'Probability of null above which `value` is null. Default 0.5.'
@@ -13795,7 +13938,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             null_threshold:
               description: 'Probability of null above which `value` is null. Default 0.5.'
@@ -13881,7 +14024,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             decimals:
               description: 'Decimal places kept in `value`.'
@@ -13973,7 +14116,7 @@ components:
       properties:
         criteria:
           additionalProperties: false
-          description: 'Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.'
+          description: 'Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.'
           properties:
             null_threshold:
               description: 'Probability of null above which `value` is null. Default 0.5.'
@@ -14040,7 +14183,7 @@ components:
         assets:
           additionalProperties:
             $ref: '#/components/schemas/ExtractionAsset'
-          description: 'Assets keyed by reference string. Value questions read images and PDFs from here. Write a reference wherever the asset belongs in `state` or a question `instructions`; every asset must be referenced at least once. A value-only request with an empty or omitted `state` is the exception: its assets are read without a reference, as on `/api/alpha/extractions`. Requests with `noul`, `choice`, `score` or `box` questions follow `/api/alpha/decisions`, which takes PNG and JPEG assets only and always requires a reference. When value questions carry two or more assets, an object or array `state` cannot name an asset as a whole value (for example `{"receipt": "receipt_a"}`), because the extractor reads images by position and cannot map the key; that returns 400. Name it inside a string `state` or a question `instructions` instead.'
+          description: 'Assets keyed by reference string. Value questions read images and PDFs from here. Write a reference wherever the asset belongs in `state` or a question `instructions`; every asset must be referenced at least once. A value-only request with an empty or omitted `state` is the exception: its assets are read without a reference. `noul`, `choice`, `score` and `box` questions also receive the assets referenced in `state` or in their own `instructions` or `criteria`, and those assets must be PNG or JPEG; an asset referenced only by value questions can be a PDF. When value questions carry two or more assets, an object or array `state` cannot name an asset as a whole value (for example `{"receipt": "receipt_a"}`), because the extractor reads images by position and cannot map the key; that returns 400. Name it inside a string `state` or a question `instructions` instead.'
           type: 'object'
         model:
           type: 'string'
@@ -14050,7 +14193,7 @@ components:
             - description: 'Provider routing preferences for the request.'
         questions:
           additionalProperties:
-            description: 'A typed question. `noul`, `choice`, `score` and `box` are the alpha Decisions questions, unchanged, and `predicate` is another name for `noul`. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number` and `multi_extract_date` answer with several values.'
+            description: 'A typed question. `noul`, `choice`, `score` and `box` are the original Decisions questions, and `predicate` is another name for `noul`. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number` and `multi_extract_date` answer with several values.'
             discriminator:
               mapping:
                 box: '#/components/schemas/DecisionsBoxQuestion'
@@ -14090,7 +14233,7 @@ components:
           description: 'Questions keyed by name; each answer is returned under the same key.'
           type: 'object'
         reference_date:
-          description: 'ISO date that anchors dates written without a year in `extract_date`, `extract_datetime` and `multi_extract_date` answers, as on `/api/alpha/extractions`. Other question types do not read it.'
+          description: 'ISO date that anchors dates written without a year in `extract_date`, `extract_datetime` and `multi_extract_date` answers. Other question types do not read it.'
           pattern: '^\d{4}-\d{2}-\d{2}$'
           type: 'string'
         session_id:
@@ -14429,6 +14572,24 @@ components:
         - $ref: '#/components/schemas/DeferredRegexSearch'
         - $ref: '#/components/schemas/DeferredBm25Search'
         - $ref: '#/components/schemas/DeferredCustomSearch'
+    DeleteApiKeyTagResponse:
+      example:
+        deleted: true
+        removed_from_key_count: 3
+      properties:
+        deleted:
+          const: true
+          description: 'Confirmation that the tag key was deleted'
+          example: true
+          type: 'boolean'
+        removed_from_key_count:
+          description: 'How many API keys carried the tag key and had it removed'
+          example: 3
+          type: 'integer'
+      required:
+        - 'deleted'
+        - 'removed_from_key_count'
+      type: 'object'
     DeleteBYOKKeyResponse:
       example:
         deleted: true
@@ -18229,8 +18390,9 @@ components:
         include_byok_in_budgets:
           type: 'boolean'
         limit_usd:
-          exclusiveMinimum: 0
-          minimum: 0
+          exclusiveMaximum: 1000000
+          format: 'double'
+          minimum: 0.000001
           type:
             - 'number'
             - 'null'
@@ -18259,9 +18421,8 @@ components:
           example: false
           type: 'boolean'
         limit_usd:
-          description: 'Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.'
+          description: 'Spending limit in USD'
           example: 50
-          format: 'double'
           type:
             - 'number'
             - 'null'
@@ -19435,7 +19596,7 @@ components:
           example: '2K'
           type: 'string'
         stream:
-          description: 'If true, partial images are streamed as SSE events as they become available. Only supported by providers with native streaming (currently OpenAI). Non-streaming providers ignore this flag and return a buffered response.'
+          description: 'If true, returns Server-Sent Events (SSE) on endpoints with `supports_streaming: true`. OpenRouter requests up to 2 partial images automatically on OpenAI streams (`partial_images` is not a separate request parameter), though whether intermediate `image_generation.partial_image` events arrive depends on the upstream model—OpenAI `gpt-image-2*` models emit only the final `image_generation.completed` event with no intermediate partial images. OpenRouter sends SSE comment keepalives while the image renders. Non-streaming endpoints ignore this flag and return a buffered response.'
           type: 'boolean'
         trace:
           $ref: '#/components/schemas/TraceConfig'
@@ -20889,6 +21050,24 @@ components:
         - 'data'
         - 'total_count'
       type: 'object'
+    ListApiKeyTagsResponse:
+      example:
+        data:
+          - allowed_values:
+              - 'ads'
+              - 'infra'
+              - 'search'
+            is_values_locked: true
+            key: 'team'
+      properties:
+        data:
+          description: 'Defined tag keys, sorted by key'
+          items:
+            $ref: '#/components/schemas/ApiKeyTag'
+          type: 'array'
+      required:
+        - 'data'
+      type: 'object'
     ListBudgetGuardrailPoliciesResponse:
       properties:
         data:
@@ -21312,7 +21491,7 @@ components:
       properties:
         data:
           items:
-            $ref: '#/components/schemas/PrivateEndpointSummary'
+            $ref: '#/components/schemas/PrivateEndpointListItem'
           type: 'array'
       required:
         - 'data'
@@ -23781,7 +23960,7 @@ components:
                 - 'Amazon Bedrock'
                 - 'Amazon Nova'
                 - 'Anthropic'
-                - 'AnyScale'
+                - 'Anyscale'
                 - 'Arcee AI'
                 - 'AssemblyAI'
                 - 'AtlasCloud'
@@ -23891,6 +24070,7 @@ components:
                 - 'Tencent'
                 - 'Tenstorrent'
                 - 'Thinking Machines'
+                - 'Tinfoil'
                 - 'Together'
                 - 'Unbiased'
                 - 'Upstage'
@@ -29618,6 +29798,7 @@ components:
             - 'type'
           type: 'object'
         - $ref: '#/components/schemas/ToolChoiceMcp'
+        - $ref: '#/components/schemas/ToolChoiceCustom'
       example: 'auto'
     OpenAIResponsesTruncation:
       enum:
@@ -30465,9 +30646,16 @@ components:
       type: 'object'
     OrganizationSettings:
       example:
+        api_key_tag_policy:
+          is_admin_defined_keys_only: false
+          is_tags_required_on_new_keys: true
+          required_tag_keys:
+            - 'team'
         id: 'org_2dHFtVWx2n56w6HkM0000000000'
         is_filtered_model_catalog_enabled: true
       properties:
+        api_key_tag_policy:
+          $ref: '#/components/schemas/ApiKeyTagPolicy'
         id:
           description: 'ID of the organization the settings belong to'
           example: 'org_2dHFtVWx2n56w6HkM0000000000'
@@ -33530,7 +33718,7 @@ components:
             - 'string'
             - 'null'
         declared_parameters:
-          description: 'Parameters you declared the upstream supports. Requests that use a parameter only route to this endpoint when it is tested or declared.'
+          description: 'Parameters you declared the upstream supports. Requests that use a parameter route to this endpoint when it is declared, tested, or was inherited from the catalog for this model and provider when the endpoint was created.'
           example:
             - 'temperature'
             - 'seed'
@@ -33727,6 +33915,17 @@ components:
       type:
         - 'string'
         - 'null'
+    PrivateEndpointListItem:
+      allOf:
+        - $ref: '#/components/schemas/PrivateEndpointSummary'
+        - properties:
+            is_owner:
+              description: 'Whether your organization manages this endpoint. `false` means your organization has a routing grant but someone else, usually OpenRouter, manages the endpoint, so get, update, delete and state-change calls return 404. Check `status` for whether the endpoint is currently routable.'
+              example: true
+              type: 'boolean'
+          required:
+            - 'is_owner'
+          type: 'object'
     PrivateEndpointParameterCheck:
       example:
         parameter: 'response_format'
@@ -34202,7 +34401,7 @@ components:
         - 'Amazon Bedrock'
         - 'Amazon Nova'
         - 'Anthropic'
-        - 'AnyScale'
+        - 'Anyscale'
         - 'Arcee AI'
         - 'AssemblyAI'
         - 'AtlasCloud'
@@ -34312,6 +34511,7 @@ components:
         - 'Tencent'
         - 'Tenstorrent'
         - 'Thinking Machines'
+        - 'Tinfoil'
         - 'Together'
         - 'Unbiased'
         - 'Upstage'
@@ -34783,6 +34983,9 @@ components:
         thinkingmachines:
           additionalProperties: {}
           type: 'object'
+        tinfoil:
+          additionalProperties: {}
+          type: 'object'
         together:
           additionalProperties: {}
           type: 'object'
@@ -35060,7 +35263,7 @@ components:
             - 'Amazon Bedrock'
             - 'Amazon Nova'
             - 'Anthropic'
-            - 'AnyScale'
+            - 'Anyscale'
             - 'Arcee AI'
             - 'AssemblyAI'
             - 'AtlasCloud'
@@ -35170,6 +35373,7 @@ components:
             - 'Tencent'
             - 'Tenstorrent'
             - 'Thinking Machines'
+            - 'Tinfoil'
             - 'Together'
             - 'Unbiased'
             - 'Upstage'
@@ -36660,6 +36864,7 @@ components:
         - 'code_interpreter_call.outputs'
         - 'web_search_call.results'
         - 'web_search_call.action.sources'
+        - 'message.output_text.logprobs'
       example: 'file_search_call.results'
       type: 'string'
     ResponseOutputText:
@@ -40804,6 +41009,22 @@ components:
         - 'mode'
         - 'tools'
       type: 'object'
+    ToolChoiceCustom:
+      description: 'Force the model to call a specific custom tool'
+      example:
+        name: 'apply_patch'
+        type: 'custom'
+      properties:
+        name:
+          type: 'string'
+        type:
+          enum:
+            - 'custom'
+          type: 'string'
+      required:
+        - 'type'
+        - 'name'
+      type: 'object'
     ToolChoiceMcp:
       description: 'Forces a call to the named MCP server; `name` narrows it to one of its tools'
       example:
@@ -41905,6 +42126,30 @@ components:
         - 'code'
         - 'message'
       type: 'object'
+    UpdateApiKeyTagRequest:
+      additionalProperties: false
+      example:
+        allowed_values:
+          - 'ads'
+          - 'infra'
+          - 'search'
+          - 'billing'
+      properties:
+        allowed_values:
+          description: 'Approved values for the key, at most 100. Replaces the stored list as a whole.'
+          example:
+            - 'ads'
+            - 'infra'
+            - 'search'
+          items:
+            type: 'string'
+          maxItems: 100
+          type: 'array'
+        is_values_locked:
+          description: 'When true, members may give this key only a value from `allowed_values`. Locking a key applies across the whole organization.'
+          example: true
+          type: 'boolean'
+      type: 'object'
     UpdateBudgetGuardrailPolicyRequest:
       properties:
         api_key_hashes:
@@ -42323,7 +42568,9 @@ components:
         limit_usd:
           description: 'New spending limit in USD'
           example: 75
+          exclusiveMaximum: 1000000
           format: 'double'
+          minimum: 0.000001
           type:
             - 'number'
             - 'null'
@@ -42593,13 +42840,20 @@ components:
       type: 'object'
     UpdateOrganizationSettingsRequest:
       additionalProperties: false
+      description: 'Fields to update. Omitted fields keep their value; send at least one.'
+      example:
+        api_key_tag_policy:
+          is_admin_defined_keys_only: true
+          is_tags_required_on_new_keys: true
+          required_tag_keys:
+            - 'team'
       properties:
+        api_key_tag_policy:
+          $ref: '#/components/schemas/ApiKeyTagPolicyRequest'
         is_filtered_model_catalog_enabled:
           description: 'When true, the signed-in dashboard lists only the models the organization can use. `GET /api/v1/models` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.'
           example: true
           type: 'boolean'
-      required:
-        - 'is_filtered_model_catalog_enabled'
       type: 'object'
     UpdatePrivateEndpointPromptCaching:
       description: 'Change only the named prompt-caching flags; omitted flags keep their stored value.'
@@ -42629,7 +42883,7 @@ components:
           minLength: 1
           type: 'string'
         declared_parameters:
-          description: 'Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested parameters stay. Order and repeated names are ignored, but the list holds at most as many entries as there are declarable parameters, repeats included. `tool_choice` requires `tools` to be tested or declared.'
+          description: 'Parameters the upstream supports beyond the tested ones. Replaces the earlier declaration; tested and catalog-inherited parameters stay. Order and repeated names are ignored, but the list holds at most as many entries as there are declarable parameters, repeats included. `tool_choice` requires `tools` to be in this list or already on the endpoint and tested, listed by the catalog, or not declared by you. A catalog listing does not add `tools` to an endpoint that lacks it.'
           example:
             - 'temperature'
             - 'seed'
@@ -43034,6 +43288,10 @@ components:
         name: 'Updated Workspace'
         slug: 'updated-workspace'
       properties:
+        api_key_tag_policy:
+          allOf:
+            - $ref: '#/components/schemas/ApiKeyTagPolicyRequest'
+            - description: 'This workspace''s rules for the tags on API keys. The organization''s rules apply on top. Replaced as a whole: send every field. A policy that members could not meet together with the organization''s returns 400.'
         default_image_model:
           description: 'Default image model for this workspace'
           example: 'openai/dall-e-3'
@@ -43161,9 +43419,11 @@ components:
           example: true
           type: 'boolean'
         limit_usd:
-          description: 'Spending limit in USD. Must be greater than 0.'
+          description: 'Spending limit in USD. Must be at least 0.000001 and less than 1000000.'
           example: 100
+          exclusiveMaximum: 1000000
           format: 'double'
+          minimum: 0.000001
           type: 'number'
       required:
         - 'limit_usd'
@@ -45127,6 +45387,8 @@ components:
         slug: 'production'
         updated_at: '2025-08-24T15:45:00Z'
       properties:
+        api_key_tag_policy:
+          $ref: '#/components/schemas/WorkspaceApiKeyTagPolicy'
         created_at:
           description: 'ISO 8601 timestamp of when the workspace was created'
           example: '2025-08-24T10:30:00Z'
@@ -45231,6 +45493,47 @@ components:
         - 'created_at'
         - 'updated_at'
         - 'created_by'
+      type: 'object'
+    WorkspaceApiKeyTagPolicy:
+      description: 'This workspace''s rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.'
+      example:
+        effective_required_tag_keys:
+          - 'cost-center'
+          - 'team'
+        is_admin_defined_keys_only: false
+        is_tags_required_on_new_keys: true
+        required_tag_keys:
+          - 'team'
+      properties:
+        effective_required_tag_keys:
+          description: 'Read-only. The tag keys new API keys in this workspace must carry: the organization''s required keys plus this workspace''s, for each policy that requires tags.'
+          example:
+            - 'cost-center'
+            - 'team'
+          items:
+            type: 'string'
+          type: 'array'
+        is_admin_defined_keys_only:
+          description: 'When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization''s API keys.'
+          example: false
+          type: 'boolean'
+        is_tags_required_on_new_keys:
+          description: 'When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.'
+          example: true
+          type: 'boolean'
+        required_tag_keys:
+          description: 'Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization''s own required keys.'
+          example:
+            - 'team'
+          items:
+            type: 'string'
+          maxItems: 5
+          type: 'array'
+      required:
+        - 'is_tags_required_on_new_keys'
+        - 'required_tag_keys'
+        - 'is_admin_defined_keys_only'
+        - 'effective_required_tag_keys'
       type: 'object'
     WorkspaceBudget:
       example:
@@ -45902,6 +46205,408 @@ paths:
       summary: 'Query analytics data'
       tags:
         - 'Analytics'
+  /api-key-tags:
+    get:
+      description: 'List the organization''s defined API key tag keys with their locks and approved values. Requires an organization-scoped management key. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'listApiKeyTags'
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                data:
+                  - allowed_values:
+                      - 'ads'
+                      - 'infra'
+                      - 'search'
+                    is_values_locked: true
+                    key: 'team'
+              schema:
+                $ref: '#/components/schemas/ListApiKeyTagsResponse'
+          description: 'Defined tag keys'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'List API key tag keys'
+      tags:
+        - 'API Key Tags'
+      x-speakeasy-name-override: 'list'
+    post:
+      description: 'Define a tag key for the whole organization, optionally locking it to approved values. Defining a key that already exists returns 409. Requires an organization-scoped management key. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'createApiKeyTag'
+      requestBody:
+        content:
+          application/json:
+            example:
+              allowed_values:
+                - 'ads'
+                - 'infra'
+                - 'search'
+              is_values_locked: true
+              key: 'team'
+            schema:
+              $ref: '#/components/schemas/CreateApiKeyTagRequest'
+        required: true
+      responses:
+        '201':
+          content:
+            application/json:
+              example:
+                data:
+                  allowed_values:
+                    - 'ads'
+                    - 'infra'
+                    - 'search'
+                  is_values_locked: true
+                  key: 'team'
+              schema:
+                $ref: '#/components/schemas/ApiKeyTagResponse'
+          description: 'Tag key defined'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '409':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 409
+                  message: 'Resource conflict. Please try again later.'
+              schema:
+                $ref: '#/components/schemas/ConflictResponse'
+          description: 'Conflict - Resource conflict or concurrent modification'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Define an API key tag key'
+      tags:
+        - 'API Key Tags'
+      x-speakeasy-name-override: 'create'
+  /api-key-tags/{key}:
+    delete:
+      description: 'Delete a defined tag key. This also removes the tag from every API key that carries it and from the required tag keys of the organization and every workspace. Deleting the last defined key while a policy requires tags and allows only defined keys returns 400. Requires an organization-scoped management key that can update organization settings, every API key, and the settings of every workspace. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'deleteApiKeyTag'
+      parameters:
+        - description: 'The tag key, as API keys carry it (for example `team` in `team:search`). Matched case-insensitively.'
+          in: 'path'
+          name: 'key'
+          required: true
+          schema:
+            description: 'The tag key, as API keys carry it (for example `team` in `team:search`). Matched case-insensitively.'
+            example: 'team'
+            minLength: 1
+            type: 'string'
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                deleted: true
+                removed_from_key_count: 3
+              schema:
+                $ref: '#/components/schemas/DeleteApiKeyTagResponse'
+          description: 'Tag key deleted'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Delete an API key tag key'
+      tags:
+        - 'API Key Tags'
+      x-speakeasy-name-override: 'delete'
+    get:
+      description: 'Get one defined API key tag key. Requires an organization-scoped management key. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'getApiKeyTag'
+      parameters:
+        - description: 'The tag key, as API keys carry it (for example `team` in `team:search`). Matched case-insensitively.'
+          in: 'path'
+          name: 'key'
+          required: true
+          schema:
+            description: 'The tag key, as API keys carry it (for example `team` in `team:search`). Matched case-insensitively.'
+            example: 'team'
+            minLength: 1
+            type: 'string'
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                data:
+                  allowed_values:
+                    - 'ads'
+                    - 'infra'
+                    - 'search'
+                  is_values_locked: true
+                  key: 'team'
+              schema:
+                $ref: '#/components/schemas/ApiKeyTagResponse'
+          description: 'The tag key'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Get an API key tag key'
+      tags:
+        - 'API Key Tags'
+      x-speakeasy-name-override: 'get'
+    patch:
+      description: 'Update a defined tag key''s lock or approved values. Omitted fields keep their value. Existing API key tags are not changed. Requires an organization-scoped management key. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      operationId: 'updateApiKeyTag'
+      parameters:
+        - description: 'The tag key, as API keys carry it (for example `team` in `team:search`). Matched case-insensitively.'
+          in: 'path'
+          name: 'key'
+          required: true
+          schema:
+            description: 'The tag key, as API keys carry it (for example `team` in `team:search`). Matched case-insensitively.'
+            example: 'team'
+            minLength: 1
+            type: 'string'
+      requestBody:
+        content:
+          application/json:
+            example:
+              allowed_values:
+                - 'ads'
+                - 'infra'
+                - 'search'
+                - 'billing'
+            schema:
+              $ref: '#/components/schemas/UpdateApiKeyTagRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                data:
+                  allowed_values:
+                    - 'ads'
+                    - 'infra'
+                    - 'search'
+                  is_values_locked: true
+                  key: 'team'
+              schema:
+                $ref: '#/components/schemas/ApiKeyTagResponse'
+          description: 'Tag key updated'
+        '400':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 400
+                  message: 'Invalid request parameters'
+              schema:
+                $ref: '#/components/schemas/BadRequestResponse'
+          description: 'Bad Request - Invalid request parameters or malformed input'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Missing Authentication header'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'Unauthorized - Authentication required or invalid credentials'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Only management keys can perform this operation'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Forbidden - Authentication successful but insufficient permissions'
+        '404':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 404
+                  message: 'Resource not found'
+              schema:
+                $ref: '#/components/schemas/NotFoundResponse'
+          description: 'Not Found - Resource does not exist'
+        '500':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 500
+                  message: 'Internal Server Error'
+              schema:
+                $ref: '#/components/schemas/InternalServerResponse'
+          description: 'Internal Server Error - Unexpected server error'
+      summary: 'Update an API key tag key'
+      tags:
+        - 'API Key Tags'
+      x-speakeasy-name-override: 'update'
   /api/alpha/decisions:
     post:
       description: 'Asks a Decisions model typed questions (`noul`, `choice`, `score`, `box`) about the content in `state` and returns one typed answer per question with its probabilities. Images, audio and video go in `state` as `image_url`, `input_audio` and `video_url` parts; PNG and JPEG images can instead go once in `assets` and be referenced by key. Which question types, media parts and asset references an endpoint accepts depends on the provider; a request an endpoint cannot serve fails with `400` before anything is sent upstream. See the [Multimodal Decisions guide](/docs/guides/community/multimodal-decisions) for the per-provider table. Typed fields (text, numbers, dates, lists, estimates, forecasts) come from [`POST /api/alpha/extractions`](/docs/guides/community/extractions), which takes the same envelope with `fields` in place of `questions` (text `state` only; images and PDFs go in `assets`). Alpha: the shape may change.'
@@ -48723,6 +49428,7 @@ paths:
               - 'tencent'
               - 'tenstorrent'
               - 'thinkingmachines'
+              - 'tinfoil'
               - 'together'
               - 'typesafe'
               - 'unbiased'
@@ -50842,7 +51548,7 @@ paths:
         type: 'offsetLimit'
   /decisions:
     post:
-      description: "Asks a Decisions model typed questions about the content in `state` and returns one typed answer per question. Every `/api/alpha/decisions` body works here unchanged; the [Decisions v1 guide](/docs/guides/features/decisions-v1) walks through each question type.\n\n### Question types\n\n| `type` | Answer |\n| --- | --- |\n| `noul` | Probability the statement is true |\n| `predicate` | Same as `noul` |\n| `choice` | Winning key and probabilities |\n| `score` | Expected score and probabilities |\n| `box` | Bounding box in an image |\n| `extract_text` | String |\n| `extract_number` | Number |\n| `extract_date` | ISO date |\n| `extract_time` | Time of day |\n| `extract_datetime` | ISO date and time |\n| `extract_duration` | Length of time |\n| `extract_estimate` | Number or date distribution |\n| `extract_forecast` | One estimate per step |\n| `multi_extract_text` | List of strings |\n| `multi_extract_number` | List of numbers |\n| `multi_extract_date` | List of ISO dates |\n\n`extract_*` and `multi_extract_*` questions take their settings in `criteria`. A value answer's `value` is `null` when the probability of no answer passes `criteria.null_threshold`, and `choice` and `score` answers can omit `probabilities`.\n\n### Mixed requests\n\nA request that mixes value questions with `noul`, `predicate`, `choice`, `score` or `box` runs as one generation on an endpoint that serves both. The answers are merged, usage is summed, and the request succeeds or fails as a whole. See [Mixed requests](/docs/guides/features/decisions-v1#mixed-requests).\n\n### Errors\n\nA question type, setting or asset the endpoint cannot serve fails with `400` before anything is sent upstream. A failed request is not billed. See [Capability errors](/docs/guides/features/decisions-v1#capability-errors)."
+      description: "Asks a Decisions model typed questions about the content in `state` and returns one typed answer per question. Every `/api/alpha/decisions` body works here unchanged; the [Decisions guide](/docs/guides/features/decisions) walks through each question type.\n\n### Question types\n\n| `type` | Answer |\n| --- | --- |\n| `noul` | Probability the statement is true |\n| `predicate` | Same as `noul` |\n| `choice` | Winning key and probabilities |\n| `score` | Expected score and probabilities |\n| `box` | Bounding box in an image |\n| `extract_text` | String |\n| `extract_number` | Number |\n| `extract_date` | ISO date |\n| `extract_time` | Time of day |\n| `extract_datetime` | ISO date and time |\n| `extract_duration` | Length of time |\n| `extract_estimate` | Number or date distribution |\n| `extract_forecast` | One estimate per step |\n| `multi_extract_text` | List of strings |\n| `multi_extract_number` | List of numbers |\n| `multi_extract_date` | List of ISO dates |\n\n`extract_*` and `multi_extract_*` questions take their settings in `criteria`. A value answer's `value` is `null` when the probability of no answer passes `criteria.null_threshold`, and `choice` and `score` answers can omit `probabilities`.\n\n### Mixed requests\n\nA request that mixes value questions with `noul`, `predicate`, `choice`, `score` or `box` runs as one generation on an endpoint that serves both. The answers are merged, usage is summed, and the request succeeds or fails as a whole. See [Mixed requests](/docs/guides/features/decisions#mixed-requests).\n\n### Errors\n\nA question type, setting or asset the endpoint cannot serve fails with `400` before anything is sent upstream. A failed request is not billed. See [Capability errors](/docs/guides/features/decisions#capability-errors)."
       operationId: 'createDecisions'
       requestBody:
         content:
@@ -52380,7 +53086,7 @@ paths:
           results: '$.data'
         type: 'cursor'
     post:
-      description: 'Uploads a file to be referenced in future API calls. The file is stored under the workspace of the authenticating API key. Maximum file size: 100 MB; empty files are rejected. The file type is determined from the file contents — not the filename or the declared content type — and must be a PDF, a PNG/JPEG/GIF/WebP image, a DOCX/XLSX/PPTX document, an MP3/WAV/FLAC/OGG audio file, or UTF-8 text. Text is reported by its structure as `application/json`, `application/x-ndjson`, `text/csv`, `text/markdown`, or `text/plain`.'
+      description: 'Uploads a file to be referenced in future API calls. The file is stored under the workspace of the authenticating API key. Maximum file size: 100 MB; empty files are rejected. The file type is determined from the file contents — not the filename or the declared content type — and must be a PDF, a PNG/JPEG/GIF/WebP image, a DOCX/XLSX/PPTX document, an MP3/WAV/FLAC/OGG audio file, an MP4 video, or UTF-8 text. Text is reported by its structure as `application/json`, `application/x-ndjson`, `text/csv`, `text/markdown`, or `text/plain`.'
       operationId: 'uploadFile'
       parameters:
         - description: 'Workspace to scope the request to. Defaults to the caller’s default workspace.'
@@ -59042,7 +59748,7 @@ paths:
                   example: true
                   type: 'boolean'
                 limit:
-                  description: 'Optional spending limit for the API key in USD'
+                  description: 'Optional spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.'
                   example: 50
                   exclusiveMaximum: 1000000
                   format: 'double'
@@ -59868,7 +60574,7 @@ paths:
                   example: true
                   type: 'boolean'
                 limit:
-                  description: 'New spending limit for the API key in USD'
+                  description: 'New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.'
                   example: 75
                   exclusiveMaximum: 1000000
                   format: 'double'
@@ -60639,12 +61345,12 @@ paths:
             description: 'Filter models by input modality. Comma-separated list of: text, image, audio, file.'
             example: 'text,image'
             type: 'string'
-        - description: 'Filter models by the request API paths they serve, as listed in each model''s `endpoints` field. Comma-separated; a model must serve every listed path. Valid values: /api/v1/chat/completions, /api/v1/completions, /api/v1/messages, /api/v1/responses, /api/v1/embeddings, /api/v1/rerank, /api/alpha/decisions, /api/alpha/extractions, /api/v1/videos, /api/v1/audio/speech, /api/v1/audio/transcriptions, /api/v1/images, /api/v1/batches. When set without `output_modalities`, models of every output modality are considered (the companion `/api/alpha/extractions` route is served by text and decisions models alike).'
+        - description: 'Filter models by the request API paths they serve, as listed in each model''s `endpoints` field. Comma-separated; a model must serve every listed path. Valid values: /api/v1/chat/completions, /api/v1/completions, /api/v1/messages, /api/v1/responses, /api/v1/embeddings, /api/v1/rerank, /api/v1/decisions, /api/alpha/extractions, /api/v1/videos, /api/v1/audio/speech, /api/v1/audio/transcriptions, /api/v1/images, /api/v1/batches. Alias paths (/api/alpha/decisions, /api/v1/images/generations) are also accepted and match their documented path. When set without `output_modalities`, models of every output modality are considered (the companion `/api/alpha/extractions` route is served by text and decisions models alike).'
           in: 'query'
           name: 'endpoints'
           required: false
           schema:
-            description: 'Filter models by the request API paths they serve, as listed in each model''s `endpoints` field. Comma-separated; a model must serve every listed path. Valid values: /api/v1/chat/completions, /api/v1/completions, /api/v1/messages, /api/v1/responses, /api/v1/embeddings, /api/v1/rerank, /api/alpha/decisions, /api/alpha/extractions, /api/v1/videos, /api/v1/audio/speech, /api/v1/audio/transcriptions, /api/v1/images, /api/v1/batches. When set without `output_modalities`, models of every output modality are considered (the companion `/api/alpha/extractions` route is served by text and decisions models alike).'
+            description: 'Filter models by the request API paths they serve, as listed in each model''s `endpoints` field. Comma-separated; a model must serve every listed path. Valid values: /api/v1/chat/completions, /api/v1/completions, /api/v1/messages, /api/v1/responses, /api/v1/embeddings, /api/v1/rerank, /api/v1/decisions, /api/alpha/extractions, /api/v1/videos, /api/v1/audio/speech, /api/v1/audio/transcriptions, /api/v1/images, /api/v1/batches. Alias paths (/api/alpha/decisions, /api/v1/images/generations) are also accepted and match their documented path. When set without `output_modalities`, models of every output modality are considered (the companion `/api/alpha/extractions` route is served by text and decisions models alike).'
             example: '/api/alpha/extractions'
             type: 'string'
         - description: 'Minimum context length (tokens). Models with smaller context are excluded.'
@@ -62454,6 +63160,11 @@ paths:
             application/json:
               example:
                 data:
+                  api_key_tag_policy:
+                    is_admin_defined_keys_only: false
+                    is_tags_required_on_new_keys: true
+                    required_tag_keys:
+                      - 'team'
                   id: 'org_2dHFtVWx2n56w6HkM0000000000'
                   is_filtered_model_catalog_enabled: true
               schema:
@@ -62525,6 +63236,11 @@ paths:
             application/json:
               example:
                 data:
+                  api_key_tag_policy:
+                    is_admin_defined_keys_only: false
+                    is_tags_required_on_new_keys: true
+                    required_tag_keys:
+                      - 'team'
                   id: 'org_2dHFtVWx2n56w6HkM0000000000'
                   is_filtered_model_catalog_enabled: true
               schema:
@@ -63690,7 +64406,7 @@ paths:
       x-speakeasy-name-override: 'getVersion'
   /private-endpoints:
     get:
-      description: 'List the organization''s private endpoints, including drafts. Requires the private endpoints entitlement. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'List the organization''s private endpoints, including drafts, plus non-draft endpoints it has a routing grant for but does not manage (`is_owner: false`). Requires the private endpoints entitlement. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'listPrivateEndpoints'
       responses:
         '200':
@@ -64054,7 +64770,7 @@ paths:
         - 'Private Endpoints'
       x-speakeasy-name-override: 'get'
     patch:
-      description: 'Change any of the endpoint fields you own in one call; only the fields present change, and the response is the whole endpoint. `pricing` and `declared_parameters` replace their stored value, `settings` changes only the fields it names (`null` clears a limit or restores the provider default); routing picks these up for subsequent requests on drafts and active endpoints alike. `declared_zdr` and `declared_region` change on drafts and active endpoints alike; on an active endpoint the change keeps its validation and tested parameters, and routing applies it to subsequent requests. `upstream_model_id` and `base_url` re-point a draft: an omitted `upstream_model_id` or `base_url` keeps the stored one, omitted data-policy declarations are kept while the upstream is unchanged and cleared when it changes, and any change to the upstream or declarations of a draft clears earlier validation. Naming `upstream_model_id` or `base_url` on an active endpoint returns 409 `already_active` and writes nothing, even alongside other fields; delete and re-create instead. Every group is checked before anything is written: 400 `parameters_invalid` when `tool_choice` is declared without `tools` tested or declared, 400 `settings_invalid` when `max_prompt_tokens` exceeds the context length, both completion APIs are off, or `excluded_parameters` names a tested parameter, 422 `pricing_invalid` for rates the provider strategy cannot represent, or `pricing_cache_read_unsupported` or `pricing_cache_write_unsupported` when that rate is a cache rate the strategy has no SKU for. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
+      description: 'Change any of the endpoint fields you own in one call; only the fields present change, and the response is the whole endpoint. `pricing` and `declared_parameters` replace their stored value, `settings` changes only the fields it names (`null` clears a limit or restores the provider default); routing picks these up for subsequent requests on drafts and active endpoints alike. `declared_zdr` and `declared_region` change on drafts and active endpoints alike; on an active endpoint the change keeps its validation and tested parameters, and routing applies it to subsequent requests. `upstream_model_id` and `base_url` re-point a draft: an omitted `upstream_model_id` or `base_url` keeps the stored one, omitted data-policy declarations are kept while the upstream is unchanged and cleared when it changes, and any change to the upstream or declarations of a draft clears earlier validation. Naming `upstream_model_id` or `base_url` on an active endpoint returns 409 `already_active` and writes nothing, even alongside other fields; delete and re-create instead. Every group is checked before anything is written: 400 `parameters_invalid` when `tool_choice` is declared without `tools` declared, or already on the endpoint and tested, listed by the catalog, or not declared by you, 400 `settings_invalid` when `max_prompt_tokens` exceeds the context length, both completion APIs are off, or `excluded_parameters` names a tested parameter, 422 `pricing_invalid` for rates the provider strategy cannot represent, or `pricing_cache_read_unsupported` or `pricing_cache_write_unsupported` when that rate is a cache rate the strategy has no SKU for. [Management key](/docs/guides/overview/auth/management-api-keys) required.'
       operationId: 'updatePrivateEndpoint'
       parameters:
         - description: 'Stable identifier of the private endpoint.'
@@ -71558,6 +72274,8 @@ servers:
     url: 'https://openrouter.ai/api/v1'
     x-speakeasy-server-id: 'production'
 tags:
+  - description: 'API Key Tags endpoints'
+    name: 'API Key Tags'
   - description: 'API key management endpoints'
     name: 'API Keys'
   - description: 'Analytics and usage endpoints'
