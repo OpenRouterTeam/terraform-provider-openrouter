@@ -66,7 +66,7 @@ func (r *PrivateEndpointDataSource) Schema(ctx context.Context, req datasource.S
 			"declared_parameters": schema.ListAttribute{
 				Computed:    true,
 				ElementType: types.StringType,
-				Description: `Parameters you declared the upstream supports. Requests that use a parameter only route to this endpoint when it is tested or declared.`,
+				Description: `Parameters you declared the upstream supports. Requests that use a parameter route to this endpoint when it is declared, tested, or was inherited from the catalog for this model and provider when the endpoint was created.`,
 			},
 			"declared_region": schema.StringAttribute{
 				Computed:    true,
