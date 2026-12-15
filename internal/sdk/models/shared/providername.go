@@ -133,6 +133,7 @@ const (
 	ProviderNameTencent             ProviderName = "Tencent"
 	ProviderNameTenstorrent         ProviderName = "Tenstorrent"
 	ProviderNameThinkingMachines    ProviderName = "Thinking Machines"
+	ProviderNameTinfoil             ProviderName = "Tinfoil"
 	ProviderNameTogether            ProviderName = "Together"
 	ProviderNameUnbiased            ProviderName = "Unbiased"
 	ProviderNameUpstage             ProviderName = "Upstage"
@@ -400,6 +401,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 	case "Tenstorrent":
 		fallthrough
 	case "Thinking Machines":
+		fallthrough
+	case "Tinfoil":
 		fallthrough
 	case "Together":
 		fallthrough

@@ -5,6 +5,7 @@ package provider
 
 import (
 	"context"
+	tfTypes "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/provider/types"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/models/operations"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/models/shared"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -29,6 +30,21 @@ func (r *WorkspaceResourceModel) RefreshFromSharedCreateWorkspaceResponse(ctx co
 func (r *WorkspaceResourceModel) RefreshFromSharedCreateWorkspaceResponseData(ctx context.Context, resp *shared.CreateWorkspaceResponseData) diag.Diagnostics {
 	var diags diag.Diagnostics
 
+	if resp.APIKeyTagPolicy == nil {
+		r.APIKeyTagPolicy = nil
+	} else {
+		r.APIKeyTagPolicy = &tfTypes.APIKeyTagPolicyRequest1{}
+		r.APIKeyTagPolicy.EffectiveRequiredTagKeys = make([]types.String, 0, len(resp.APIKeyTagPolicy.EffectiveRequiredTagKeys))
+		for _, v := range resp.APIKeyTagPolicy.EffectiveRequiredTagKeys {
+			r.APIKeyTagPolicy.EffectiveRequiredTagKeys = append(r.APIKeyTagPolicy.EffectiveRequiredTagKeys, types.StringValue(v))
+		}
+		r.APIKeyTagPolicy.IsAdminDefinedKeysOnly = types.BoolValue(resp.APIKeyTagPolicy.IsAdminDefinedKeysOnly)
+		r.APIKeyTagPolicy.IsTagsRequiredOnNewKeys = types.BoolValue(resp.APIKeyTagPolicy.IsTagsRequiredOnNewKeys)
+		r.APIKeyTagPolicy.RequiredTagKeys = make([]types.String, 0, len(resp.APIKeyTagPolicy.RequiredTagKeys))
+		for _, v := range resp.APIKeyTagPolicy.RequiredTagKeys {
+			r.APIKeyTagPolicy.RequiredTagKeys = append(r.APIKeyTagPolicy.RequiredTagKeys, types.StringValue(v))
+		}
+	}
 	r.CreatedAt = types.StringValue(resp.CreatedAt)
 	r.CreatedBy = types.StringPointerValue(resp.CreatedBy)
 	r.DefaultGuardrailID = types.StringValue(resp.DefaultGuardrailID)
@@ -83,6 +99,21 @@ func (r *WorkspaceResourceModel) RefreshFromSharedGetWorkspaceResponse(ctx conte
 func (r *WorkspaceResourceModel) RefreshFromSharedGetWorkspaceResponseData(ctx context.Context, resp *shared.GetWorkspaceResponseData) diag.Diagnostics {
 	var diags diag.Diagnostics
 
+	if resp.APIKeyTagPolicy == nil {
+		r.APIKeyTagPolicy = nil
+	} else {
+		r.APIKeyTagPolicy = &tfTypes.APIKeyTagPolicyRequest1{}
+		r.APIKeyTagPolicy.EffectiveRequiredTagKeys = make([]types.String, 0, len(resp.APIKeyTagPolicy.EffectiveRequiredTagKeys))
+		for _, v := range resp.APIKeyTagPolicy.EffectiveRequiredTagKeys {
+			r.APIKeyTagPolicy.EffectiveRequiredTagKeys = append(r.APIKeyTagPolicy.EffectiveRequiredTagKeys, types.StringValue(v))
+		}
+		r.APIKeyTagPolicy.IsAdminDefinedKeysOnly = types.BoolValue(resp.APIKeyTagPolicy.IsAdminDefinedKeysOnly)
+		r.APIKeyTagPolicy.IsTagsRequiredOnNewKeys = types.BoolValue(resp.APIKeyTagPolicy.IsTagsRequiredOnNewKeys)
+		r.APIKeyTagPolicy.RequiredTagKeys = make([]types.String, 0, len(resp.APIKeyTagPolicy.RequiredTagKeys))
+		for _, v := range resp.APIKeyTagPolicy.RequiredTagKeys {
+			r.APIKeyTagPolicy.RequiredTagKeys = append(r.APIKeyTagPolicy.RequiredTagKeys, types.StringValue(v))
+		}
+	}
 	r.CreatedAt = types.StringValue(resp.CreatedAt)
 	r.CreatedBy = types.StringPointerValue(resp.CreatedBy)
 	r.DefaultGuardrailID = types.StringValue(resp.DefaultGuardrailID)
@@ -137,6 +168,21 @@ func (r *WorkspaceResourceModel) RefreshFromSharedUpdateWorkspaceResponse(ctx co
 func (r *WorkspaceResourceModel) RefreshFromSharedUpdateWorkspaceResponseData(ctx context.Context, resp *shared.UpdateWorkspaceResponseData) diag.Diagnostics {
 	var diags diag.Diagnostics
 
+	if resp.APIKeyTagPolicy == nil {
+		r.APIKeyTagPolicy = nil
+	} else {
+		r.APIKeyTagPolicy = &tfTypes.APIKeyTagPolicyRequest1{}
+		r.APIKeyTagPolicy.EffectiveRequiredTagKeys = make([]types.String, 0, len(resp.APIKeyTagPolicy.EffectiveRequiredTagKeys))
+		for _, v := range resp.APIKeyTagPolicy.EffectiveRequiredTagKeys {
+			r.APIKeyTagPolicy.EffectiveRequiredTagKeys = append(r.APIKeyTagPolicy.EffectiveRequiredTagKeys, types.StringValue(v))
+		}
+		r.APIKeyTagPolicy.IsAdminDefinedKeysOnly = types.BoolValue(resp.APIKeyTagPolicy.IsAdminDefinedKeysOnly)
+		r.APIKeyTagPolicy.IsTagsRequiredOnNewKeys = types.BoolValue(resp.APIKeyTagPolicy.IsTagsRequiredOnNewKeys)
+		r.APIKeyTagPolicy.RequiredTagKeys = make([]types.String, 0, len(resp.APIKeyTagPolicy.RequiredTagKeys))
+		for _, v := range resp.APIKeyTagPolicy.RequiredTagKeys {
+			r.APIKeyTagPolicy.RequiredTagKeys = append(r.APIKeyTagPolicy.RequiredTagKeys, types.StringValue(v))
+		}
+	}
 	r.CreatedAt = types.StringValue(resp.CreatedAt)
 	r.CreatedBy = types.StringPointerValue(resp.CreatedBy)
 	r.DefaultGuardrailID = types.StringValue(resp.DefaultGuardrailID)
@@ -319,6 +365,24 @@ func (r *WorkspaceResourceModel) ToSharedCreateWorkspaceRequest(ctx context.Cont
 func (r *WorkspaceResourceModel) ToSharedUpdateWorkspaceRequest(ctx context.Context) (*shared.UpdateWorkspaceRequest, diag.Diagnostics) {
 	var diags diag.Diagnostics
 
+	var apiKeyTagPolicy *shared.APIKeyTagPolicyRequest
+	if r.APIKeyTagPolicy != nil {
+		var isAdminDefinedKeysOnly bool
+		isAdminDefinedKeysOnly = r.APIKeyTagPolicy.IsAdminDefinedKeysOnly.ValueBool()
+
+		var isTagsRequiredOnNewKeys bool
+		isTagsRequiredOnNewKeys = r.APIKeyTagPolicy.IsTagsRequiredOnNewKeys.ValueBool()
+
+		requiredTagKeys := make([]string, 0, len(r.APIKeyTagPolicy.RequiredTagKeys))
+		for requiredTagKeysIndex := range r.APIKeyTagPolicy.RequiredTagKeys {
+			requiredTagKeys = append(requiredTagKeys, r.APIKeyTagPolicy.RequiredTagKeys[requiredTagKeysIndex].ValueString())
+		}
+		apiKeyTagPolicy = &shared.APIKeyTagPolicyRequest{
+			IsAdminDefinedKeysOnly:  isAdminDefinedKeysOnly,
+			IsTagsRequiredOnNewKeys: isTagsRequiredOnNewKeys,
+			RequiredTagKeys:         requiredTagKeys,
+		}
+	}
 	defaultImageModel := new(string)
 	if !r.DefaultImageModel.IsUnknown() && !r.DefaultImageModel.IsNull() {
 		*defaultImageModel = r.DefaultImageModel.ValueString()
@@ -394,6 +458,7 @@ func (r *WorkspaceResourceModel) ToSharedUpdateWorkspaceRequest(ctx context.Cont
 		slug = nil
 	}
 	out := shared.UpdateWorkspaceRequest{
+		APIKeyTagPolicy:                 apiKeyTagPolicy,
 		DefaultImageModel:               defaultImageModel,
 		DefaultProviderSort:             defaultProviderSort,
 		DefaultTextModel:                defaultTextModel,
