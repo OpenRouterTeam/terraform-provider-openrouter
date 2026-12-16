@@ -7,10 +7,15 @@ import (
 	"context"
 	"fmt"
 	speakeasy_stringplanmodifier "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/planmodifiers/stringplanmodifier"
+	tfTypes "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/provider/types"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk"
+	speakeasy_boolvalidators "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/validators/boolvalidators"
+	speakeasy_listvalidators "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/validators/listvalidators"
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-framework/types/basetypes"
 )
@@ -31,8 +36,9 @@ type OrganizationSettingsResource struct {
 
 // OrganizationSettingsResourceModel describes the resource data model.
 type OrganizationSettingsResourceModel struct {
-	ID                            types.String `tfsdk:"id"`
-	IsFilteredModelCatalogEnabled types.Bool   `tfsdk:"is_filtered_model_catalog_enabled"`
+	APIKeyTagPolicy               *tfTypes.APIKeyTagPolicyRequest `tfsdk:"api_key_tag_policy"`
+	ID                            types.String                    `tfsdk:"id"`
+	IsFilteredModelCatalogEnabled types.Bool                      `tfsdk:"is_filtered_model_catalog_enabled"`
 }
 
 func (r *OrganizationSettingsResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -43,6 +49,39 @@ func (r *OrganizationSettingsResource) Schema(ctx context.Context, req resource.
 	resp.Schema = schema.Schema{
 		MarkdownDescription: "Settings of the organization the management key belongs to. The settings always exist, so creating this resource writes the declared values and destroying it only removes them from state; the last applied values stay in effect. Declare at most one `openrouter_organization_settings` per organization. There is nothing to import: declaring the resource adopts the settings by applying the declared values.",
 		Attributes: map[string]schema.Attribute{
+			"api_key_tag_policy": schema.SingleNestedAttribute{
+				Computed: true,
+				Optional: true,
+				Attributes: map[string]schema.Attribute{
+					"is_admin_defined_keys_only": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `When true, members may tag API keys only with tag keys that already exist: those defined in ` + "`" + `/api/v1/api-key-tags` + "`" + ` and those already set on one of the organization's API keys. Not Null`,
+						Validators: []validator.Bool{
+							speakeasy_boolvalidators.NotNull(),
+						},
+					},
+					"is_tags_required_on_new_keys": schema.BoolAttribute{
+						Computed:    true,
+						Optional:    true,
+						Description: `When true, every new API key must carry at least one tag, plus each key in ` + "`" + `required_tag_keys` + "`" + `. Not Null`,
+						Validators: []validator.Bool{
+							speakeasy_boolvalidators.NotNull(),
+						},
+					},
+					"required_tag_keys": schema.ListAttribute{
+						Computed:    true,
+						Optional:    true,
+						ElementType: types.StringType,
+						Description: `Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while ` + "`" + `is_tags_required_on_new_keys` + "`" + ` is true. At most 5, including the organization's own required keys. Not Null`,
+						Validators: []validator.List{
+							speakeasy_listvalidators.NotNull(),
+							listvalidator.SizeAtMost(5),
+						},
+					},
+				},
+				Description: `Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings. Replaced as a whole: send every field. A policy that some workspace could not meet returns 400.`,
+			},
 			"id": schema.StringAttribute{
 				Computed: true,
 				PlanModifiers: []planmodifier.String{
@@ -51,7 +90,8 @@ func (r *OrganizationSettingsResource) Schema(ctx context.Context, req resource.
 				Description: `ID of the organization the settings belong to`,
 			},
 			"is_filtered_model_catalog_enabled": schema.BoolAttribute{
-				Required:    true,
+				Computed:    true,
+				Optional:    true,
 				Description: `When true, the signed-in dashboard lists only the models the organization can use. ` + "`" + `GET /api/v1/models` + "`" + ` called with an API key always returns only the models that key can use, whatever this setting says; anonymous requests receive the public catalog.`,
 			},
 		},

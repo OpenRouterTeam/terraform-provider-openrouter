@@ -80,6 +80,7 @@ type ProviderOptions struct {
 	Infermatic               map[string]any `json:"infermatic,omitzero"`
 	Inflection               map[string]any `json:"inflection,omitzero"`
 	Inocloud                 map[string]any `json:"inocloud,omitzero"`
+	Inworld                  map[string]any `json:"inworld,omitzero"`
 	IoNet                    map[string]any `json:"io-net,omitzero"`
 	Ionstream                map[string]any `json:"ionstream,omitzero"`
 	Juice                    map[string]any `json:"juice,omitzero"`
@@ -154,11 +155,13 @@ type ProviderOptions struct {
 	Stealth                  map[string]any `json:"stealth,omitzero"`
 	Stepfun                  map[string]any `json:"stepfun,omitzero"`
 	Streamlake               map[string]any `json:"streamlake,omitzero"`
+	Subquadratic             map[string]any `json:"subquadratic,omitzero"`
 	Switchpoint              map[string]any `json:"switchpoint,omitzero"`
 	Targon                   map[string]any `json:"targon,omitzero"`
 	Tencent                  map[string]any `json:"tencent,omitzero"`
 	Tenstorrent              map[string]any `json:"tenstorrent,omitzero"`
 	Thinkingmachines         map[string]any `json:"thinkingmachines,omitzero"`
+	Tinfoil                  map[string]any `json:"tinfoil,omitzero"`
 	Together                 map[string]any `json:"together,omitzero"`
 	TogetherLite             map[string]any `json:"together-lite,omitzero"`
 	Typesafe                 map[string]any `json:"typesafe,omitzero"`
@@ -683,6 +686,13 @@ func (p *ProviderOptions) GetInocloud() map[string]any {
 	return p.Inocloud
 }
 
+func (p *ProviderOptions) GetInworld() map[string]any {
+	if p == nil {
+		return nil
+	}
+	return p.Inworld
+}
+
 func (p *ProviderOptions) GetIoNet() map[string]any {
 	if p == nil {
 		return nil
@@ -1201,6 +1211,13 @@ func (p *ProviderOptions) GetStreamlake() map[string]any {
 	return p.Streamlake
 }
 
+func (p *ProviderOptions) GetSubquadratic() map[string]any {
+	if p == nil {
+		return nil
+	}
+	return p.Subquadratic
+}
+
 func (p *ProviderOptions) GetSwitchpoint() map[string]any {
 	if p == nil {
 		return nil
@@ -1234,6 +1251,13 @@ func (p *ProviderOptions) GetThinkingmachines() map[string]any {
 		return nil
 	}
 	return p.Thinkingmachines
+}
+
+func (p *ProviderOptions) GetTinfoil() map[string]any {
+	if p == nil {
+		return nil
+	}
+	return p.Tinfoil
 }
 
 func (p *ProviderOptions) GetTogether() map[string]any {
