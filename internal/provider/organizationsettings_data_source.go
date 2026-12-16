@@ -6,6 +6,7 @@ package provider
 import (
 	"context"
 	"fmt"
+	tfTypes "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/provider/types"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
@@ -29,8 +30,9 @@ type OrganizationSettingsDataSource struct {
 
 // OrganizationSettingsDataSourceModel describes the data model.
 type OrganizationSettingsDataSourceModel struct {
-	ID                            types.String `tfsdk:"id"`
-	IsFilteredModelCatalogEnabled types.Bool   `tfsdk:"is_filtered_model_catalog_enabled"`
+	APIKeyTagPolicy               *tfTypes.APIKeyTagPolicy `tfsdk:"api_key_tag_policy"`
+	ID                            types.String             `tfsdk:"id"`
+	IsFilteredModelCatalogEnabled types.Bool               `tfsdk:"is_filtered_model_catalog_enabled"`
 }
 
 // Metadata returns the data source type name.
@@ -44,6 +46,25 @@ func (r *OrganizationSettingsDataSource) Schema(ctx context.Context, req datasou
 		MarkdownDescription: "OrganizationSettings DataSource",
 
 		Attributes: map[string]schema.Attribute{
+			"api_key_tag_policy": schema.SingleNestedAttribute{
+				Computed: true,
+				Attributes: map[string]schema.Attribute{
+					"is_admin_defined_keys_only": schema.BoolAttribute{
+						Computed:    true,
+						Description: `When true, members may tag API keys only with tag keys that already exist: those defined in ` + "`" + `/api/v1/api-key-tags` + "`" + ` and those already set on one of the organization's API keys.`,
+					},
+					"is_tags_required_on_new_keys": schema.BoolAttribute{
+						Computed:    true,
+						Description: `When true, every new API key must carry at least one tag, plus each key in ` + "`" + `required_tag_keys` + "`" + `.`,
+					},
+					"required_tag_keys": schema.ListAttribute{
+						Computed:    true,
+						ElementType: types.StringType,
+						Description: `Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while ` + "`" + `is_tags_required_on_new_keys` + "`" + ` is true. At most 5, including the organization's own required keys.`,
+					},
+				},
+				Description: `Rules for the tags on every API key in the organization. Each workspace's own rules apply on top. Present only when the management key can view organization settings.`,
+			},
 			"id": schema.StringAttribute{
 				Computed:    true,
 				Description: `ID of the organization the settings belong to`,
