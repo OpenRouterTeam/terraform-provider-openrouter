@@ -23,7 +23,7 @@ const (
 	ProviderNameAmazonBedrock       ProviderName = "Amazon Bedrock"
 	ProviderNameAmazonNova          ProviderName = "Amazon Nova"
 	ProviderNameAnthropic           ProviderName = "Anthropic"
-	ProviderNameAnyScale            ProviderName = "AnyScale"
+	ProviderNameAnyscale            ProviderName = "Anyscale"
 	ProviderNameArceeAi             ProviderName = "Arcee AI"
 	ProviderNameAssemblyAi          ProviderName = "AssemblyAI"
 	ProviderNameAtlasCloud          ProviderName = "AtlasCloud"
@@ -73,6 +73,7 @@ const (
 	ProviderNameIoNet               ProviderName = "Io Net"
 	ProviderNameInferactVLlm        ProviderName = "Inferact vLLM"
 	ProviderNameInflection          ProviderName = "Inflection"
+	ProviderNameInworld             ProviderName = "Inworld"
 	ProviderNameJuice               ProviderName = "Juice"
 	ProviderNameKt                  ProviderName = "KT"
 	ProviderNameLangChain           ProviderName = "LangChain"
@@ -129,10 +130,12 @@ const (
 	ProviderNameStepFun             ProviderName = "StepFun"
 	ProviderNameStealth             ProviderName = "Stealth"
 	ProviderNameStreamLake          ProviderName = "StreamLake"
+	ProviderNameSubquadratic        ProviderName = "Subquadratic"
 	ProviderNameSwitchpoint         ProviderName = "Switchpoint"
 	ProviderNameTencent             ProviderName = "Tencent"
 	ProviderNameTenstorrent         ProviderName = "Tenstorrent"
 	ProviderNameThinkingMachines    ProviderName = "Thinking Machines"
+	ProviderNameTinfoil             ProviderName = "Tinfoil"
 	ProviderNameTogether            ProviderName = "Together"
 	ProviderNameUnbiased            ProviderName = "Unbiased"
 	ProviderNameUpstage             ProviderName = "Upstage"
@@ -181,7 +184,7 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "Anthropic":
 		fallthrough
-	case "AnyScale":
+	case "Anyscale":
 		fallthrough
 	case "Arcee AI":
 		fallthrough
@@ -280,6 +283,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 	case "Inferact vLLM":
 		fallthrough
 	case "Inflection":
+		fallthrough
+	case "Inworld":
 		fallthrough
 	case "Juice":
 		fallthrough
@@ -393,6 +398,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "StreamLake":
 		fallthrough
+	case "Subquadratic":
+		fallthrough
 	case "Switchpoint":
 		fallthrough
 	case "Tencent":
@@ -400,6 +407,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 	case "Tenstorrent":
 		fallthrough
 	case "Thinking Machines":
+		fallthrough
+	case "Tinfoil":
 		fallthrough
 	case "Together":
 		fallthrough
