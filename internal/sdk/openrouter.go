@@ -60,7 +60,9 @@ type OpenRouter struct {
 	SDKVersion string
 	// Analytics and usage endpoints
 	Analytics *Analytics
-	Alpha     *Alpha
+	// API Key Tags endpoints
+	APIKeyTags *APIKeyTags
+	Alpha      *Alpha
 	// Text-to-speech endpoints
 	Tts *Tts
 	// Speech-to-text endpoints
@@ -232,6 +234,7 @@ func New(opts ...SDKOption) *OpenRouter {
 	}
 
 	sdk.Analytics = newAnalytics(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.APIKeyTags = newAPIKeyTags(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Alpha = newAlpha(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Tts = newTts(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Stt = newStt(sdk, sdk.sdkConfiguration, sdk.hooks)

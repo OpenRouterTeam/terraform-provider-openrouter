@@ -415,6 +415,10 @@ func (r *ModelDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 								Computed:    true,
 								Description: `When true, reasoning cannot be disabled and effort "none" is rejected.`,
 							},
+							"persistent": schema.BoolAttribute{
+								Computed:    true,
+								Description: `Present and ` + "`" + `true` + "`" + ` when the model supports Persistent reasoning in Codex. This is a separate mode, not a ` + "`" + `reasoning.effort` + "`" + ` value.`,
+							},
 							"supported_efforts": schema.ListAttribute{
 								Computed:    true,
 								ElementType: types.StringType,
