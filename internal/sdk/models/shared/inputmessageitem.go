@@ -90,11 +90,12 @@ func (i *InputMessageItemContentInputImage) GetType() string {
 type InputMessageItemContentUnionType string
 
 const (
-	InputMessageItemContentUnionTypeInputText  InputMessageItemContentUnionType = "input_text"
-	InputMessageItemContentUnionTypeInputImage InputMessageItemContentUnionType = "input_image"
-	InputMessageItemContentUnionTypeInputFile  InputMessageItemContentUnionType = "input_file"
-	InputMessageItemContentUnionTypeInputAudio InputMessageItemContentUnionType = "input_audio"
-	InputMessageItemContentUnionTypeInputVideo InputMessageItemContentUnionType = "input_video"
+	InputMessageItemContentUnionTypeInputText           InputMessageItemContentUnionType = "input_text"
+	InputMessageItemContentUnionTypeInputImage          InputMessageItemContentUnionType = "input_image"
+	InputMessageItemContentUnionTypeInputFile           InputMessageItemContentUnionType = "input_file"
+	InputMessageItemContentUnionTypeInputAudio          InputMessageItemContentUnionType = "input_audio"
+	InputMessageItemContentUnionTypeInputVideo          InputMessageItemContentUnionType = "input_video"
+	InputMessageItemContentUnionTypeInputVideoReference InputMessageItemContentUnionType = "input_video_reference"
 )
 
 type InputMessageItemContentUnion struct {
@@ -103,6 +104,7 @@ type InputMessageItemContentUnion struct {
 	InputFile                         *InputFile                         `queryParam:"inline" union:"member"`
 	InputAudio                        *InputAudio                        `queryParam:"inline" union:"member"`
 	InputVideo                        *InputVideo                        `queryParam:"inline" union:"member"`
+	InputVideoReference               *InputVideoReference               `queryParam:"inline" union:"member"`
 
 	Type InputMessageItemContentUnionType
 }
@@ -149,6 +151,15 @@ func CreateInputMessageItemContentUnionInputVideo(inputVideo InputVideo) InputMe
 	return InputMessageItemContentUnion{
 		InputVideo: &inputVideo,
 		Type:       typ,
+	}
+}
+
+func CreateInputMessageItemContentUnionInputVideoReference(inputVideoReference InputVideoReference) InputMessageItemContentUnion {
+	typ := InputMessageItemContentUnionTypeInputVideoReference
+
+	return InputMessageItemContentUnion{
+		InputVideoReference: &inputVideoReference,
+		Type:                typ,
 	}
 }
 
@@ -216,6 +227,15 @@ func (u *InputMessageItemContentUnion) UnmarshalJSON(data []byte) (err error) {
 		u.InputVideo = inputVideo
 		u.Type = InputMessageItemContentUnionTypeInputVideo
 		return nil
+	case "input_video_reference":
+		inputVideoReference := new(InputVideoReference)
+		if err := utils.UnmarshalJSON(data, &inputVideoReference, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == input_video_reference) type InputVideoReference within InputMessageItemContentUnion: %w", string(data), err)
+		}
+
+		u.InputVideoReference = inputVideoReference
+		u.Type = InputMessageItemContentUnionTypeInputVideoReference
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for InputMessageItemContentUnion", string(data))
@@ -240,6 +260,10 @@ func (u InputMessageItemContentUnion) MarshalJSON() ([]byte, error) {
 
 	if u.InputVideo != nil {
 		return utils.MarshalJSON(u.InputVideo, "", true)
+	}
+
+	if u.InputVideoReference != nil {
+		return utils.MarshalJSON(u.InputVideoReference, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type InputMessageItemContentUnion: all fields are null")
