@@ -10,18 +10,18 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/internal/utils"
 )
 
-type Modality string
+type ChatRequestModality string
 
 const (
-	ModalityText  Modality = "text"
-	ModalityImage Modality = "image"
-	ModalityAudio Modality = "audio"
+	ChatRequestModalityText  ChatRequestModality = "text"
+	ChatRequestModalityImage ChatRequestModality = "image"
+	ChatRequestModalityAudio ChatRequestModality = "audio"
 )
 
-func (e Modality) ToPointer() *Modality {
+func (e ChatRequestModality) ToPointer() *ChatRequestModality {
 	return &e
 }
-func (e *Modality) UnmarshalJSON(data []byte) error {
+func (e *ChatRequestModality) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
@@ -32,10 +32,10 @@ func (e *Modality) UnmarshalJSON(data []byte) error {
 	case "image":
 		fallthrough
 	case "audio":
-		*e = Modality(v)
+		*e = ChatRequestModality(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for Modality: %v", v)
+		return fmt.Errorf("invalid value for ChatRequestModality: %v", v)
 	}
 }
 
@@ -888,7 +888,7 @@ type ChatRequest struct {
 	// Minimum probability threshold relative to the most likely token. Tokens with probability below min_p * (probability of top token) are filtered out. Not all providers support this parameter.
 	MinP *float64 `json:"min_p,omitzero"`
 	// Output modalities for the response. Supported values are "text", "image", and "audio".
-	Modalities []Modality `json:"modalities,omitzero"`
+	Modalities []ChatRequestModality `json:"modalities,omitzero"`
 	// Model to use for completion
 	Model *string `json:"model,omitzero"`
 	// Models to use for completion
@@ -1043,7 +1043,7 @@ func (c *ChatRequest) GetMinP() *float64 {
 	return c.MinP
 }
 
-func (c *ChatRequest) GetModalities() []Modality {
+func (c *ChatRequest) GetModalities() []ChatRequestModality {
 	if c == nil {
 		return nil
 	}
