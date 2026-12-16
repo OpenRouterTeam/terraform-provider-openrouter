@@ -1870,7 +1870,7 @@ func (r *ObservabilityDestinationResource) Schema(ctx context.Context, req resou
 							},
 							"path_template": schema.StringAttribute{
 								Computed:    true,
-								Description: `Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}`,
+								Description: `Template for S3 object path. The filename ({traceId}-{timestamp}.json) is automatically appended. Available variables: {prefix}, {date}, {year}, {month}, {day}, {apiKeyName}, {generationId}`,
 							},
 							"prefix": schema.StringAttribute{
 								Computed: true,
