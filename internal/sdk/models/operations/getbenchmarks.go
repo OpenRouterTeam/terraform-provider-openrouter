@@ -57,6 +57,7 @@ const (
 	TaskTypeCyber                TaskType = "cyber"
 	TaskTypeMultilingual         TaskType = "multilingual"
 	TaskTypeDecision             TaskType = "decision"
+	TaskTypeCodingAgent          TaskType = "coding-agent"
 	TaskTypeSearch               TaskType = "search"
 )
 
@@ -92,6 +93,8 @@ func (e *TaskType) UnmarshalJSON(data []byte) error {
 	case "multilingual":
 		fallthrough
 	case "decision":
+		fallthrough
+	case "coding-agent":
 		fallthrough
 	case "search":
 		*e = TaskType(v)
