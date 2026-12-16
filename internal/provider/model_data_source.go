@@ -399,7 +399,7 @@ func (r *ModelDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 								Description: `Price in USD per web search`,
 							},
 						},
-						Description: `Pricing information for the model`,
+						Description: `Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.`,
 					},
 					"reasoning": schema.SingleNestedAttribute{
 						Computed: true,
@@ -414,6 +414,10 @@ func (r *ModelDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 							"mandatory": schema.BoolAttribute{
 								Computed:    true,
 								Description: `When true, reasoning cannot be disabled and effort "none" is rejected.`,
+							},
+							"persistent": schema.BoolAttribute{
+								Computed:    true,
+								Description: `Present and ` + "`" + `true` + "`" + ` when the model supports Persistent reasoning in Codex. This is a separate mode, not a ` + "`" + `reasoning.effort` + "`" + ` value.`,
 							},
 							"supported_efforts": schema.ListAttribute{
 								Computed:    true,
