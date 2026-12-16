@@ -8,9 +8,11 @@ import (
 )
 
 type DecisionsChoiceAnswer struct {
-	Choice        string             `json:"choice"`
-	Confidence    *float64           `json:"confidence,omitzero"`
-	Probabilities map[string]float64 `json:"probabilities,omitzero"`
+	Choice     string   `json:"choice"`
+	Confidence *float64 `json:"confidence,omitzero"`
+	// Supporting excerpts for this answer, when available. An empty array means the provider returned no excerpts.
+	Evidence      []DecisionsEvidence `json:"evidence,omitzero"`
+	Probabilities map[string]float64  `json:"probabilities,omitzero"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"choice" json:"type"`
 }
@@ -38,6 +40,13 @@ func (d *DecisionsChoiceAnswer) GetConfidence() *float64 {
 		return nil
 	}
 	return d.Confidence
+}
+
+func (d *DecisionsChoiceAnswer) GetEvidence() []DecisionsEvidence {
+	if d == nil {
+		return nil
+	}
+	return d.Evidence
 }
 
 func (d *DecisionsChoiceAnswer) GetProbabilities() map[string]float64 {

@@ -359,6 +359,7 @@ type VideoGenerationRequestOptions struct {
 	Infermatic               map[string]any `json:"infermatic,omitzero"`
 	Inflection               map[string]any `json:"inflection,omitzero"`
 	Inocloud                 map[string]any `json:"inocloud,omitzero"`
+	Inworld                  map[string]any `json:"inworld,omitzero"`
 	IoNet                    map[string]any `json:"io-net,omitzero"`
 	Ionstream                map[string]any `json:"ionstream,omitzero"`
 	Juice                    map[string]any `json:"juice,omitzero"`
@@ -433,11 +434,13 @@ type VideoGenerationRequestOptions struct {
 	Stealth                  map[string]any `json:"stealth,omitzero"`
 	Stepfun                  map[string]any `json:"stepfun,omitzero"`
 	Streamlake               map[string]any `json:"streamlake,omitzero"`
+	Subquadratic             map[string]any `json:"subquadratic,omitzero"`
 	Switchpoint              map[string]any `json:"switchpoint,omitzero"`
 	Targon                   map[string]any `json:"targon,omitzero"`
 	Tencent                  map[string]any `json:"tencent,omitzero"`
 	Tenstorrent              map[string]any `json:"tenstorrent,omitzero"`
 	Thinkingmachines         map[string]any `json:"thinkingmachines,omitzero"`
+	Tinfoil                  map[string]any `json:"tinfoil,omitzero"`
 	Together                 map[string]any `json:"together,omitzero"`
 	TogetherLite             map[string]any `json:"together-lite,omitzero"`
 	Typesafe                 map[string]any `json:"typesafe,omitzero"`
@@ -962,6 +965,13 @@ func (v *VideoGenerationRequestOptions) GetInocloud() map[string]any {
 	return v.Inocloud
 }
 
+func (v *VideoGenerationRequestOptions) GetInworld() map[string]any {
+	if v == nil {
+		return nil
+	}
+	return v.Inworld
+}
+
 func (v *VideoGenerationRequestOptions) GetIoNet() map[string]any {
 	if v == nil {
 		return nil
@@ -1480,6 +1490,13 @@ func (v *VideoGenerationRequestOptions) GetStreamlake() map[string]any {
 	return v.Streamlake
 }
 
+func (v *VideoGenerationRequestOptions) GetSubquadratic() map[string]any {
+	if v == nil {
+		return nil
+	}
+	return v.Subquadratic
+}
+
 func (v *VideoGenerationRequestOptions) GetSwitchpoint() map[string]any {
 	if v == nil {
 		return nil
@@ -1513,6 +1530,13 @@ func (v *VideoGenerationRequestOptions) GetThinkingmachines() map[string]any {
 		return nil
 	}
 	return v.Thinkingmachines
+}
+
+func (v *VideoGenerationRequestOptions) GetTinfoil() map[string]any {
+	if v == nil {
+		return nil
+	}
+	return v.Tinfoil
 }
 
 func (v *VideoGenerationRequestOptions) GetTogether() map[string]any {
