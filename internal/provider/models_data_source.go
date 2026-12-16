@@ -481,7 +481,7 @@ func (r *ModelsDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 									Description: `Price in USD per web search`,
 								},
 							},
-							Description: `Pricing information for the model`,
+							Description: `Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.`,
 						},
 						"reasoning": schema.SingleNestedAttribute{
 							Computed: true,
@@ -496,6 +496,10 @@ func (r *ModelsDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 								"mandatory": schema.BoolAttribute{
 									Computed:    true,
 									Description: `When true, reasoning cannot be disabled and effort "none" is rejected.`,
+								},
+								"persistent": schema.BoolAttribute{
+									Computed:    true,
+									Description: `Present and ` + "`" + `true` + "`" + ` when the model supports Persistent reasoning in Codex. This is a separate mode, not a ` + "`" + `reasoning.effort` + "`" + ` value.`,
 								},
 								"supported_efforts": schema.ListAttribute{
 									Computed:    true,
@@ -553,7 +557,7 @@ func (r *ModelsDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 			},
 			"endpoints": schema.StringAttribute{
 				Optional:    true,
-				Description: `Filter models by the request API paths they serve, as listed in each model's ` + "`" + `endpoints` + "`" + ` field. Comma-separated; a model must serve every listed path. Valid values: /api/v1/chat/completions, /api/v1/completions, /api/v1/messages, /api/v1/responses, /api/v1/embeddings, /api/v1/rerank, /api/alpha/decisions, /api/alpha/extractions, /api/v1/videos, /api/v1/audio/speech, /api/v1/audio/transcriptions, /api/v1/images, /api/v1/batches. When set without ` + "`" + `output_modalities` + "`" + `, models of every output modality are considered (the companion ` + "`" + `/api/alpha/extractions` + "`" + ` route is served by text and decisions models alike).`,
+				Description: `Filter models by the request API paths they serve, as listed in each model's ` + "`" + `endpoints` + "`" + ` field. Comma-separated; a model must serve every listed path. Valid values: /api/v1/chat/completions, /api/v1/completions, /api/v1/messages, /api/v1/responses, /api/v1/embeddings, /api/v1/rerank, /api/v1/decisions, /api/alpha/extractions, /api/v1/videos, /api/v1/audio/speech, /api/v1/audio/transcriptions, /api/v1/images, /api/v1/batches. Alias paths (/api/alpha/decisions, /api/v1/images/generations) are also accepted and match their documented path. When set without ` + "`" + `output_modalities` + "`" + `, models of every output modality are considered (the companion ` + "`" + `/api/alpha/extractions` + "`" + ` route is served by text and decisions models alike).`,
 			},
 			"input_modalities": schema.StringAttribute{
 				Optional:    true,
