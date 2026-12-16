@@ -181,6 +181,7 @@ func (r *ModelsDataSourceModel) RefreshFromSharedModelsListResponse(ctx context.
 				}
 				data.Reasoning.DefaultEnabled = types.BoolPointerValue(dataItem.Reasoning.DefaultEnabled)
 				data.Reasoning.Mandatory = types.BoolValue(dataItem.Reasoning.Mandatory)
+				data.Reasoning.Persistent = types.BoolPointerValue(dataItem.Reasoning.Persistent)
 				if dataItem.Reasoning.SupportedEfforts != nil {
 					if data.Reasoning.SupportedEfforts == nil {
 						data.Reasoning.SupportedEfforts = make([]types.String, 0, len(dataItem.Reasoning.SupportedEfforts))
