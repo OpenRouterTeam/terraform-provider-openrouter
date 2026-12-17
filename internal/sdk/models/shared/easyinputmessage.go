@@ -42,11 +42,13 @@ func (e *EasyInputMessageDetail) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// EasyInputMessageContentInputImage - Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image.
+// EasyInputMessageContentInputImage - Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image. prompt_cache_breakpoint is forwarded only for image_url inputs; it is ignored when the image is sent by file_id.
 type EasyInputMessageContentInputImage struct {
 	Detail   EasyInputMessageDetail `json:"detail"`
 	FileID   *string                `json:"file_id,omitzero"`
 	ImageURL *string                `json:"image_url,omitzero"`
+	// Marks an explicit prompt-cache boundary on this content block (OpenAI-style). Everything through the block carrying this marker is part of the candidate cached prefix. Supported natively by OpenAI GPT-5.6 and newer; on providers that use Anthropic-style `cache_control`, OpenRouter converts the marker to that format automatically. `ttl` ("30m" or "12h") overrides the request-level `prompt_cache_options.ttl` for this boundary; 12h writes bill at the higher cache-write rate.
+	PromptCacheBreakpoint *PromptCacheBreakpoint `json:"prompt_cache_breakpoint,omitzero"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"input_image" json:"type"`
 }
@@ -83,6 +85,13 @@ func (e *EasyInputMessageContentInputImage) GetImageURL() *string {
 	return e.ImageURL
 }
 
+func (e *EasyInputMessageContentInputImage) GetPromptCacheBreakpoint() *PromptCacheBreakpoint {
+	if e == nil {
+		return nil
+	}
+	return e.PromptCacheBreakpoint
+}
+
 func (e *EasyInputMessageContentInputImage) GetType() string {
 	return "input_image"
 }
@@ -90,11 +99,12 @@ func (e *EasyInputMessageContentInputImage) GetType() string {
 type EasyInputMessageContentUnion1Type string
 
 const (
-	EasyInputMessageContentUnion1TypeInputText  EasyInputMessageContentUnion1Type = "input_text"
-	EasyInputMessageContentUnion1TypeInputImage EasyInputMessageContentUnion1Type = "input_image"
-	EasyInputMessageContentUnion1TypeInputFile  EasyInputMessageContentUnion1Type = "input_file"
-	EasyInputMessageContentUnion1TypeInputAudio EasyInputMessageContentUnion1Type = "input_audio"
-	EasyInputMessageContentUnion1TypeInputVideo EasyInputMessageContentUnion1Type = "input_video"
+	EasyInputMessageContentUnion1TypeInputText           EasyInputMessageContentUnion1Type = "input_text"
+	EasyInputMessageContentUnion1TypeInputImage          EasyInputMessageContentUnion1Type = "input_image"
+	EasyInputMessageContentUnion1TypeInputFile           EasyInputMessageContentUnion1Type = "input_file"
+	EasyInputMessageContentUnion1TypeInputAudio          EasyInputMessageContentUnion1Type = "input_audio"
+	EasyInputMessageContentUnion1TypeInputVideo          EasyInputMessageContentUnion1Type = "input_video"
+	EasyInputMessageContentUnion1TypeInputVideoReference EasyInputMessageContentUnion1Type = "input_video_reference"
 )
 
 type EasyInputMessageContentUnion1 struct {
@@ -103,6 +113,7 @@ type EasyInputMessageContentUnion1 struct {
 	InputFile                         *InputFile                         `queryParam:"inline" union:"member"`
 	InputAudio                        *InputAudio                        `queryParam:"inline" union:"member"`
 	InputVideo                        *InputVideo                        `queryParam:"inline" union:"member"`
+	InputVideoReference               *InputVideoReference               `queryParam:"inline" union:"member"`
 
 	Type EasyInputMessageContentUnion1Type
 }
@@ -149,6 +160,15 @@ func CreateEasyInputMessageContentUnion1InputVideo(inputVideo InputVideo) EasyIn
 	return EasyInputMessageContentUnion1{
 		InputVideo: &inputVideo,
 		Type:       typ,
+	}
+}
+
+func CreateEasyInputMessageContentUnion1InputVideoReference(inputVideoReference InputVideoReference) EasyInputMessageContentUnion1 {
+	typ := EasyInputMessageContentUnion1TypeInputVideoReference
+
+	return EasyInputMessageContentUnion1{
+		InputVideoReference: &inputVideoReference,
+		Type:                typ,
 	}
 }
 
@@ -216,6 +236,15 @@ func (u *EasyInputMessageContentUnion1) UnmarshalJSON(data []byte) (err error) {
 		u.InputVideo = inputVideo
 		u.Type = EasyInputMessageContentUnion1TypeInputVideo
 		return nil
+	case "input_video_reference":
+		inputVideoReference := new(InputVideoReference)
+		if err := utils.UnmarshalJSON(data, &inputVideoReference, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == input_video_reference) type InputVideoReference within EasyInputMessageContentUnion1: %w", string(data), err)
+		}
+
+		u.InputVideoReference = inputVideoReference
+		u.Type = EasyInputMessageContentUnion1TypeInputVideoReference
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for EasyInputMessageContentUnion1", string(data))
@@ -240,6 +269,10 @@ func (u EasyInputMessageContentUnion1) MarshalJSON() ([]byte, error) {
 
 	if u.InputVideo != nil {
 		return utils.MarshalJSON(u.InputVideo, "", true)
+	}
+
+	if u.InputVideoReference != nil {
+		return utils.MarshalJSON(u.InputVideoReference, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type EasyInputMessageContentUnion1: all fields are null")
