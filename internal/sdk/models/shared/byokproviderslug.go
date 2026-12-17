@@ -72,6 +72,7 @@ const (
 	BYOKProviderSlugInferenceNet             BYOKProviderSlug = "inference-net"
 	BYOKProviderSlugInfermatic               BYOKProviderSlug = "infermatic"
 	BYOKProviderSlugInflection               BYOKProviderSlug = "inflection"
+	BYOKProviderSlugInworld                  BYOKProviderSlug = "inworld"
 	BYOKProviderSlugIoNet                    BYOKProviderSlug = "io-net"
 	BYOKProviderSlugIonstream                BYOKProviderSlug = "ionstream"
 	BYOKProviderSlugJuice                    BYOKProviderSlug = "juice"
@@ -100,6 +101,7 @@ const (
 	BYOKProviderSlugOllama                   BYOKProviderSlug = "ollama"
 	BYOKProviderSlugOpenInference            BYOKProviderSlug = "open-inference"
 	BYOKProviderSlugOpenai                   BYOKProviderSlug = "openai"
+	BYOKProviderSlugOrnn                     BYOKProviderSlug = "ornn"
 	BYOKProviderSlugParallel                 BYOKProviderSlug = "parallel"
 	BYOKProviderSlugParasail                 BYOKProviderSlug = "parasail"
 	BYOKProviderSlugParetoAlpha              BYOKProviderSlug = "pareto-alpha"
@@ -132,10 +134,12 @@ const (
 	BYOKProviderSlugSpeechify                BYOKProviderSlug = "speechify"
 	BYOKProviderSlugStepfun                  BYOKProviderSlug = "stepfun"
 	BYOKProviderSlugStreamlake               BYOKProviderSlug = "streamlake"
+	BYOKProviderSlugSubquadratic             BYOKProviderSlug = "subquadratic"
 	BYOKProviderSlugSwitchpoint              BYOKProviderSlug = "switchpoint"
 	BYOKProviderSlugTencent                  BYOKProviderSlug = "tencent"
 	BYOKProviderSlugTenstorrent              BYOKProviderSlug = "tenstorrent"
 	BYOKProviderSlugThinkingmachines         BYOKProviderSlug = "thinkingmachines"
+	BYOKProviderSlugTinfoil                  BYOKProviderSlug = "tinfoil"
 	BYOKProviderSlugTogether                 BYOKProviderSlug = "together"
 	BYOKProviderSlugTypesafe                 BYOKProviderSlug = "typesafe"
 	BYOKProviderSlugUnbiased                 BYOKProviderSlug = "unbiased"
@@ -279,6 +283,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "inflection":
 		fallthrough
+	case "inworld":
+		fallthrough
 	case "io-net":
 		fallthrough
 	case "ionstream":
@@ -334,6 +340,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 	case "open-inference":
 		fallthrough
 	case "openai":
+		fallthrough
+	case "ornn":
 		fallthrough
 	case "parallel":
 		fallthrough
@@ -399,6 +407,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 		fallthrough
 	case "streamlake":
 		fallthrough
+	case "subquadratic":
+		fallthrough
 	case "switchpoint":
 		fallthrough
 	case "tencent":
@@ -406,6 +416,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 	case "tenstorrent":
 		fallthrough
 	case "thinkingmachines":
+		fallthrough
+	case "tinfoil":
 		fallthrough
 	case "together":
 		fallthrough

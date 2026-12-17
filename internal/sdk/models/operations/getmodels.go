@@ -93,6 +93,7 @@ const (
 	GetModelsSortOpennessHighToLow             GetModelsSort = "openness-high-to-low"
 	GetModelsSortMultilingualHighToLow         GetModelsSort = "multilingual-high-to-low"
 	GetModelsSortDecisionHighToLow             GetModelsSort = "decision-high-to-low"
+	GetModelsSortCodingAgentHighToLow          GetModelsSort = "coding-agent-high-to-low"
 	GetModelsSortDesignArenaEloHighToLow       GetModelsSort = "design-arena-elo-high-to-low"
 )
 
@@ -146,6 +147,8 @@ func (e *GetModelsSort) UnmarshalJSON(data []byte) error {
 	case "multilingual-high-to-low":
 		fallthrough
 	case "decision-high-to-low":
+		fallthrough
+	case "coding-agent-high-to-low":
 		fallthrough
 	case "design-arena-elo-high-to-low":
 		*e = GetModelsSort(v)
@@ -254,7 +257,7 @@ type GetModelsRequest struct {
 	Q *string `queryParam:"style=form,explode=true,name=q"`
 	// Filter models by input modality. Comma-separated list of: text, image, audio, file.
 	InputModalities *string `queryParam:"style=form,explode=true,name=input_modalities"`
-	// Filter models by the request API paths they serve, as listed in each model's `endpoints` field. Comma-separated; a model must serve every listed path. Valid values: /api/v1/chat/completions, /api/v1/completions, /api/v1/messages, /api/v1/responses, /api/v1/embeddings, /api/v1/rerank, /api/alpha/decisions, /api/alpha/extractions, /api/v1/videos, /api/v1/audio/speech, /api/v1/audio/transcriptions, /api/v1/images, /api/v1/batches. When set without `output_modalities`, models of every output modality are considered (the companion `/api/alpha/extractions` route is served by text and decisions models alike).
+	// Filter models by the request API paths they serve, as listed in each model's `endpoints` field. Comma-separated; a model must serve every listed path. Valid values: /api/v1/chat/completions, /api/v1/completions, /api/v1/messages, /api/v1/responses, /api/v1/embeddings, /api/v1/rerank, /api/v1/decisions, /api/alpha/extractions, /api/v1/videos, /api/v1/audio/speech, /api/v1/audio/transcriptions, /api/v1/images, /api/v1/batches. Alias paths (/api/alpha/decisions, /api/v1/images/generations) are also accepted and match their documented path. When set without `output_modalities`, models of every output modality are considered (the companion `/api/alpha/extractions` route is served by text and decisions models alike).
 	Endpoints *string `queryParam:"style=form,explode=true,name=endpoints"`
 	// Minimum context length (tokens). Models with smaller context are excluded.
 	Context *int64 `queryParam:"style=form,explode=true,name=context"`
@@ -342,6 +345,10 @@ type GetModelsRequest struct {
 	MinDecisionIndex *float64 `queryParam:"style=form,explode=true,name=min_decision_index"`
 	// Maximum Artificial Analysis Decision Index score (0-100); unscored models are excluded.
 	MaxDecisionIndex *float64 `queryParam:"style=form,explode=true,name=max_decision_index"`
+	// Minimum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.
+	MinCodingAgentIndex *float64 `queryParam:"style=form,explode=true,name=min_coding_agent_index"`
+	// Maximum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.
+	MaxCodingAgentIndex *float64 `queryParam:"style=form,explode=true,name=max_coding_agent_index"`
 	// Minimum tool-calling success rate, as a fraction in [0, 1] (e.g. 0.9 = 90% of requests finishing with a tool_calls finish reason).
 	MinToolSuccessRate *float64 `queryParam:"style=form,explode=true,name=min_tool_success_rate"`
 	// Maximum tool-calling success rate, as a fraction in [0, 1].
@@ -707,6 +714,20 @@ func (g *GetModelsRequest) GetMaxDecisionIndex() *float64 {
 		return nil
 	}
 	return g.MaxDecisionIndex
+}
+
+func (g *GetModelsRequest) GetMinCodingAgentIndex() *float64 {
+	if g == nil {
+		return nil
+	}
+	return g.MinCodingAgentIndex
+}
+
+func (g *GetModelsRequest) GetMaxCodingAgentIndex() *float64 {
+	if g == nil {
+		return nil
+	}
+	return g.MaxCodingAgentIndex
 }
 
 func (g *GetModelsRequest) GetMinToolSuccessRate() *float64 {
