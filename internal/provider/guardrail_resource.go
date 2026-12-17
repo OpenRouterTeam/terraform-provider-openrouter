@@ -11,6 +11,7 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk"
 	speakeasy_objectvalidators "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/validators/objectvalidators"
 	speakeasy_stringvalidators "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/validators/stringvalidators"
+	"github.com/hashicorp/terraform-plugin-framework-validators/float64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
@@ -317,7 +318,7 @@ func (r *GuardrailResource) Schema(ctx context.Context, req resource.SchemaReque
 				Computed:    true,
 				Optional:    true,
 				ElementType: types.StringType,
-				Description: `Array of model identifiers to exclude from routing (slug or canonical_slug accepted)`,
+				Description: `Array of model identifiers to exclude from routing (slug or canonical_slug accepted). ` + "`" + `["all"]` + "`" + ` blocks every model; ` + "`" + `all` + "`" + ` must be the only entry.`,
 				Validators: []validator.List{
 					listvalidator.SizeAtLeast(1),
 				},
@@ -340,6 +341,9 @@ func (r *GuardrailResource) Schema(ctx context.Context, req resource.SchemaReque
 				Computed:    true,
 				Optional:    true,
 				Description: `Spending limit in USD. Must be provided together with ` + "`" + `reset_interval` + "`" + `: a request that sets only one of the two is rejected with a 400.`,
+				Validators: []validator.Float64{
+					float64validator.AtLeast(0.000001),
+				},
 			},
 			"name": schema.StringAttribute{
 				Required:    true,
