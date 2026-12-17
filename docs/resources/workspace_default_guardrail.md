@@ -72,13 +72,14 @@ resource "openrouter_workspace_default_guardrail" "production" {
 - `enable_free_model_training` (Boolean) Whether this guardrail allows free endpoints that train on request data.
 - `enable_paid_model_training` (Boolean) Whether this guardrail allows paid endpoints that train on request data.
 - `enforce_first_party_harness_models` (Boolean) Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.
+- `enforce_verified_zdr` (Boolean) Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.
 - `enforce_zdr` (Boolean, Deprecated) Deprecated. Use enforce_zdr_anthropic, enforce_zdr_openai, enforce_zdr_google, enforce_zdr_xai, and enforce_zdr_other instead. When provided, its value is copied into any of those per-provider fields that are not explicitly specified on the request.
 - `enforce_zdr_anthropic` (Boolean) Whether to enforce zero data retention for Anthropic models. Falls back to enforce_zdr when not provided.
 - `enforce_zdr_google` (Boolean) Whether to enforce zero data retention for Google models. Falls back to enforce_zdr when not provided.
 - `enforce_zdr_openai` (Boolean) Whether to enforce zero data retention for OpenAI models. Falls back to enforce_zdr when not provided.
 - `enforce_zdr_other` (Boolean) Whether to enforce zero data retention for models that are not from Anthropic, OpenAI, Google, or xAI. Falls back to enforce_zdr when not provided.
 - `enforce_zdr_xai` (Boolean) Whether to enforce zero data retention for xAI models. Falls back to enforce_zdr when not provided.
-- `ignored_models` (List of String) Array of model identifiers to exclude from routing (slug or canonical_slug accepted) Omit or set to null to remove the restriction.
+- `ignored_models` (List of String) Array of model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model; `all` must be the only entry. Omit or set to null to remove the restriction.
 - `ignored_providers` (List of String) List of provider IDs to exclude from routing Omit or set to null to remove the restriction.
 - `include_byok_in_budgets` (Boolean) Whether BYOK (bring-your-own-key) inference spend counts toward this guardrail's limit_usd, in addition to OpenRouter credit spend. Defaults to false.
 - `limit_usd` (Number) Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.

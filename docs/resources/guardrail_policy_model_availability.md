@@ -44,6 +44,7 @@ resource "openrouter_guardrail_policy_model_availability" "my_guardrailpolicymod
     enable_free_model_training         = false
     enable_paid_model_training         = true
     enforce_first_party_harness_models = false
+    enforce_verified_zdr               = false
     enforce_zdr                        = false
     enforce_zdr_anthropic              = false
     enforce_zdr_google                 = true
@@ -51,7 +52,7 @@ resource "openrouter_guardrail_policy_model_availability" "my_guardrailpolicymod
     enforce_zdr_other                  = false
     enforce_zdr_xai                    = false
     ignored_models = [
-      "..."
+      "openai/gpt-4o-mini",
     ]
     ignored_providers = [
       "..."
@@ -128,13 +129,14 @@ Optional:
 - `enable_free_model_training` (Boolean)
 - `enable_paid_model_training` (Boolean)
 - `enforce_first_party_harness_models` (Boolean)
+- `enforce_verified_zdr` (Boolean)
 - `enforce_zdr` (Boolean)
 - `enforce_zdr_anthropic` (Boolean)
 - `enforce_zdr_google` (Boolean)
 - `enforce_zdr_openai` (Boolean)
 - `enforce_zdr_other` (Boolean)
 - `enforce_zdr_xai` (Boolean)
-- `ignored_models` (List of String)
+- `ignored_models` (List of String) Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
 - `ignored_providers` (List of String)
 - `platform_banned_authors` (List of String)
 - `platform_banned_models` (List of String)

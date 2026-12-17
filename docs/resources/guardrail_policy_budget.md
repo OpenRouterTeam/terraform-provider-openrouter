@@ -85,7 +85,7 @@ Required:
 
 Optional:
 
-- `limit_usd` (Number) Spending limit in USD. Must be provided together with `reset_interval`: a request that sets only one of the two is rejected with a 400.
+- `limit_usd` (Number) Spending limit in USD
 - `reset_interval` (String) Interval at which the limit resets (daily, weekly, monthly). must be one of ["daily", "weekly", "monthly"]
 
 ## Import

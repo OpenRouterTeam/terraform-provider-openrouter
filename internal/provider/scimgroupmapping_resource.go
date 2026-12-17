@@ -88,11 +88,13 @@ func (r *ScimGroupMappingResource) Schema(ctx context.Context, req resource.Sche
 			},
 			"role": schema.StringAttribute{
 				Required:    true,
-				Description: `must be one of ["admin", "member"]`,
+				Description: `Workspace role granted to members of the SCIM group. ` + "`" + `viewer` + "`" + ` and ` + "`" + `restricted_viewer` + "`" + ` are coming soon and not yet available (` + "`" + `viewer` + "`" + ` is read-only for the whole workspace; ` + "`" + `restricted_viewer` + "`" + ` is read-only for the member’s own activity). must be one of ["admin", "member", "viewer", "restricted_viewer"]`,
 				Validators: []validator.String{
 					stringvalidator.OneOf(
 						"admin",
 						"member",
+						"viewer",
+						"restricted_viewer",
 					),
 				},
 			},
