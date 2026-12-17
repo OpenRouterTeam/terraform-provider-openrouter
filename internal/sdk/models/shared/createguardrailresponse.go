@@ -55,7 +55,7 @@ type CreateGuardrailResponseData struct {
 	EnforceZdrXai *bool `json:"enforce_zdr_xai,omitzero"`
 	// Unique identifier for the guardrail
 	ID string `json:"id"`
-	// Array of model canonical_slugs to exclude from routing
+	// Array of model canonical_slugs to exclude from routing. `["all"]` blocks every model.
 	IgnoredModels []string `json:"ignored_models,omitzero"`
 	// List of provider IDs to exclude from routing
 	IgnoredProviders []string `json:"ignored_providers,omitzero"`

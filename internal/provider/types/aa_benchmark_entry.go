@@ -9,6 +9,7 @@ import (
 
 type AABenchmarkEntry struct {
 	AgenticIndex              types.Float64 `tfsdk:"agentic_index"`
+	CodingAgentIndex          types.Float64 `tfsdk:"coding_agent_index"`
 	CodingIndex               types.Float64 `tfsdk:"coding_index"`
 	CyberIndex                types.Float64 `tfsdk:"cyber_index"`
 	DecisionIndex             types.Float64 `tfsdk:"decision_index"`

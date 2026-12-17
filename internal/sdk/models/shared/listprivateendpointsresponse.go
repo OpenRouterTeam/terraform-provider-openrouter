@@ -4,12 +4,12 @@
 package shared
 
 type ListPrivateEndpointsResponse struct {
-	Data []PrivateEndpointSummary `json:"data"`
+	Data []PrivateEndpointListItem `json:"data"`
 }
 
-func (l *ListPrivateEndpointsResponse) GetData() []PrivateEndpointSummary {
+func (l *ListPrivateEndpointsResponse) GetData() []PrivateEndpointListItem {
 	if l == nil {
-		return []PrivateEndpointSummary{}
+		return []PrivateEndpointListItem{}
 	}
 	return l.Data
 }
