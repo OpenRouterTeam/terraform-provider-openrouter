@@ -44,6 +44,7 @@ type ModelsDataSourceModel struct {
 	Links                        *tfTypes.ModelsListResponseLinks `tfsdk:"links"`
 	MaxAgeDays                   types.Int64                      `queryParam:"style=form,explode=true,name=max_age_days" tfsdk:"max_age_days"`
 	MaxAgenticIndex              types.Float64                    `queryParam:"style=form,explode=true,name=max_agentic_index" tfsdk:"max_agentic_index"`
+	MaxCodingAgentIndex          types.Float64                    `queryParam:"style=form,explode=true,name=max_coding_agent_index" tfsdk:"max_coding_agent_index"`
 	MaxCodingIndex               types.Float64                    `queryParam:"style=form,explode=true,name=max_coding_index" tfsdk:"max_coding_index"`
 	MaxCyberIndex                types.Float64                    `queryParam:"style=form,explode=true,name=max_cyber_index" tfsdk:"max_cyber_index"`
 	MaxDecisionIndex             types.Float64                    `queryParam:"style=form,explode=true,name=max_decision_index" tfsdk:"max_decision_index"`
@@ -61,6 +62,7 @@ type ModelsDataSourceModel struct {
 	MaxToolSuccessRate           types.Float64                    `queryParam:"style=form,explode=true,name=max_tool_success_rate" tfsdk:"max_tool_success_rate"`
 	MinAgeDays                   types.Int64                      `queryParam:"style=form,explode=true,name=min_age_days" tfsdk:"min_age_days"`
 	MinAgenticIndex              types.Float64                    `queryParam:"style=form,explode=true,name=min_agentic_index" tfsdk:"min_agentic_index"`
+	MinCodingAgentIndex          types.Float64                    `queryParam:"style=form,explode=true,name=min_coding_agent_index" tfsdk:"min_coding_agent_index"`
 	MinCodingIndex               types.Float64                    `queryParam:"style=form,explode=true,name=min_coding_index" tfsdk:"min_coding_index"`
 	MinCyberIndex                types.Float64                    `queryParam:"style=form,explode=true,name=min_cyber_index" tfsdk:"min_cyber_index"`
 	MinDecisionIndex             types.Float64                    `queryParam:"style=form,explode=true,name=min_decision_index" tfsdk:"min_decision_index"`
@@ -187,6 +189,10 @@ func (r *ModelsDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 											Computed:           true,
 											DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
 											Description:        `Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.`,
+										},
+										"coding_agent_index": schema.Float64Attribute{
+											Computed:    true,
+											Description: `Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.`,
 										},
 										"coding_index": schema.Float64Attribute{
 											Computed:           true,
@@ -481,7 +487,7 @@ func (r *ModelsDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 									Description: `Price in USD per web search`,
 								},
 							},
-							Description: `Pricing information for the model`,
+							Description: `Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.`,
 						},
 						"reasoning": schema.SingleNestedAttribute{
 							Computed: true,
@@ -496,6 +502,10 @@ func (r *ModelsDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 								"mandatory": schema.BoolAttribute{
 									Computed:    true,
 									Description: `When true, reasoning cannot be disabled and effort "none" is rejected.`,
+								},
+								"persistent": schema.BoolAttribute{
+									Computed:    true,
+									Description: `Present and ` + "`" + `true` + "`" + ` when the model supports Persistent reasoning in Codex. This is a separate mode, not a ` + "`" + `reasoning.effort` + "`" + ` value.`,
 								},
 								"supported_efforts": schema.ListAttribute{
 									Computed:    true,
@@ -553,7 +563,7 @@ func (r *ModelsDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 			},
 			"endpoints": schema.StringAttribute{
 				Optional:    true,
-				Description: `Filter models by the request API paths they serve, as listed in each model's ` + "`" + `endpoints` + "`" + ` field. Comma-separated; a model must serve every listed path. Valid values: /api/v1/chat/completions, /api/v1/completions, /api/v1/messages, /api/v1/responses, /api/v1/embeddings, /api/v1/rerank, /api/alpha/decisions, /api/alpha/extractions, /api/v1/videos, /api/v1/audio/speech, /api/v1/audio/transcriptions, /api/v1/images, /api/v1/batches. When set without ` + "`" + `output_modalities` + "`" + `, models of every output modality are considered (the companion ` + "`" + `/api/alpha/extractions` + "`" + ` route is served by text and decisions models alike).`,
+				Description: `Filter models by the request API paths they serve, as listed in each model's ` + "`" + `endpoints` + "`" + ` field. Comma-separated; a model must serve every listed path. Valid values: /api/v1/chat/completions, /api/v1/completions, /api/v1/messages, /api/v1/responses, /api/v1/embeddings, /api/v1/rerank, /api/v1/decisions, /api/alpha/extractions, /api/v1/videos, /api/v1/audio/speech, /api/v1/audio/transcriptions, /api/v1/images, /api/v1/batches. Alias paths (/api/alpha/decisions, /api/v1/images/generations) are also accepted and match their documented path. When set without ` + "`" + `output_modalities` + "`" + `, models of every output modality are considered (the companion ` + "`" + `/api/alpha/extractions` + "`" + ` route is served by text and decisions models alike).`,
 			},
 			"input_modalities": schema.StringAttribute{
 				Optional:    true,
@@ -580,6 +590,13 @@ func (r *ModelsDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 				Optional:           true,
 				DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
 				Description:        `Deprecated: Artificial Analysis has retired its Agentic Index; no model has a score, so this matches no model.`,
+				Validators: []validator.Float64{
+					float64validator.AtLeast(0),
+				},
+			},
+			"max_coding_agent_index": schema.Float64Attribute{
+				Optional:    true,
+				Description: `Maximum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.`,
 				Validators: []validator.Float64{
 					float64validator.AtLeast(0),
 				},
@@ -701,6 +718,13 @@ func (r *ModelsDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 				Optional:           true,
 				DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
 				Description:        `Deprecated: Artificial Analysis has retired its Agentic Index; no model has a score, so this matches no model.`,
+				Validators: []validator.Float64{
+					float64validator.AtLeast(0),
+				},
+			},
+			"min_coding_agent_index": schema.Float64Attribute{
+				Optional:    true,
+				Description: `Minimum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.`,
 				Validators: []validator.Float64{
 					float64validator.AtLeast(0),
 				},
@@ -836,7 +860,7 @@ func (r *ModelsDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 			},
 			"sort": schema.StringAttribute{
 				Optional:    true,
-				Description: `Sort the returned models server-side. Prefer this over fetching the full list and sorting client-side. Options: pricing-low-to-high, pricing-high-to-low (average prompt/completion price), context-high-to-low (context length), throughput-high-to-low, latency-low-to-high (recent median performance), most-popular, top-weekly (tokens processed in the last week), newest (creation date), <index>-high-to-low for each Artificial Analysis index (the coding and agentic sorts are deprecated: Artificial Analysis has retired those indexes, so they order by canonical slug and variant alone), design-arena-elo-high-to-low (best Design Arena ELO across arenas). Models without a score for the chosen benchmark are placed last. The decision sort ranks decision models, so pass output_modalities=decisions or all with it. When omitted, the existing default ordering is preserved. must be one of ["most-popular", "newest", "top-weekly", "pricing-low-to-high", "pricing-high-to-low", "context-high-to-low", "throughput-high-to-low", "latency-low-to-high", "intelligence-high-to-low", "coding-high-to-low", "agentic-high-to-low", "finance-and-accounting-high-to-low", "strategy-and-ops-high-to-low", "legal-high-to-low", "healthcare-and-medical-high-to-low", "engineering-high-to-low", "economics-high-to-low", "cyber-high-to-low", "openness-high-to-low", "multilingual-high-to-low", "decision-high-to-low", "design-arena-elo-high-to-low"]`,
+				Description: `Sort the returned models server-side. Prefer this over fetching the full list and sorting client-side. Options: pricing-low-to-high, pricing-high-to-low (average prompt/completion price), context-high-to-low (context length), throughput-high-to-low, latency-low-to-high (recent median performance), most-popular, top-weekly (tokens processed in the last week), newest (creation date), <index>-high-to-low for each Artificial Analysis index (the coding and agentic sorts are deprecated: Artificial Analysis has retired those indexes, so they order by canonical slug and variant alone), design-arena-elo-high-to-low (best Design Arena ELO across arenas). Models without a score for the chosen benchmark are placed last. The decision sort ranks decision models, so pass output_modalities=decisions or all with it. When omitted, the existing default ordering is preserved. must be one of ["most-popular", "newest", "top-weekly", "pricing-low-to-high", "pricing-high-to-low", "context-high-to-low", "throughput-high-to-low", "latency-low-to-high", "intelligence-high-to-low", "coding-high-to-low", "agentic-high-to-low", "finance-and-accounting-high-to-low", "strategy-and-ops-high-to-low", "legal-high-to-low", "healthcare-and-medical-high-to-low", "engineering-high-to-low", "economics-high-to-low", "cyber-high-to-low", "openness-high-to-low", "multilingual-high-to-low", "decision-high-to-low", "coding-agent-high-to-low", "design-arena-elo-high-to-low"]`,
 				Validators: []validator.String{
 					stringvalidator.OneOf(
 						"most-popular",
@@ -860,6 +884,7 @@ func (r *ModelsDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 						"openness-high-to-low",
 						"multilingual-high-to-low",
 						"decision-high-to-low",
+						"coding-agent-high-to-low",
 						"design-arena-elo-high-to-low",
 					),
 				},
