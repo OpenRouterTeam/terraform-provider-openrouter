@@ -47,6 +47,14 @@ func (r *CreditsDataSource) Schema(ctx context.Context, req datasource.SchemaReq
 			"data": schema.SingleNestedAttribute{
 				Computed: true,
 				Attributes: map[string]schema.Attribute{
+					"grant_credits": schema.Float64Attribute{
+						Computed:    true,
+						Description: `Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.`,
+					},
+					"grant_usage": schema.Float64Attribute{
+						Computed:    true,
+						Description: `Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.`,
+					},
 					"total_credits": schema.Float64Attribute{
 						Computed:    true,
 						Description: `Total credits purchased`,
