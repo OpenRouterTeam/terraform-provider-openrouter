@@ -7,7 +7,7 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/internal/utils"
 )
 
-// DecisionsV1MultiExtractDateQuestionCriteria - Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
+// DecisionsV1MultiExtractDateQuestionCriteria - Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.
 type DecisionsV1MultiExtractDateQuestionCriteria struct {
 	// Probability of null above which `value` is null. Default 0.5.
 	NullThreshold *float64 `json:"null_threshold,omitzero"`
@@ -45,7 +45,7 @@ func (d *DecisionsV1MultiExtractDateQuestionCriteria) GetUnit() *string {
 
 // DecisionsV1MultiExtractDateQuestion - A list of ISO dates. No current provider reads `criteria.null_threshold` on a list; setting it returns 400.
 type DecisionsV1MultiExtractDateQuestion struct {
-	// Settings for this value type: the keys of the matching `/api/alpha/extractions` field type other than `type`, `instructions` and, for `multi_extract_*`, `items`: the question type sets the item type.
+	// Settings for this value type. `type` and `instructions` stay on the question, and `multi_extract_*` criteria take no `items`: the question type sets the item type.
 	Criteria *DecisionsV1MultiExtractDateQuestionCriteria `json:"criteria,omitzero"`
 	// What the answer should contain.
 	Instructions *string `json:"instructions,omitzero"`

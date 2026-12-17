@@ -106,6 +106,10 @@ func (r *ModelDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 										DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
 										Description:        `Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.`,
 									},
+									"coding_agent_index": schema.Float64Attribute{
+										Computed:    true,
+										Description: `Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.`,
+									},
 									"coding_index": schema.Float64Attribute{
 										Computed:           true,
 										DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
@@ -399,7 +403,7 @@ func (r *ModelDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 								Description: `Price in USD per web search`,
 							},
 						},
-						Description: `Pricing information for the model`,
+						Description: `Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call.`,
 					},
 					"reasoning": schema.SingleNestedAttribute{
 						Computed: true,
@@ -414,6 +418,10 @@ func (r *ModelDataSource) Schema(ctx context.Context, req datasource.SchemaReque
 							"mandatory": schema.BoolAttribute{
 								Computed:    true,
 								Description: `When true, reasoning cannot be disabled and effort "none" is rejected.`,
+							},
+							"persistent": schema.BoolAttribute{
+								Computed:    true,
+								Description: `Present and ` + "`" + `true` + "`" + ` when the model supports Persistent reasoning in Codex. This is a separate mode, not a ` + "`" + `reasoning.effort` + "`" + ` value.`,
 							},
 							"supported_efforts": schema.ListAttribute{
 								Computed:    true,
