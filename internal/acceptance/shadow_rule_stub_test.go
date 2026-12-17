@@ -351,7 +351,7 @@ data "openrouter_shadow_rule_targets" "with_model" {
 					resource.TestCheckResourceAttr("data.openrouter_shadow_rule_targets.with_model", "endpoints.1.id", stubShadowEndpointID2),
 					resource.TestCheckResourceAttr("data.openrouter_shadow_rule_targets.with_model", "endpoints.1.is_private", "false"),
 					resource.TestCheckResourceAttr("data.openrouter_shadow_rule_targets.with_model", "endpoints.1.quantization", "fp16"),
-					resource.TestCheckResourceAttr("data.openrouter_shadow_rule_targets.with_model", "endpoints.1.service_tier", "default"),
+					resource.TestCheckResourceAttr("data.openrouter_shadow_rule_targets.with_model", "endpoints.1.service_tier", "priority"),
 				),
 			},
 		},

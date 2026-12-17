@@ -128,7 +128,7 @@ func newShadowRoutingStub(t *testing.T) (*httptest.Server, *shadowRoutingStub) {
 				IsPrivate:            false,
 				IsDraft:              false,
 				Quantization:         strPtr("fp16"),
-				ServiceTier:          strPtr("default"),
+				ServiceTier:          strPtr("priority"),
 				ProviderRegion:       nil,
 				IneligibilityReasons: []string{},
 			},
