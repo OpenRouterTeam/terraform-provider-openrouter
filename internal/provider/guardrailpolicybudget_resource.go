@@ -80,9 +80,9 @@ func (r *GuardrailPolicyBudgetResource) Schema(ctx context.Context, req resource
 					"limit_usd": schema.Float64Attribute{
 						Computed:    true,
 						Optional:    true,
-						Description: `Spending limit in USD. Must be provided together with ` + "`" + `reset_interval` + "`" + `: a request that sets only one of the two is rejected with a 400.`,
+						Description: `Spending limit in USD`,
 						Validators: []validator.Float64{
-							float64validator.AtLeast(0),
+							float64validator.AtLeast(0.000001),
 						},
 					},
 					"reset_interval": schema.StringAttribute{
