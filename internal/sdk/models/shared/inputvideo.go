@@ -38,8 +38,14 @@ func (e *InputVideoProcessing) UnmarshalJSON(data []byte) error {
 
 // InputVideo - Video input content item
 type InputVideo struct {
+	// Offset where the clip ends, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).
+	EndOffset *string `json:"end_offset,omitzero"`
+	// Frames sampled per second, above 0 and at most 24. Applied by providers that support frame-rate control (currently Google Gemini).
+	Fps *float64 `json:"fps,omitzero"`
 	// Video processing mode. `agentic` enables agentic video processing and `static` forces fixed-rate frame sampling on providers that support it (currently Google Gemini).
 	Processing *InputVideoProcessing `json:"processing,omitzero"`
+	// Offset where the clip starts, as seconds with an `s` suffix. Applied by providers that support video clipping (currently Google Gemini).
+	StartOffset *string `json:"start_offset,omitzero"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"input_video" json:"type"`
 	// A base64 data URL or remote URL that resolves to a video file
@@ -57,11 +63,32 @@ func (i *InputVideo) UnmarshalJSON(data []byte) error {
 	return nil
 }
 
+func (i *InputVideo) GetEndOffset() *string {
+	if i == nil {
+		return nil
+	}
+	return i.EndOffset
+}
+
+func (i *InputVideo) GetFps() *float64 {
+	if i == nil {
+		return nil
+	}
+	return i.Fps
+}
+
 func (i *InputVideo) GetProcessing() *InputVideoProcessing {
 	if i == nil {
 		return nil
 	}
 	return i.Processing
+}
+
+func (i *InputVideo) GetStartOffset() *string {
+	if i == nil {
+		return nil
+	}
+	return i.StartOffset
 }
 
 func (i *InputVideo) GetType() string {
