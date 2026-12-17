@@ -5,6 +5,7 @@ package provider
 
 import (
 	"context"
+	tfTypes "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/provider/types"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/models/operations"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/models/shared"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -29,6 +30,17 @@ func (r *OrganizationSettingsDataSourceModel) RefreshFromOperationsGetOrganizati
 func (r *OrganizationSettingsDataSourceModel) RefreshFromSharedOrganizationSettings(ctx context.Context, resp *shared.OrganizationSettings) diag.Diagnostics {
 	var diags diag.Diagnostics
 
+	if resp.APIKeyTagPolicy == nil {
+		r.APIKeyTagPolicy = nil
+	} else {
+		r.APIKeyTagPolicy = &tfTypes.APIKeyTagPolicy{}
+		r.APIKeyTagPolicy.IsAdminDefinedKeysOnly = types.BoolValue(resp.APIKeyTagPolicy.IsAdminDefinedKeysOnly)
+		r.APIKeyTagPolicy.IsTagsRequiredOnNewKeys = types.BoolValue(resp.APIKeyTagPolicy.IsTagsRequiredOnNewKeys)
+		r.APIKeyTagPolicy.RequiredTagKeys = make([]types.String, 0, len(resp.APIKeyTagPolicy.RequiredTagKeys))
+		for _, v := range resp.APIKeyTagPolicy.RequiredTagKeys {
+			r.APIKeyTagPolicy.RequiredTagKeys = append(r.APIKeyTagPolicy.RequiredTagKeys, types.StringValue(v))
+		}
+	}
 	r.ID = types.StringValue(resp.ID)
 	r.IsFilteredModelCatalogEnabled = types.BoolValue(resp.IsFilteredModelCatalogEnabled)
 

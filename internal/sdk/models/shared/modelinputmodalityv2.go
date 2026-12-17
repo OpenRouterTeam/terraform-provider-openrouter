@@ -10,6 +10,298 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/internal/utils"
 )
 
+type ValueEnum11 string
+
+const (
+	ValueEnum11Png  ValueEnum11 = "png"
+	ValueEnum11Jpg  ValueEnum11 = "jpg"
+	ValueEnum11Jpeg ValueEnum11 = "jpeg"
+	ValueEnum11Webp ValueEnum11 = "webp"
+	ValueEnum11Pdf  ValueEnum11 = "pdf"
+)
+
+func (e ValueEnum11) ToPointer() *ValueEnum11 {
+	return &e
+}
+func (e *ValueEnum11) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "png":
+		fallthrough
+	case "jpg":
+		fallthrough
+	case "jpeg":
+		fallthrough
+	case "webp":
+		fallthrough
+	case "pdf":
+		*e = ValueEnum11(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for ValueEnum11: %v", v)
+	}
+}
+
+type Assets struct {
+	Type   SupportedInputsType5 `json:"type"`
+	Values []ValueEnum11        `json:"values"`
+}
+
+func (a Assets) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(a, "", false)
+}
+
+func (a *Assets) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &a, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (a *Assets) GetType() SupportedInputsType5 {
+	if a == nil {
+		return SupportedInputsType5("")
+	}
+	return a.Type
+}
+
+func (a *Assets) GetValues() []ValueEnum11 {
+	if a == nil {
+		return []ValueEnum11{}
+	}
+	return a.Values
+}
+
+type ValueEnum12 string
+
+const (
+	ValueEnum12ImageURL   ValueEnum12 = "image_url"
+	ValueEnum12InputAudio ValueEnum12 = "input_audio"
+	ValueEnum12VideoURL   ValueEnum12 = "video_url"
+	ValueEnum12File       ValueEnum12 = "file"
+)
+
+func (e ValueEnum12) ToPointer() *ValueEnum12 {
+	return &e
+}
+func (e *ValueEnum12) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "image_url":
+		fallthrough
+	case "input_audio":
+		fallthrough
+	case "video_url":
+		fallthrough
+	case "file":
+		*e = ValueEnum12(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for ValueEnum12: %v", v)
+	}
+}
+
+type MediaParts struct {
+	Type   SupportedInputsType5 `json:"type"`
+	Values []ValueEnum12        `json:"values"`
+}
+
+func (m MediaParts) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(m, "", false)
+}
+
+func (m *MediaParts) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (m *MediaParts) GetType() SupportedInputsType5 {
+	if m == nil {
+		return SupportedInputsType5("")
+	}
+	return m.Type
+}
+
+func (m *MediaParts) GetValues() []ValueEnum12 {
+	if m == nil {
+		return []ValueEnum12{}
+	}
+	return m.Values
+}
+
+type SupportedInputsType5 string
+
+const (
+	SupportedInputsType5Enum SupportedInputsType5 = "enum"
+)
+
+func (e SupportedInputsType5) ToPointer() *SupportedInputsType5 {
+	return &e
+}
+func (e *SupportedInputsType5) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "enum":
+		*e = SupportedInputsType5(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for SupportedInputsType5: %v", v)
+	}
+}
+
+type ValueEnum13 string
+
+const (
+	ValueEnum13String ValueEnum13 = "string"
+	ValueEnum13Object ValueEnum13 = "object"
+	ValueEnum13Array  ValueEnum13 = "array"
+)
+
+func (e ValueEnum13) ToPointer() *ValueEnum13 {
+	return &e
+}
+func (e *ValueEnum13) UnmarshalJSON(data []byte) error {
+	var v string
+	if err := json.Unmarshal(data, &v); err != nil {
+		return err
+	}
+	switch v {
+	case "string":
+		fallthrough
+	case "object":
+		fallthrough
+	case "array":
+		*e = ValueEnum13(v)
+		return nil
+	default:
+		return fmt.Errorf("invalid value for ValueEnum13: %v", v)
+	}
+}
+
+type ModelInputModalityV2State struct {
+	Type   SupportedInputsType5 `json:"type"`
+	Values []ValueEnum13        `json:"values"`
+}
+
+func (m ModelInputModalityV2State) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(m, "", false)
+}
+
+func (m *ModelInputModalityV2State) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (m *ModelInputModalityV2State) GetType() SupportedInputsType5 {
+	if m == nil {
+		return SupportedInputsType5("")
+	}
+	return m.Type
+}
+
+func (m *ModelInputModalityV2State) GetValues() []ValueEnum13 {
+	if m == nil {
+		return []ValueEnum13{}
+	}
+	return m.Values
+}
+
+// #region class-body-modelinputmodalityv2state
+// #endregion class-body-modelinputmodalityv2state
+
+type ModelInputModalityV2SupportedInputs6 struct {
+	Assets     *Assets                    `json:"assets,omitzero"`
+	MediaParts *MediaParts                `json:"media_parts,omitzero"`
+	State      *ModelInputModalityV2State `json:"state,omitzero"`
+}
+
+func (m ModelInputModalityV2SupportedInputs6) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(m, "", false)
+}
+
+func (m *ModelInputModalityV2SupportedInputs6) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (m *ModelInputModalityV2SupportedInputs6) GetAssets() *Assets {
+	if m == nil {
+		return nil
+	}
+	return m.Assets
+}
+
+func (m *ModelInputModalityV2SupportedInputs6) GetMediaParts() *MediaParts {
+	if m == nil {
+		return nil
+	}
+	return m.MediaParts
+}
+
+func (m *ModelInputModalityV2SupportedInputs6) GetState() *ModelInputModalityV2State {
+	if m == nil {
+		return nil
+	}
+	return m.State
+}
+
+// #region class-body-modelinputmodalityv2supportedinputs6
+// #endregion class-body-modelinputmodalityv2supportedinputs6
+
+type ModelInputModalityV2Decisions struct {
+	PassthroughParameters map[string]ParameterDescriptor        `json:"passthrough_parameters,omitzero"`
+	SupportedInputs       *ModelInputModalityV2SupportedInputs6 `json:"supported_inputs,omitzero"`
+	//lint:ignore U1000 accessed via reflection for JSON marshaling
+	type_ string `const:"decisions" json:"type"`
+}
+
+func (m ModelInputModalityV2Decisions) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(m, "", false)
+}
+
+func (m *ModelInputModalityV2Decisions) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &m, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (m *ModelInputModalityV2Decisions) GetPassthroughParameters() map[string]ParameterDescriptor {
+	if m == nil {
+		return nil
+	}
+	return m.PassthroughParameters
+}
+
+func (m *ModelInputModalityV2Decisions) GetSupportedInputs() *ModelInputModalityV2SupportedInputs6 {
+	if m == nil {
+		return nil
+	}
+	return m.SupportedInputs
+}
+
+func (m *ModelInputModalityV2Decisions) GetType() string {
+	return "decisions"
+}
+
+// #region class-body-modelinputmodalityv2decisions
+// #endregion class-body-modelinputmodalityv2decisions
+
 type ValueEnum9 string
 
 const (
@@ -1920,19 +2212,21 @@ func (m *ModelInputModalityV2Text) GetType() string {
 type ModelInputModalityV2Type string
 
 const (
-	ModelInputModalityV2TypeTextValue  ModelInputModalityV2Type = "text"
-	ModelInputModalityV2TypeImageValue ModelInputModalityV2Type = "image"
-	ModelInputModalityV2TypeVideoValue ModelInputModalityV2Type = "video"
-	ModelInputModalityV2TypeAudioValue ModelInputModalityV2Type = "audio"
-	ModelInputModalityV2TypeFileValue  ModelInputModalityV2Type = "file"
+	ModelInputModalityV2TypeTextValue      ModelInputModalityV2Type = "text"
+	ModelInputModalityV2TypeImageValue     ModelInputModalityV2Type = "image"
+	ModelInputModalityV2TypeVideoValue     ModelInputModalityV2Type = "video"
+	ModelInputModalityV2TypeAudioValue     ModelInputModalityV2Type = "audio"
+	ModelInputModalityV2TypeFileValue      ModelInputModalityV2Type = "file"
+	ModelInputModalityV2TypeDecisionsValue ModelInputModalityV2Type = "decisions"
 )
 
 type ModelInputModalityV2 struct {
-	ModelInputModalityV2Text  *ModelInputModalityV2Text  `queryParam:"inline" union:"member"`
-	ModelInputModalityV2Image *ModelInputModalityV2Image `queryParam:"inline" union:"member"`
-	ModelInputModalityV2Video *ModelInputModalityV2Video `queryParam:"inline" union:"member"`
-	ModelInputModalityV2Audio *ModelInputModalityV2Audio `queryParam:"inline" union:"member"`
-	ModelInputModalityV2File  *ModelInputModalityV2File  `queryParam:"inline" union:"member"`
+	ModelInputModalityV2Text      *ModelInputModalityV2Text      `queryParam:"inline" union:"member"`
+	ModelInputModalityV2Image     *ModelInputModalityV2Image     `queryParam:"inline" union:"member"`
+	ModelInputModalityV2Video     *ModelInputModalityV2Video     `queryParam:"inline" union:"member"`
+	ModelInputModalityV2Audio     *ModelInputModalityV2Audio     `queryParam:"inline" union:"member"`
+	ModelInputModalityV2File      *ModelInputModalityV2File      `queryParam:"inline" union:"member"`
+	ModelInputModalityV2Decisions *ModelInputModalityV2Decisions `queryParam:"inline" union:"member"`
 
 	Type ModelInputModalityV2Type
 }
@@ -1979,6 +2273,15 @@ func CreateModelInputModalityV2File(file ModelInputModalityV2File) ModelInputMod
 	return ModelInputModalityV2{
 		ModelInputModalityV2File: &file,
 		Type:                     typ,
+	}
+}
+
+func CreateModelInputModalityV2Decisions(decisions ModelInputModalityV2Decisions) ModelInputModalityV2 {
+	typ := ModelInputModalityV2TypeDecisionsValue
+
+	return ModelInputModalityV2{
+		ModelInputModalityV2Decisions: &decisions,
+		Type:                          typ,
 	}
 }
 
@@ -2046,6 +2349,15 @@ func (u *ModelInputModalityV2) UnmarshalJSON(data []byte) (err error) {
 		u.ModelInputModalityV2File = modelInputModalityV2File
 		u.Type = ModelInputModalityV2TypeFileValue
 		return nil
+	case "decisions":
+		modelInputModalityV2Decisions := new(ModelInputModalityV2Decisions)
+		if err := utils.UnmarshalJSON(data, &modelInputModalityV2Decisions, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == decisions) type ModelInputModalityV2Decisions within ModelInputModalityV2: %w", string(data), err)
+		}
+
+		u.ModelInputModalityV2Decisions = modelInputModalityV2Decisions
+		u.Type = ModelInputModalityV2TypeDecisionsValue
+		return nil
 	}
 
 	return fmt.Errorf("could not unmarshal `%s` into any supported union types for ModelInputModalityV2", string(data))
@@ -2070,6 +2382,10 @@ func (u ModelInputModalityV2) MarshalJSON() ([]byte, error) {
 
 	if u.ModelInputModalityV2File != nil {
 		return utils.MarshalJSON(u.ModelInputModalityV2File, "", true)
+	}
+
+	if u.ModelInputModalityV2Decisions != nil {
+		return utils.MarshalJSON(u.ModelInputModalityV2Decisions, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type ModelInputModalityV2: all fields are null")

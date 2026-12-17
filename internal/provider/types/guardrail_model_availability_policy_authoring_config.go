@@ -19,6 +19,7 @@ type GuardrailModelAvailabilityPolicyAuthoringConfig struct {
 	EnableFreeModelTraining        types.Bool     `tfsdk:"enable_free_model_training"`
 	EnablePaidModelTraining        types.Bool     `tfsdk:"enable_paid_model_training"`
 	EnforceFirstPartyHarnessModels types.Bool     `tfsdk:"enforce_first_party_harness_models"`
+	EnforceVerifiedZdr             types.Bool     `tfsdk:"enforce_verified_zdr"`
 	EnforceZdr                     types.Bool     `tfsdk:"enforce_zdr"`
 	EnforceZdrAnthropic            types.Bool     `tfsdk:"enforce_zdr_anthropic"`
 	EnforceZdrGoogle               types.Bool     `tfsdk:"enforce_zdr_google"`
