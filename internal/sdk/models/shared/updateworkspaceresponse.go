@@ -9,6 +9,8 @@ import (
 
 // UpdateWorkspaceResponseData - The updated workspace
 type UpdateWorkspaceResponseData struct {
+	// This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings.
+	APIKeyTagPolicy *WorkspaceAPIKeyTagPolicy `json:"api_key_tag_policy,omitzero"`
 	// ISO 8601 timestamp of when the workspace was created
 	CreatedAt string `json:"created_at"`
 	// User ID of the workspace creator
@@ -56,6 +58,13 @@ func (u *UpdateWorkspaceResponseData) UnmarshalJSON(data []byte) error {
 		return err
 	}
 	return nil
+}
+
+func (u *UpdateWorkspaceResponseData) GetAPIKeyTagPolicy() *WorkspaceAPIKeyTagPolicy {
+	if u == nil {
+		return nil
+	}
+	return u.APIKeyTagPolicy
 }
 
 func (u *UpdateWorkspaceResponseData) GetCreatedAt() string {
