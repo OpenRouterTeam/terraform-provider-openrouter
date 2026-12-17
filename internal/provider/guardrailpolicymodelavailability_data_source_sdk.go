@@ -52,6 +52,7 @@ func (r *GuardrailPolicyModelAvailabilityDataSourceModel) RefreshFromSharedModel
 	r.Config.EnableFreeModelTraining = types.BoolPointerValue(resp.Config.EnableFreeModelTraining)
 	r.Config.EnablePaidModelTraining = types.BoolPointerValue(resp.Config.EnablePaidModelTraining)
 	r.Config.EnforceFirstPartyHarnessModels = types.BoolPointerValue(resp.Config.EnforceFirstPartyHarnessModels)
+	r.Config.EnforceVerifiedZdr = types.BoolPointerValue(resp.Config.EnforceVerifiedZdr)
 	r.Config.EnforceZdr = types.BoolPointerValue(resp.Config.EnforceZdr)
 	r.Config.EnforceZdrAnthropic = types.BoolPointerValue(resp.Config.EnforceZdrAnthropic)
 	r.Config.EnforceZdrGoogle = types.BoolPointerValue(resp.Config.EnforceZdrGoogle)
