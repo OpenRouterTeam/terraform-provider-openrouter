@@ -16,6 +16,8 @@ func (r *CreditsDataSourceModel) RefreshFromOperationsGetCreditsResponseBody(ctx
 
 	if resp != nil {
 		r.Data = &tfTypes.GetCreditsData{}
+		r.Data.GrantCredits = types.Float64PointerValue(resp.Data.GrantCredits)
+		r.Data.GrantUsage = types.Float64PointerValue(resp.Data.GrantUsage)
 		r.Data.TotalCredits = types.Float64Value(resp.Data.TotalCredits)
 		r.Data.TotalUsage = types.Float64Value(resp.Data.TotalUsage)
 	}
