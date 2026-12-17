@@ -25,12 +25,13 @@ type GuardrailModelAvailabilityPolicyConfig struct {
 	EnforceZdrOpenai               *bool    `json:"enforce_zdr_openai,omitzero"`
 	EnforceZdrOther                *bool    `json:"enforce_zdr_other,omitzero"`
 	EnforceZdrXai                  *bool    `json:"enforce_zdr_xai,omitzero"`
-	IgnoredModels                  []string `json:"ignored_models,omitzero"`
-	IgnoredProviders               []string `json:"ignored_providers,omitzero"`
-	PlatformBannedAuthors          []string `json:"platform_banned_authors,omitzero"`
-	PlatformBannedModels           []string `json:"platform_banned_models,omitzero"`
-	PlatformBannedProviders        []string `json:"platform_banned_providers,omitzero"`
-	RequireEuDataRegion            *bool    `json:"require_eu_data_region,omitzero"`
+	// Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+	IgnoredModels           []string `json:"ignored_models,omitzero"`
+	IgnoredProviders        []string `json:"ignored_providers,omitzero"`
+	PlatformBannedAuthors   []string `json:"platform_banned_authors,omitzero"`
+	PlatformBannedModels    []string `json:"platform_banned_models,omitzero"`
+	PlatformBannedProviders []string `json:"platform_banned_providers,omitzero"`
+	RequireEuDataRegion     *bool    `json:"require_eu_data_region,omitzero"`
 }
 
 func (g GuardrailModelAvailabilityPolicyConfig) MarshalJSON() ([]byte, error) {
