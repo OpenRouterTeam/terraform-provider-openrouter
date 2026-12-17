@@ -39,6 +39,9 @@ terraform:
   additionalDataSources:
     - datasource: NewProviderRoutingConfigDataSource
     - datasource: NewProviderRoutingConfigsDataSource
+    - datasource: NewShadowRuleDataSource
+    - datasource: NewShadowRulesDataSource
+    - datasource: NewShadowRuleTargetsDataSource
   additionalDependencies:
     github.com/hashicorp/go-cleanhttp: v0.5.2
     github.com/hashicorp/terraform-plugin-testing: v1.16.0
@@ -69,6 +72,8 @@ terraform:
     - resource: NewScimOrganizationRoleMappingResource
     - resource: NewGuardrailPolicyScimGroupAssignmentResource
     - resource: NewProviderRoutingConfigResource
+    - resource: NewShadowRuleResource
+    - resource: NewWorkspaceShadowKeyResource
   author: OpenRouterTeam
   baseErrorName: OpenRouterError
   debugLogging: {}
