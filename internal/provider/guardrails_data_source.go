@@ -189,7 +189,7 @@ func (r *GuardrailsDataSource) Schema(ctx context.Context, req datasource.Schema
 						"ignored_models": schema.ListAttribute{
 							Computed:    true,
 							ElementType: types.StringType,
-							Description: `Array of model canonical_slugs to exclude from routing`,
+							Description: `Array of model canonical_slugs to exclude from routing. ` + "`" + `["all"]` + "`" + ` blocks every model.`,
 						},
 						"ignored_providers": schema.ListAttribute{
 							Computed:    true,

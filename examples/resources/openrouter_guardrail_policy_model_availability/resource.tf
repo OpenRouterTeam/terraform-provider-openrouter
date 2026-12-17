@@ -27,7 +27,7 @@ resource "openrouter_guardrail_policy_model_availability" "my_guardrailpolicymod
     enforce_zdr_other                  = false
     enforce_zdr_xai                    = false
     ignored_models = [
-      "..."
+      "openai/gpt-4o-mini",
     ]
     ignored_providers = [
       "..."
