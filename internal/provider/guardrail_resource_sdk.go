@@ -101,6 +101,7 @@ func (r *GuardrailResourceModel) RefreshFromSharedCreateGuardrailResponseData(ct
 	r.EnableFreeModelTraining = types.BoolPointerValue(resp.EnableFreeModelTraining)
 	r.EnablePaidModelTraining = types.BoolPointerValue(resp.EnablePaidModelTraining)
 	r.EnforceFirstPartyHarnessModels = types.BoolPointerValue(resp.EnforceFirstPartyHarnessModels)
+	r.EnforceVerifiedZdr = types.BoolPointerValue(resp.EnforceVerifiedZdr)
 	r.EnforceZdr = types.BoolPointerValue(resp.EnforceZdr)
 	r.EnforceZdrAnthropic = types.BoolPointerValue(resp.EnforceZdrAnthropic)
 	r.EnforceZdrGoogle = types.BoolPointerValue(resp.EnforceZdrGoogle)
@@ -227,6 +228,7 @@ func (r *GuardrailResourceModel) RefreshFromSharedGetGuardrailResponseData(ctx c
 	r.EnableFreeModelTraining = types.BoolPointerValue(resp.EnableFreeModelTraining)
 	r.EnablePaidModelTraining = types.BoolPointerValue(resp.EnablePaidModelTraining)
 	r.EnforceFirstPartyHarnessModels = types.BoolPointerValue(resp.EnforceFirstPartyHarnessModels)
+	r.EnforceVerifiedZdr = types.BoolPointerValue(resp.EnforceVerifiedZdr)
 	r.EnforceZdr = types.BoolPointerValue(resp.EnforceZdr)
 	r.EnforceZdrAnthropic = types.BoolPointerValue(resp.EnforceZdrAnthropic)
 	r.EnforceZdrGoogle = types.BoolPointerValue(resp.EnforceZdrGoogle)
@@ -353,6 +355,7 @@ func (r *GuardrailResourceModel) RefreshFromSharedUpdateGuardrailResponseData(ct
 	r.EnableFreeModelTraining = types.BoolPointerValue(resp.EnableFreeModelTraining)
 	r.EnablePaidModelTraining = types.BoolPointerValue(resp.EnablePaidModelTraining)
 	r.EnforceFirstPartyHarnessModels = types.BoolPointerValue(resp.EnforceFirstPartyHarnessModels)
+	r.EnforceVerifiedZdr = types.BoolPointerValue(resp.EnforceVerifiedZdr)
 	r.EnforceZdr = types.BoolPointerValue(resp.EnforceZdr)
 	r.EnforceZdrAnthropic = types.BoolPointerValue(resp.EnforceZdrAnthropic)
 	r.EnforceZdrGoogle = types.BoolPointerValue(resp.EnforceZdrGoogle)
@@ -569,6 +572,12 @@ func (r *GuardrailResourceModel) ToSharedCreateGuardrailRequest(ctx context.Cont
 	} else {
 		enforceFirstPartyHarnessModels = nil
 	}
+	enforceVerifiedZdr := new(bool)
+	if !r.EnforceVerifiedZdr.IsUnknown() && !r.EnforceVerifiedZdr.IsNull() {
+		*enforceVerifiedZdr = r.EnforceVerifiedZdr.ValueBool()
+	} else {
+		enforceVerifiedZdr = nil
+	}
 	enforceZdr := new(bool)
 	if !r.EnforceZdr.IsUnknown() && !r.EnforceZdr.IsNull() {
 		*enforceZdr = r.EnforceZdr.ValueBool()
@@ -661,6 +670,7 @@ func (r *GuardrailResourceModel) ToSharedCreateGuardrailRequest(ctx context.Cont
 		EnableFreeModelTraining:        enableFreeModelTraining,
 		EnablePaidModelTraining:        enablePaidModelTraining,
 		EnforceFirstPartyHarnessModels: enforceFirstPartyHarnessModels,
+		EnforceVerifiedZdr:             enforceVerifiedZdr,
 		EnforceZdr:                     enforceZdr,
 		EnforceZdrAnthropic:            enforceZdrAnthropic,
 		EnforceZdrGoogle:               enforceZdrGoogle,
@@ -811,6 +821,12 @@ func (r *GuardrailResourceModel) ToSharedUpdateGuardrailRequest(ctx context.Cont
 	} else {
 		enforceFirstPartyHarnessModels = nil
 	}
+	enforceVerifiedZdr := new(bool)
+	if !r.EnforceVerifiedZdr.IsUnknown() && !r.EnforceVerifiedZdr.IsNull() {
+		*enforceVerifiedZdr = r.EnforceVerifiedZdr.ValueBool()
+	} else {
+		enforceVerifiedZdr = nil
+	}
 	enforceZdr := new(bool)
 	if !r.EnforceZdr.IsUnknown() && !r.EnforceZdr.IsNull() {
 		*enforceZdr = r.EnforceZdr.ValueBool()
@@ -900,6 +916,7 @@ func (r *GuardrailResourceModel) ToSharedUpdateGuardrailRequest(ctx context.Cont
 		EnableFreeModelTraining:        enableFreeModelTraining,
 		EnablePaidModelTraining:        enablePaidModelTraining,
 		EnforceFirstPartyHarnessModels: enforceFirstPartyHarnessModels,
+		EnforceVerifiedZdr:             enforceVerifiedZdr,
 		EnforceZdr:                     enforceZdr,
 		EnforceZdrAnthropic:            enforceZdrAnthropic,
 		EnforceZdrGoogle:               enforceZdrGoogle,

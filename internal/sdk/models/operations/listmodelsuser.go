@@ -47,6 +47,7 @@ const (
 	ListModelsUserSortOpennessHighToLow             ListModelsUserSort = "openness-high-to-low"
 	ListModelsUserSortMultilingualHighToLow         ListModelsUserSort = "multilingual-high-to-low"
 	ListModelsUserSortDecisionHighToLow             ListModelsUserSort = "decision-high-to-low"
+	ListModelsUserSortCodingAgentHighToLow          ListModelsUserSort = "coding-agent-high-to-low"
 	ListModelsUserSortDesignArenaEloHighToLow       ListModelsUserSort = "design-arena-elo-high-to-low"
 )
 
@@ -100,6 +101,8 @@ func (e *ListModelsUserSort) UnmarshalJSON(data []byte) error {
 	case "multilingual-high-to-low":
 		fallthrough
 	case "decision-high-to-low":
+		fallthrough
+	case "coding-agent-high-to-low":
 		fallthrough
 	case "design-arena-elo-high-to-low":
 		*e = ListModelsUserSort(v)
