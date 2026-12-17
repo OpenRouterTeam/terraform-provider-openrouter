@@ -151,6 +151,7 @@ func (r *GuardrailPolicyModelAvailabilityResource) Schema(ctx context.Context, r
 						Computed:    true,
 						Optional:    true,
 						ElementType: types.StringType,
+						Description: `Model identifiers to exclude from routing (slug or canonical_slug accepted). ` + "`" + `["all"]` + "`" + ` blocks every model wherever this policy applies; ` + "`" + `all` + "`" + ` must be the only entry.`,
 					},
 					"ignored_providers": schema.ListAttribute{
 						Computed:    true,

@@ -30,6 +30,8 @@ const (
 	AlignmentResponsesRejectedTypeReasoning           AlignmentResponsesRejectedType = "reasoning"
 	AlignmentResponsesRejectedTypeReasoningDeadline   AlignmentResponsesRejectedType = "reasoning_deadline"
 	AlignmentResponsesRejectedTypeToolSearchCall      AlignmentResponsesRejectedType = "tool_search_call"
+	AlignmentResponsesRejectedTypeVideoMetadataCall   AlignmentResponsesRejectedType = "video_metadata_call"
+	AlignmentResponsesRejectedTypeVideoReadCall       AlignmentResponsesRejectedType = "video_read_call"
 	AlignmentResponsesRejectedTypeWebSearchCall       AlignmentResponsesRejectedType = "web_search_call"
 )
 
@@ -52,6 +54,8 @@ type AlignmentResponsesRejected struct {
 	OutputItemMcpCall             *OutputItemMcpCall             `queryParam:"inline" union:"member"`
 	OutputItemMcpApprovalRequest  *OutputItemMcpApprovalRequest  `queryParam:"inline" union:"member"`
 	OutputItemToolSearchCall      *OutputItemToolSearchCall      `queryParam:"inline" union:"member"`
+	OutputItemVideoMetadataCall   *OutputItemVideoMetadataCall   `queryParam:"inline" union:"member"`
+	OutputItemVideoReadCall       *OutputItemVideoReadCall       `queryParam:"inline" union:"member"`
 
 	Type AlignmentResponsesRejectedType
 }
@@ -218,6 +222,24 @@ func CreateAlignmentResponsesRejectedToolSearchCall(toolSearchCall OutputItemToo
 	return AlignmentResponsesRejected{
 		OutputItemToolSearchCall: &toolSearchCall,
 		Type:                     typ,
+	}
+}
+
+func CreateAlignmentResponsesRejectedVideoMetadataCall(videoMetadataCall OutputItemVideoMetadataCall) AlignmentResponsesRejected {
+	typ := AlignmentResponsesRejectedTypeVideoMetadataCall
+
+	return AlignmentResponsesRejected{
+		OutputItemVideoMetadataCall: &videoMetadataCall,
+		Type:                        typ,
+	}
+}
+
+func CreateAlignmentResponsesRejectedVideoReadCall(videoReadCall OutputItemVideoReadCall) AlignmentResponsesRejected {
+	typ := AlignmentResponsesRejectedTypeVideoReadCall
+
+	return AlignmentResponsesRejected{
+		OutputItemVideoReadCall: &videoReadCall,
+		Type:                    typ,
 	}
 }
 
@@ -402,6 +424,24 @@ func (u *AlignmentResponsesRejected) UnmarshalJSON(data []byte) (err error) {
 		u.OutputItemToolSearchCall = outputItemToolSearchCall
 		u.Type = AlignmentResponsesRejectedTypeToolSearchCall
 		return nil
+	case "video_metadata_call":
+		outputItemVideoMetadataCall := new(OutputItemVideoMetadataCall)
+		if err := utils.UnmarshalJSON(data, &outputItemVideoMetadataCall, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == video_metadata_call) type OutputItemVideoMetadataCall within AlignmentResponsesRejected: %w", string(data), err)
+		}
+
+		u.OutputItemVideoMetadataCall = outputItemVideoMetadataCall
+		u.Type = AlignmentResponsesRejectedTypeVideoMetadataCall
+		return nil
+	case "video_read_call":
+		outputItemVideoReadCall := new(OutputItemVideoReadCall)
+		if err := utils.UnmarshalJSON(data, &outputItemVideoReadCall, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == video_read_call) type OutputItemVideoReadCall within AlignmentResponsesRejected: %w", string(data), err)
+		}
+
+		u.OutputItemVideoReadCall = outputItemVideoReadCall
+		u.Type = AlignmentResponsesRejectedTypeVideoReadCall
+		return nil
 	case "web_search_call":
 		outputItemWebSearchCall := new(OutputItemWebSearchCall)
 		if err := utils.UnmarshalJSON(data, &outputItemWebSearchCall, "", true, nil); err != nil {
@@ -487,6 +527,14 @@ func (u AlignmentResponsesRejected) MarshalJSON() ([]byte, error) {
 
 	if u.OutputItemToolSearchCall != nil {
 		return utils.MarshalJSON(u.OutputItemToolSearchCall, "", true)
+	}
+
+	if u.OutputItemVideoMetadataCall != nil {
+		return utils.MarshalJSON(u.OutputItemVideoMetadataCall, "", true)
+	}
+
+	if u.OutputItemVideoReadCall != nil {
+		return utils.MarshalJSON(u.OutputItemVideoReadCall, "", true)
 	}
 
 	return nil, errors.New("could not marshal union type AlignmentResponsesRejected: all fields are null")
