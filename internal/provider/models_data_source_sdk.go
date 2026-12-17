@@ -63,6 +63,7 @@ func (r *ModelsDataSourceModel) RefreshFromSharedModelsListResponse(ctx context.
 				} else {
 					data.Benchmarks.ArtificialAnalysis = &tfTypes.AABenchmarkEntry{}
 					data.Benchmarks.ArtificialAnalysis.AgenticIndex = types.Float64PointerValue(dataItem.Benchmarks.ArtificialAnalysis.AgenticIndex)
+					data.Benchmarks.ArtificialAnalysis.CodingAgentIndex = types.Float64PointerValue(dataItem.Benchmarks.ArtificialAnalysis.CodingAgentIndex)
 					data.Benchmarks.ArtificialAnalysis.CodingIndex = types.Float64PointerValue(dataItem.Benchmarks.ArtificialAnalysis.CodingIndex)
 					data.Benchmarks.ArtificialAnalysis.CyberIndex = types.Float64PointerValue(dataItem.Benchmarks.ArtificialAnalysis.CyberIndex)
 					data.Benchmarks.ArtificialAnalysis.DecisionIndex = types.Float64PointerValue(dataItem.Benchmarks.ArtificialAnalysis.DecisionIndex)
@@ -181,6 +182,7 @@ func (r *ModelsDataSourceModel) RefreshFromSharedModelsListResponse(ctx context.
 				}
 				data.Reasoning.DefaultEnabled = types.BoolPointerValue(dataItem.Reasoning.DefaultEnabled)
 				data.Reasoning.Mandatory = types.BoolValue(dataItem.Reasoning.Mandatory)
+				data.Reasoning.Persistent = types.BoolPointerValue(dataItem.Reasoning.Persistent)
 				if dataItem.Reasoning.SupportedEfforts != nil {
 					if data.Reasoning.SupportedEfforts == nil {
 						data.Reasoning.SupportedEfforts = make([]types.String, 0, len(dataItem.Reasoning.SupportedEfforts))
@@ -515,6 +517,18 @@ func (r *ModelsDataSourceModel) ToOperationsGetModelsRequest(ctx context.Context
 	} else {
 		maxDecisionIndex = nil
 	}
+	minCodingAgentIndex := new(float64)
+	if !r.MinCodingAgentIndex.IsUnknown() && !r.MinCodingAgentIndex.IsNull() {
+		*minCodingAgentIndex = r.MinCodingAgentIndex.ValueFloat64()
+	} else {
+		minCodingAgentIndex = nil
+	}
+	maxCodingAgentIndex := new(float64)
+	if !r.MaxCodingAgentIndex.IsUnknown() && !r.MaxCodingAgentIndex.IsNull() {
+		*maxCodingAgentIndex = r.MaxCodingAgentIndex.ValueFloat64()
+	} else {
+		maxCodingAgentIndex = nil
+	}
 	minToolSuccessRate := new(float64)
 	if !r.MinToolSuccessRate.IsUnknown() && !r.MinToolSuccessRate.IsNull() {
 		*minToolSuccessRate = r.MinToolSuccessRate.ValueFloat64()
@@ -576,6 +590,8 @@ func (r *ModelsDataSourceModel) ToOperationsGetModelsRequest(ctx context.Context
 		MaxMultilingualIndex:         maxMultilingualIndex,
 		MinDecisionIndex:             minDecisionIndex,
 		MaxDecisionIndex:             maxDecisionIndex,
+		MinCodingAgentIndex:          minCodingAgentIndex,
+		MaxCodingAgentIndex:          maxCodingAgentIndex,
 		MinToolSuccessRate:           minToolSuccessRate,
 		MaxToolSuccessRate:           maxToolSuccessRate,
 	}

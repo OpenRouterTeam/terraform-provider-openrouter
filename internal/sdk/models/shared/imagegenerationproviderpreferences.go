@@ -305,6 +305,7 @@ type ImageGenerationProviderPreferencesOptions struct {
 	Infermatic               map[string]any `json:"infermatic,omitzero"`
 	Inflection               map[string]any `json:"inflection,omitzero"`
 	Inocloud                 map[string]any `json:"inocloud,omitzero"`
+	Inworld                  map[string]any `json:"inworld,omitzero"`
 	IoNet                    map[string]any `json:"io-net,omitzero"`
 	Ionstream                map[string]any `json:"ionstream,omitzero"`
 	Juice                    map[string]any `json:"juice,omitzero"`
@@ -342,6 +343,7 @@ type ImageGenerationProviderPreferencesOptions struct {
 	Ollama                   map[string]any `json:"ollama,omitzero"`
 	OpenInference            map[string]any `json:"open-inference,omitzero"`
 	Openai                   map[string]any `json:"openai,omitzero"`
+	Ornn                     map[string]any `json:"ornn,omitzero"`
 	Parallel                 map[string]any `json:"parallel,omitzero"`
 	Parasail                 map[string]any `json:"parasail,omitzero"`
 	ParetoAlpha              map[string]any `json:"pareto-alpha,omitzero"`
@@ -379,11 +381,13 @@ type ImageGenerationProviderPreferencesOptions struct {
 	Stealth                  map[string]any `json:"stealth,omitzero"`
 	Stepfun                  map[string]any `json:"stepfun,omitzero"`
 	Streamlake               map[string]any `json:"streamlake,omitzero"`
+	Subquadratic             map[string]any `json:"subquadratic,omitzero"`
 	Switchpoint              map[string]any `json:"switchpoint,omitzero"`
 	Targon                   map[string]any `json:"targon,omitzero"`
 	Tencent                  map[string]any `json:"tencent,omitzero"`
 	Tenstorrent              map[string]any `json:"tenstorrent,omitzero"`
 	Thinkingmachines         map[string]any `json:"thinkingmachines,omitzero"`
+	Tinfoil                  map[string]any `json:"tinfoil,omitzero"`
 	Together                 map[string]any `json:"together,omitzero"`
 	TogetherLite             map[string]any `json:"together-lite,omitzero"`
 	Typesafe                 map[string]any `json:"typesafe,omitzero"`
@@ -908,6 +912,13 @@ func (i *ImageGenerationProviderPreferencesOptions) GetInocloud() map[string]any
 	return i.Inocloud
 }
 
+func (i *ImageGenerationProviderPreferencesOptions) GetInworld() map[string]any {
+	if i == nil {
+		return nil
+	}
+	return i.Inworld
+}
+
 func (i *ImageGenerationProviderPreferencesOptions) GetIoNet() map[string]any {
 	if i == nil {
 		return nil
@@ -1165,6 +1176,13 @@ func (i *ImageGenerationProviderPreferencesOptions) GetOpenai() map[string]any {
 		return nil
 	}
 	return i.Openai
+}
+
+func (i *ImageGenerationProviderPreferencesOptions) GetOrnn() map[string]any {
+	if i == nil {
+		return nil
+	}
+	return i.Ornn
 }
 
 func (i *ImageGenerationProviderPreferencesOptions) GetParallel() map[string]any {
@@ -1426,6 +1444,13 @@ func (i *ImageGenerationProviderPreferencesOptions) GetStreamlake() map[string]a
 	return i.Streamlake
 }
 
+func (i *ImageGenerationProviderPreferencesOptions) GetSubquadratic() map[string]any {
+	if i == nil {
+		return nil
+	}
+	return i.Subquadratic
+}
+
 func (i *ImageGenerationProviderPreferencesOptions) GetSwitchpoint() map[string]any {
 	if i == nil {
 		return nil
@@ -1459,6 +1484,13 @@ func (i *ImageGenerationProviderPreferencesOptions) GetThinkingmachines() map[st
 		return nil
 	}
 	return i.Thinkingmachines
+}
+
+func (i *ImageGenerationProviderPreferencesOptions) GetTinfoil() map[string]any {
+	if i == nil {
+		return nil
+	}
+	return i.Tinfoil
 }
 
 func (i *ImageGenerationProviderPreferencesOptions) GetTogether() map[string]any {
