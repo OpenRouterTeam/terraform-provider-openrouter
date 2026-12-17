@@ -8,6 +8,8 @@ import (
 )
 
 type GetCreditsData struct {
+	GrantCredits types.Float64 `tfsdk:"grant_credits"`
+	GrantUsage   types.Float64 `tfsdk:"grant_usage"`
 	TotalCredits types.Float64 `tfsdk:"total_credits"`
 	TotalUsage   types.Float64 `tfsdk:"total_usage"`
 }

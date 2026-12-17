@@ -42,11 +42,13 @@ func (e *FunctionCallOutputItemDetail) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// FunctionCallOutputItemOutputInputImage - Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image.
+// FunctionCallOutputItemOutputInputImage - Image input content item. Provide either an image_url (a URL or a base64 data URL) or the file_id of an uploaded image. prompt_cache_breakpoint is forwarded only for image_url inputs; it is ignored when the image is sent by file_id.
 type FunctionCallOutputItemOutputInputImage struct {
 	Detail   FunctionCallOutputItemDetail `json:"detail"`
 	FileID   *string                      `json:"file_id,omitzero"`
 	ImageURL *string                      `json:"image_url,omitzero"`
+	// Marks an explicit prompt-cache boundary on this content block (OpenAI-style). Everything through the block carrying this marker is part of the candidate cached prefix. Supported natively by OpenAI GPT-5.6 and newer; on providers that use Anthropic-style `cache_control`, OpenRouter converts the marker to that format automatically. `ttl` ("30m" or "12h") overrides the request-level `prompt_cache_options.ttl` for this boundary; 12h writes bill at the higher cache-write rate.
+	PromptCacheBreakpoint *PromptCacheBreakpoint `json:"prompt_cache_breakpoint,omitzero"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"input_image" json:"type"`
 }
@@ -81,6 +83,13 @@ func (f *FunctionCallOutputItemOutputInputImage) GetImageURL() *string {
 		return nil
 	}
 	return f.ImageURL
+}
+
+func (f *FunctionCallOutputItemOutputInputImage) GetPromptCacheBreakpoint() *PromptCacheBreakpoint {
+	if f == nil {
+		return nil
+	}
+	return f.PromptCacheBreakpoint
 }
 
 func (f *FunctionCallOutputItemOutputInputImage) GetType() string {

@@ -8,11 +8,14 @@ import (
 	"fmt"
 )
 
+// UpdateScimGroupMappingRequestRole - Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
 type UpdateScimGroupMappingRequestRole string
 
 const (
-	UpdateScimGroupMappingRequestRoleAdmin  UpdateScimGroupMappingRequestRole = "admin"
-	UpdateScimGroupMappingRequestRoleMember UpdateScimGroupMappingRequestRole = "member"
+	UpdateScimGroupMappingRequestRoleAdmin            UpdateScimGroupMappingRequestRole = "admin"
+	UpdateScimGroupMappingRequestRoleMember           UpdateScimGroupMappingRequestRole = "member"
+	UpdateScimGroupMappingRequestRoleViewer           UpdateScimGroupMappingRequestRole = "viewer"
+	UpdateScimGroupMappingRequestRoleRestrictedViewer UpdateScimGroupMappingRequestRole = "restricted_viewer"
 )
 
 func (e UpdateScimGroupMappingRequestRole) ToPointer() *UpdateScimGroupMappingRequestRole {
@@ -27,6 +30,10 @@ func (e *UpdateScimGroupMappingRequestRole) UnmarshalJSON(data []byte) error {
 	case "admin":
 		fallthrough
 	case "member":
+		fallthrough
+	case "viewer":
+		fallthrough
+	case "restricted_viewer":
 		*e = UpdateScimGroupMappingRequestRole(v)
 		return nil
 	default:
@@ -35,6 +42,7 @@ func (e *UpdateScimGroupMappingRequestRole) UnmarshalJSON(data []byte) error {
 }
 
 type UpdateScimGroupMappingRequest struct {
+	// Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
 	Role UpdateScimGroupMappingRequestRole `json:"role"`
 }
 

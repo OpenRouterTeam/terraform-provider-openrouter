@@ -7,6 +7,7 @@ data "openrouter_models" "my_models" {
   input_modalities                 = "text,image"
   max_age_days                     = 90
   max_agentic_index                = 100
+  max_coding_agent_index           = 100
   max_coding_index                 = 100
   max_cyber_index                  = 100
   max_decision_index               = 100
@@ -24,6 +25,7 @@ data "openrouter_models" "my_models" {
   max_tool_success_rate            = 1
   min_age_days                     = 0
   min_agentic_index                = 50
+  min_coding_agent_index           = 50
   min_coding_index                 = 50
   min_cyber_index                  = 50
   min_decision_index               = 50

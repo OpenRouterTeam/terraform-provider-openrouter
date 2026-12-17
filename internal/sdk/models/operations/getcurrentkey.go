@@ -89,8 +89,10 @@ type GetCurrentKeyData struct {
 	// External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
 	ByokUsageWeekly float64 `json:"byok_usage_weekly"`
 	// The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.
-	CreatorUserID   *string           `json:"creator_user_id"`
-	EffectiveBudget *shared.KeyBudget `json:"effective_budget"`
+	CreatorUserID *string `json:"creator_user_id"`
+	// Zero Data Retention and training rules for requests made with this key. Null when the key cannot read guardrails: a Custom management key without the `guardrails:read` grant.
+	DataPolicy      *shared.KeyDataPolicy `json:"data_policy"`
+	EffectiveBudget *shared.KeyBudget     `json:"effective_budget"`
 	// ISO 8601 UTC timestamp when the API key expires, or null if no expiration
 	ExpiresAt *time.Time `json:"expires_at,omitzero"`
 	// Free-model (`:free` variant) daily request quota for the account that owns the key. Reports the same counter and tier limit that free-model enforcement reads for accounts subject to the free-model limits; the counter resets at UTC midnight. Accounts and endpoints exempt from free-model limits, and BYOK requests, are not gated by it, so `remaining` is the tier policy rather than an enforced ceiling for them.
@@ -189,6 +191,13 @@ func (g *GetCurrentKeyData) GetCreatorUserID() *string {
 		return nil
 	}
 	return g.CreatorUserID
+}
+
+func (g *GetCurrentKeyData) GetDataPolicy() *shared.KeyDataPolicy {
+	if g == nil {
+		return nil
+	}
+	return g.DataPolicy
 }
 
 func (g *GetCurrentKeyData) GetEffectiveBudget() *shared.KeyBudget {
