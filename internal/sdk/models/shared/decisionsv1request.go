@@ -23,6 +23,7 @@ const (
 	DecisionsV1RequestQuestionsTypeExtractNumber      DecisionsV1RequestQuestionsType = "extract_number"
 	DecisionsV1RequestQuestionsTypeExtractText        DecisionsV1RequestQuestionsType = "extract_text"
 	DecisionsV1RequestQuestionsTypeExtractTime        DecisionsV1RequestQuestionsType = "extract_time"
+	DecisionsV1RequestQuestionsTypeMultiChoice        DecisionsV1RequestQuestionsType = "multi_choice"
 	DecisionsV1RequestQuestionsTypeMultiExtractDate   DecisionsV1RequestQuestionsType = "multi_extract_date"
 	DecisionsV1RequestQuestionsTypeMultiExtractNumber DecisionsV1RequestQuestionsType = "multi_extract_number"
 	DecisionsV1RequestQuestionsTypeMultiExtractText   DecisionsV1RequestQuestionsType = "multi_extract_text"
@@ -31,13 +32,14 @@ const (
 	DecisionsV1RequestQuestionsTypeScore              DecisionsV1RequestQuestionsType = "score"
 )
 
-// DecisionsV1RequestQuestions - A typed question. `noul`, `choice`, `score` and `box` are the alpha Decisions questions, unchanged, and `predicate` is another name for `noul`. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number` and `multi_extract_date` answer with several values.
+// DecisionsV1RequestQuestions - A typed question. `noul`, `choice`, `score` and `box` are the original Decisions questions, and `predicate` is another name for `noul`. `multi_choice` selects every option in `criteria` that applies, possibly none. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number` and `multi_extract_date` answer with several values.
 type DecisionsV1RequestQuestions struct {
 	DecisionsNoulQuestion                 *DecisionsNoulQuestion                 `queryParam:"inline" union:"member"`
 	DecisionsV1PredicateQuestion          *DecisionsV1PredicateQuestion          `queryParam:"inline" union:"member"`
 	DecisionsChoiceQuestion               *DecisionsChoiceQuestion               `queryParam:"inline" union:"member"`
 	DecisionsScoreQuestion                *DecisionsScoreQuestion                `queryParam:"inline" union:"member"`
 	DecisionsBoxQuestion                  *DecisionsBoxQuestion                  `queryParam:"inline" union:"member"`
+	DecisionsMultiChoiceQuestion          *DecisionsMultiChoiceQuestion          `queryParam:"inline" union:"member"`
 	DecisionsV1ExtractTextQuestion        *DecisionsV1ExtractTextQuestion        `queryParam:"inline" union:"member"`
 	DecisionsV1ExtractNumberQuestion      *DecisionsV1ExtractNumberQuestion      `queryParam:"inline" union:"member"`
 	DecisionsV1ExtractDateQuestion        *DecisionsV1ExtractDateQuestion        `queryParam:"inline" union:"member"`
@@ -140,6 +142,15 @@ func CreateDecisionsV1RequestQuestionsExtractTime(extractTime DecisionsV1Extract
 	return DecisionsV1RequestQuestions{
 		DecisionsV1ExtractTimeQuestion: &extractTime,
 		Type:                           typ,
+	}
+}
+
+func CreateDecisionsV1RequestQuestionsMultiChoice(multiChoice DecisionsMultiChoiceQuestion) DecisionsV1RequestQuestions {
+	typ := DecisionsV1RequestQuestionsTypeMultiChoice
+
+	return DecisionsV1RequestQuestions{
+		DecisionsMultiChoiceQuestion: &multiChoice,
+		Type:                         typ,
 	}
 }
 
@@ -306,6 +317,15 @@ func (u *DecisionsV1RequestQuestions) UnmarshalJSON(data []byte) (err error) {
 		u.DecisionsV1ExtractTimeQuestion = decisionsV1ExtractTimeQuestion
 		u.Type = DecisionsV1RequestQuestionsTypeExtractTime
 		return nil
+	case "multi_choice":
+		decisionsMultiChoiceQuestion := new(DecisionsMultiChoiceQuestion)
+		if err := utils.UnmarshalJSON(data, &decisionsMultiChoiceQuestion, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == multi_choice) type DecisionsMultiChoiceQuestion within DecisionsV1RequestQuestions: %w", string(data), err)
+		}
+
+		u.DecisionsMultiChoiceQuestion = decisionsMultiChoiceQuestion
+		u.Type = DecisionsV1RequestQuestionsTypeMultiChoice
+		return nil
 	case "multi_extract_date":
 		decisionsV1MultiExtractDateQuestion := new(DecisionsV1MultiExtractDateQuestion)
 		if err := utils.UnmarshalJSON(data, &decisionsV1MultiExtractDateQuestion, "", true, nil); err != nil {
@@ -384,6 +404,10 @@ func (u DecisionsV1RequestQuestions) MarshalJSON() ([]byte, error) {
 
 	if u.DecisionsBoxQuestion != nil {
 		return utils.MarshalJSON(u.DecisionsBoxQuestion, "", true)
+	}
+
+	if u.DecisionsMultiChoiceQuestion != nil {
+		return utils.MarshalJSON(u.DecisionsMultiChoiceQuestion, "", true)
 	}
 
 	if u.DecisionsV1ExtractTextQuestion != nil {
@@ -557,13 +581,13 @@ func (u DecisionsV1RequestState) MarshalJSON() ([]byte, error) {
 }
 
 type DecisionsV1Request struct {
-	// Assets keyed by reference string. Value questions read images and PDFs from here. Write a reference wherever the asset belongs in `state` or a question `instructions`; every asset must be referenced at least once. A value-only request with an empty or omitted `state` is the exception: its assets are read without a reference, as on `/api/alpha/extractions`. Requests with `noul`, `choice`, `score` or `box` questions follow `/api/alpha/decisions`, which takes PNG and JPEG assets only and always requires a reference. When value questions carry two or more assets, an object or array `state` cannot name an asset as a whole value (for example `{"receipt": "receipt_a"}`), because the extractor reads images by position and cannot map the key; that returns 400. Name it inside a string `state` or a question `instructions` instead.
+	// Assets keyed by reference string. Value questions read images and PDFs from here. Write a reference wherever the asset belongs in `state` or a question `instructions`; every asset must be referenced at least once. A value-only request with an empty or omitted `state` is the exception: its assets are read without a reference. `noul`, `choice`, `score` and `box` questions also receive the assets referenced in `state` or in their own `instructions` or `criteria`, and those assets must be PNG or JPEG; an asset referenced only by value questions can be a PDF. When value questions carry two or more assets, an object or array `state` cannot name an asset as a whole value (for example `{"receipt": "receipt_a"}`), because the extractor reads images by position and cannot map the key; that returns 400. Name it inside a string `state` or a question `instructions` instead.
 	Assets   map[string]ExtractionAsset `json:"assets,omitzero"`
 	Model    string                     `json:"model"`
 	Provider *ProviderPreferences       `json:"provider,omitzero"`
 	// Questions keyed by name; each answer is returned under the same key.
 	Questions map[string]DecisionsV1RequestQuestions `json:"questions"`
-	// ISO date that anchors dates written without a year in `extract_date`, `extract_datetime` and `multi_extract_date` answers, as on `/api/alpha/extractions`. Other question types do not read it.
+	// ISO date that anchors dates written without a year in `extract_date`, `extract_datetime` and `multi_extract_date` answers. Other question types do not read it.
 	ReferenceDate *string `json:"reference_date,omitzero"`
 	// A unique identifier for grouping related requests (e.g., a conversation or agent workflow). Used for observability grouping in Broadcast and private logging; never sent to the provider. If provided in both the request body and the x-session-id header, the body value takes precedence. Maximum of 256 characters.
 	SessionID *string `json:"session_id,omitzero"`

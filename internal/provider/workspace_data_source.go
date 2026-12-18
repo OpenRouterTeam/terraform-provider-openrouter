@@ -6,6 +6,7 @@ package provider
 import (
 	"context"
 	"fmt"
+	tfTypes "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/provider/types"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
@@ -31,24 +32,25 @@ type WorkspaceDataSource struct {
 
 // WorkspaceDataSourceModel describes the data model.
 type WorkspaceDataSourceModel struct {
-	CreatedAt                       types.String   `tfsdk:"created_at"`
-	CreatedBy                       types.String   `tfsdk:"created_by"`
-	DefaultGuardrailID              types.String   `tfsdk:"default_guardrail_id"`
-	DefaultImageModel               types.String   `tfsdk:"default_image_model"`
-	DefaultProviderSort             types.String   `tfsdk:"default_provider_sort"`
-	DefaultTextModel                types.String   `tfsdk:"default_text_model"`
-	Description                     types.String   `tfsdk:"description"`
-	DisabledServerTools             []types.String `tfsdk:"disabled_server_tools"`
-	ID                              types.String   `tfsdk:"id"`
-	IncludeByokInBudgets            types.Bool     `tfsdk:"include_byok_in_budgets"`
-	IoLoggingAPIKeyIds              []types.Int64  `tfsdk:"io_logging_api_key_ids"`
-	IoLoggingSamplingRate           types.Float64  `tfsdk:"io_logging_sampling_rate"`
-	IsDataDiscountLoggingEnabled    types.Bool     `tfsdk:"is_data_discount_logging_enabled"`
-	IsObservabilityBroadcastEnabled types.Bool     `tfsdk:"is_observability_broadcast_enabled"`
-	IsObservabilityIoLoggingEnabled types.Bool     `tfsdk:"is_observability_io_logging_enabled"`
-	Name                            types.String   `tfsdk:"name"`
-	Slug                            types.String   `tfsdk:"slug"`
-	UpdatedAt                       types.String   `tfsdk:"updated_at"`
+	APIKeyTagPolicy                 *tfTypes.WorkspaceAPIKeyTagPolicy `tfsdk:"api_key_tag_policy"`
+	CreatedAt                       types.String                      `tfsdk:"created_at"`
+	CreatedBy                       types.String                      `tfsdk:"created_by"`
+	DefaultGuardrailID              types.String                      `tfsdk:"default_guardrail_id"`
+	DefaultImageModel               types.String                      `tfsdk:"default_image_model"`
+	DefaultProviderSort             types.String                      `tfsdk:"default_provider_sort"`
+	DefaultTextModel                types.String                      `tfsdk:"default_text_model"`
+	Description                     types.String                      `tfsdk:"description"`
+	DisabledServerTools             []types.String                    `tfsdk:"disabled_server_tools"`
+	ID                              types.String                      `tfsdk:"id"`
+	IncludeByokInBudgets            types.Bool                        `tfsdk:"include_byok_in_budgets"`
+	IoLoggingAPIKeyIds              []types.Int64                     `tfsdk:"io_logging_api_key_ids"`
+	IoLoggingSamplingRate           types.Float64                     `tfsdk:"io_logging_sampling_rate"`
+	IsDataDiscountLoggingEnabled    types.Bool                        `tfsdk:"is_data_discount_logging_enabled"`
+	IsObservabilityBroadcastEnabled types.Bool                        `tfsdk:"is_observability_broadcast_enabled"`
+	IsObservabilityIoLoggingEnabled types.Bool                        `tfsdk:"is_observability_io_logging_enabled"`
+	Name                            types.String                      `tfsdk:"name"`
+	Slug                            types.String                      `tfsdk:"slug"`
+	UpdatedAt                       types.String                      `tfsdk:"updated_at"`
 }
 
 // Metadata returns the data source type name.
@@ -62,6 +64,30 @@ func (r *WorkspaceDataSource) Schema(ctx context.Context, req datasource.SchemaR
 		MarkdownDescription: "Workspace DataSource",
 
 		Attributes: map[string]schema.Attribute{
+			"api_key_tag_policy": schema.SingleNestedAttribute{
+				Computed: true,
+				Attributes: map[string]schema.Attribute{
+					"effective_required_tag_keys": schema.ListAttribute{
+						Computed:    true,
+						ElementType: types.StringType,
+						Description: `Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.`,
+					},
+					"is_admin_defined_keys_only": schema.BoolAttribute{
+						Computed:    true,
+						Description: `When true, members may tag API keys only with tag keys that already exist: those defined in ` + "`" + `/api/v1/api-key-tags` + "`" + ` and those already set on one of the organization's API keys.`,
+					},
+					"is_tags_required_on_new_keys": schema.BoolAttribute{
+						Computed:    true,
+						Description: `When true, every new API key must carry at least one tag, plus each key in ` + "`" + `required_tag_keys` + "`" + `.`,
+					},
+					"required_tag_keys": schema.ListAttribute{
+						Computed:    true,
+						ElementType: types.StringType,
+						Description: `Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while ` + "`" + `is_tags_required_on_new_keys` + "`" + ` is true. At most 5, including the organization's own required keys.`,
+					},
+				},
+				Description: `This workspace's rules for the tags on API keys. Returned by ` + "`" + `GET` + "`" + ` and ` + "`" + `PATCH` + "`" + ` on a single workspace, with permission to view workspace settings.`,
+			},
 			"created_at": schema.StringAttribute{
 				Computed:    true,
 				Description: `ISO 8601 timestamp of when the workspace was created`,
