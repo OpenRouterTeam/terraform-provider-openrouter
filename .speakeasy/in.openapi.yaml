@@ -12996,6 +12996,63 @@ components:
         - 'format'
         - 'data_base64'
       type: 'object'
+    DecisionsMultiChoiceAnswer:
+      properties:
+        choices:
+          description: 'Every selected option key; empty when no option applies.'
+          items:
+            type: 'string'
+          type: 'array'
+        confidence:
+          description: 'The probability that `choices` is exactly the right set.'
+          format: 'double'
+          type: 'number'
+        probabilities:
+          additionalProperties:
+            format: 'double'
+            type: 'number'
+          description: 'The probability that each option applies, judged on its own; they need not sum to 1.'
+          type: 'object'
+        type:
+          enum:
+            - 'multi_choice'
+          type: 'string'
+      required:
+        - 'type'
+        - 'choices'
+      type: 'object'
+    DecisionsMultiChoiceQuestion:
+      description: 'Selects every option in `criteria` that applies, possibly none, in one pass. Answered only by endpoints that serve it natively; every other endpoint rejects it with `400` before anything is sent upstream.'
+      properties:
+        criteria:
+          additionalProperties:
+            anyOf:
+              - type: 'string'
+              - additionalProperties: {}
+                type: 'object'
+              - items: {}
+                type: 'array'
+              - type: 'null'
+            description: 'A plain string, or a JSON object or array of structured guidance.'
+          minProperties: 1
+          type: 'object'
+        instructions:
+          anyOf:
+            - type: 'string'
+            - additionalProperties: {}
+              type: 'object'
+            - items: {}
+              type: 'array'
+            - type: 'null'
+          description: 'A plain string, or a JSON object or array of structured guidance.'
+        type:
+          enum:
+            - 'multi_choice'
+          type: 'string'
+      required:
+        - 'type'
+        - 'criteria'
+      type: 'object'
     DecisionsNativeEvidenceSource:
       properties:
         block:
@@ -13106,11 +13163,12 @@ components:
             - description: 'Provider routing preferences for the request.'
         questions:
           additionalProperties:
-            description: 'A Decisions question using a boolean, choice, ordered score, or image bounding-box evaluation.'
+            description: 'A Decisions question using a boolean, choice, multiple-choice, ordered score, or image bounding-box evaluation.'
             discriminator:
               mapping:
                 box: '#/components/schemas/DecisionsBoxQuestion'
                 choice: '#/components/schemas/DecisionsChoiceQuestion'
+                multi_choice: '#/components/schemas/DecisionsMultiChoiceQuestion'
                 noul: '#/components/schemas/DecisionsNoulQuestion'
                 score: '#/components/schemas/DecisionsScoreQuestion'
               propertyName: 'type'
@@ -13119,6 +13177,7 @@ components:
               - $ref: '#/components/schemas/DecisionsChoiceQuestion'
               - $ref: '#/components/schemas/DecisionsScoreQuestion'
               - $ref: '#/components/schemas/DecisionsBoxQuestion'
+              - $ref: '#/components/schemas/DecisionsMultiChoiceQuestion'
           type: 'object'
         session_id:
           description: 'A unique identifier for grouping related requests (e.g., a conversation or agent workflow). Used for observability grouping in Broadcast and private logging; never sent to the provider. If provided in both the request body and the x-session-id header, the body value takes precedence. Maximum of 256 characters.'
@@ -13152,11 +13211,12 @@ components:
           type: 'array'
         answers:
           additionalProperties:
-            description: 'A Decisions answer using a boolean, choice, score, or image bounding-box evaluation, or a refusal of that question.'
+            description: 'A Decisions answer using a boolean, choice, multiple-choice, score, or image bounding-box evaluation, or a refusal of that question.'
             discriminator:
               mapping:
                 box: '#/components/schemas/DecisionsBoxAnswer'
                 choice: '#/components/schemas/DecisionsChoiceAnswer'
+                multi_choice: '#/components/schemas/DecisionsMultiChoiceAnswer'
                 noul: '#/components/schemas/DecisionsNoulAnswer'
                 refusal: '#/components/schemas/DecisionsRefusalAnswer'
                 score: '#/components/schemas/DecisionsScoreAnswer'
@@ -13166,6 +13226,7 @@ components:
               - $ref: '#/components/schemas/DecisionsChoiceAnswer'
               - $ref: '#/components/schemas/DecisionsScoreAnswer'
               - $ref: '#/components/schemas/DecisionsBoxAnswer'
+              - $ref: '#/components/schemas/DecisionsMultiChoiceAnswer'
               - $ref: '#/components/schemas/DecisionsRefusalAnswer'
           type: 'object'
         id:
@@ -14343,7 +14404,7 @@ components:
             - description: 'Provider routing preferences for the request.'
         questions:
           additionalProperties:
-            description: 'A typed question. `noul`, `choice`, `score` and `box` are the original Decisions questions, and `predicate` is another name for `noul`. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number` and `multi_extract_date` answer with several values.'
+            description: 'A typed question. `noul`, `choice`, `score` and `box` are the original Decisions questions, and `predicate` is another name for `noul`. `multi_choice` selects every option in `criteria` that applies, possibly none. The value types (`extract_text`, `extract_number`, `extract_date`, `extract_time`, `extract_datetime`, `extract_duration`, `extract_estimate`, `extract_forecast`) take their settings in `criteria`. `multi_extract_text`, `multi_extract_number` and `multi_extract_date` answer with several values.'
             discriminator:
               mapping:
                 box: '#/components/schemas/DecisionsBoxQuestion'
@@ -14356,6 +14417,7 @@ components:
                 extract_number: '#/components/schemas/DecisionsV1ExtractNumberQuestion'
                 extract_text: '#/components/schemas/DecisionsV1ExtractTextQuestion'
                 extract_time: '#/components/schemas/DecisionsV1ExtractTimeQuestion'
+                multi_choice: '#/components/schemas/DecisionsMultiChoiceQuestion'
                 multi_extract_date: '#/components/schemas/DecisionsV1MultiExtractDateQuestion'
                 multi_extract_number: '#/components/schemas/DecisionsV1MultiExtractNumberQuestion'
                 multi_extract_text: '#/components/schemas/DecisionsV1MultiExtractTextQuestion'
@@ -14369,6 +14431,7 @@ components:
               - $ref: '#/components/schemas/DecisionsChoiceQuestion'
               - $ref: '#/components/schemas/DecisionsScoreQuestion'
               - $ref: '#/components/schemas/DecisionsBoxQuestion'
+              - $ref: '#/components/schemas/DecisionsMultiChoiceQuestion'
               - $ref: '#/components/schemas/DecisionsV1ExtractTextQuestion'
               - $ref: '#/components/schemas/DecisionsV1ExtractNumberQuestion'
               - $ref: '#/components/schemas/DecisionsV1ExtractDateQuestion'
@@ -14431,6 +14494,7 @@ components:
                 extract_number: '#/components/schemas/DecisionsV1ExtractNumberAnswer'
                 extract_text: '#/components/schemas/DecisionsV1ExtractTextAnswer'
                 extract_time: '#/components/schemas/DecisionsV1ExtractTimeAnswer'
+                multi_choice: '#/components/schemas/DecisionsMultiChoiceAnswer'
                 multi_extract_date: '#/components/schemas/DecisionsV1MultiExtractDateAnswer'
                 multi_extract_number: '#/components/schemas/DecisionsV1MultiExtractNumberAnswer'
                 multi_extract_text: '#/components/schemas/DecisionsV1MultiExtractTextAnswer'
@@ -14443,6 +14507,7 @@ components:
               - $ref: '#/components/schemas/DecisionsChoiceAnswer'
               - $ref: '#/components/schemas/DecisionsScoreAnswer'
               - $ref: '#/components/schemas/DecisionsBoxAnswer'
+              - $ref: '#/components/schemas/DecisionsMultiChoiceAnswer'
               - $ref: '#/components/schemas/DecisionsRefusalAnswer'
               - $ref: '#/components/schemas/DecisionsV1ExtractTextAnswer'
               - $ref: '#/components/schemas/DecisionsV1ExtractNumberAnswer'
@@ -23622,7 +23687,7 @@ components:
         max_tokens:
           type: 'integer'
         mcp_servers:
-          description: 'MCP servers whose tools the model can call. Used only with deferred_tools: OpenRouter runs them as openrouter:mcp server tools in its own loop, so the response carries no mcp_tool_use or mcp_tool_result blocks for their calls. Without deferred_tools, entries without a connection_id are ignored.'
+          description: 'MCP servers whose tools the model can call. OpenRouter runs them as openrouter:mcp server tools in its own loop, so the response carries no mcp_tool_use or mcp_tool_result blocks for their calls. Without deferred_tools, entries without a connection_id are ignored.'
           items:
             $ref: '#/components/schemas/MessagesMcpServer'
           type: 'array'
@@ -27590,6 +27655,7 @@ components:
                   - 'user_id'
                   - 'api_key_name'
                   - 'finish_reason'
+                  - 'zdr_enforced'
                   - 'input'
                   - 'output'
                   - 'total_cost'
@@ -69840,7 +69906,7 @@ paths:
         - 'Tools'
   /vault/interns/{internId}/connections:
     get:
-      description: 'Lists the connections in scope for the intern, by the key of their card on the dashboard''s Connections tab: `github`, `slack`, `google`, a catalog MCP server such as `linear` or `notion`, or `mcp:<host>` for a custom MCP server. A connection is listed when it is stored, enabled, and not turned off or hidden for this intern, as the Connections tab lists it; whether its last test passed is not part of the rule. `ori features add` checks a feature''s `ori.requires.connections` against this list. `routing` is the vault''s routing table for the intern: the credentials it holds and what it would inject each for, from the same lookups the egress proxy picks a credential with, GitHub repository coverage read through the installation token and cached. `routing_text` is that table as the lines the intern reads in its instructions. Never credentials. Returns 404 for an intern the key cannot see. The scope is selected by the API key: workspace routes act on the key''s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern''s own API key is confined to that intern: it can always read the intern''s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as `eu.openrouter.ai` are refused. [API key](/docs/api-reference/authentication) required.'
+      description: 'Lists the connections in scope for the intern, by the key of their card on the dashboard''s Connections tab: `github`, `slack`, `google`, a catalog MCP server such as `linear` or `notion`, or `mcp:<host>` for a custom MCP server. A catalog MCP server is also listed as `mcp:<host>`, the key it had before the catalog named it, so a feature that requires either one finds it. A connection is listed when it is stored, enabled, and not turned off or hidden for this intern, as the Connections tab lists it; whether its last test passed is not part of the rule. `ori features add` checks a feature''s `ori.requires.connections` against this list. `routing` is the vault''s routing table for the intern: the credentials it holds and what it would inject each for, from the same lookups the egress proxy picks a credential with, GitHub repository coverage read through the installation token and cached. `routing_text` is that table as the lines the intern reads in its instructions. Never credentials. Returns 404 for an intern the key cannot see. The scope is selected by the API key: workspace routes act on the key''s active workspace and intern routes act on one intern inside that workspace. There is no default workspace and no fallback to another scope. Every vault route, including reads, requires access to the Intern API programme and returns 404 outside it. An intern''s own API key is confined to that intern: it can always read the intern''s secrets and effective secrets, writes to them follow the rules above, and every other intern and every workspace route answers 404. Requests on regional hostnames such as `eu.openrouter.ai` are refused. [API key](/docs/api-reference/authentication) required.'
       operationId: 'listInternConnections'
       parameters:
         - description: 'UUID of an intern in the workspace selected by the API key.'
