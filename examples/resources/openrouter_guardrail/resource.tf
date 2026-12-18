@@ -37,6 +37,7 @@ resource "openrouter_guardrail" "my_guardrail" {
   enable_free_model_training         = true
   enable_paid_model_training         = true
   enforce_first_party_harness_models = false
+  enforce_verified_zdr               = false
   enforce_zdr                        = false
   enforce_zdr_anthropic              = false
   enforce_zdr_google                 = false

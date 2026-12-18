@@ -101,6 +101,7 @@ func (r *GuardrailDataSourceModel) RefreshFromSharedGetGuardrailResponseData(ctx
 	r.EnableFreeModelTraining = types.BoolPointerValue(resp.EnableFreeModelTraining)
 	r.EnablePaidModelTraining = types.BoolPointerValue(resp.EnablePaidModelTraining)
 	r.EnforceFirstPartyHarnessModels = types.BoolPointerValue(resp.EnforceFirstPartyHarnessModels)
+	r.EnforceVerifiedZdr = types.BoolPointerValue(resp.EnforceVerifiedZdr)
 	r.EnforceZdr = types.BoolPointerValue(resp.EnforceZdr)
 	r.EnforceZdrAnthropic = types.BoolPointerValue(resp.EnforceZdrAnthropic)
 	r.EnforceZdrGoogle = types.BoolPointerValue(resp.EnforceZdrGoogle)
