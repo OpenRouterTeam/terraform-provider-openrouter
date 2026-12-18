@@ -48,6 +48,7 @@ func (r *GuardrailPolicyModelAvailabilityResourceModel) RefreshFromSharedModelAv
 	r.Config.EnableFreeModelTraining = types.BoolPointerValue(resp.Config.EnableFreeModelTraining)
 	r.Config.EnablePaidModelTraining = types.BoolPointerValue(resp.Config.EnablePaidModelTraining)
 	r.Config.EnforceFirstPartyHarnessModels = types.BoolPointerValue(resp.Config.EnforceFirstPartyHarnessModels)
+	r.Config.EnforceVerifiedZdr = types.BoolPointerValue(resp.Config.EnforceVerifiedZdr)
 	r.Config.EnforceZdr = types.BoolPointerValue(resp.Config.EnforceZdr)
 	r.Config.EnforceZdrAnthropic = types.BoolPointerValue(resp.Config.EnforceZdrAnthropic)
 	r.Config.EnforceZdrGoogle = types.BoolPointerValue(resp.Config.EnforceZdrGoogle)
@@ -142,6 +143,7 @@ func (r *GuardrailPolicyModelAvailabilityResourceModel) RefreshFromSharedModelAv
 	r.Config.EnableFreeModelTraining = types.BoolPointerValue(resp.Config.EnableFreeModelTraining)
 	r.Config.EnablePaidModelTraining = types.BoolPointerValue(resp.Config.EnablePaidModelTraining)
 	r.Config.EnforceFirstPartyHarnessModels = types.BoolPointerValue(resp.Config.EnforceFirstPartyHarnessModels)
+	r.Config.EnforceVerifiedZdr = types.BoolPointerValue(resp.Config.EnforceVerifiedZdr)
 	r.Config.EnforceZdr = types.BoolPointerValue(resp.Config.EnforceZdr)
 	r.Config.EnforceZdrAnthropic = types.BoolPointerValue(resp.Config.EnforceZdrAnthropic)
 	r.Config.EnforceZdrGoogle = types.BoolPointerValue(resp.Config.EnforceZdrGoogle)
@@ -391,6 +393,12 @@ func (r *GuardrailPolicyModelAvailabilityResourceModel) ToSharedCreateModelAvail
 	} else {
 		enforceFirstPartyHarnessModels = nil
 	}
+	enforceVerifiedZdr := new(bool)
+	if !r.Config.EnforceVerifiedZdr.IsUnknown() && !r.Config.EnforceVerifiedZdr.IsNull() {
+		*enforceVerifiedZdr = r.Config.EnforceVerifiedZdr.ValueBool()
+	} else {
+		enforceVerifiedZdr = nil
+	}
 	enforceZdr := new(bool)
 	if !r.Config.EnforceZdr.IsUnknown() && !r.Config.EnforceZdr.IsNull() {
 		*enforceZdr = r.Config.EnforceZdr.ValueBool()
@@ -480,6 +488,7 @@ func (r *GuardrailPolicyModelAvailabilityResourceModel) ToSharedCreateModelAvail
 		EnableFreeModelTraining:        enableFreeModelTraining,
 		EnablePaidModelTraining:        enablePaidModelTraining,
 		EnforceFirstPartyHarnessModels: enforceFirstPartyHarnessModels,
+		EnforceVerifiedZdr:             enforceVerifiedZdr,
 		EnforceZdr:                     enforceZdr,
 		EnforceZdrAnthropic:            enforceZdrAnthropic,
 		EnforceZdrGoogle:               enforceZdrGoogle,
@@ -619,6 +628,12 @@ func (r *GuardrailPolicyModelAvailabilityResourceModel) ToSharedUpdateModelAvail
 	} else {
 		enforceFirstPartyHarnessModels = nil
 	}
+	enforceVerifiedZdr := new(bool)
+	if !r.Config.EnforceVerifiedZdr.IsUnknown() && !r.Config.EnforceVerifiedZdr.IsNull() {
+		*enforceVerifiedZdr = r.Config.EnforceVerifiedZdr.ValueBool()
+	} else {
+		enforceVerifiedZdr = nil
+	}
 	enforceZdr := new(bool)
 	if !r.Config.EnforceZdr.IsUnknown() && !r.Config.EnforceZdr.IsNull() {
 		*enforceZdr = r.Config.EnforceZdr.ValueBool()
@@ -708,6 +723,7 @@ func (r *GuardrailPolicyModelAvailabilityResourceModel) ToSharedUpdateModelAvail
 		EnableFreeModelTraining:        enableFreeModelTraining,
 		EnablePaidModelTraining:        enablePaidModelTraining,
 		EnforceFirstPartyHarnessModels: enforceFirstPartyHarnessModels,
+		EnforceVerifiedZdr:             enforceVerifiedZdr,
 		EnforceZdr:                     enforceZdr,
 		EnforceZdrAnthropic:            enforceZdrAnthropic,
 		EnforceZdrGoogle:               enforceZdrGoogle,
