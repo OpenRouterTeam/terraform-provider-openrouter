@@ -501,15 +501,15 @@ func (m *ModelOutputModalityV2Text) GetType() string {
 type ModelOutputModalityV2Type string
 
 const (
-	ModelOutputModalityV2TypeTextValue     ModelOutputModalityV2Type = "text"
-	ModelOutputModalityV2TypeImageValue    ModelOutputModalityV2Type = "image"
-	ModelOutputModalityV2TypeVideoValue    ModelOutputModalityV2Type = "video"
-	ModelOutputModalityV2TypeSpeechValue   ModelOutputModalityV2Type = "speech"
-	ModelOutputModalityV2TypeTranscription ModelOutputModalityV2Type = "transcription"
-	ModelOutputModalityV2TypeEmbeddings    ModelOutputModalityV2Type = "embeddings"
-	ModelOutputModalityV2TypeRerank        ModelOutputModalityV2Type = "rerank"
-	ModelOutputModalityV2TypeDecisions     ModelOutputModalityV2Type = "decisions"
-	ModelOutputModalityV2TypeAudioValue    ModelOutputModalityV2Type = "audio"
+	ModelOutputModalityV2TypeTextValue      ModelOutputModalityV2Type = "text"
+	ModelOutputModalityV2TypeImageValue     ModelOutputModalityV2Type = "image"
+	ModelOutputModalityV2TypeVideoValue     ModelOutputModalityV2Type = "video"
+	ModelOutputModalityV2TypeSpeechValue    ModelOutputModalityV2Type = "speech"
+	ModelOutputModalityV2TypeTranscription  ModelOutputModalityV2Type = "transcription"
+	ModelOutputModalityV2TypeEmbeddings     ModelOutputModalityV2Type = "embeddings"
+	ModelOutputModalityV2TypeRerank         ModelOutputModalityV2Type = "rerank"
+	ModelOutputModalityV2TypeDecisionsValue ModelOutputModalityV2Type = "decisions"
+	ModelOutputModalityV2TypeAudioValue     ModelOutputModalityV2Type = "audio"
 )
 
 type ModelOutputModalityV2 struct {
@@ -590,7 +590,7 @@ func CreateModelOutputModalityV2Rerank(rerank ModelOutputModalityV2Rerank) Model
 }
 
 func CreateModelOutputModalityV2Decisions(decisions ModelOutputModalityV2Decisions) ModelOutputModalityV2 {
-	typ := ModelOutputModalityV2TypeDecisions
+	typ := ModelOutputModalityV2TypeDecisionsValue
 
 	return ModelOutputModalityV2{
 		ModelOutputModalityV2Decisions: &decisions,
@@ -696,7 +696,7 @@ func (u *ModelOutputModalityV2) UnmarshalJSON(data []byte) (err error) {
 		}
 
 		u.ModelOutputModalityV2Decisions = modelOutputModalityV2Decisions
-		u.Type = ModelOutputModalityV2TypeDecisions
+		u.Type = ModelOutputModalityV2TypeDecisionsValue
 		return nil
 	case "audio":
 		modelOutputModalityV2Audio := new(ModelOutputModalityV2Audio)

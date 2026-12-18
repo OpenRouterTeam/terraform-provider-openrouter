@@ -102,6 +102,9 @@ func (r *GuardrailPolicyModelAvailabilityDataSource) Schema(ctx context.Context,
 					"enforce_first_party_harness_models": schema.BoolAttribute{
 						Computed: true,
 					},
+					"enforce_verified_zdr": schema.BoolAttribute{
+						Computed: true,
+					},
 					"enforce_zdr": schema.BoolAttribute{
 						Computed: true,
 					},
@@ -123,6 +126,7 @@ func (r *GuardrailPolicyModelAvailabilityDataSource) Schema(ctx context.Context,
 					"ignored_models": schema.ListAttribute{
 						Computed:    true,
 						ElementType: types.StringType,
+						Description: `Model identifiers to exclude from routing (slug or canonical_slug accepted). ` + "`" + `["all"]` + "`" + ` blocks every model wherever this policy applies; ` + "`" + `all` + "`" + ` must be the only entry.`,
 					},
 					"ignored_providers": schema.ListAttribute{
 						Computed:    true,
