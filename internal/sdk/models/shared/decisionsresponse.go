@@ -13,20 +13,22 @@ import (
 type DecisionsResponseAnswersType string
 
 const (
-	DecisionsResponseAnswersTypeBox     DecisionsResponseAnswersType = "box"
-	DecisionsResponseAnswersTypeChoice  DecisionsResponseAnswersType = "choice"
-	DecisionsResponseAnswersTypeNoul    DecisionsResponseAnswersType = "noul"
-	DecisionsResponseAnswersTypeRefusal DecisionsResponseAnswersType = "refusal"
-	DecisionsResponseAnswersTypeScore   DecisionsResponseAnswersType = "score"
+	DecisionsResponseAnswersTypeBox         DecisionsResponseAnswersType = "box"
+	DecisionsResponseAnswersTypeChoice      DecisionsResponseAnswersType = "choice"
+	DecisionsResponseAnswersTypeMultiChoice DecisionsResponseAnswersType = "multi_choice"
+	DecisionsResponseAnswersTypeNoul        DecisionsResponseAnswersType = "noul"
+	DecisionsResponseAnswersTypeRefusal     DecisionsResponseAnswersType = "refusal"
+	DecisionsResponseAnswersTypeScore       DecisionsResponseAnswersType = "score"
 )
 
-// DecisionsResponseAnswers - A Decisions answer using a boolean, choice, score, or image bounding-box evaluation, or a refusal of that question.
+// DecisionsResponseAnswers - A Decisions answer using a boolean, choice, multiple-choice, score, or image bounding-box evaluation, or a refusal of that question.
 type DecisionsResponseAnswers struct {
-	DecisionsNoulAnswer    *DecisionsNoulAnswer    `queryParam:"inline" union:"member"`
-	DecisionsChoiceAnswer  *DecisionsChoiceAnswer  `queryParam:"inline" union:"member"`
-	DecisionsScoreAnswer   *DecisionsScoreAnswer   `queryParam:"inline" union:"member"`
-	DecisionsBoxAnswer     *DecisionsBoxAnswer     `queryParam:"inline" union:"member"`
-	DecisionsRefusalAnswer *DecisionsRefusalAnswer `queryParam:"inline" union:"member"`
+	DecisionsNoulAnswer        *DecisionsNoulAnswer        `queryParam:"inline" union:"member"`
+	DecisionsChoiceAnswer      *DecisionsChoiceAnswer      `queryParam:"inline" union:"member"`
+	DecisionsScoreAnswer       *DecisionsScoreAnswer       `queryParam:"inline" union:"member"`
+	DecisionsBoxAnswer         *DecisionsBoxAnswer         `queryParam:"inline" union:"member"`
+	DecisionsMultiChoiceAnswer *DecisionsMultiChoiceAnswer `queryParam:"inline" union:"member"`
+	DecisionsRefusalAnswer     *DecisionsRefusalAnswer     `queryParam:"inline" union:"member"`
 
 	Type DecisionsResponseAnswersType
 }
@@ -46,6 +48,15 @@ func CreateDecisionsResponseAnswersChoice(choice DecisionsChoiceAnswer) Decision
 	return DecisionsResponseAnswers{
 		DecisionsChoiceAnswer: &choice,
 		Type:                  typ,
+	}
+}
+
+func CreateDecisionsResponseAnswersMultiChoice(multiChoice DecisionsMultiChoiceAnswer) DecisionsResponseAnswers {
+	typ := DecisionsResponseAnswersTypeMultiChoice
+
+	return DecisionsResponseAnswers{
+		DecisionsMultiChoiceAnswer: &multiChoice,
+		Type:                       typ,
 	}
 }
 
@@ -113,6 +124,15 @@ func (u *DecisionsResponseAnswers) UnmarshalJSON(data []byte) (err error) {
 		u.DecisionsChoiceAnswer = decisionsChoiceAnswer
 		u.Type = DecisionsResponseAnswersTypeChoice
 		return nil
+	case "multi_choice":
+		decisionsMultiChoiceAnswer := new(DecisionsMultiChoiceAnswer)
+		if err := utils.UnmarshalJSON(data, &decisionsMultiChoiceAnswer, "", true, nil); err != nil {
+			return fmt.Errorf("could not unmarshal `%s` into expected (Type == multi_choice) type DecisionsMultiChoiceAnswer within DecisionsResponseAnswers: %w", string(data), err)
+		}
+
+		u.DecisionsMultiChoiceAnswer = decisionsMultiChoiceAnswer
+		u.Type = DecisionsResponseAnswersTypeMultiChoice
+		return nil
 	case "noul":
 		decisionsNoulAnswer := new(DecisionsNoulAnswer)
 		if err := utils.UnmarshalJSON(data, &decisionsNoulAnswer, "", true, nil); err != nil {
@@ -160,6 +180,10 @@ func (u DecisionsResponseAnswers) MarshalJSON() ([]byte, error) {
 
 	if u.DecisionsBoxAnswer != nil {
 		return utils.MarshalJSON(u.DecisionsBoxAnswer, "", true)
+	}
+
+	if u.DecisionsMultiChoiceAnswer != nil {
+		return utils.MarshalJSON(u.DecisionsMultiChoiceAnswer, "", true)
 	}
 
 	if u.DecisionsRefusalAnswer != nil {

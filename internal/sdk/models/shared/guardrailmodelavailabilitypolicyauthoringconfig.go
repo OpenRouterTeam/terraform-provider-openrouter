@@ -19,18 +19,20 @@ type GuardrailModelAvailabilityPolicyAuthoringConfig struct {
 	EnableFreeModelTraining        *bool    `json:"enable_free_model_training,omitzero"`
 	EnablePaidModelTraining        *bool    `json:"enable_paid_model_training,omitzero"`
 	EnforceFirstPartyHarnessModels *bool    `json:"enforce_first_party_harness_models,omitzero"`
+	EnforceVerifiedZdr             *bool    `json:"enforce_verified_zdr,omitzero"`
 	EnforceZdr                     *bool    `json:"enforce_zdr,omitzero"`
 	EnforceZdrAnthropic            *bool    `json:"enforce_zdr_anthropic,omitzero"`
 	EnforceZdrGoogle               *bool    `json:"enforce_zdr_google,omitzero"`
 	EnforceZdrOpenai               *bool    `json:"enforce_zdr_openai,omitzero"`
 	EnforceZdrOther                *bool    `json:"enforce_zdr_other,omitzero"`
 	EnforceZdrXai                  *bool    `json:"enforce_zdr_xai,omitzero"`
-	IgnoredModels                  []string `json:"ignored_models,omitzero"`
-	IgnoredProviders               []string `json:"ignored_providers,omitzero"`
-	PlatformBannedAuthors          []string `json:"platform_banned_authors,omitzero"`
-	PlatformBannedModels           []string `json:"platform_banned_models,omitzero"`
-	PlatformBannedProviders        []string `json:"platform_banned_providers,omitzero"`
-	RequireEuDataRegion            *bool    `json:"require_eu_data_region,omitzero"`
+	// Model identifiers to exclude from routing (slug or canonical_slug accepted). `["all"]` blocks every model wherever this policy applies; `all` must be the only entry.
+	IgnoredModels           []string `json:"ignored_models,omitzero"`
+	IgnoredProviders        []string `json:"ignored_providers,omitzero"`
+	PlatformBannedAuthors   []string `json:"platform_banned_authors,omitzero"`
+	PlatformBannedModels    []string `json:"platform_banned_models,omitzero"`
+	PlatformBannedProviders []string `json:"platform_banned_providers,omitzero"`
+	RequireEuDataRegion     *bool    `json:"require_eu_data_region,omitzero"`
 }
 
 func (g GuardrailModelAvailabilityPolicyAuthoringConfig) MarshalJSON() ([]byte, error) {
@@ -119,6 +121,13 @@ func (g *GuardrailModelAvailabilityPolicyAuthoringConfig) GetEnforceFirstPartyHa
 		return nil
 	}
 	return g.EnforceFirstPartyHarnessModels
+}
+
+func (g *GuardrailModelAvailabilityPolicyAuthoringConfig) GetEnforceVerifiedZdr() *bool {
+	if g == nil {
+		return nil
+	}
+	return g.EnforceVerifiedZdr
 }
 
 func (g *GuardrailModelAvailabilityPolicyAuthoringConfig) GetEnforceZdr() *bool {
