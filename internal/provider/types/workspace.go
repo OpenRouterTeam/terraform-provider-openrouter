@@ -25,6 +25,7 @@ type Workspace struct {
 	IsObservabilityBroadcastEnabled types.Bool                `tfsdk:"is_observability_broadcast_enabled"`
 	IsObservabilityIoLoggingEnabled types.Bool                `tfsdk:"is_observability_io_logging_enabled"`
 	Name                            types.String              `tfsdk:"name"`
+	ShadowAPIKeyHash                types.String              `tfsdk:"shadow_api_key_hash"`
 	Slug                            types.String              `tfsdk:"slug"`
 	UpdatedAt                       types.String              `tfsdk:"updated_at"`
 }

@@ -65,6 +65,7 @@ resource "openrouter_workspace" "my_workspace" {
 - `default_guardrail_id` (String) Deterministic ID derived from the workspace ID. The default guardrail is materialized when its configuration is first written.
 - `id` (String) The workspace ID (UUID) or slug
 - `include_byok_in_budgets` (Boolean) Whether BYOK (bring-your-own-key) spend counts toward this workspace's budgets. Omitted without settings and budget visibility. Set it via the workspace budget endpoints.
+- `shadow_api_key_hash` (String) Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted. Omit to keep it; `null` clears it. Changing it needs a management key granted `shadow_rules:write`. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.
 - `updated_at` (String) ISO 8601 timestamp of when the workspace was last updated
 
 <a id="nestedatt--api_key_tag_policy"></a>
