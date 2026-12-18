@@ -44587,7 +44587,6 @@ components:
           type:
             - 'string'
             - 'null'
-          x-speakeasy-terraform-ignore: true
         slug:
           description: 'New URL-friendly slug (lowercase alphanumeric segments separated by single hyphens, no leading/trailing hyphens)'
           example: 'updated-workspace'
@@ -47094,7 +47093,6 @@ components:
           type:
             - 'string'
             - 'null'
-          x-speakeasy-terraform-ignore: true
         slug:
           description: 'URL-friendly slug for the workspace'
           example: 'production'

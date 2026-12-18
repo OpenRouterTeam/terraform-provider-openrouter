@@ -288,9 +288,6 @@ actions:
   - target: $["components"]["schemas"]["UpdateWorkspaceRequest"]
     update:
       x-speakeasy-entity: Workspace
-  - target: $["components"]["schemas"]["Workspace"]["properties"]["shadow_api_key_hash"]
-    update:
-      x-speakeasy-terraform-ignore: true
   - target: $["components"]["schemas"]["UpdateWorkspaceRequest"]["properties"]["shadow_api_key_hash"]
     update:
       x-speakeasy-terraform-ignore: true

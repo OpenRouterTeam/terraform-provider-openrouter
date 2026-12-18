@@ -49,6 +49,7 @@ type WorkspaceDataSourceModel struct {
 	IsObservabilityBroadcastEnabled types.Bool                        `tfsdk:"is_observability_broadcast_enabled"`
 	IsObservabilityIoLoggingEnabled types.Bool                        `tfsdk:"is_observability_io_logging_enabled"`
 	Name                            types.String                      `tfsdk:"name"`
+	ShadowAPIKeyHash                types.String                      `tfsdk:"shadow_api_key_hash"`
 	Slug                            types.String                      `tfsdk:"slug"`
 	UpdatedAt                       types.String                      `tfsdk:"updated_at"`
 }
@@ -156,6 +157,10 @@ func (r *WorkspaceDataSource) Schema(ctx context.Context, req datasource.SchemaR
 			"name": schema.StringAttribute{
 				Computed:    true,
 				Description: `Name of the workspace`,
+			},
+			"shadow_api_key_hash": schema.StringAttribute{
+				Computed:    true,
+				Description: `Enterprise private beta. The API key (` + "`" + `hash` + "`" + ` from ` + "`" + `/api/v1/keys` + "`" + `) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. ` + "`" + `null` + "`" + ` when unset or deleted.`,
 			},
 			"slug": schema.StringAttribute{
 				Computed:    true,
