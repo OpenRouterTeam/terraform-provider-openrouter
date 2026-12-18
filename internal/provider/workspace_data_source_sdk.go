@@ -75,6 +75,7 @@ func (r *WorkspaceDataSourceModel) RefreshFromSharedGetWorkspaceResponseData(ctx
 	r.IsObservabilityBroadcastEnabled = types.BoolPointerValue(resp.IsObservabilityBroadcastEnabled)
 	r.IsObservabilityIoLoggingEnabled = types.BoolPointerValue(resp.IsObservabilityIoLoggingEnabled)
 	r.Name = types.StringValue(resp.Name)
+	r.ShadowAPIKeyHash = types.StringPointerValue(resp.ShadowAPIKeyHash)
 	r.Slug = types.StringValue(resp.Slug)
 	r.UpdatedAt = types.StringPointerValue(resp.UpdatedAt)
 

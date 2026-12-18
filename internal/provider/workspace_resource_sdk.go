@@ -75,6 +75,7 @@ func (r *WorkspaceResourceModel) RefreshFromSharedCreateWorkspaceResponseData(ct
 	r.IsObservabilityBroadcastEnabled = types.BoolPointerValue(resp.IsObservabilityBroadcastEnabled)
 	r.IsObservabilityIoLoggingEnabled = types.BoolPointerValue(resp.IsObservabilityIoLoggingEnabled)
 	r.Name = types.StringValue(resp.Name)
+	r.ShadowAPIKeyHash = types.StringPointerValue(resp.ShadowAPIKeyHash)
 	r.Slug = types.StringValue(resp.Slug)
 	r.UpdatedAt = types.StringPointerValue(resp.UpdatedAt)
 
@@ -144,6 +145,7 @@ func (r *WorkspaceResourceModel) RefreshFromSharedGetWorkspaceResponseData(ctx c
 	r.IsObservabilityBroadcastEnabled = types.BoolPointerValue(resp.IsObservabilityBroadcastEnabled)
 	r.IsObservabilityIoLoggingEnabled = types.BoolPointerValue(resp.IsObservabilityIoLoggingEnabled)
 	r.Name = types.StringValue(resp.Name)
+	r.ShadowAPIKeyHash = types.StringPointerValue(resp.ShadowAPIKeyHash)
 	r.Slug = types.StringValue(resp.Slug)
 	r.UpdatedAt = types.StringPointerValue(resp.UpdatedAt)
 
@@ -213,6 +215,7 @@ func (r *WorkspaceResourceModel) RefreshFromSharedUpdateWorkspaceResponseData(ct
 	r.IsObservabilityBroadcastEnabled = types.BoolPointerValue(resp.IsObservabilityBroadcastEnabled)
 	r.IsObservabilityIoLoggingEnabled = types.BoolPointerValue(resp.IsObservabilityIoLoggingEnabled)
 	r.Name = types.StringValue(resp.Name)
+	r.ShadowAPIKeyHash = types.StringPointerValue(resp.ShadowAPIKeyHash)
 	r.Slug = types.StringValue(resp.Slug)
 	r.UpdatedAt = types.StringPointerValue(resp.UpdatedAt)
 
@@ -451,6 +454,12 @@ func (r *WorkspaceResourceModel) ToSharedUpdateWorkspaceRequest(ctx context.Cont
 	} else {
 		name = nil
 	}
+	shadowAPIKeyHash := new(string)
+	if !r.ShadowAPIKeyHash.IsUnknown() && !r.ShadowAPIKeyHash.IsNull() {
+		*shadowAPIKeyHash = r.ShadowAPIKeyHash.ValueString()
+	} else {
+		shadowAPIKeyHash = nil
+	}
 	slug := new(string)
 	if !r.Slug.IsUnknown() && !r.Slug.IsNull() {
 		*slug = r.Slug.ValueString()
@@ -470,6 +479,7 @@ func (r *WorkspaceResourceModel) ToSharedUpdateWorkspaceRequest(ctx context.Cont
 		IsObservabilityBroadcastEnabled: isObservabilityBroadcastEnabled,
 		IsObservabilityIoLoggingEnabled: isObservabilityIoLoggingEnabled,
 		Name:                            name,
+		ShadowAPIKeyHash:                shadowAPIKeyHash,
 		Slug:                            slug,
 	}
 
