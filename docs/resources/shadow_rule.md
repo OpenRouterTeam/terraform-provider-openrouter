@@ -3,20 +3,75 @@
 page_title: "openrouter_shadow_rule Resource - terraform-provider-openrouter"
 subcategory: ""
 description: |-
-  Copies matching requests to one pinned endpoint or BYOK key. Copies are billed to the workspace shadow key. Enterprise private beta: use a custom organization management key with shadow_rules:write, private_endpoints:read and byok:read. Configure the workspace shadow key first. Set enabled = false to start paused; otherwise the default copies all matching traffic. If creation times out or returns a server error, check openrouter_shadow_rules before applying again. Import any rule that was created by its UUID.
+  Copies matching requests to one pinned endpoint or BYOK key. Requires Enterprise private beta access.
+  Before you start. Set OPENROUTER_MANAGEMENT_KEY to a custom organization management key with shadow_rules:write, private_endpoints:read, byok:read, workspace:write and api_keys:write for the full example. Write includes read. The standard Read & Write preset cannot change shadow rules.
+  Use two separate keys. The management key authenticates Terraform. The example creates a workspace API key to run and pay for copies, then assigns its hash before creating the rule. Protect Terraform state because it contains the new API key secret. Even a paused rule requires an assigned key. Without one, the API returns HTTP 400 on create, edit or resume.
+  Run the example. Save the configuration as main.tf in an empty directory. Run terraform init and terraform apply. Enter the exact model variant permaslug and an eligible endpoint UUID for that model. To find endpoints for a workspace, query openrouter_shadow_rule_targets with model set to the permaslug.
+  Start paused. Review the target before changing enabled to true and applying again to copy 10% of matching requests. Omitting both enabled and sample_percent enables copying all matching requests.
+  Using an existing workspace? Omit openrouter_workspace and set the API key's workspace_id to the workspace UUID. If a shadow key is already assigned, keep only the rule and set its workspace_id directly. Managing only rules requires shadow_rules:write, private_endpoints:read and byok:read.
+  If creation times out or returns a server error, check openrouter_shadow_rules before applying again. Import any rule that was created by its UUID.
 ---
 
 # openrouter_shadow_rule (Resource)
 
-Copies matching requests to one pinned endpoint or BYOK key. Copies are billed to the workspace shadow key. Enterprise private beta: use a custom organization management key with `shadow_rules:write`, `private_endpoints:read` and `byok:read`. Configure the workspace shadow key first. Set `enabled = false` to start paused; otherwise the default copies all matching traffic. If creation times out or returns a server error, check `openrouter_shadow_rules` before applying again. Import any rule that was created by its UUID.
+Copies matching requests to one pinned endpoint or BYOK key. Requires Enterprise private beta access.
+
+**Before you start.** Set `OPENROUTER_MANAGEMENT_KEY` to a custom organization management key with `shadow_rules:write`, `private_endpoints:read`, `byok:read`, `workspace:write` and `api_keys:write` for the full example. Write includes read. The standard Read & Write preset cannot change shadow rules.
+
+**Use two separate keys.** The management key authenticates Terraform. The example creates a workspace API key to run and pay for copies, then assigns its hash before creating the rule. Protect Terraform state because it contains the new API key secret. Even a paused rule requires an assigned key. Without one, the API returns HTTP 400 on create, edit or resume.
+
+**Run the example.** Save the configuration as `main.tf` in an empty directory. Run `terraform init` and `terraform apply`. Enter the exact model variant permaslug and an eligible endpoint UUID for that model. To find endpoints for a workspace, query `openrouter_shadow_rule_targets` with `model` set to the permaslug.
+
+**Start paused.** Review the target before changing `enabled` to `true` and applying again to copy 10% of matching requests. Omitting both `enabled` and `sample_percent` enables copying all matching requests.
+
+**Using an existing workspace?** Omit `openrouter_workspace` and set the API key's `workspace_id` to the workspace UUID. If a shadow key is already assigned, keep only the rule and set its `workspace_id` directly. Managing only rules requires `shadow_rules:write`, `private_endpoints:read` and `byok:read`.
+
+If creation times out or returns a server error, check `openrouter_shadow_rules` before applying again. Import any rule that was created by its UUID.
 
 ## Example Usage
 
 ```terraform
+terraform {
+  required_providers {
+    openrouter = {
+      source = "OpenRouterTeam/openrouter"
+    }
+  }
+}
+
+variable "source_model" {
+  type        = string
+  description = "Exact model variant permaslug to match."
+}
+
+variable "target_endpoint_id" {
+  type        = string
+  description = "UUID of an eligible endpoint serving the source model."
+}
+
+resource "openrouter_workspace" "example" {
+  name = "Shadow Workspace"
+  slug = "shadow-workspace"
+}
+
+resource "openrouter_api_key" "shadow" {
+  workspace_id = openrouter_workspace.example.id
+  name         = "Shadow traffic"
+
+  lifecycle {
+    create_before_destroy = true
+  }
+}
+
+resource "openrouter_workspace_shadow_key" "example" {
+  workspace_id = openrouter_api_key.shadow.workspace_id
+  key_hash     = openrouter_api_key.shadow.hash
+}
+
 resource "openrouter_shadow_rule" "example" {
   workspace_id       = openrouter_workspace_shadow_key.example.workspace_id
-  source_model       = "openai/gpt-4o-2024-11-20"
-  target_endpoint_id = "7f1e2d3c-4b5a-4c6d-8e7f-901234567890"
+  source_model       = var.source_model
+  target_endpoint_id = var.target_endpoint_id
   sample_percent     = 10
   enabled            = false
 }
