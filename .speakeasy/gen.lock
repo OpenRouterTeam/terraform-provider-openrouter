@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: 48c5aa616e354cd23037cc140864baa4
+  docChecksum: 9c8af5baab912d2e492e39b182f9e812
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.476
-  configChecksum: e25ac525710dcef5a7d0c182044ad99a
+  releaseVersion: 0.3.477
+  configChecksum: 19cba3050adce92ad9662f8c18446237
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: ab94e69f-637c-4d16-8b77-1828c6e31ca5
-  pristine_commit_hash: 23e9d65cc19a7a1c820da42280bb85195f1aec47
-  pristine_tree_hash: 6ac2743f8f341531a425418cb2b12ede675ded0d
+  generation_id: 8dc52760-3d5f-446c-80a3-5741a7ae3324
+  pristine_commit_hash: 08ad2e3acfba79c2fab96e6e8683a3036eea86a2
+  pristine_tree_hash: 6cbf72d28facf6088004d59696a0137300d4c162
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -189,8 +189,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:78a0297d8f8ab551d2c884f6d00f3a87678a39cf
-    pristine_git_object: b8c4a1b96b0bb827071a18637509eac2f33b563e
+    last_write_checksum: sha1:b501c0b551d88788edec583fa53372af1a62255b
+    pristine_git_object: 9eb2316b750dfde97830edeacb67470748553893
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -3201,8 +3201,8 @@ trackedFiles:
     pristine_git_object: 02f023301da5a6177889fd8af847eec53e941af3
   internal/sdk/models/shared/batchimagegenerationimage.go:
     id: b5252b445840
-    last_write_checksum: sha1:65b82a571e33cca2d71a4764227514d61e4b2d1f
-    pristine_git_object: a2e34d342f6c027a9a9b92ec6f631b0327c5cf3d
+    last_write_checksum: sha1:769169f8b8fd65d80854246262966059f51cd6f8
+    pristine_git_object: 4446d7a75162bd6c628934e8077223ee19d88567
   internal/sdk/models/shared/batchimagegenerationmissingimage.go:
     id: 88820e953d88
     last_write_checksum: sha1:6de64106582febc03e913aadfca049d79b1951e5
@@ -4479,6 +4479,10 @@ trackedFiles:
     id: 461d4833e679
     last_write_checksum: sha1:9d0dff2fb1fef992caa88120205ff967f9cf33ef
     pristine_git_object: b4816009d135d95a0f3edec389eff16550fd7b7e
+  internal/sdk/models/shared/imageeditdetail.go:
+    id: 6cb1eaa84e38
+    last_write_checksum: sha1:fd914517a1cf2ce658050b54dd7d7261fc691b58
+    pristine_git_object: dff4b39c40262db718b4caaa868d20bc636fd727
   internal/sdk/models/shared/imageendpoint.go:
     id: adb308118f4b
     last_write_checksum: sha1:e25348d56066d5e2ceaff2f0bf82dee74fd7edaa
@@ -4513,8 +4517,8 @@ trackedFiles:
     pristine_git_object: 80159fe485d56ce96069bb97bd55bf8ec0812c7e
   internal/sdk/models/shared/imagegenerationrequest.go:
     id: 577d2a98db82
-    last_write_checksum: sha1:a2cf34c06dce436c77f24aa6c0046d11894c2606
-    pristine_git_object: 63c379106c36c147e61543868dceef073411291c
+    last_write_checksum: sha1:45612127a73fe8aaf2000e48d14645df5ca20756
+    pristine_git_object: 0afe0a8e8247451d1beef290dad370e488990679
   internal/sdk/models/shared/imagegenerationservertool.go:
     id: fe7b8c3ceebd
     last_write_checksum: sha1:754d810a0ab32e0163315ba9ab95bf7877bcbacb
@@ -6653,8 +6657,8 @@ trackedFiles:
     pristine_git_object: 6eaea1ae242b30b0fc668a7513137da300aaae4d
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:9856da9c7382d2705b161388d0c9ee074f93b276
-    pristine_git_object: a3d1f985787c21388aa874c2f66c299945d0a989
+    last_write_checksum: sha1:009681bf138b8c87b7a2c24da8d78d28377c080f
+    pristine_git_object: 927b6a4500a3e01ec9b2cb9ce1710c125f7cd209
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
