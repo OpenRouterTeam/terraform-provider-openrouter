@@ -4409,3 +4409,13 @@ Based on:
 - [terraform v0.3.472] .
 ### Releases
 - [Terraform v0.3.472] https://registry.terraform.io/providers/OpenRouterTeam/openrouter/0.3.472 - .
+
+## 2026-12-18 04:26:12
+### Changes
+Based on:
+- OpenAPI Doc  
+- Speakeasy CLI 1.803.1 (2.950.2) https://github.com/speakeasy-api/speakeasy
+### Generated
+- [terraform v0.3.474] .
+### Releases
+- [Terraform v0.3.474] https://registry.terraform.io/providers/OpenRouterTeam/openrouter/0.3.474 - .
