@@ -359,6 +359,10 @@ resource "openrouter_workspace" "test" {
 				ResourceName:      "openrouter_workspace.test",
 				ImportState:       true,
 				ImportStateVerify: true,
+				// api_key_tag_policy is optional in the workspace response:
+				// POST /workspaces omits it and GET returns it, so the
+				// created state and the imported state legitimately differ.
+				ImportStateVerifyIgnore: []string{"api_key_tag_policy"},
 			},
 			{
 				Config: providerConfig() + fmt.Sprintf(`
