@@ -43,6 +43,8 @@ type UpdateWorkspaceResponseData struct {
 	IsObservabilityIoLoggingEnabled *bool `json:"is_observability_io_logging_enabled,omitzero"`
 	// Name of the workspace
 	Name string `json:"name"`
+	// Enterprise private beta. The API key (`hash` from `/api/v1/keys`) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. `null` when unset or deleted.
+	ShadowAPIKeyHash *string `json:"shadow_api_key_hash,omitzero"`
 	// URL-friendly slug for the workspace
 	Slug string `json:"slug"`
 	// ISO 8601 timestamp of when the workspace was last updated
@@ -177,6 +179,13 @@ func (u *UpdateWorkspaceResponseData) GetName() string {
 		return ""
 	}
 	return u.Name
+}
+
+func (u *UpdateWorkspaceResponseData) GetShadowAPIKeyHash() *string {
+	if u == nil {
+		return nil
+	}
+	return u.ShadowAPIKeyHash
 }
 
 func (u *UpdateWorkspaceResponseData) GetSlug() string {

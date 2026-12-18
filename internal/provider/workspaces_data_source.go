@@ -139,6 +139,10 @@ func (r *WorkspacesDataSource) Schema(ctx context.Context, req datasource.Schema
 							Computed:    true,
 							Description: `Name of the workspace`,
 						},
+						"shadow_api_key_hash": schema.StringAttribute{
+							Computed:    true,
+							Description: `Enterprise private beta. The API key (` + "`" + `hash` + "`" + ` from ` + "`" + `/api/v1/keys` + "`" + `) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. ` + "`" + `null` + "`" + ` when unset or deleted.`,
+						},
 						"slug": schema.StringAttribute{
 							Computed:    true,
 							Description: `URL-friendly slug for the workspace`,
