@@ -2,11 +2,56 @@ package acceptance
 
 import (
 	"fmt"
+	"net/http"
+	"os"
 	"regexp"
+	"sync/atomic"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
+
+func TestStubWorkspaceShadowKeyExampleRotation(t *testing.T) {
+	prepareOfflineShadowTest(t)
+	server, stub := newShadowRoutingStub(t)
+	example, err := os.ReadFile("../../examples/resources/openrouter_workspace_shadow_key/resource.tf")
+	if err != nil {
+		t.Fatal(err)
+	}
+	config := shadowStubProviderConfig(server.URL) + string(example)
+	mux := server.Config.Handler.(*http.ServeMux)
+	var created atomic.Int32
+	key := func(hash string) map[string]string {
+		return map[string]string{"hash": hash, "name": "Shadow traffic", "workspace_id": stubShadowWorkspaceID, "created_at": stubShadowCreatedAt}
+	}
+	mux.HandleFunc("POST /keys", func(writer http.ResponseWriter, request *http.Request) {
+		hash := stubShadowKeyHash
+		if created.Add(1) > 1 {
+			hash = stubShadowKeyHash2
+		}
+		writeJSON(writer, http.StatusCreated, map[string]any{"data": key(hash), "key": "example"})
+	})
+	mux.HandleFunc("/keys/{hash}", func(writer http.ResponseWriter, request *http.Request) {
+		hash := request.PathValue("hash")
+		if request.Method == http.MethodDelete {
+			current := stub.workspaceShadowKey(stubShadowWorkspaceID)
+			if hash == stubShadowKeyHash && (current == nil || *current != stubShadowKeyHash2) {
+				t.Error("old key deleted before the workspace switched to its replacement")
+			}
+			writeJSON(writer, http.StatusOK, map[string]bool{"deleted": true})
+			return
+		}
+		writeJSON(writer, http.StatusOK, map[string]any{"data": key(hash)})
+	})
+	const address = "openrouter_workspace_shadow_key.example"
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{
+			{Config: config, Check: resource.TestCheckResourceAttr(address, "key_hash", stubShadowKeyHash)},
+			{Config: config, Taint: []string{"openrouter_api_key.shadow"}, Check: resource.TestCheckResourceAttr(address, "key_hash", stubShadowKeyHash2)},
+		},
+	})
+}
 
 func TestStubWorkspaceShadowKeyLifecycleImportAndDestroy(t *testing.T) {
 	prepareOfflineShadowTest(t)

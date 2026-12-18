@@ -4,11 +4,14 @@ page_title: "openrouter_workspace_shadow_key Resource - terraform-provider-openr
 subcategory: ""
 description: |-
   Assigns the workspace-owned API key that runs and pays for shadow copies. Enterprise private beta. Requires an organization management key with workspace:write, api_keys:read and shadow_rules:write. Import an existing assignment by workspace UUID. Destroy clears the assignment, not the API key or workspace. Manage each assignment from one Terraform state. The ownership check and write are separate requests, so avoid concurrent changes through the dashboard or API.
+  When rotating a Terraform-managed key, set create_before_destroy on the API key so Terraform switches the assignment before deleting the old key. Creating and deleting keys also requires api_keys:write.
 ---
 
 # openrouter_workspace_shadow_key (Resource)
 
 Assigns the workspace-owned API key that runs and pays for shadow copies. Enterprise private beta. Requires an organization management key with `workspace:write`, `api_keys:read` and `shadow_rules:write`. Import an existing assignment by workspace UUID. Destroy clears the assignment, not the API key or workspace. Manage each assignment from one Terraform state. The ownership check and write are separate requests, so avoid concurrent changes through the dashboard or API.
+
+When rotating a Terraform-managed key, set `create_before_destroy` on the API key so Terraform switches the assignment before deleting the old key. Creating and deleting keys also requires `api_keys:write`.
 
 ## Example Usage
 
@@ -16,6 +19,10 @@ Assigns the workspace-owned API key that runs and pays for shadow copies. Enterp
 resource "openrouter_api_key" "shadow" {
   workspace_id = "550e8400-e29b-41d4-a716-446655440000"
   name         = "Shadow traffic"
+
+  lifecycle {
+    create_before_destroy = true
+  }
 }
 
 resource "openrouter_workspace_shadow_key" "example" {
