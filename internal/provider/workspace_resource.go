@@ -52,7 +52,6 @@ type WorkspaceResourceModel struct {
 	IsObservabilityBroadcastEnabled types.Bool                       `tfsdk:"is_observability_broadcast_enabled"`
 	IsObservabilityIoLoggingEnabled types.Bool                       `tfsdk:"is_observability_io_logging_enabled"`
 	Name                            types.String                     `tfsdk:"name"`
-	ShadowAPIKeyHash                types.String                     `tfsdk:"shadow_api_key_hash"`
 	Slug                            types.String                     `tfsdk:"slug"`
 	UpdatedAt                       types.String                     `tfsdk:"updated_at"`
 }
@@ -180,10 +179,6 @@ func (r *WorkspaceResource) Schema(ctx context.Context, req resource.SchemaReque
 				Validators: []validator.String{
 					stringvalidator.UTF8LengthBetween(1, 100),
 				},
-			},
-			"shadow_api_key_hash": schema.StringAttribute{
-				Computed:    true,
-				Description: `Enterprise private beta. The API key (` + "`" + `hash` + "`" + ` from ` + "`" + `/api/v1/keys` + "`" + `) the workspace's shadow copies run as and bill to. Use a live key owned by this workspace, not by a member. Returned to API key readers with workspace settings access or organization-wide shadow rule and API key read access. ` + "`" + `null` + "`" + ` when unset or deleted. Omit to keep it; ` + "`" + `null` + "`" + ` clears it. Changing it needs a management key granted ` + "`" + `shadow_rules:write` + "`" + `. Setting one is refused in a workspace whose mode removes shadow traffic, such as HIPAA.`,
 			},
 			"slug": schema.StringAttribute{
 				Required:    true,
