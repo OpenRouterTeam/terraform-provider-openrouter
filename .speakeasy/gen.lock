@@ -1,7 +1,7 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: 2522ebbc5b309ba4eeea1bddc53461ae
+  docChecksum: 3b115a9df5a9962fecdd2ffb463badd8
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
@@ -13,9 +13,9 @@ management:
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: affec74a-f799-44e5-94a3-17a64c5d05aa
-  pristine_commit_hash: fa0f44fd72268fc0a536fc8168a1545c231b0296
-  pristine_tree_hash: 2c824ad55c3cc88f09bdaad26afeeed02fe61e87
+  generation_id: 359d7888-6877-4ed5-8a0a-81ca34732549
+  pristine_commit_hash: 2957b4433dbe0a5fcda12458008ae714d1f77b84
+  pristine_tree_hash: 35bb0bb23454e204384af9ffcd2da495a5d1b9be
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -1517,12 +1517,12 @@ trackedFiles:
     pristine_git_object: a4c2cf3f12adc8f31ee9a4abd5c5a32ac4968be9
   internal/provider/workspace_resource.go:
     id: 4255ab3c913f
-    last_write_checksum: sha1:75eb2333c014949261d11ac4ec01fc5cc787f3d6
-    pristine_git_object: 95b1b703935b1d5ec1c0ab876e49d18a35b94ce6
+    last_write_checksum: sha1:39e55953bd034233aa26af90906e30059516433a
+    pristine_git_object: aefc516e16e669db79fddc5d8a108b0a9e0a76a2
   internal/provider/workspace_resource_sdk.go:
     id: 6b7b5772bf74
-    last_write_checksum: sha1:9e41021545f190d1a53621e600303cd81a3e31d7
-    pristine_git_object: d9f419d6faeb9825265da6386a73248b4e0d0fb8
+    last_write_checksum: sha1:36d742f36e07a74d912282441d8441ab73b965f7
+    pristine_git_object: 54959bde2f91904e1ff7cddc71539b073b3accc6
   internal/provider/workspacebudget_data_source.go:
     id: 7e375470340b
     last_write_checksum: sha1:ed35b6d701a6ed279b5c88b4bfd918f44e448b5f
