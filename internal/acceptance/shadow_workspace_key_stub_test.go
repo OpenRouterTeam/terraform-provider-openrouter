@@ -156,6 +156,61 @@ resource "openrouter_workspace_shadow_key" "test" {
 	}
 }
 
+func TestStubWorkspaceShadowKeyReplacementChecksDestinationBeforeDestroy(t *testing.T) {
+	prepareOfflineShadowTest(t)
+	server, stub := newShadowRoutingStub(t)
+	stub.setWorkspaceShadowKey(stubShadowWorkspaceID2, strPtr(stubShadowKeyHashOther))
+	config := func(workspaceID, hash string) string {
+		return shadowStubProviderConfig(server.URL) + fmt.Sprintf(`
+resource "openrouter_workspace_shadow_key" "test" {
+  workspace_id = %q
+  key_hash     = %q
+}
+`, workspaceID, hash)
+	}
+	source := config(stubShadowWorkspaceID, stubShadowKeyHash)
+	destination := config(stubShadowWorkspaceID2, stubShadowKeyHash2)
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{
+			{Config: source},
+			{
+				Config:      destination,
+				PlanOnly:    true,
+				ExpectError: regexp.MustCompile(`Workspace already has a shadow key`),
+			},
+			{
+				Config:      config("550e8400-e29b-41d4-a716-446655440002", stubShadowKeyHash2),
+				PlanOnly:    true,
+				ExpectError: regexp.MustCompile(`Destination workspace not found`),
+			},
+			{
+				PreConfig: func() {
+					if current := stub.workspaceShadowKey(stubShadowWorkspaceID); current == nil || *current != stubShadowKeyHash {
+						t.Fatal("failed replacement cleared the source assignment")
+					}
+					if current := stub.workspaceShadowKey(stubShadowWorkspaceID2); current == nil || *current != stubShadowKeyHashOther {
+						t.Fatal("failed replacement changed the destination assignment")
+					}
+				},
+				Config:   source,
+				PlanOnly: true,
+			},
+			{
+				PreConfig: func() { stub.setWorkspaceShadowKey(stubShadowWorkspaceID2, nil) },
+				Config:    destination,
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("openrouter_workspace_shadow_key.test", "workspace_id", stubShadowWorkspaceID2),
+					resource.TestCheckResourceAttr("openrouter_workspace_shadow_key.test", "key_hash", stubShadowKeyHash2),
+				),
+			},
+		},
+	})
+	if stub.workspaceShadowKey(stubShadowWorkspaceID) != nil {
+		t.Fatal("successful replacement left the source key assigned")
+	}
+}
+
 func TestStubWorkspaceShadowKeyRefusesDeleteForeignBinding(t *testing.T) {
 	prepareOfflineShadowTest(t)
 	srv, stub := newShadowRoutingStub(t)

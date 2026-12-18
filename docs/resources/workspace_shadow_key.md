@@ -37,7 +37,7 @@ resource "openrouter_workspace_shadow_key" "example" {
 ### Required
 
 - `key_hash` (String) The `hash` of a live API key owned by this workspace. Never pass the key secret.
-- `workspace_id` (String) Workspace UUID.
+- `workspace_id` (String) Workspace UUID. Changing it replaces the assignment. If the destination is known during planning, Terraform checks that it exists and has no shadow key before removing the current assignment.
 
 ## Import
 

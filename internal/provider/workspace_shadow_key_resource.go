@@ -23,6 +23,8 @@ import (
 
 type workspaceShadowKeyResource struct{ routingClient }
 
+var _ resource.ResourceWithModifyPlan = (*workspaceShadowKeyResource)(nil)
+
 type workspaceShadowKey struct {
 	WorkspaceID types.String `tfsdk:"workspace_id"`
 	KeyHash     types.String `tfsdk:"key_hash"`
@@ -44,7 +46,7 @@ func (binding *workspaceShadowKeyResource) Schema(_ context.Context, _ resource.
 	resp.Schema = schema.Schema{
 		MarkdownDescription: "Assigns the workspace-owned API key that runs and pays for shadow copies. Enterprise private beta. Requires an organization management key with `workspace:write`, `api_keys:read` and `shadow_rules:write`. Import an existing assignment by workspace UUID. Destroy clears the assignment, not the API key or workspace. Manage each assignment from one Terraform state. The ownership check and write are separate requests, so avoid concurrent changes through the dashboard or API.\n\nWhen rotating a Terraform-managed key, set `create_before_destroy` on the API key so Terraform switches the assignment before deleting the old key. Creating and deleting keys also requires `api_keys:write`.",
 		Attributes: map[string]schema.Attribute{
-			"workspace_id": schema.StringAttribute{Required: true, Description: "Workspace UUID.", Validators: []validator.String{routingWorkspaceUUIDValidator}, PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()}},
+			"workspace_id": schema.StringAttribute{Required: true, Description: "Workspace UUID. Changing it replaces the assignment. If the destination is known during planning, Terraform checks that it exists and has no shadow key before removing the current assignment.", Validators: []validator.String{routingWorkspaceUUIDValidator}, PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()}},
 			"key_hash":     schema.StringAttribute{Required: true, MarkdownDescription: "The `hash` of a live API key owned by this workspace. Never pass the key secret.", Validators: []validator.String{stringvalidator.RegexMatches(shadowKeyHashPattern, "Expected a lowercase SHA-256 key hash.")}},
 		},
 	}
@@ -54,18 +56,39 @@ func (binding *workspaceShadowKeyResource) ImportState(ctx context.Context, req 
 	importShadowID(ctx, "workspace_id", req, resp)
 }
 
+func (binding *workspaceShadowKeyResource) ModifyPlan(ctx context.Context, req resource.ModifyPlanRequest, resp *resource.ModifyPlanResponse) {
+	if req.State.Raw.IsNull() || req.Plan.Raw.IsNull() || binding.client == nil {
+		return
+	}
+	var prior, plan workspaceShadowKey
+	resp.Diagnostics.Append(req.State.Get(ctx, &prior)...)
+	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
+	if resp.Diagnostics.HasError() || plan.WorkspaceID.IsUnknown() || plan.WorkspaceID.IsNull() || plan.WorkspaceID.Equal(prior.WorkspaceID) {
+		return
+	}
+	binding.checkDestination(ctx, plan.WorkspaceID.ValueString(), &resp.Diagnostics)
+}
+
+func (binding *workspaceShadowKeyResource) checkDestination(ctx context.Context, workspace string, diags *diag.Diagnostics) {
+	current, found := binding.lookup(ctx, workspace, diags)
+	if diags.HasError() {
+		return
+	}
+	if !found {
+		diags.AddError("Destination workspace not found", "Check the workspace UUID and management key access before assigning a shadow key.")
+	} else if !current.IsNull() {
+		diags.AddError("Workspace already has a shadow key", "Import the assignment by workspace UUID before changing it.")
+	}
+}
+
 func (binding *workspaceShadowKeyResource) Create(ctx context.Context, req resource.CreateRequest, resp *resource.CreateResponse) {
 	var plan workspaceShadowKey
 	resp.Diagnostics.Append(req.Plan.Get(ctx, &plan)...)
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	current := binding.lookup(ctx, plan.WorkspaceID.ValueString(), &resp.Diagnostics)
+	binding.checkDestination(ctx, plan.WorkspaceID.ValueString(), &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
-		return
-	}
-	if !current.IsNull() {
-		resp.Diagnostics.AddError("Workspace already has a shadow key", "Import the assignment by workspace UUID before changing it.")
 		return
 	}
 	binding.write(ctx, plan, &resp.State, &resp.Diagnostics)
@@ -77,7 +100,7 @@ func (binding *workspaceShadowKeyResource) Read(ctx context.Context, req resourc
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	current := binding.lookup(ctx, prior.WorkspaceID.ValueString(), &resp.Diagnostics)
+	current, _ := binding.lookup(ctx, prior.WorkspaceID.ValueString(), &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return
 	}
@@ -100,7 +123,7 @@ func (binding *workspaceShadowKeyResource) Update(ctx context.Context, req resou
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	current := binding.lookup(ctx, prior.WorkspaceID.ValueString(), &resp.Diagnostics)
+	current, _ := binding.lookup(ctx, prior.WorkspaceID.ValueString(), &resp.Diagnostics)
 	if resp.Diagnostics.HasError() {
 		return
 	}
@@ -117,7 +140,7 @@ func (binding *workspaceShadowKeyResource) Delete(ctx context.Context, req resou
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	current := binding.lookup(ctx, prior.WorkspaceID.ValueString(), &resp.Diagnostics)
+	current, _ := binding.lookup(ctx, prior.WorkspaceID.ValueString(), &resp.Diagnostics)
 	if resp.Diagnostics.HasError() || current.IsNull() {
 		return
 	}
@@ -133,20 +156,20 @@ func changedShadowKey(diags *diag.Diagnostics) {
 	diags.AddError("Workspace shadow key changed outside Terraform", "Refusing to overwrite or clear another assignment. Check the workspace, then remove the stale binding from state and import its replacement if intended.")
 }
 
-func (binding *workspaceShadowKeyResource) lookup(ctx context.Context, workspace string, diags *diag.Diagnostics) types.String {
+func (binding *workspaceShadowKeyResource) lookup(ctx context.Context, workspace string, diags *diag.Diagnostics) (types.String, bool) {
 	result, err := binding.client.Workspaces.Get(ctx, operations.GetWorkspaceRequest{ID: workspace})
 	if err != nil {
 		shadowCallError(ctx, err, diags)
-		return types.StringUnknown()
+		return types.StringUnknown(), false
 	}
 	if result.StatusCode == http.StatusNotFound {
-		return types.StringNull()
+		return types.StringNull(), false
 	}
 	if result.StatusCode != http.StatusOK || result.GetWorkspaceResponse == nil {
 		shadowStatusError(ctx, result.RawResponse, diags)
-		return types.StringUnknown()
+		return types.StringUnknown(), false
 	}
-	return shadowKeyFromResponse(result.RawResponse, workspace, diags)
+	return shadowKeyFromResponse(result.RawResponse, workspace, diags), true
 }
 
 func shadowKeyFromResponse(response *http.Response, workspace string, diags *diag.Diagnostics) types.String {
