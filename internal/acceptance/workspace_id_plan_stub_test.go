@@ -78,9 +78,14 @@ func (s *stubWorkspace) serveHTTP(w http.ResponseWriter, r *http.Request) {
 	case strings.HasPrefix(r.URL.Path, "/workspaces/") && s.workspace != nil:
 		switch r.Method {
 		case http.MethodGet:
+			s.workspace["shadow_api_key_hash"] = stubShadowKeyHash
 			write(http.StatusOK, map[string]any{"data": s.workspace})
 		case http.MethodPatch:
 			body := decode()
+			if _, exists := body["shadow_api_key_hash"]; exists {
+				writeAPIError(w, http.StatusForbidden, "Workspace updates must not write the shadow key")
+				return
+			}
 			for k, v := range body {
 				s.workspace[k] = v
 			}
@@ -167,12 +172,15 @@ resource "openrouter_guardrail" "test" {
 						plancheck.ExpectResourceAction("openrouter_guardrail.test", plancheck.ResourceActionNoop),
 					},
 				},
-				Check: func(*terraform.State) error {
-					if n := stub.patchCount(); n != 1 {
-						return fmt.Errorf("expected exactly one workspace PATCH, got %d", n)
-					}
-					return nil
-				},
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("openrouter_workspace.test", "shadow_api_key_hash", stubShadowKeyHash),
+					func(*terraform.State) error {
+						if n := stub.patchCount(); n != 1 {
+							return fmt.Errorf("expected exactly one workspace PATCH, got %d", n)
+						}
+						return nil
+					},
+				),
 			},
 		},
 	})
