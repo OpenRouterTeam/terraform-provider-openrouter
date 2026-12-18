@@ -164,6 +164,28 @@ resource "openrouter_shadow_rule" "test" {
 	}
 }
 
+func TestStubShadowRuleDoesNotRetryAmbiguousCreate(t *testing.T) {
+	prepareOfflineShadowTest(t)
+	server, stub := newShadowRoutingStub(t)
+	stub.failFirstCreate = true
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{{
+			Config: shadowStubProviderConfig(server.URL) + fmt.Sprintf(`
+resource "openrouter_shadow_rule" "test" {
+  workspace_id       = %q
+  source_model       = %q
+  target_endpoint_id = %q
+}
+`, stubShadowWorkspaceID, stubShadowSourceModel, stubShadowEndpointID),
+			ExpectError: regexp.MustCompile(`Create response lost`),
+		}},
+	})
+	if count := stub.ruleCount(); count != 1 {
+		t.Fatalf("expected one rule after an ambiguous create, got %d", count)
+	}
+}
+
 func TestStubShadowRuleExternalDeleteRecreates(t *testing.T) {
 	prepareOfflineShadowTest(t)
 	srv, stub := newShadowRoutingStub(t)

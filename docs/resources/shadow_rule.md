@@ -3,12 +3,12 @@
 page_title: "openrouter_shadow_rule Resource - terraform-provider-openrouter"
 subcategory: ""
 description: |-
-  Copies matching requests to one pinned endpoint or BYOK key. Copies are billed to the workspace shadow key. Enterprise private beta: use a custom organization management key with shadow_rules:write, private_endpoints:read and byok:read. Configure the workspace shadow key first. Set enabled = false to start paused; otherwise the default copies all matching traffic. Import by rule UUID.
+  Copies matching requests to one pinned endpoint or BYOK key. Copies are billed to the workspace shadow key. Enterprise private beta: use a custom organization management key with shadow_rules:write, private_endpoints:read and byok:read. Configure the workspace shadow key first. Set enabled = false to start paused; otherwise the default copies all matching traffic. If creation times out or returns a server error, check openrouter_shadow_rules before applying again. Import any rule that was created by its UUID.
 ---
 
 # openrouter_shadow_rule (Resource)
 
-Copies matching requests to one pinned endpoint or BYOK key. Copies are billed to the workspace shadow key. Enterprise private beta: use a custom organization management key with `shadow_rules:write`, `private_endpoints:read` and `byok:read`. Configure the workspace shadow key first. Set `enabled = false` to start paused; otherwise the default copies all matching traffic. Import by rule UUID.
+Copies matching requests to one pinned endpoint or BYOK key. Copies are billed to the workspace shadow key. Enterprise private beta: use a custom organization management key with `shadow_rules:write`, `private_endpoints:read` and `byok:read`. Configure the workspace shadow key first. Set `enabled = false` to start paused; otherwise the default copies all matching traffic. If creation times out or returns a server error, check `openrouter_shadow_rules` before applying again. Import any rule that was created by its UUID.
 
 ## Example Usage
 

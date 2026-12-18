@@ -9,6 +9,7 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/explicitnull"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/models/operations"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/models/shared"
+	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/retry"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
@@ -41,7 +42,7 @@ func (binding *workspaceShadowKeyResource) Configure(_ context.Context, req reso
 
 func (binding *workspaceShadowKeyResource) Schema(_ context.Context, _ resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Assigns the workspace-owned API key that runs and pays for shadow copies. Enterprise private beta. Requires an organization management key with `workspace:write`, `api_keys:read` and `shadow_rules:write`. Import an existing assignment by workspace UUID. Destroy clears the assignment, not the API key or workspace. Do not manage the same assignment from multiple states.",
+		MarkdownDescription: "Assigns the workspace-owned API key that runs and pays for shadow copies. Enterprise private beta. Requires an organization management key with `workspace:write`, `api_keys:read` and `shadow_rules:write`. Import an existing assignment by workspace UUID. Destroy clears the assignment, not the API key or workspace. Manage each assignment from one Terraform state. The ownership check and write are separate requests, so avoid concurrent changes through the dashboard or API.",
 		Attributes: map[string]schema.Attribute{
 			"workspace_id": schema.StringAttribute{Required: true, Description: "Workspace UUID.", Validators: []validator.String{routingWorkspaceUUIDValidator}, PlanModifiers: []planmodifier.String{stringplanmodifier.RequiresReplace()}},
 			"key_hash":     schema.StringAttribute{Required: true, MarkdownDescription: "The `hash` of a live API key owned by this workspace. Never pass the key secret.", Validators: []validator.String{stringvalidator.RegexMatches(shadowKeyHashPattern, "Expected a lowercase SHA-256 key hash.")}},
@@ -177,7 +178,7 @@ func (binding *workspaceShadowKeyResource) write(ctx context.Context, plan works
 	}
 	result, err := binding.client.Workspaces.Update(ctx, operations.UpdateWorkspaceRequest{
 		ID: plan.WorkspaceID.ValueString(), Body: shared.UpdateWorkspaceRequest{ShadowAPIKeyHash: plan.KeyHash.ValueStringPointer()},
-	})
+	}, operations.WithRetries(retry.Config{Strategy: "none"}))
 	if err != nil {
 		shadowCallError(ctx, err, diags)
 		return

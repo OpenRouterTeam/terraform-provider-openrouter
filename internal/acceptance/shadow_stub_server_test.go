@@ -19,9 +19,9 @@ const (
 	stubShadowKeyHash      = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
 	stubShadowKeyHash2     = "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
 	stubShadowKeyHashOther = "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
-	stubShadowSourceModel  = "anthropic/claude-opus-5.5-20260921"
-	stubShadowSourceModel2 = "openai/gpt-5.4-20260305"
-	stubShadowTargetModel  = "anthropic/claude-sonnet-4.6-20260217"
+	stubShadowSourceModel  = "example/source-v1"
+	stubShadowSourceModel2 = "example/source-v2"
+	stubShadowTargetModel  = "example/target-v1"
 	stubShadowCreatedAt    = "2026-10-21T10:30:00.000Z"
 )
 
@@ -66,17 +66,19 @@ type shadowWorkspaceRecord struct {
 }
 
 type shadowRoutingStub struct {
-	mu               sync.Mutex
-	rules            map[string]*shadowRuleRecord
-	ruleOrder        []string
-	nextRuleSeq      int
-	updateSeq        int
-	workspaces       map[string]*shadowWorkspaceRecord
-	privateEndpoints []shadowEndpointTarget
-	publicEndpoints  []shadowEndpointTarget
-	byokKeys         []shadowByokKeyTarget
-	denyBeta         bool
-	denyWorkspaces   bool
+	mu                sync.Mutex
+	rules             map[string]*shadowRuleRecord
+	ruleOrder         []string
+	nextRuleSeq       int
+	updateSeq         int
+	workspaces        map[string]*shadowWorkspaceRecord
+	privateEndpoints  []shadowEndpointTarget
+	publicEndpoints   []shadowEndpointTarget
+	byokKeys          []shadowByokKeyTarget
+	denyBeta          bool
+	denyWorkspaces    bool
+	failFirstCreate   bool
+	replaceAfterWrite bool
 }
 
 func prepareOfflineShadowTest(t *testing.T) {
@@ -314,6 +316,10 @@ func (s *shadowRoutingStub) handleCreateRule(w http.ResponseWriter, r *http.Requ
 	}
 	s.rules[id] = rec
 	s.ruleOrder = append(s.ruleOrder, id)
+	if s.failFirstCreate && s.nextRuleSeq == 1 {
+		writeAPIError(w, http.StatusInternalServerError, "Create response lost")
+		return
+	}
 	writeJSON(w, http.StatusCreated, map[string]any{"data": *rec})
 }
 
@@ -327,7 +333,7 @@ func (s *shadowRoutingStub) handleGetRule(w http.ResponseWriter, r *http.Request
 	}
 	rec, ok := s.rules[id]
 	if !ok {
-		writeAPIError(w, http.StatusNotFound, "Shadow rule not found")
+		writeAPIError(w, http.StatusNotFound, "Resource not found")
 		return
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"data": *rec})
@@ -416,7 +422,7 @@ func (s *shadowRoutingStub) handleDeleteRule(w http.ResponseWriter, r *http.Requ
 		return
 	}
 	if _, ok := s.rules[id]; !ok {
-		writeAPIError(w, http.StatusNotFound, "Shadow rule not found")
+		writeAPIError(w, http.StatusNotFound, "Resource not found")
 		return
 	}
 	delete(s.rules, id)
@@ -500,6 +506,12 @@ func (s *shadowRoutingStub) handleUpdateWorkspace(w http.ResponseWriter, r *http
 	}
 
 	if raw, exists := req["shadow_api_key_hash"]; exists {
+		if s.replaceAfterWrite {
+			s.replaceAfterWrite = false
+			ws.ShadowAPIKeyHash = strPtr(stubShadowKeyHashOther)
+			writeAPIError(w, http.StatusInternalServerError, "Assignment response lost")
+			return
+		}
 		if raw == nil {
 			ws.ShadowAPIKeyHash = nil
 		} else if v, ok := raw.(string); ok {

@@ -10,6 +10,7 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/explicitnull"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/models/operations"
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/models/shared"
+	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/retry"
 	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
@@ -57,7 +58,7 @@ func (rule *shadowRuleResource) Schema(_ context.Context, _ resource.SchemaReque
 	stable := []planmodifier.String{stringplanmodifier.UseStateForUnknown()}
 	modelValidators := []validator.String{stringvalidator.LengthBetween(1, 256)}
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Copies matching requests to one pinned endpoint or BYOK key. Copies are billed to the workspace shadow key. Enterprise private beta: use a custom organization management key with `shadow_rules:write`, `private_endpoints:read` and `byok:read`. Configure the workspace shadow key first. Set `enabled = false` to start paused; otherwise the default copies all matching traffic. Import by rule UUID.",
+		MarkdownDescription: "Copies matching requests to one pinned endpoint or BYOK key. Copies are billed to the workspace shadow key. Enterprise private beta: use a custom organization management key with `shadow_rules:write`, `private_endpoints:read` and `byok:read`. Configure the workspace shadow key first. Set `enabled = false` to start paused; otherwise the default copies all matching traffic. If creation times out or returns a server error, check `openrouter_shadow_rules` before applying again. Import any rule that was created by its UUID.",
 		Attributes: map[string]schema.Attribute{
 			"id":                 schema.StringAttribute{Computed: true, Description: "Rule UUID.", PlanModifiers: stable},
 			"workspace_id":       schema.StringAttribute{Required: true, Description: "Workspace UUID. Changing it replaces the rule.", Validators: []validator.String{routingWorkspaceUUIDValidator}, PlanModifiers: replace},
@@ -95,7 +96,7 @@ func (rule *shadowRuleResource) Create(ctx context.Context, req resource.CreateR
 		WorkspaceID: plan.WorkspaceID.ValueString(), SourceModel: plan.SourceModel.ValueString(),
 		TargetModel: plan.TargetModel.ValueStringPointer(), TargetEndpointID: plan.Endpoint.ValueStringPointer(), TargetByokKeyID: plan.ByokKey.ValueStringPointer(),
 		SamplePercent: plan.SamplePercent.ValueInt64Pointer(), Enabled: plan.Enabled.ValueBoolPointer(),
-	})
+	}, operations.WithRetries(retry.Config{Strategy: "none"}))
 	if err != nil {
 		shadowCallError(ctx, err, &resp.Diagnostics)
 		return
@@ -122,7 +123,7 @@ func (client *routingClient) readShadowRule(ctx context.Context, id string, mana
 		shadowCallError(ctx, err, diags)
 		return
 	}
-	if managed && result.StatusCode == http.StatusNotFound && result.NotFoundResponse != nil && result.NotFoundResponse.Error.Message == "Shadow rule not found" {
+	if managed && result.StatusCode == http.StatusNotFound && result.NotFoundResponse != nil {
 		state.RemoveResource(ctx)
 		return
 	}
@@ -192,7 +193,7 @@ func (rule *shadowRuleResource) Delete(ctx context.Context, req resource.DeleteR
 		shadowCallError(ctx, err, &resp.Diagnostics)
 		return
 	}
-	if result.StatusCode == http.StatusNotFound && result.NotFoundResponse != nil && result.NotFoundResponse.Error.Message == "Shadow rule not found" {
+	if result.StatusCode == http.StatusNotFound && result.NotFoundResponse != nil {
 		return
 	}
 	if result.StatusCode != http.StatusOK || result.DeleteShadowRuleResponse == nil {

@@ -64,6 +64,27 @@ resource "openrouter_workspace_shadow_key" "test" {
 	}
 }
 
+func TestStubWorkspaceShadowKeyDoesNotRetryOverAnotherAssignment(t *testing.T) {
+	prepareOfflineShadowTest(t)
+	server, stub := newShadowRoutingStub(t)
+	stub.replaceAfterWrite = true
+	resource.UnitTest(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{{
+			Config: shadowStubProviderConfig(server.URL) + fmt.Sprintf(`
+resource "openrouter_workspace_shadow_key" "test" {
+  workspace_id = %q
+  key_hash     = %q
+}
+`, stubShadowWorkspaceID, stubShadowKeyHash),
+			ExpectError: regexp.MustCompile(`Assignment response lost`),
+		}},
+	})
+	if current := stub.workspaceShadowKey(stubShadowWorkspaceID); current == nil || *current != stubShadowKeyHashOther {
+		t.Fatal("expected the other assignment to survive a failed write")
+	}
+}
+
 func TestStubWorkspaceShadowKeyRefusesOverwriteForeignBinding(t *testing.T) {
 	prepareOfflineShadowTest(t)
 	srv, stub := newShadowRoutingStub(t)
