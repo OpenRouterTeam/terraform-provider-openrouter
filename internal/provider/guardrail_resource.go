@@ -11,6 +11,7 @@ import (
 	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk"
 	speakeasy_objectvalidators "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/validators/objectvalidators"
 	speakeasy_stringvalidators "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/validators/stringvalidators"
+	"github.com/hashicorp/terraform-plugin-framework-validators/float64validator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/path"
@@ -55,6 +56,7 @@ type GuardrailResourceModel struct {
 	EnableFreeModelTraining        types.Bool                          `tfsdk:"enable_free_model_training"`
 	EnablePaidModelTraining        types.Bool                          `tfsdk:"enable_paid_model_training"`
 	EnforceFirstPartyHarnessModels types.Bool                          `tfsdk:"enforce_first_party_harness_models"`
+	EnforceVerifiedZdr             types.Bool                          `tfsdk:"enforce_verified_zdr"`
 	EnforceZdr                     types.Bool                          `tfsdk:"enforce_zdr"`
 	EnforceZdrAnthropic            types.Bool                          `tfsdk:"enforce_zdr_anthropic"`
 	EnforceZdrGoogle               types.Bool                          `tfsdk:"enforce_zdr_google"`
@@ -278,6 +280,11 @@ func (r *GuardrailResource) Schema(ctx context.Context, req resource.SchemaReque
 				Optional:    true,
 				Description: `Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.`,
 			},
+			"enforce_verified_zdr": schema.BoolAttribute{
+				Computed:    true,
+				Optional:    true,
+				Description: `Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.`,
+			},
 			"enforce_zdr": schema.BoolAttribute{
 				Computed:           true,
 				Optional:           true,
@@ -317,7 +324,7 @@ func (r *GuardrailResource) Schema(ctx context.Context, req resource.SchemaReque
 				Computed:    true,
 				Optional:    true,
 				ElementType: types.StringType,
-				Description: `Array of model identifiers to exclude from routing (slug or canonical_slug accepted)`,
+				Description: `Array of model identifiers to exclude from routing (slug or canonical_slug accepted). ` + "`" + `["all"]` + "`" + ` blocks every model; ` + "`" + `all` + "`" + ` must be the only entry.`,
 				Validators: []validator.List{
 					listvalidator.SizeAtLeast(1),
 				},
@@ -340,6 +347,9 @@ func (r *GuardrailResource) Schema(ctx context.Context, req resource.SchemaReque
 				Computed:    true,
 				Optional:    true,
 				Description: `Spending limit in USD. Must be provided together with ` + "`" + `reset_interval` + "`" + `: a request that sets only one of the two is rejected with a 400.`,
+				Validators: []validator.Float64{
+					float64validator.AtLeast(0.000001),
+				},
 			},
 			"name": schema.StringAttribute{
 				Required:    true,

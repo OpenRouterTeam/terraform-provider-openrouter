@@ -45,6 +45,7 @@ type GuardrailDataSourceModel struct {
 	EnableFreeModelTraining        types.Bool                          `tfsdk:"enable_free_model_training"`
 	EnablePaidModelTraining        types.Bool                          `tfsdk:"enable_paid_model_training"`
 	EnforceFirstPartyHarnessModels types.Bool                          `tfsdk:"enforce_first_party_harness_models"`
+	EnforceVerifiedZdr             types.Bool                          `tfsdk:"enforce_verified_zdr"`
 	EnforceZdr                     types.Bool                          `tfsdk:"enforce_zdr"`
 	EnforceZdrAnthropic            types.Bool                          `tfsdk:"enforce_zdr_anthropic"`
 	EnforceZdrGoogle               types.Bool                          `tfsdk:"enforce_zdr_google"`
@@ -180,6 +181,10 @@ func (r *GuardrailDataSource) Schema(ctx context.Context, req datasource.SchemaR
 				Computed:    true,
 				Description: `Whether coding harnesses list only their vendor's own models: Codex lists OpenAI models and Claude Code and Claude Desktop list Anthropic models. Affects only the model list those harnesses request from GET /models; a model the client names directly is still routed. Any true across the workspace default, member, and API key guardrails applies.`,
 			},
+			"enforce_verified_zdr": schema.BoolAttribute{
+				Computed:    true,
+				Description: `Route every model only to ZDR endpoints whose provider has independently verified zero data retention. Safety Retention endpoints still follow the allow_safety_retention_* choices. Null or false inherits the account setting; a guardrail can only tighten it.`,
+			},
 			"enforce_zdr": schema.BoolAttribute{
 				Computed:           true,
 				DeprecationMessage: `This will be removed in a future release, please migrate away from it as soon as possible`,
@@ -212,7 +217,7 @@ func (r *GuardrailDataSource) Schema(ctx context.Context, req datasource.SchemaR
 			"ignored_models": schema.ListAttribute{
 				Computed:    true,
 				ElementType: types.StringType,
-				Description: `Array of model canonical_slugs to exclude from routing`,
+				Description: `Array of model canonical_slugs to exclude from routing. ` + "`" + `["all"]` + "`" + ` blocks every model.`,
 			},
 			"ignored_providers": schema.ListAttribute{
 				Computed:    true,

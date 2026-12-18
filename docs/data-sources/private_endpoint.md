@@ -28,7 +28,7 @@ data "openrouter_private_endpoint" "my_privateendpoint" {
 ### Read-Only
 
 - `base_url` (String) HTTPS base URL of your deployment, or `null` for providers whose URL is derived from the BYOK credential (Azure, Amazon Bedrock, Google Vertex).
-- `declared_parameters` (List of String) Parameters you declared the upstream supports. Requests that use a parameter only route to this endpoint when it is tested or declared.
+- `declared_parameters` (List of String) Parameters you declared the upstream supports. Requests that use a parameter route to this endpoint when it is declared, tested, or was inherited from the catalog for this model and provider when the endpoint was created.
 - `declared_region` (String) Where you attest this deployment processes data. `global` means not regional; `null` means undeclared.
 - `declared_zdr` (Boolean) Whether you attest this deployment retains no prompt or completion data. `null` means undeclared.
 - `max_completion_tokens` (Number) Most completion tokens a request routed to this endpoint can produce, or `null` when the endpoint sets no cap beyond the model context length.

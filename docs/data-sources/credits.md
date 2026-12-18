@@ -29,5 +29,7 @@ data "openrouter_credits" "my_credits" {
 
 Read-Only:
 
+- `grant_credits` (Number) Total credits across active (unexpired, non-exhausted) credit pool grants; omitted when the account has none. Grants may expire or carry model, provider, or author restrictions.
+- `grant_usage` (Number) Total credits used across active (unexpired, non-exhausted) credit pool grants, including pending reservations; omitted when the account has none.
 - `total_credits` (Number) Total credits purchased
 - `total_usage` (Number) Total credits used

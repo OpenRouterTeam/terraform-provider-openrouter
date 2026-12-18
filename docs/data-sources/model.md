@@ -53,7 +53,7 @@ Read-Only:
 - `links` (Attributes) Related API endpoints and resources for this model. (see [below for nested schema](#nestedatt--data--links))
 - `name` (String) Display name of the model
 - `per_request_limits` (Attributes) Per-request token limits (see [below for nested schema](#nestedatt--data--per_request_limits))
-- `pricing` (Attributes) Pricing information for the model (see [below for nested schema](#nestedatt--data--pricing))
+- `pricing` (Attributes) Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call. (see [below for nested schema](#nestedatt--data--pricing))
 - `reasoning` (Attributes) Reasoning effort configuration. Omitted for non-reasoning models and dynamic router models. (see [below for nested schema](#nestedatt--data--reasoning))
 - `supported_parameters` (List of String) List of supported parameters for this model
 - `supported_voices` (List of String) List of supported voice identifiers for TTS models. Null for non-TTS models.
@@ -94,6 +94,7 @@ Read-Only:
 Read-Only:
 
 - `agentic_index` (Number, Deprecated) Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
+- `coding_agent_index` (Number) Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
 - `coding_index` (Number, Deprecated) Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
 - `cyber_index` (Number) Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 - `decision_index` (Number) Artificial Analysis Decision Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Published for decision models and for the language models Artificial Analysis evaluates on decision tasks. Null when Artificial Analysis has not published a score for the model.
@@ -200,6 +201,7 @@ Read-Only:
 - `default_effort` (String)
 - `default_enabled` (Boolean) Default reasoning enabled state when the client does not set `reasoning.enabled`.
 - `mandatory` (Boolean) When true, reasoning cannot be disabled and effort "none" is rejected.
+- `persistent` (Boolean) Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
 - `supported_efforts` (List of String) Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
 - `supports_max_tokens` (Boolean) Present and `true` when the model accepts `reasoning.max_tokens` in requests (Anthropic-style) instead of or in addition to `reasoning.effort`. Omitted otherwise.
 

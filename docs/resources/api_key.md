@@ -48,7 +48,7 @@ resource "openrouter_api_key" "my_apikey" {
 - `expires_at` (String) Optional ISO 8601 UTC expiration timestamp. Must include seconds (YYYY-MM-DDTHH:MM:SSZ; fractional seconds allowed); minute-precision timestamps are rejected. Requires replacement if changed.
 - `external` (Attributes) Optional partner-defined identity associated with the created API key. Requires replacement if changed. (see [below for nested schema](#nestedatt--external))
 - `include_byok_in_limit` (Boolean) Whether external BYOK usage counts toward this key's limit. When false, only credit usage is checked against `limit`.
-- `limit` (Number) New spending limit for the API key in USD
+- `limit` (Number) New spending limit for the API key in USD. Must be 0, or at least 0.000001 and less than 1000000.
 - `limit_reset` (String) New limit reset type for the API key (daily, weekly, monthly, or null for no reset). Resets happen automatically at midnight UTC, and weeks are Monday through Sunday. must be one of ["daily", "weekly", "monthly"]
 - `tags` (Attributes List) Replace the API key's tags with this set (at most 5). Send an empty array to remove all tags. (see [below for nested schema](#nestedatt--tags))
 - `workspace_id` (String) Move the API key to this workspace. The key keeps its value; guardrail selections move with it, except direct guardrail assignments owned by the key's current workspace, which are removed along with the selections derived from them, while other workspace-scoped settings (presets, BYOK keys, broadcast destinations, routing rules) do not. Sending the key's current workspace is a no-op.

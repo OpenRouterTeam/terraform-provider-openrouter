@@ -22,6 +22,7 @@ data "openrouter_models" "my_models" {
   input_modalities                 = "text,image"
   max_age_days                     = 90
   max_agentic_index                = 100
+  max_coding_agent_index           = 100
   max_coding_index                 = 100
   max_cyber_index                  = 100
   max_decision_index               = 100
@@ -39,6 +40,7 @@ data "openrouter_models" "my_models" {
   max_tool_success_rate            = 1
   min_age_days                     = 0
   min_agentic_index                = 50
+  min_coding_agent_index           = 50
   min_coding_index                 = 50
   min_cyber_index                  = 50
   min_decision_index               = 50
@@ -76,10 +78,11 @@ data "openrouter_models" "my_models" {
 - `category` (String) Filter models by use case category. must be one of ["programming", "roleplay", "marketing", "marketing/seo", "technology", "science", "translation", "legal", "finance", "health", "trivia", "academia"]
 - `context` (Number) Minimum context length (tokens). Models with smaller context are excluded.
 - `distillable` (String) Filter by distillation capability. "true" returns only distillable models, "false" excludes them. must be one of ["true", "false"]
-- `endpoints` (String) Filter models by the request API paths they serve, as listed in each model's `endpoints` field. Comma-separated; a model must serve every listed path. Valid values: /api/v1/chat/completions, /api/v1/completions, /api/v1/messages, /api/v1/responses, /api/v1/embeddings, /api/v1/rerank, /api/alpha/decisions, /api/alpha/extractions, /api/v1/videos, /api/v1/audio/speech, /api/v1/audio/transcriptions, /api/v1/images, /api/v1/batches. When set without `output_modalities`, models of every output modality are considered (the companion `/api/alpha/extractions` route is served by text and decisions models alike).
+- `endpoints` (String) Filter models by the request API paths they serve, as listed in each model's `endpoints` field. Comma-separated; a model must serve every listed path. Valid values: /api/v1/chat/completions, /api/v1/completions, /api/v1/messages, /api/v1/responses, /api/v1/embeddings, /api/v1/rerank, /api/v1/decisions, /api/alpha/extractions, /api/v1/videos, /api/v1/audio/speech, /api/v1/audio/transcriptions, /api/v1/images, /api/v1/batches. Alias paths (/api/alpha/decisions, /api/v1/images/generations) are also accepted and match their documented path. When set without `output_modalities`, models of every output modality are considered (the companion `/api/alpha/extractions` route is served by text and decisions models alike).
 - `input_modalities` (String) Filter models by input modality. Comma-separated list of: text, image, audio, file.
 - `max_age_days` (Number) Maximum model age in days since its creation date.
 - `max_agentic_index` (Number, Deprecated) Deprecated: Artificial Analysis has retired its Agentic Index; no model has a score, so this matches no model.
+- `max_coding_agent_index` (Number) Maximum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.
 - `max_coding_index` (Number, Deprecated) Deprecated: Artificial Analysis has retired its Coding Index; no model has a score, so this matches no model.
 - `max_cyber_index` (Number) Maximum Artificial Analysis Cyber Index score (0-100); unscored models are excluded.
 - `max_decision_index` (Number) Maximum Artificial Analysis Decision Index score (0-100); unscored models are excluded.
@@ -97,6 +100,7 @@ data "openrouter_models" "my_models" {
 - `max_tool_success_rate` (Number) Maximum tool-calling success rate, as a fraction in [0, 1].
 - `min_age_days` (Number) Minimum model age in days since its creation date.
 - `min_agentic_index` (Number, Deprecated) Deprecated: Artificial Analysis has retired its Agentic Index; no model has a score, so this matches no model.
+- `min_coding_agent_index` (Number) Minimum Artificial Analysis Coding Agent Index score (0-100); unscored models are excluded.
 - `min_coding_index` (Number, Deprecated) Deprecated: Artificial Analysis has retired its Coding Index; no model has a score, so this matches no model.
 - `min_cyber_index` (Number) Minimum Artificial Analysis Cyber Index score (0-100); unscored models are excluded.
 - `min_decision_index` (Number) Minimum Artificial Analysis Decision Index score (0-100); unscored models are excluded.
@@ -117,7 +121,7 @@ data "openrouter_models" "my_models" {
 - `providers` (String) Filter models by hosting provider. Comma-separated list of provider names.
 - `q` (String) Free-text search by model name or slug.
 - `region` (String) Filter to models with endpoints in the given data region ("eu" or "us"). must be one of ["eu", "us"]
-- `sort` (String) Sort the returned models server-side. Prefer this over fetching the full list and sorting client-side. Options: pricing-low-to-high, pricing-high-to-low (average prompt/completion price), context-high-to-low (context length), throughput-high-to-low, latency-low-to-high (recent median performance), most-popular, top-weekly (tokens processed in the last week), newest (creation date), <index>-high-to-low for each Artificial Analysis index (the coding and agentic sorts are deprecated: Artificial Analysis has retired those indexes, so they order by canonical slug and variant alone), design-arena-elo-high-to-low (best Design Arena ELO across arenas). Models without a score for the chosen benchmark are placed last. The decision sort ranks decision models, so pass output_modalities=decisions or all with it. When omitted, the existing default ordering is preserved. must be one of ["most-popular", "newest", "top-weekly", "pricing-low-to-high", "pricing-high-to-low", "context-high-to-low", "throughput-high-to-low", "latency-low-to-high", "intelligence-high-to-low", "coding-high-to-low", "agentic-high-to-low", "finance-and-accounting-high-to-low", "strategy-and-ops-high-to-low", "legal-high-to-low", "healthcare-and-medical-high-to-low", "engineering-high-to-low", "economics-high-to-low", "cyber-high-to-low", "openness-high-to-low", "multilingual-high-to-low", "decision-high-to-low", "design-arena-elo-high-to-low"]
+- `sort` (String) Sort the returned models server-side. Prefer this over fetching the full list and sorting client-side. Options: pricing-low-to-high, pricing-high-to-low (average prompt/completion price), context-high-to-low (context length), throughput-high-to-low, latency-low-to-high (recent median performance), most-popular, top-weekly (tokens processed in the last week), newest (creation date), <index>-high-to-low for each Artificial Analysis index (the coding and agentic sorts are deprecated: Artificial Analysis has retired those indexes, so they order by canonical slug and variant alone), design-arena-elo-high-to-low (best Design Arena ELO across arenas). Models without a score for the chosen benchmark are placed last. The decision sort ranks decision models, so pass output_modalities=decisions or all with it. When omitted, the existing default ordering is preserved. must be one of ["most-popular", "newest", "top-weekly", "pricing-low-to-high", "pricing-high-to-low", "context-high-to-low", "throughput-high-to-low", "latency-low-to-high", "intelligence-high-to-low", "coding-high-to-low", "agentic-high-to-low", "finance-and-accounting-high-to-low", "strategy-and-ops-high-to-low", "legal-high-to-low", "healthcare-and-medical-high-to-low", "engineering-high-to-low", "economics-high-to-low", "cyber-high-to-low", "openness-high-to-low", "multilingual-high-to-low", "decision-high-to-low", "coding-agent-high-to-low", "design-arena-elo-high-to-low"]
 - `supported_parameters` (String) Filter models by supported parameter (comma-separated)
 - `use_rss` (String) Return results as RSS feed
 - `use_rss_chat_links` (String) Use chat links in RSS feed items
@@ -151,7 +155,7 @@ Read-Only:
 - `links` (Attributes) Related API endpoints and resources for this model. (see [below for nested schema](#nestedatt--data--links))
 - `name` (String) Display name of the model
 - `per_request_limits` (Attributes) Per-request token limits (see [below for nested schema](#nestedatt--data--per_request_limits))
-- `pricing` (Attributes) Pricing information for the model (see [below for nested schema](#nestedatt--data--pricing))
+- `pricing` (Attributes) Pricing information for the model. A prompt and completion of "-1" mean the model has no fixed price of its own: routers such as openrouter/auto bill each request at the prices of the models they call. (see [below for nested schema](#nestedatt--data--pricing))
 - `reasoning` (Attributes) Reasoning effort configuration. Omitted for non-reasoning models and dynamic router models. (see [below for nested schema](#nestedatt--data--reasoning))
 - `supported_parameters` (List of String) List of supported parameters for this model
 - `supported_voices` (List of String) List of supported voice identifiers for TTS models. Null for non-TTS models.
@@ -192,6 +196,7 @@ Read-Only:
 Read-Only:
 
 - `agentic_index` (Number, Deprecated) Deprecated: Artificial Analysis has retired its Agentic Index and no longer publishes it. Always null.
+- `coding_agent_index` (Number) Artificial Analysis Coding Agent Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Each configuration pairs the model with a coding agent and reasoning effort; the score is the best across them. Null when Artificial Analysis has not published a score for the model.
 - `coding_index` (Number, Deprecated) Deprecated: Artificial Analysis has retired its Coding Index and no longer publishes it. Always null.
 - `cyber_index` (Number) Artificial Analysis Cyber Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Null when Artificial Analysis has not published a score for the model.
 - `decision_index` (Number) Artificial Analysis Decision Index score, on a 0-100 scale: the model's best across the configurations Artificial Analysis evaluated. Higher is better. Published for decision models and for the language models Artificial Analysis evaluates on decision tasks. Null when Artificial Analysis has not published a score for the model.
@@ -298,6 +303,7 @@ Read-Only:
 - `default_effort` (String)
 - `default_enabled` (Boolean) Default reasoning enabled state when the client does not set `reasoning.enabled`.
 - `mandatory` (Boolean) When true, reasoning cannot be disabled and effort "none" is rejected.
+- `persistent` (Boolean) Present and `true` when the model supports Persistent reasoning in Codex. This is a separate mode, not a `reasoning.effort` value.
 - `supported_efforts` (List of String) Allowed reasoning effort values for this model, in descending effort order (highest first). Null means no allowlist — all gateway effort values are accepted.
 - `supports_max_tokens` (Boolean) Present and `true` when the model accepts `reasoning.max_tokens` in requests (Anthropic-style) instead of or in addition to `reasoning.effort`. Omitted otherwise.
 

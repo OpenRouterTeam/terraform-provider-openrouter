@@ -30,6 +30,7 @@ data "openrouter_workspaces" "my_workspaces" {
 
 Read-Only:
 
+- `api_key_tag_policy` (Attributes) This workspace's rules for the tags on API keys. Returned by `GET` and `PATCH` on a single workspace, with permission to view workspace settings. (see [below for nested schema](#nestedatt--data--api_key_tag_policy))
 - `created_at` (String) ISO 8601 timestamp of when the workspace was created
 - `created_by` (String) User ID of the workspace creator
 - `default_guardrail_id` (String) Deterministic ID derived from the workspace ID. The default guardrail is materialized when its configuration is first written.
@@ -48,3 +49,13 @@ Read-Only:
 - `name` (String) Name of the workspace
 - `slug` (String) URL-friendly slug for the workspace
 - `updated_at` (String) ISO 8601 timestamp of when the workspace was last updated
+
+<a id="nestedatt--data--api_key_tag_policy"></a>
+### Nested Schema for `data.api_key_tag_policy`
+
+Read-Only:
+
+- `effective_required_tag_keys` (List of String) Read-only. The tag keys new API keys in this workspace must carry: the organization's required keys plus this workspace's, for each policy that requires tags.
+- `is_admin_defined_keys_only` (Boolean) When true, members may tag API keys only with tag keys that already exist: those defined in `/api/v1/api-key-tags` and those already set on one of the organization's API keys.
+- `is_tags_required_on_new_keys` (Boolean) When true, every new API key must carry at least one tag, plus each key in `required_tag_keys`.
+- `required_tag_keys` (List of String) Tag keys every new API key must carry with a non-empty value, lowercased; a tag with the key but no value does not count. Applies only while `is_tags_required_on_new_keys` is true. At most 5, including the organization's own required keys.
