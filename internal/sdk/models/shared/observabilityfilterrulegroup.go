@@ -45,6 +45,7 @@ const (
 	ObservabilityFilterRuleGroupFieldUserID           ObservabilityFilterRuleGroupField = "user_id"
 	ObservabilityFilterRuleGroupFieldAPIKeyName       ObservabilityFilterRuleGroupField = "api_key_name"
 	ObservabilityFilterRuleGroupFieldFinishReason     ObservabilityFilterRuleGroupField = "finish_reason"
+	ObservabilityFilterRuleGroupFieldZdrEnforced      ObservabilityFilterRuleGroupField = "zdr_enforced"
 	ObservabilityFilterRuleGroupFieldInput            ObservabilityFilterRuleGroupField = "input"
 	ObservabilityFilterRuleGroupFieldOutput           ObservabilityFilterRuleGroupField = "output"
 	ObservabilityFilterRuleGroupFieldTotalCost        ObservabilityFilterRuleGroupField = "total_cost"
@@ -73,6 +74,8 @@ func (e *ObservabilityFilterRuleGroupField) UnmarshalJSON(data []byte) error {
 	case "api_key_name":
 		fallthrough
 	case "finish_reason":
+		fallthrough
+	case "zdr_enforced":
 		fallthrough
 	case "input":
 		fallthrough
