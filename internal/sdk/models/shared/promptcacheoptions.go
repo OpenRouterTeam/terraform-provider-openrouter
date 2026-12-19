@@ -6,13 +6,13 @@ package shared
 import (
 	"encoding/json"
 	"fmt"
-	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/internal/utils"
 )
 
 type PromptCacheOptionsMode string
 
 const (
 	PromptCacheOptionsModeExplicit PromptCacheOptionsMode = "explicit"
+	PromptCacheOptionsModeImplicit PromptCacheOptionsMode = "implicit"
 )
 
 func (e PromptCacheOptionsMode) ToPointer() *PromptCacheOptionsMode {
@@ -25,6 +25,8 @@ func (e *PromptCacheOptionsMode) UnmarshalJSON(data []byte) error {
 	}
 	switch v {
 	case "explicit":
+		fallthrough
+	case "implicit":
 		*e = PromptCacheOptionsMode(v)
 		return nil
 	default:
@@ -32,26 +34,15 @@ func (e *PromptCacheOptionsMode) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// PromptCacheOptions - Request-level prompt-cache controls. `mode: "explicit"` disables OpenAI-managed breakpoints so only blocks marked with `prompt_cache_breakpoint` are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes: "30m" (default) or "12h" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.
+// PromptCacheOptions - Request-level prompt-cache controls. `mode` defaults to "implicit", where OpenAI places an automatic breakpoint in addition to blocks marked with `prompt_cache_breakpoint`. `mode: "explicit"` disables OpenAI-managed breakpoints so only marked blocks are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes, in either mode: "30m" (default) or "12h" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.
 type PromptCacheOptions struct {
-	Mode PromptCacheOptionsMode `json:"mode"`
-	TTL  *string                `json:"ttl,omitzero"`
+	Mode *PromptCacheOptionsMode `json:"mode,omitzero"`
+	TTL  *string                 `json:"ttl,omitzero"`
 }
 
-func (p PromptCacheOptions) MarshalJSON() ([]byte, error) {
-	return utils.MarshalJSON(p, "", false)
-}
-
-func (p *PromptCacheOptions) UnmarshalJSON(data []byte) error {
-	if err := utils.UnmarshalJSON(data, &p, "", false, nil); err != nil {
-		return err
-	}
-	return nil
-}
-
-func (p *PromptCacheOptions) GetMode() PromptCacheOptionsMode {
+func (p *PromptCacheOptions) GetMode() *PromptCacheOptionsMode {
 	if p == nil {
-		return PromptCacheOptionsMode("")
+		return nil
 	}
 	return p.Mode
 }
