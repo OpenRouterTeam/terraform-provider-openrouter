@@ -231,7 +231,7 @@ func (r *PrivateEndpointResource) Schema(ctx context.Context, req resource.Schem
 						},
 					},
 				},
-				Description: `Negotiated per-token rates reported for requests routed to this endpoint.`,
+				Description: `Negotiated per-token rates reported for requests routed to this endpoint. If you create an endpoint without ` + "`" + `pricing` + "`" + `, ` + "`" + `prompt` + "`" + ` and ` + "`" + `completion` + "`" + ` default to 0, and Activity, Logs, and Broadcast exports report $0 cost for its requests.`,
 			},
 			"provider_name": schema.StringAttribute{
 				Computed: true,

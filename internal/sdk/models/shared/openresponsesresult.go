@@ -1018,8 +1018,8 @@ type OpenResponsesResult struct {
 	PreviousResponseID *string                   `json:"previous_response_id,omitzero"`
 	Prompt             *StoredPromptTemplate     `json:"prompt,omitzero"`
 	PromptCacheKey     *string                   `json:"prompt_cache_key,omitzero"`
-	// Request-level prompt-cache controls. `mode: "explicit"` disables OpenAI-managed breakpoints so only blocks marked with `prompt_cache_breakpoint` are cached. `ttl` sets the minimum cache lifetime for every breakpoint the request writes: "30m" (default) or "12h" (billed at the higher 12h cache-write rate). Only supported by OpenAI GPT-5.6 and newer.
-	PromptCacheOptions *PromptCacheOptions           `json:"prompt_cache_options,omitzero"`
+	// The request's `prompt_cache_options` when it set `mode: "explicit"`. Null when the request omitted `prompt_cache_options` or used implicit mode.
+	PromptCacheOptions *PromptCacheOptionsEcho       `json:"prompt_cache_options,omitzero"`
 	Reasoning          *BaseReasoningConfig          `json:"reasoning,omitzero"`
 	SafetyIdentifier   *string                       `json:"safety_identifier,omitzero"`
 	ServiceTier        *string                       `json:"service_tier,omitzero"`
@@ -1200,7 +1200,7 @@ func (o *OpenResponsesResult) GetPromptCacheKey() *string {
 	return o.PromptCacheKey
 }
 
-func (o *OpenResponsesResult) GetPromptCacheOptions() *PromptCacheOptions {
+func (o *OpenResponsesResult) GetPromptCacheOptions() *PromptCacheOptionsEcho {
 	if o == nil {
 		return nil
 	}

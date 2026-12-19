@@ -35,7 +35,7 @@ data "openrouter_private_endpoint" "my_privateendpoint" {
 - `model_name` (String) Display name of the model, or `null` when the model is no longer listed.
 - `model_permaslug` (String) Permanent slug of the model this endpoint serves.
 - `model_slug` (String) Public model slug, or `null` when the model is no longer listed.
-- `pricing` (Attributes) Negotiated per-token rates reported for requests routed to this endpoint. (see [below for nested schema](#nestedatt--pricing))
+- `pricing` (Attributes) Negotiated per-token rates reported for requests routed to this endpoint. If you create an endpoint without `pricing`, `prompt` and `completion` default to 0, and Activity, Logs, and Broadcast exports report $0 cost for its requests. (see [below for nested schema](#nestedatt--pricing))
 - `provider_name` (String) Display name of the upstream provider.
 - `provider_slug` (String) Slug of the upstream provider, or `null` when the provider is no longer listed.
 - `settings` (Attributes) Capabilities and limits routing uses for this endpoint. A new endpoint copies them from the public endpoint for the same model and provider, or from the model, and the owner can change them. Rate limits are not part of this object: a private endpoint is billed to its own upstream key, so request limits stay with the provider. (see [below for nested schema](#nestedatt--settings))
