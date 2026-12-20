@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: c56e0cdc833a4d93979352985323a82f
+  docChecksum: 04aee32d772b2decebd1ba446eee91a4
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.487
-  configChecksum: 97975759c4df22e17cc7e16ff84f5058
+  releaseVersion: 0.3.488
+  configChecksum: 39bb37379f46c0436c68adf01c829d74
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: d9cc1a97-dd7e-4d52-b022-d8f3dd36e567
-  pristine_commit_hash: b3993207638f5926c798a422ef01545f204631fe
-  pristine_tree_hash: 4572fbe0d9d4653385f4cd10e55dd60ee5fa541d
+  generation_id: 03484680-00cc-452d-8286-f1061b377f76
+  pristine_commit_hash: 7f24465aada0e20b3c4a433920c446741d29213d
+  pristine_tree_hash: 339baf042abce68ad425bbc1f2dff7d09d7c0571
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -189,8 +189,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:9c80515ddb8848e4ee6851e8ee93d3ec96dbaf4f
-    pristine_git_object: 2f07e9cc3fc04efd3e41fd6d7e7de18773043a18
+    last_write_checksum: sha1:2643796130010452795391d65731ef260eaa87f7
+    pristine_git_object: ae68d3016adf77d68963a023f9bf116b056635ac
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -1577,8 +1577,8 @@ trackedFiles:
     pristine_git_object: 5277dc88e263d8e64278563e8bc9b296a3e6a12e
   internal/sdk/analytics.go:
     id: a1bd379d6569
-    last_write_checksum: sha1:8735606f245af00c7ceefef9650bb6cbaee571f5
-    pristine_git_object: 05ca65c31cde0d3e76f80ff53f4d1c07ef1b52c0
+    last_write_checksum: sha1:95e91a4a8bfdf740346971510d6458f91fcb74c8
+    pristine_git_object: b541ca813cb2a05157e6d93f65c2bee3e6f57254
   internal/sdk/apikeys.go:
     id: a40d4b208cc3
     last_write_checksum: sha1:2e8dac3ad86a74d76ab48472cc135cb8477835c1
@@ -1849,8 +1849,8 @@ trackedFiles:
     pristine_git_object: 3e7c92fc902694cef0b1572542ff1cf192101fc3
   internal/sdk/models/operations/createkeys.go:
     id: a7eab078e836
-    last_write_checksum: sha1:bb030f0f299f21a7e3797f0694e67aa236af2769
-    pristine_git_object: 30229fa6e131364b22d3aabcba7bd0d5bdfa201c
+    last_write_checksum: sha1:04fa8b844babebbaed7cf37e29982a1658aac5c3
+    pristine_git_object: 6d5df7c65364f93b284ff03a184c206680bcee9d
   internal/sdk/models/operations/createmodelavailabilitypolicy.go:
     id: 9527a7e2c319
     last_write_checksum: sha1:cbcc312888100628583282030af7c545754c254c
@@ -1961,8 +1961,8 @@ trackedFiles:
     pristine_git_object: a96431f59de0793313419a55d4e757efaebe8180
   internal/sdk/models/operations/deletekeys.go:
     id: 2140a482f41c
-    last_write_checksum: sha1:701a21dc90cc9843b7e7086ad311115cebed2a09
-    pristine_git_object: 118cf61dcac12642872399df6f658a7edbd19a31
+    last_write_checksum: sha1:4b867a8ec70537e74c8914d1d6e868fe679dd10f
+    pristine_git_object: a3d78b656deade4025bb4e73ec209042a98a9fd4
   internal/sdk/models/operations/deletemodelavailabilitypolicy.go:
     id: 1956b75bb519
     last_write_checksum: sha1:6faafbffc1155d40a877d394e3dc21c984cd20ec
@@ -2041,8 +2041,8 @@ trackedFiles:
     pristine_git_object: cb6526f196cfa0aff6ee4c8f4778993f8996494a
   internal/sdk/models/operations/getanalyticsmeta.go:
     id: a834f2bcc235
-    last_write_checksum: sha1:f99c09ebc2aee2b6fb6024f55e82ddde2d1d2367
-    pristine_git_object: 41b2aef24ae09cd8c603aae3995d79e39223c310
+    last_write_checksum: sha1:212397dd2a3914739f3a6bd6784932e591001d04
+    pristine_git_object: 28ed965578ef67a32261f138e7e8f6847f278122
   internal/sdk/models/operations/getapikeypolicyassignment.go:
     id: f60e1f38d095
     last_write_checksum: sha1:e7572deef3642d8d0599426311fe419518bfacb7
@@ -2113,8 +2113,8 @@ trackedFiles:
     pristine_git_object: ec04a06c4decf08956622191d160edc56810ee51
   internal/sdk/models/operations/getkey.go:
     id: 6cc585c52264
-    last_write_checksum: sha1:72ae9bc8cc9c526e5498e031d01bf3128b5a0204
-    pristine_git_object: 4fc2e31b8a3dc360568fea272cd55855ebceb3fc
+    last_write_checksum: sha1:8dff8247c76a88ed80f334919e932ca6ecd8085d
+    pristine_git_object: 729e6b0ea2bd9ac99ef432c8bdfdbcad983e6056
   internal/sdk/models/operations/getmemberpolicyassignment.go:
     id: 7a60d5dbfa1c
     last_write_checksum: sha1:b1becc9bc6a155006dfbb32e9fb6a849cac0f196
@@ -2221,8 +2221,8 @@ trackedFiles:
     pristine_git_object: 96072a093c12e6c15afb1e04d8bc07dd6ce040e6
   internal/sdk/models/operations/list.go:
     id: ee2c967ce632
-    last_write_checksum: sha1:5c273535cea25f0e213634bed8d0b93e73755ce9
-    pristine_git_object: 29dc237a86939c4fd9ff845d12c2b4a50895e89a
+    last_write_checksum: sha1:232e43455c0a068e8dab1c98893c7e196fd04c0b
+    pristine_git_object: c82b9870e983e14c105e068edd150236feffa577
   internal/sdk/models/operations/listaccountpolicies.go:
     id: 15c7bf442c01
     last_write_checksum: sha1:afe57a752dcf3209e3ed2ad6d3afd0a82712323a
@@ -2453,8 +2453,8 @@ trackedFiles:
     pristine_git_object: bc5340bd51923e251476d0aef0eb0a88c00a39cf
   internal/sdk/models/operations/queryanalytics.go:
     id: 8220db2e9ee1
-    last_write_checksum: sha1:6878b6a289394c1b4250ed718004b8cdcb97ece8
-    pristine_git_object: 73daa17eaa35f82e35eb52498e29f0218bca60c8
+    last_write_checksum: sha1:f0702df1b1691a4918cd5f20c045a1f26c056fba
+    pristine_git_object: ba5631c26f31058440c6e40b5c178fac0133dc5e
   internal/sdk/models/operations/restorepreset.go:
     id: 2a8787341b1e
     last_write_checksum: sha1:70e7e8b440334557c1df6cdbb15008fb0c16e29b
@@ -2501,8 +2501,8 @@ trackedFiles:
     pristine_git_object: e13ef1a7ea5dfd284d1bbad7b2530f1483d477e9
   internal/sdk/models/operations/updatekeys.go:
     id: 84d161c59f3b
-    last_write_checksum: sha1:9240334f2b01842d3648aaace44133ee89ae4175
-    pristine_git_object: cb903920c0814144496937df5f08e24143129a0c
+    last_write_checksum: sha1:10fdf16bb5555e64ab3de6eee2bed4300ab9b66b
+    pristine_git_object: ab1cfec2d4f84ba7b52da1a311478a61d904253d
   internal/sdk/models/operations/updatemodelavailabilitypolicy.go:
     id: b6cbe8fdd1f6
     last_write_checksum: sha1:07cdc56c256130c1463345433e7bc0cbb8a4e041
@@ -5181,8 +5181,8 @@ trackedFiles:
     pristine_git_object: f357d730d2d7d3d564192aeb18094140a6b0f165
   internal/sdk/models/shared/openresponsesresult.go:
     id: f5e882f58844
-    last_write_checksum: sha1:6e2fd31eb0fed48a4ceb9e34df31a8ab1bb0afff
-    pristine_git_object: b0696e63820421645c0975cc17e4fa5e7c4799d9
+    last_write_checksum: sha1:13c4ce70c6d445ca0f92df453ceb53ee0091a415
+    pristine_git_object: cda7263856d9c1e4afb2b7f0233de15880b60f7b
   internal/sdk/models/shared/openrouterfile.go:
     id: 776877f6bad1
     last_write_checksum: sha1:1c966f668a6b50263f71243293fd9f8e885b667b
@@ -6729,8 +6729,8 @@ trackedFiles:
     pristine_git_object: 6eaea1ae242b30b0fc668a7513137da300aaae4d
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:7115ec9c57992caadad55c5f5b08a660f5680dc4
-    pristine_git_object: 9472c3e890b9992d2af9a41af668eae58d928ac8
+    last_write_checksum: sha1:3bb34cbdfc940e5d4bff44eb2583822b03fcfd1d
+    pristine_git_object: 557d4134210cddb91d156169c287c662d624fc9f
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
@@ -6937,6 +6937,8 @@ examples:
           application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
   queryAnalytics:
     speakeasy-default-query-analytics:
       requestBody:
@@ -6954,6 +6956,8 @@ examples:
           application/json: {"error": {"code": 408, "message": "Operation timed out. Please try again later."}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
   createAudioSpeech:
     speakeasy-default-create-audio-speech:
       requestBody:

@@ -373,6 +373,8 @@ type QueryAnalyticsResponse struct {
 	ForbiddenResponse *shared.ForbiddenResponse
 	// Request Timeout - Operation exceeded time limit
 	RequestTimeoutResponse *shared.RequestTimeoutResponse
+	// Too Many Requests - Rate limit exceeded. Each client IP can make 256 requests per minute to this endpoint, counted separately from other endpoints and checked before authentication. The window is one minute. The response includes `Retry-After` (whole seconds until the limit resets), `X-RateLimit-Limit`, `X-RateLimit-Remaining` (`0`) and `X-RateLimit-Reset` (reset time in Unix milliseconds). Wait at least `Retry-After` seconds and add jitter; the count is approximate, so a retry can still return 429.
+	TooManyRequestsResponse *shared.TooManyRequestsResponse
 	// Internal Server Error - Unexpected server error
 	InternalServerResponse *shared.InternalServerResponse
 }
@@ -442,6 +444,13 @@ func (q *QueryAnalyticsResponse) GetRequestTimeoutResponse() *shared.RequestTime
 		return nil
 	}
 	return q.RequestTimeoutResponse
+}
+
+func (q *QueryAnalyticsResponse) GetTooManyRequestsResponse() *shared.TooManyRequestsResponse {
+	if q == nil {
+		return nil
+	}
+	return q.TooManyRequestsResponse
 }
 
 func (q *QueryAnalyticsResponse) GetInternalServerResponse() *shared.InternalServerResponse {
