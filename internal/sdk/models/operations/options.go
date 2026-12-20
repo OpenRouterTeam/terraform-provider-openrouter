@@ -22,12 +22,14 @@ const (
 type AcceptHeaderEnum string
 
 const (
-	AcceptHeaderEnumApplicationJson        AcceptHeaderEnum = "application/json"
-	AcceptHeaderEnumAudioWildcard          AcceptHeaderEnum = "audio/*"
-	AcceptHeaderEnumApplicationOctetStream AcceptHeaderEnum = "application/octet-stream"
-	AcceptHeaderEnumTextEventStream        AcceptHeaderEnum = "text/event-stream"
-	AcceptHeaderEnumApplicationRssPlusXml  AcceptHeaderEnum = "application/rss+xml"
-	AcceptHeaderEnumVideoMp4               AcceptHeaderEnum = "video/mp4"
+	AcceptHeaderEnumApplicationJson            AcceptHeaderEnum = "application/json"
+	AcceptHeaderEnumAudioWildcard              AcceptHeaderEnum = "audio/*"
+	AcceptHeaderEnumApplicationOctetStream     AcceptHeaderEnum = "application/octet-stream"
+	AcceptHeaderEnumTextMarkdown               AcceptHeaderEnum = "text/markdown"
+	AcceptHeaderEnumApplicationProblemPlusJson AcceptHeaderEnum = "application/problem+json"
+	AcceptHeaderEnumTextEventStream            AcceptHeaderEnum = "text/event-stream"
+	AcceptHeaderEnumApplicationRssPlusXml      AcceptHeaderEnum = "application/rss+xml"
+	AcceptHeaderEnumVideoMp4                   AcceptHeaderEnum = "video/mp4"
 )
 
 func (e AcceptHeaderEnum) ToPointer() *AcceptHeaderEnum {
