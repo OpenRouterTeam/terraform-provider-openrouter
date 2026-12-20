@@ -1056,6 +1056,8 @@ type OpenResponsesResult struct {
 	OpenrouterMetadata   *OpenRouterMetadata            `json:"openrouter_metadata,omitzero"`
 	// The safeguard verdict for each client tool call of this response: OpenRouter Armor's, or the provider's own server-side safeguard results when it evaluated them. Present whenever a safeguard evaluated the response (even when nothing was flagged). Independent of the `openrouter_metadata` opt-in.
 	SafeguardResults []OpenResponsesResultSafeguardResult `json:"safeguard_results,omitzero"`
+	// Notices about how OpenRouter served the request, e.g. a 12h prompt cache setting that was not applied because the provider does not support 12h. Absent when there are none.
+	Warnings []string `json:"warnings,omitzero"`
 }
 
 func (o OpenResponsesResult) MarshalJSON() ([]byte, error) {
@@ -1354,4 +1356,11 @@ func (o *OpenResponsesResult) GetSafeguardResults() []OpenResponsesResultSafegua
 		return nil
 	}
 	return o.SafeguardResults
+}
+
+func (o *OpenResponsesResult) GetWarnings() []string {
+	if o == nil {
+		return nil
+	}
+	return o.Warnings
 }
