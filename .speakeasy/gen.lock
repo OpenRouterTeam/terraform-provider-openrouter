@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: 04aee32d772b2decebd1ba446eee91a4
+  docChecksum: 770e34706d497cc6c0a09a66682fbef2
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.489
-  configChecksum: 33b1f38025c52de04a08b3ed8b286655
+  releaseVersion: 0.3.490
+  configChecksum: a020780e47e2035de89e33f2dcaa39d9
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: dec79c27-6b68-424f-8de2-646c1254f626
-  pristine_commit_hash: 5961d4e488bd58162e97f56e5f83cdacff8f86b0
-  pristine_tree_hash: 72e0ccf51ac1417a73bb8ba04bd875ca755d17f0
+  generation_id: ef5eff90-7bd5-4a14-85b8-02f127e423b0
+  pristine_commit_hash: e73f771d3fa46a567ef65299f9b22a67dd3e9265
+  pristine_tree_hash: 107297b77f6265aeed3c65218d2348800bc94068
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -189,8 +189,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:ced31463ea7680d3cd4c1777ff4d2e588c166dc5
-    pristine_git_object: 1414153eec8790885d4b5a9784ea36d8dafbfc72
+    last_write_checksum: sha1:c52631a51f96155527c8fa9e2e9ab57ce2b82b23
+    pristine_git_object: 1835c3d41a0dcf753f83c30c46a9c1dbd0a4b037
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -1609,8 +1609,8 @@ trackedFiles:
     pristine_git_object: f56e67c9ff6688523ed7d0d08f98f6cdffb303e0
   internal/sdk/credits.go:
     id: 5a044e5f0348
-    last_write_checksum: sha1:e7b2c80281f9cc0da757624fa322bd0076656bc7
-    pristine_git_object: 090756c8821478ea6837a40e06568a3162bb787b
+    last_write_checksum: sha1:8f553ff0f5b6edc0c3918f1f728b63067e52023e
+    pristine_git_object: 3a5761f6764b596859906a943ebe3d93fbcb96de
   internal/sdk/datasets.go:
     id: c03fc9a88bfc
     last_write_checksum: sha1:4765faab95c35479d7943748c477db80a91c3de1
@@ -1827,6 +1827,10 @@ trackedFiles:
     id: 31517750c2c7
     last_write_checksum: sha1:71c1a866dc7b45c0b909e04ed479c4397bb5ab11
     pristine_git_object: be1b9d7b3acb44a8ebdd33993b417ede5a9e17e5
+  internal/sdk/models/operations/createcreditspurchases.go:
+    id: 717dea45cd0d
+    last_write_checksum: sha1:6e30586dfbbe612c0d8d4a3f2f00ca3dfc6f3a27
+    pristine_git_object: d375b3b9f02983b0ee5244678c0eeeb530054fba
   internal/sdk/models/operations/createdecisions.go:
     id: 9432494c0e31
     last_write_checksum: sha1:de2bd72529a6f9390956aacb806c880f7882a631
@@ -2083,6 +2087,10 @@ trackedFiles:
     id: 168ce8b158f1
     last_write_checksum: sha1:898750b6d1fa0426ca007bde914f0154feb3321c
     pristine_git_object: 1a6647378d5999cf06a85ba12f93e57082caca60
+  internal/sdk/models/operations/getcreditpurchasessetupguide.go:
+    id: 2b45580ae582
+    last_write_checksum: sha1:11df54ad3ec3081d1251e42e183de85f69a1a75b
+    pristine_git_object: e761d3c4052e0613683b7a9f48044c7d98aa3cca
   internal/sdk/models/operations/getcredits.go:
     id: 99801c0f03bc
     last_write_checksum: sha1:9fa54c4928f379f1951767e62e534ac0653a4ddc
@@ -2255,6 +2263,18 @@ trackedFiles:
     id: 542e401d7b82
     last_write_checksum: sha1:49dc96646069381fab532639fc594d97dc5f72e4
     pristine_git_object: 0318e217754067bde415eec6c80393a279ec3695
+  internal/sdk/models/operations/listcreditspurchases.go:
+    id: 9442c9912771
+    last_write_checksum: sha1:b622d4b89aa090ac9bab6b70621f4da4cf801c26
+    pristine_git_object: 0e95a483752d852a4a86c649d21fe908a9c418ca
+  internal/sdk/models/operations/listcreditspurchasessetup.go:
+    id: 0badd193d8a3
+    last_write_checksum: sha1:2d5424f0cc0295c1da4030efd8b74519b17b61fa
+    pristine_git_object: b0ad54fe0c3a5480c2383ab9030c3f84920c73e2
+  internal/sdk/models/operations/listcreditspurchasesskillmd.go:
+    id: 1ebae3d33350
+    last_write_checksum: sha1:2cfae0ee22b68cc63ce9515359bc7ca226c177f7
+    pristine_git_object: 3aed17549871f52e51344edc506baef2cb5ba7d1
   internal/sdk/models/operations/listembeddingsmodels.go:
     id: 16455d611795
     last_write_checksum: sha1:577ba80a3232ac2ec6832b834117fd34d672b7ea
@@ -2445,8 +2465,8 @@ trackedFiles:
     pristine_git_object: 9704174254ca7b243eb54597717093638450b8db
   internal/sdk/models/operations/options.go:
     id: 6d0d29414e00
-    last_write_checksum: sha1:e7afb34b6052af6a222edcb7ca4bbdd949d0057b
-    pristine_git_object: cd188bfc502382117835b57ba4f34ba24bc868fc
+    last_write_checksum: sha1:df1ad0738e410791ee2ae8ddcbd27f70a23e4e72
+    pristine_git_object: ccb926d6207315e6be65ffb4a315d967f25d1c60
   internal/sdk/models/operations/promotecontainerfile.go:
     id: bc538230d0f9
     last_write_checksum: sha1:e1ddff308ffeaf2bd7aec7e536cc7a1dcfe69044
@@ -3759,6 +3779,10 @@ trackedFiles:
     id: b777d46385b2
     last_write_checksum: sha1:0d9a81fab5734d8002ca92b97eabccef5439b7e2
     pristine_git_object: 705bf541ab9d65066be98eb710a2aa510fab5dbc
+  internal/sdk/models/shared/createcreditpurchaserequest.go:
+    id: 1c6c6b82ed03
+    last_write_checksum: sha1:e4e02d374fd6d326c8699138f44a9e1d813d6164
+    pristine_git_object: 169b9a9fd157ab4c32e6b67ab6c6c690c07c34ba
   internal/sdk/models/shared/createexternaluserrequest.go:
     id: 038424692a2b
     last_write_checksum: sha1:702e0c791dee3cddf57e9488fa40467c3b204757
@@ -3835,6 +3859,22 @@ trackedFiles:
     id: aee357718cbf
     last_write_checksum: sha1:3988a79ba60719fe9b794a9f0491db4b6c33c587
     pristine_git_object: be7a6946008c491a121449ce53967ec6fd699be3
+  internal/sdk/models/shared/creditpurchase.go:
+    id: f7890d4cc1a4
+    last_write_checksum: sha1:a2c0829be416bb633933d3447ea7f562e4c062b7
+    pristine_git_object: 330a07616815725b5d64e6106af49a2ce44c0e86
+  internal/sdk/models/shared/creditpurchasepaymentrequired.go:
+    id: 9ffb69716cde
+    last_write_checksum: sha1:7c86ed2e6ae674c8f1881b0e0dacb53f417a3838
+    pristine_git_object: edd062c83a2cd68e9383a75f0db7a24c68b7c912
+  internal/sdk/models/shared/creditpurchaseresponse.go:
+    id: 7e173d05ca13
+    last_write_checksum: sha1:e766a1ce4ac180ac28dbc408dd85fdb93aef300f
+    pristine_git_object: 76a2c9471c538c0a06930760bf26f0164a944671
+  internal/sdk/models/shared/creditpurchaseunavailableresponse.go:
+    id: 7bc4ef68b631
+    last_write_checksum: sha1:5a3400b7722f6d5a329ef8e22327f99820730db9
+    pristine_git_object: 06ceed82e29ea118bb9c031cc4b9d56da83d660a
   internal/sdk/models/shared/currenttimereminderitem.go:
     id: a6813e1f6c79
     last_write_checksum: sha1:2de61c3f722960b8ed80913e677dbf51c2e3b213
@@ -6729,8 +6769,8 @@ trackedFiles:
     pristine_git_object: 6eaea1ae242b30b0fc668a7513137da300aaae4d
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:8102f765fbd30e1157d68a159968a5eb23005f76
-    pristine_git_object: 436fa769e052d39e8e30bdadf4eea243ad7d3195
+    last_write_checksum: sha1:d377446c6524bf5c2cf08928d97c0d3e48affd10
+    pristine_git_object: 59e0c4b946486de62a4888b9c4b47adad6bcff50
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
@@ -12779,4 +12819,69 @@ examples:
           application/json: {"error": {"code": 404, "message": "Resource not found"}}
         "500":
           application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+  getCreditPurchasesSetupGuide:
+    speakeasy-default-get-credit-purchases-setup-guide:
+      responses:
+        "200":
+          text/markdown: "<value>"
+  createCreditsPurchases:
+    speakeasy-default-create-credits-purchases:
+      parameters:
+        header:
+          idempotency-key: "6f1f7f0e-2b1a-4f57-9a43-3c1f6f3e8b0d"
+      requestBody:
+        application/json: {"credit_amount_usd": "25.00"}
+      responses:
+        "202":
+          application/json: {"data": {"created_at": "1719892288142", "credit_amount_usd": "<value>", "failure_reason": "<value>", "id": "<id>", "network": "<value>", "platform_fee_usd": "<value>", "protocol": "<value>", "status": "credited", "total_charged_usd": "<value>"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "402":
+          application/problem+json: {"setup": "https://openrouter.ai/api/v1/credits/purchases/setup", "status": 539.86, "title": "<value>", "type": "https://paymentauth.org/problems/payment-required"}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "409":
+          application/json: {"error": {"code": 409, "message": "Resource conflict. Please try again later."}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "The payment transfer could not be confirmed; poll the purchase before retrying", "metadata": {"purchase_id": "pi_3PqXyZ2eZvKYlo2C0abc1234"}}}
+  listCreditsPurchases:
+    speakeasy-default-list-credits-purchases:
+      parameters:
+        path:
+          id: "<id>"
+      responses:
+        "200":
+          application/json: {"data": {"created_at": "1725146341012", "credit_amount_usd": "<value>", "failure_reason": "<value>", "id": "<id>", "network": "<value>", "platform_fee_usd": "<value>", "protocol": "<value>", "status": "awaiting_payment", "total_charged_usd": "<value>"}}
+        "400":
+          application/json: {"error": {"code": 400, "message": "Invalid request parameters"}}
+        "401":
+          application/json: {"error": {"code": 401, "message": "Missing Authentication header"}}
+        "403":
+          application/json: {"error": {"code": 403, "message": "Only management keys can perform this operation"}}
+        "404":
+          application/json: {"error": {"code": 404, "message": "Resource not found"}}
+        "429":
+          application/json: {"error": {"code": 429, "message": "Rate limit exceeded"}}
+        "500":
+          application/json: {"error": {"code": 500, "message": "Internal Server Error"}}
+        "503":
+          application/json: {"error": {"code": 503, "message": "Service temporarily unavailable"}}
+  listCreditsPurchasesSetup:
+    speakeasy-default-list-credits-purchases-setup:
+      responses:
+        "200":
+          text/markdown: "<value>"
+  listCreditsPurchasesSKILL.md:
+    speakeasy-default-list-credits-purchases-SKILL-md:
+      responses:
+        "200":
+          text/markdown: "<value>"
 examplesVersion: 1.0.2
