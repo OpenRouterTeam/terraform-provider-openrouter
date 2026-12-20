@@ -89,7 +89,7 @@ func (r *APIKeyDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 			},
 			"creator_user_id": schema.StringAttribute{
 				Computed:    true,
-				Description: `The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.`,
+				Description: `The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user's own ID.`,
 			},
 			"disabled": schema.BoolAttribute{
 				Computed:    true,

@@ -48,12 +48,47 @@ func (i *ImageGenerationUsageCompletionTokensDetails) GetReasoningTokens() *int6
 	return i.ReasoningTokens
 }
 
+// ImageGenerationUsageCacheWriteTokensDetails - Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.
+type ImageGenerationUsageCacheWriteTokensDetails struct {
+	// Cache-write tokens written with a 12-hour TTL.
+	TTL12hTokens *int64 `json:"ttl_12h_tokens,omitzero"`
+	// Cache-write tokens written with a 30-minute TTL.
+	TTL30mTokens *int64 `json:"ttl_30m_tokens,omitzero"`
+}
+
+func (i ImageGenerationUsageCacheWriteTokensDetails) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(i, "", false)
+}
+
+func (i *ImageGenerationUsageCacheWriteTokensDetails) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &i, "", false, nil); err != nil {
+		return err
+	}
+	return nil
+}
+
+func (i *ImageGenerationUsageCacheWriteTokensDetails) GetTTL12hTokens() *int64 {
+	if i == nil {
+		return nil
+	}
+	return i.TTL12hTokens
+}
+
+func (i *ImageGenerationUsageCacheWriteTokensDetails) GetTTL30mTokens() *int64 {
+	if i == nil {
+		return nil
+	}
+	return i.TTL30mTokens
+}
+
 // ImageGenerationUsagePromptTokensDetails - Breakdown of tokens used in the prompt.
 type ImageGenerationUsagePromptTokensDetails struct {
 	// Tokens used for input audio.
 	AudioTokens *int64 `json:"audio_tokens,omitzero"`
 	// Tokens written to cache. Only returned for models with explicit caching and cache write pricing.
 	CacheWriteTokens *int64 `json:"cache_write_tokens,omitzero"`
+	// Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.
+	CacheWriteTokensDetails *ImageGenerationUsageCacheWriteTokensDetails `json:"cache_write_tokens_details,omitzero"`
 	// Tokens cached by the endpoint.
 	CachedTokens *int64 `json:"cached_tokens,omitzero"`
 	// Tokens used for input files/documents.
@@ -85,6 +120,13 @@ func (i *ImageGenerationUsagePromptTokensDetails) GetCacheWriteTokens() *int64 {
 		return nil
 	}
 	return i.CacheWriteTokens
+}
+
+func (i *ImageGenerationUsagePromptTokensDetails) GetCacheWriteTokensDetails() *ImageGenerationUsageCacheWriteTokensDetails {
+	if i == nil {
+		return nil
+	}
+	return i.CacheWriteTokensDetails
 }
 
 func (i *ImageGenerationUsagePromptTokensDetails) GetCachedTokens() *int64 {

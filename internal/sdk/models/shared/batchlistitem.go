@@ -167,18 +167,53 @@ func (b *BatchListItemCompletionTokensDetails) GetReasoningTokens() *int64 {
 	return b.ReasoningTokens
 }
 
+// BatchListItemCacheWriteTokensDetails - Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.
+type BatchListItemCacheWriteTokensDetails struct {
+	// Cache-write tokens written with a 12-hour TTL.
+	TTL12hTokens *int64 `json:"ttl_12h_tokens,omitzero"`
+	// Cache-write tokens written with a 30-minute TTL.
+	TTL30mTokens *int64 `json:"ttl_30m_tokens,omitzero"`
+}
+
+func (b *BatchListItemCacheWriteTokensDetails) GetTTL12hTokens() *int64 {
+	if b == nil {
+		return nil
+	}
+	return b.TTL12hTokens
+}
+
+func (b *BatchListItemCacheWriteTokensDetails) GetTTL30mTokens() *int64 {
+	if b == nil {
+		return nil
+	}
+	return b.TTL30mTokens
+}
+
 // BatchListItemPromptTokensDetails - Breakdown of tokens used in the prompt.
 type BatchListItemPromptTokensDetails struct {
 	// Tokens used for input audio.
 	AudioTokens *int64 `json:"audio_tokens,omitzero"`
 	// Tokens written to cache. Only returned for models with explicit caching and cache write pricing.
 	CacheWriteTokens *int64 `json:"cache_write_tokens,omitzero"`
+	// Breakdown of cache_write_tokens by cache TTL. Only returned when the provider bills cache writes by TTL.
+	CacheWriteTokensDetails *BatchListItemCacheWriteTokensDetails `json:"cache_write_tokens_details,omitzero"`
 	// Tokens cached by the endpoint.
 	CachedTokens *int64 `json:"cached_tokens,omitzero"`
 	// Tokens used for input files/documents.
 	FileTokens *int64 `json:"file_tokens,omitzero"`
 	// Tokens used for input video.
 	VideoTokens *int64 `json:"video_tokens,omitzero"`
+}
+
+func (b BatchListItemPromptTokensDetails) MarshalJSON() ([]byte, error) {
+	return utils.MarshalJSON(b, "", false)
+}
+
+func (b *BatchListItemPromptTokensDetails) UnmarshalJSON(data []byte) error {
+	if err := utils.UnmarshalJSON(data, &b, "", false, nil); err != nil {
+		return err
+	}
+	return nil
 }
 
 func (b *BatchListItemPromptTokensDetails) GetAudioTokens() *int64 {
@@ -193,6 +228,13 @@ func (b *BatchListItemPromptTokensDetails) GetCacheWriteTokens() *int64 {
 		return nil
 	}
 	return b.CacheWriteTokens
+}
+
+func (b *BatchListItemPromptTokensDetails) GetCacheWriteTokensDetails() *BatchListItemCacheWriteTokensDetails {
+	if b == nil {
+		return nil
+	}
+	return b.CacheWriteTokensDetails
 }
 
 func (b *BatchListItemPromptTokensDetails) GetCachedTokens() *int64 {
