@@ -32,7 +32,7 @@ data "openrouter_api_key" "my_apikey" {
 - `byok_usage_monthly` (Number) External BYOK usage (in USD) for the current UTC calendar month, resetting at 00:00 UTC on the 1st.
 - `byok_usage_weekly` (Number) External BYOK usage (in USD) for the current UTC week (Monday-Sunday)
 - `created_at` (String) ISO 8601 timestamp of when the API key was created
-- `creator_user_id` (String) The user ID of the key creator. For organization-owned keys, this is the member who created the key. For individual users, this is the user's own ID.
+- `creator_user_id` (String) The user ID of the key creator. For organization-owned keys, this is the member who owns the key, or null for a workspace-owned key. It is also null when the management key lacks permission to view organization or workspace members, so null alone does not mean the key is workspace-owned. For individual users, this is the user's own ID.
 - `disabled` (Boolean) Whether the API key is disabled
 - `expires_at` (String) ISO 8601 UTC timestamp when the API key expires, or null if no expiration
 - `external_user` (String) Partner's end-user identifier used for attribution.

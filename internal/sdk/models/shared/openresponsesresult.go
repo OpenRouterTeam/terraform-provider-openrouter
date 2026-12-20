@@ -642,7 +642,9 @@ func (u OpenResponsesResultToolUnion) MarshalJSON() ([]byte, error) {
 
 type InputTokensDetails struct {
 	CacheWriteTokens *int64 `json:"cache_write_tokens,omitzero"`
-	CachedTokens     int64  `json:"cached_tokens"`
+	// Breakdown of `cache_write_tokens` by cache TTL. Only returned when the provider bills cache writes by TTL.
+	CacheWriteTokensDetails *CacheWriteTokensDetails `json:"cache_write_tokens_details,omitzero"`
+	CachedTokens            int64                    `json:"cached_tokens"`
 }
 
 func (i InputTokensDetails) MarshalJSON() ([]byte, error) {
@@ -661,6 +663,13 @@ func (i *InputTokensDetails) GetCacheWriteTokens() *int64 {
 		return nil
 	}
 	return i.CacheWriteTokens
+}
+
+func (i *InputTokensDetails) GetCacheWriteTokensDetails() *CacheWriteTokensDetails {
+	if i == nil {
+		return nil
+	}
+	return i.CacheWriteTokensDetails
 }
 
 func (i *InputTokensDetails) GetCachedTokens() int64 {
