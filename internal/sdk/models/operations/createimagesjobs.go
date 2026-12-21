@@ -28,14 +28,20 @@ type CreateImagesJobsResponse struct {
 	ForbiddenResponse *shared.ForbiddenResponse
 	// Not Found - Resource does not exist
 	NotFoundResponse *shared.NotFoundResponse
+	// Conflict - Resource conflict or concurrent modification
+	ConflictResponse *shared.ConflictResponse
 	// Payload Too Large - Request payload exceeds size limits
 	PayloadTooLargeResponse *shared.PayloadTooLargeResponse
+	// Unprocessable Entity - Semantic validation failure
+	UnprocessableEntityResponse *shared.UnprocessableEntityResponse
 	// Too Many Requests - Rate limit exceeded
 	TooManyRequestsResponse *shared.TooManyRequestsResponse
 	// Internal Server Error - Unexpected server error
 	InternalServerResponse *shared.InternalServerResponse
 	// Bad Gateway - Provider/upstream API failure
 	BadGatewayResponse *shared.BadGatewayResponse
+	// Service Unavailable - Service temporarily unavailable
+	ServiceUnavailableResponse *shared.ServiceUnavailableResponse
 	// Infrastructure Timeout - Provider request timed out at edge network
 	EdgeNetworkTimeoutResponse *shared.EdgeNetworkTimeoutResponse
 	// Provider Overloaded - Provider is temporarily overloaded
@@ -116,11 +122,25 @@ func (c *CreateImagesJobsResponse) GetNotFoundResponse() *shared.NotFoundRespons
 	return c.NotFoundResponse
 }
 
+func (c *CreateImagesJobsResponse) GetConflictResponse() *shared.ConflictResponse {
+	if c == nil {
+		return nil
+	}
+	return c.ConflictResponse
+}
+
 func (c *CreateImagesJobsResponse) GetPayloadTooLargeResponse() *shared.PayloadTooLargeResponse {
 	if c == nil {
 		return nil
 	}
 	return c.PayloadTooLargeResponse
+}
+
+func (c *CreateImagesJobsResponse) GetUnprocessableEntityResponse() *shared.UnprocessableEntityResponse {
+	if c == nil {
+		return nil
+	}
+	return c.UnprocessableEntityResponse
 }
 
 func (c *CreateImagesJobsResponse) GetTooManyRequestsResponse() *shared.TooManyRequestsResponse {
@@ -142,6 +162,13 @@ func (c *CreateImagesJobsResponse) GetBadGatewayResponse() *shared.BadGatewayRes
 		return nil
 	}
 	return c.BadGatewayResponse
+}
+
+func (c *CreateImagesJobsResponse) GetServiceUnavailableResponse() *shared.ServiceUnavailableResponse {
+	if c == nil {
+		return nil
+	}
+	return c.ServiceUnavailableResponse
 }
 
 func (c *CreateImagesJobsResponse) GetEdgeNetworkTimeoutResponse() *shared.EdgeNetworkTimeoutResponse {
