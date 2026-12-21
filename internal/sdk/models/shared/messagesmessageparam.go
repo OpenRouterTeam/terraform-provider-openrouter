@@ -15,6 +15,7 @@ type ContentCompaction struct {
 	CacheControl     *AnthropicCacheControlDirective `json:"cache_control,omitzero"`
 	Content          *string                         `json:"content"`
 	EncryptedContent *string                         `json:"encrypted_content,omitzero"`
+	Signature        *string                         `json:"signature,omitzero"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"compaction" json:"type"`
 }
@@ -49,6 +50,13 @@ func (c *ContentCompaction) GetEncryptedContent() *string {
 		return nil
 	}
 	return c.EncryptedContent
+}
+
+func (c *ContentCompaction) GetSignature() *string {
+	if c == nil {
+		return nil
+	}
+	return c.Signature
 }
 
 func (c *ContentCompaction) GetType() string {
