@@ -82,7 +82,7 @@ func (r *WorkspaceBudgetResource) Schema(ctx context.Context, req resource.Schem
 			},
 			"limit_usd": schema.Float64Attribute{
 				Required:    true,
-				Description: `Spending limit in USD. Must be at least 0.000001 and less than 1000000.`,
+				Description: `Spending limit in USD. Must be at least 0.000001 and less than 100000000.`,
 				Validators: []validator.Float64{
 					float64validator.AtLeast(0.000001),
 				},
