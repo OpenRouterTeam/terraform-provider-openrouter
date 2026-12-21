@@ -14,6 +14,7 @@ const (
 	AnthropicThinkingDisplaySummarized AnthropicThinkingDisplay = "summarized"
 	AnthropicThinkingDisplayOmitted    AnthropicThinkingDisplay = "omitted"
 	AnthropicThinkingDisplayUpdates    AnthropicThinkingDisplay = "updates"
+	AnthropicThinkingDisplayTitles     AnthropicThinkingDisplay = "titles"
 )
 
 func (e AnthropicThinkingDisplay) ToPointer() *AnthropicThinkingDisplay {
@@ -30,6 +31,8 @@ func (e *AnthropicThinkingDisplay) UnmarshalJSON(data []byte) error {
 	case "omitted":
 		fallthrough
 	case "updates":
+		fallthrough
+	case "titles":
 		*e = AnthropicThinkingDisplay(v)
 		return nil
 	default:
