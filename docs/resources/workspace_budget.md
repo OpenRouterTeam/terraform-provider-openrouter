@@ -27,7 +27,7 @@ resource "openrouter_workspace_budget" "my_workspacebudget" {
 ### Required
 
 - `interval` (String) Budget reset interval. Use "lifetime" for a one-time budget that never resets. must be one of ["daily", "weekly", "monthly", "lifetime"]
-- `limit_usd` (Number) Spending limit in USD. Must be at least 0.000001 and less than 1000000.
+- `limit_usd` (Number) Spending limit in USD. Must be at least 0.000001 and less than 100000000.
 - `workspace_ref` (String) The workspace ID (UUID) or slug
 
 ### Optional
