@@ -36,6 +36,7 @@ const (
 	CodeEnumDataResidencyMismatch       CodeEnum = "data_residency_mismatch"
 	CodeEnumFlexUnavailable             CodeEnum = "flex_unavailable"
 	CodeEnumPermissionDenied            CodeEnum = "permission_denied"
+	CodeEnumSchemaEnforcementFailed     CodeEnum = "schema_enforcement_failed"
 )
 
 func (e CodeEnum) ToPointer() *CodeEnum {
@@ -94,6 +95,8 @@ func (e *CodeEnum) UnmarshalJSON(data []byte) error {
 	case "flex_unavailable":
 		fallthrough
 	case "permission_denied":
+		fallthrough
+	case "schema_enforcement_failed":
 		*e = CodeEnum(v)
 		return nil
 	default:
