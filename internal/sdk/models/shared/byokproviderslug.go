@@ -15,6 +15,7 @@ const (
 	BYOKProviderSlugAi21                     BYOKProviderSlug = "ai21"
 	BYOKProviderSlugAionLabs                 BYOKProviderSlug = "aion-labs"
 	BYOKProviderSlugAkashml                  BYOKProviderSlug = "akashml"
+	BYOKProviderSlugAlchemy                  BYOKProviderSlug = "alchemy"
 	BYOKProviderSlugAlibaba                  BYOKProviderSlug = "alibaba"
 	BYOKProviderSlugAmazonBedrock            BYOKProviderSlug = "amazon-bedrock"
 	BYOKProviderSlugAmazonBedrockClaudeOnAws BYOKProviderSlug = "amazon-bedrock/claude-on-aws"
@@ -168,6 +169,8 @@ func (e *BYOKProviderSlug) UnmarshalJSON(data []byte) error {
 	case "aion-labs":
 		fallthrough
 	case "akashml":
+		fallthrough
+	case "alchemy":
 		fallthrough
 	case "alibaba":
 		fallthrough
