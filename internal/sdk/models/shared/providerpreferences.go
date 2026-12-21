@@ -384,7 +384,7 @@ const (
 	ProviderPreferencesSortTypeProviderSortConfig ProviderPreferencesSortType = "ProviderSortConfig"
 )
 
-// ProviderPreferencesSort - The sorting strategy to use for this request, if "order" is not specified. When set, no load balancing is performed.
+// ProviderPreferencesSort - The sorting strategy to use for this request, if "order" is not specified. With partition "none", no load balancing is performed; otherwise "price", "latency" and "throughput" keep load balancing but prioritize the endpoints that do best on that attribute.
 type ProviderPreferencesSort struct {
 	ProviderSort       *ProviderSort       `queryParam:"inline" union:"member"`
 	ProviderSortConfig *ProviderSortConfig `queryParam:"inline" union:"member"`
@@ -506,7 +506,7 @@ type ProviderPreferences struct {
 	Quantizations []Quantization `json:"quantizations,omitzero"`
 	// Whether to filter providers to only those that support the parameters you've provided. If this setting is omitted or set to false, then providers will receive only the parameters they support, and ignore the rest.
 	RequireParameters *bool `json:"require_parameters,omitzero"`
-	// The sorting strategy to use for this request, if "order" is not specified. When set, no load balancing is performed.
+	// The sorting strategy to use for this request, if "order" is not specified. With partition "none", no load balancing is performed; otherwise "price", "latency" and "throughput" keep load balancing but prioritize the endpoints that do best on that attribute.
 	Sort *ProviderPreferencesSort `json:"sort,omitzero"`
 	// Whether to restrict routing to TEE endpoints, where the request is encrypted to a key held inside the provider enclave. When true, only TEE endpoints will be used.
 	Tee *bool `json:"tee,omitzero"`
