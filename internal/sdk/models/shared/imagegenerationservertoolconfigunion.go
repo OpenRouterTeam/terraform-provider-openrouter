@@ -14,12 +14,14 @@ type ImageGenerationServerToolConfigUnionType string
 const (
 	ImageGenerationServerToolConfigUnionTypeStr        ImageGenerationServerToolConfigUnionType = "str"
 	ImageGenerationServerToolConfigUnionTypeNumber     ImageGenerationServerToolConfigUnionType = "number"
+	ImageGenerationServerToolConfigUnionTypeBoolean    ImageGenerationServerToolConfigUnionType = "boolean"
 	ImageGenerationServerToolConfigUnionTypeArrayOfAny ImageGenerationServerToolConfigUnionType = "arrayOfAny"
 )
 
 type ImageGenerationServerToolConfigUnion struct {
 	Str        *string  `queryParam:"inline" union:"member"`
 	Number     *float64 `queryParam:"inline" union:"member"`
+	Boolean    *bool    `queryParam:"inline" union:"member"`
 	ArrayOfAny []any    `queryParam:"inline" union:"member"`
 
 	Type ImageGenerationServerToolConfigUnionType
@@ -40,6 +42,15 @@ func CreateImageGenerationServerToolConfigUnionNumber(number float64) ImageGener
 	return ImageGenerationServerToolConfigUnion{
 		Number: &number,
 		Type:   typ,
+	}
+}
+
+func CreateImageGenerationServerToolConfigUnionBoolean(boolean bool) ImageGenerationServerToolConfigUnion {
+	typ := ImageGenerationServerToolConfigUnionTypeBoolean
+
+	return ImageGenerationServerToolConfigUnion{
+		Boolean: &boolean,
+		Type:    typ,
 	}
 }
 
@@ -80,6 +91,14 @@ func (u *ImageGenerationServerToolConfigUnion) UnmarshalJSON(data []byte) (err e
 		})
 	}
 
+	var boolean bool = false
+	if err := utils.UnmarshalJSON(data, &boolean, "", true, nil); err == nil {
+		candidates = append(candidates, utils.UnionCandidate{
+			Type:  ImageGenerationServerToolConfigUnionTypeBoolean,
+			Value: &boolean,
+		})
+	}
+
 	var arrayOfAny []any = []any{}
 	if err := utils.UnmarshalJSON(data, &arrayOfAny, "", true, nil); err == nil {
 		candidates = append(candidates, utils.UnionCandidate{
@@ -107,6 +126,9 @@ func (u *ImageGenerationServerToolConfigUnion) UnmarshalJSON(data []byte) (err e
 	case ImageGenerationServerToolConfigUnionTypeNumber:
 		u.Number = best.Value.(*float64)
 		return nil
+	case ImageGenerationServerToolConfigUnionTypeBoolean:
+		u.Boolean = best.Value.(*bool)
+		return nil
 	case ImageGenerationServerToolConfigUnionTypeArrayOfAny:
 		u.ArrayOfAny = best.Value.([]any)
 		return nil
@@ -122,6 +144,10 @@ func (u ImageGenerationServerToolConfigUnion) MarshalJSON() ([]byte, error) {
 
 	if u.Number != nil {
 		return utils.MarshalJSON(u.Number, "", true)
+	}
+
+	if u.Boolean != nil {
+		return utils.MarshalJSON(u.Boolean, "", true)
 	}
 
 	if u.ArrayOfAny != nil {
