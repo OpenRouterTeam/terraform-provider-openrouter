@@ -16,6 +16,7 @@ const (
 	FinishReasonToolCalls     FinishReason = "tool_calls"
 	FinishReasonContentFilter FinishReason = "content_filter"
 	FinishReasonFunctionCall  FinishReason = "function_call"
+	FinishReasonError         FinishReason = "error"
 )
 
 func (e FinishReason) ToPointer() *FinishReason {
@@ -36,6 +37,8 @@ func (e *FinishReason) UnmarshalJSON(data []byte) error {
 	case "content_filter":
 		fallthrough
 	case "function_call":
+		fallthrough
+	case "error":
 		*e = FinishReason(v)
 		return nil
 	default:

@@ -19,6 +19,7 @@ const (
 	ORAnthropicStopReasonPauseTurn                  ORAnthropicStopReason = "pause_turn"
 	ORAnthropicStopReasonRefusal                    ORAnthropicStopReason = "refusal"
 	ORAnthropicStopReasonCompaction                 ORAnthropicStopReason = "compaction"
+	ORAnthropicStopReasonSchemaEnforcementFailed    ORAnthropicStopReason = "schema_enforcement_failed"
 )
 
 func (e ORAnthropicStopReason) ToPointer() *ORAnthropicStopReason {
@@ -45,6 +46,8 @@ func (e *ORAnthropicStopReason) UnmarshalJSON(data []byte) error {
 	case "refusal":
 		fallthrough
 	case "compaction":
+		fallthrough
+	case "schema_enforcement_failed":
 		*e = ORAnthropicStopReason(v)
 		return nil
 	default:

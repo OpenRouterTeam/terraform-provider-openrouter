@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: c995982078a965e46c6bd93e07051286
+  docChecksum: 179b8cdc2bd188c1ba6fcc86dc39c501
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.493
-  configChecksum: 63c8fa7d766c6e745a257366feac2e6d
+  releaseVersion: 0.3.494
+  configChecksum: fc44da15f29d3d583aad0224195af27d
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: d037285a-57f2-4a72-b10e-a9b37504c224
-  pristine_commit_hash: 4f8ec85efc27b7ffe290d2ae1eda86052f628fc7
-  pristine_tree_hash: 276faa26c899ec95a7fc8177a664c9d18f60d6cb
+  generation_id: dc58e57d-062b-401b-b050-4b9ed301c3c2
+  pristine_commit_hash: 872b22f0782631753502bedac0f5696b9b643c68
+  pristine_tree_hash: 9ba3e8a913080605677f17df1b6f5951e6b54f9f
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -189,8 +189,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:fa36fd21f15f021794bfab68bd41ad842905b4ae
-    pristine_git_object: 16e2b4f2950814eef2eae247606b0b3616c6d025
+    last_write_checksum: sha1:79f9b39e66be2044051e98e1d51f85bd7c93aff2
+    pristine_git_object: 81f60b9be1e574fc222523cb489d50d64abb13dc
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -4365,8 +4365,8 @@ trackedFiles:
     pristine_git_object: 3b999214f287dfd52c556ab60b75c72069ec4be0
   internal/sdk/models/shared/finishreason.go:
     id: f28013c7a83f
-    last_write_checksum: sha1:634ddeda210eb5dbc08b1821331f5c1d5f951957
-    pristine_git_object: 51959c42285a9eedf2612c250daaadfe516f2106
+    last_write_checksum: sha1:27df4e26823121a1396af7ad2dfe6975e622d221
+    pristine_git_object: 34f8be665cdde3c44b43c243f0c234f8f987a65f
   internal/sdk/models/shared/forbiddenresponse.go:
     id: 077a3edf754c
     last_write_checksum: sha1:5eec881c5736b5e85a17c255f135e94af4c95cad
@@ -5213,8 +5213,8 @@ trackedFiles:
     pristine_git_object: 3a43eb2e0400e1c05a1dbeca7f884483204cf2c7
   internal/sdk/models/shared/openresponseserrorfield.go:
     id: 4039618e77b7
-    last_write_checksum: sha1:d2a2837d37bd4222cabbbe50b130d1ffd4429279
-    pristine_git_object: f8be9fddb9b3cde4b93ba89056d3a0c61ff7b9fc
+    last_write_checksum: sha1:51b3cd9718b38f353e30b1960426699f88316847
+    pristine_git_object: 44ca66f0f774f362f73b4115d52850db7a1875e7
   internal/sdk/models/shared/openresponseserrormetadata.go:
     id: 91a5c1466f23
     last_write_checksum: sha1:dd4287e4ea9ad90137027628a9d692eb3c05c4da
@@ -5273,8 +5273,8 @@ trackedFiles:
     pristine_git_object: e7d19f9cc16f756e981d954d5afc5e32689459bf
   internal/sdk/models/shared/oranthropicstopreason.go:
     id: 3e67c1eb3900
-    last_write_checksum: sha1:82572825c04a2bae61db0cfd9feba8283dfadba5
-    pristine_git_object: e89988bb631780428914259b5477b04431cf144c
+    last_write_checksum: sha1:418e0212ed7aba4331b2d5625960f306597e5b6a
+    pristine_git_object: 450909b57fe19a6920a37e9719fdb23a7a5e22b3
   internal/sdk/models/shared/oranthropictoolsearchresult.go:
     id: 0837c1e8b659
     last_write_checksum: sha1:51a9703f4ed97402993dfe4ed3995e9df49f5de7
@@ -6769,8 +6769,8 @@ trackedFiles:
     pristine_git_object: 6eaea1ae242b30b0fc668a7513137da300aaae4d
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:bc7db6103b3ef84ab9841968258312d0020ab214
-    pristine_git_object: 538aef4d60fde397a7dd7c2d04d36a7347464c32
+    last_write_checksum: sha1:089110cab0f25a854c5ddee8afaf1526e5e0ee98
+    pristine_git_object: 79bca03228dc7fbf2ecb0036196214978f71cafe
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
