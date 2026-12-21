@@ -10,6 +10,7 @@ import (
 type AnthropicCompactionBlock struct {
 	Content          *string `json:"content"`
 	EncryptedContent *string `json:"encrypted_content,omitzero"`
+	Signature        *string `json:"signature,omitzero"`
 	//lint:ignore U1000 accessed via reflection for JSON marshaling
 	type_ string `const:"compaction" json:"type"`
 }
@@ -37,6 +38,13 @@ func (a *AnthropicCompactionBlock) GetEncryptedContent() *string {
 		return nil
 	}
 	return a.EncryptedContent
+}
+
+func (a *AnthropicCompactionBlock) GetSignature() *string {
+	if a == nil {
+		return nil
+	}
+	return a.Signature
 }
 
 func (a *AnthropicCompactionBlock) GetType() string {
