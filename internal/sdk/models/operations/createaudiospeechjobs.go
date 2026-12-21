@@ -28,10 +28,18 @@ type CreateAudioSpeechJobsResponse struct {
 	ForbiddenResponse *shared.ForbiddenResponse
 	// Not Found - Resource does not exist
 	NotFoundResponse *shared.NotFoundResponse
+	// Conflict - Resource conflict or concurrent modification
+	ConflictResponse *shared.ConflictResponse
+	// Payload Too Large - Request payload exceeds size limits
+	PayloadTooLargeResponse *shared.PayloadTooLargeResponse
+	// Unprocessable Entity - Semantic validation failure
+	UnprocessableEntityResponse *shared.UnprocessableEntityResponse
 	// Too Many Requests - Rate limit exceeded
 	TooManyRequestsResponse *shared.TooManyRequestsResponse
 	// Internal Server Error - Unexpected server error
 	InternalServerResponse *shared.InternalServerResponse
+	// Service Unavailable - Service temporarily unavailable
+	ServiceUnavailableResponse *shared.ServiceUnavailableResponse
 }
 
 func (c CreateAudioSpeechJobsResponse) MarshalJSON() ([]byte, error) {
@@ -108,6 +116,27 @@ func (c *CreateAudioSpeechJobsResponse) GetNotFoundResponse() *shared.NotFoundRe
 	return c.NotFoundResponse
 }
 
+func (c *CreateAudioSpeechJobsResponse) GetConflictResponse() *shared.ConflictResponse {
+	if c == nil {
+		return nil
+	}
+	return c.ConflictResponse
+}
+
+func (c *CreateAudioSpeechJobsResponse) GetPayloadTooLargeResponse() *shared.PayloadTooLargeResponse {
+	if c == nil {
+		return nil
+	}
+	return c.PayloadTooLargeResponse
+}
+
+func (c *CreateAudioSpeechJobsResponse) GetUnprocessableEntityResponse() *shared.UnprocessableEntityResponse {
+	if c == nil {
+		return nil
+	}
+	return c.UnprocessableEntityResponse
+}
+
 func (c *CreateAudioSpeechJobsResponse) GetTooManyRequestsResponse() *shared.TooManyRequestsResponse {
 	if c == nil {
 		return nil
@@ -120,4 +149,11 @@ func (c *CreateAudioSpeechJobsResponse) GetInternalServerResponse() *shared.Inte
 		return nil
 	}
 	return c.InternalServerResponse
+}
+
+func (c *CreateAudioSpeechJobsResponse) GetServiceUnavailableResponse() *shared.ServiceUnavailableResponse {
+	if c == nil {
+		return nil
+	}
+	return c.ServiceUnavailableResponse
 }
