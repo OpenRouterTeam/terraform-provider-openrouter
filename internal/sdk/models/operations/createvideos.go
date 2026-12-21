@@ -28,8 +28,12 @@ type CreateVideosResponse struct {
 	ForbiddenResponse *shared.ForbiddenResponse
 	// Not Found - Resource does not exist
 	NotFoundResponse *shared.NotFoundResponse
+	// Conflict - Resource conflict or concurrent modification
+	ConflictResponse *shared.ConflictResponse
 	// Payload Too Large - Request payload exceeds size limits
 	PayloadTooLargeResponse *shared.PayloadTooLargeResponse
+	// Unprocessable Entity - Semantic validation failure
+	UnprocessableEntityResponse *shared.UnprocessableEntityResponse
 	// Too Many Requests - Rate limit exceeded
 	TooManyRequestsResponse *shared.TooManyRequestsResponse
 	// Client Closed Request - The caller cancelled the request
@@ -114,11 +118,25 @@ func (c *CreateVideosResponse) GetNotFoundResponse() *shared.NotFoundResponse {
 	return c.NotFoundResponse
 }
 
+func (c *CreateVideosResponse) GetConflictResponse() *shared.ConflictResponse {
+	if c == nil {
+		return nil
+	}
+	return c.ConflictResponse
+}
+
 func (c *CreateVideosResponse) GetPayloadTooLargeResponse() *shared.PayloadTooLargeResponse {
 	if c == nil {
 		return nil
 	}
 	return c.PayloadTooLargeResponse
+}
+
+func (c *CreateVideosResponse) GetUnprocessableEntityResponse() *shared.UnprocessableEntityResponse {
+	if c == nil {
+		return nil
+	}
+	return c.UnprocessableEntityResponse
 }
 
 func (c *CreateVideosResponse) GetTooManyRequestsResponse() *shared.TooManyRequestsResponse {
