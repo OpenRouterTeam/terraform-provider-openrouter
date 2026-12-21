@@ -2,8 +2,8 @@ speakeasyVersion: 1.803.1
 sources:
     OpenRouter API:
         sourceNamespace: open-router-api
-        sourceRevisionDigest: sha256:3af4450a349717f7671e5cb8c8b165c0415d7bc93851795dfc9eb17ad4bbed6b
-        sourceBlobDigest: sha256:8a7593435f249b5ee57c8bf776710762ed779812d38fcac29172b10ef34f24fa
+        sourceRevisionDigest: sha256:0eb84260693059248c517c104d10c67890dcb473be4efdd906b8699056efe2b0
+        sourceBlobDigest: sha256:3c98519bffa639a152593bd2f4321aebb9c2928a6ec37eca32604814338b469d
         tags:
             - latest
             - 1.0.0
@@ -11,8 +11,8 @@ targets:
     open-router:
         source: OpenRouter API
         sourceNamespace: open-router-api
-        sourceRevisionDigest: sha256:3af4450a349717f7671e5cb8c8b165c0415d7bc93851795dfc9eb17ad4bbed6b
-        sourceBlobDigest: sha256:8a7593435f249b5ee57c8bf776710762ed779812d38fcac29172b10ef34f24fa
+        sourceRevisionDigest: sha256:0eb84260693059248c517c104d10c67890dcb473be4efdd906b8699056efe2b0
+        sourceBlobDigest: sha256:3c98519bffa639a152593bd2f4321aebb9c2928a6ec37eca32604814338b469d
 workflow:
     workflowVersion: 1.0.0
     speakeasyVersion: 1.803.1
