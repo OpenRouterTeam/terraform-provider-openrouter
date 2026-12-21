@@ -16,6 +16,7 @@ const (
 	ProviderNameAkashMl             ProviderName = "AkashML"
 	ProviderNameAi21                ProviderName = "AI21"
 	ProviderNameAionLabs            ProviderName = "AionLabs"
+	ProviderNameAlchemy             ProviderName = "Alchemy"
 	ProviderNameAlibaba             ProviderName = "Alibaba"
 	ProviderNameAmbient             ProviderName = "Ambient"
 	ProviderNameAntDigital          ProviderName = "Ant Digital"
@@ -170,6 +171,8 @@ func (e *ProviderName) UnmarshalJSON(data []byte) error {
 	case "AI21":
 		fallthrough
 	case "AionLabs":
+		fallthrough
+	case "Alchemy":
 		fallthrough
 	case "Alibaba":
 		fallthrough
