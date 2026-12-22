@@ -85,7 +85,7 @@ func (r *GuardrailPolicyCapacityDataSource) Schema(ctx context.Context, req data
 											Computed:    true,
 											ElementType: types.StringType,
 										},
-										"models_enum": schema.StringAttribute{
+										"guardrail_capacity_limit_models_enum": schema.StringAttribute{
 											Computed:    true,
 											Description: `Apply this limit to every model.`,
 										},

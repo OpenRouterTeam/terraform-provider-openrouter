@@ -8,6 +8,6 @@ import (
 )
 
 type GuardrailCapacityPolicyConfig struct {
-	BucketBy []types.String           `tfsdk:"bucket_by"`
-	Limits   []GuardrailCapacityLimit `tfsdk:"limits"`
+	BucketBy []types.String            `tfsdk:"bucket_by"`
+	Limits   []GuardrailCapacityLimit1 `tfsdk:"limits"`
 }
