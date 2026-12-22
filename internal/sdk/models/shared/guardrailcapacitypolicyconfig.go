@@ -8,19 +8,19 @@ import (
 	"fmt"
 )
 
-type BucketBy string
+type GuardrailCapacityPolicyConfigBucketBy string
 
 const (
-	BucketByWorkspace BucketBy = "workspace"
-	BucketByMember    BucketBy = "member"
-	BucketByAPIKey    BucketBy = "api_key"
-	BucketByModel     BucketBy = "model"
+	GuardrailCapacityPolicyConfigBucketByWorkspace GuardrailCapacityPolicyConfigBucketBy = "workspace"
+	GuardrailCapacityPolicyConfigBucketByMember    GuardrailCapacityPolicyConfigBucketBy = "member"
+	GuardrailCapacityPolicyConfigBucketByAPIKey    GuardrailCapacityPolicyConfigBucketBy = "api_key"
+	GuardrailCapacityPolicyConfigBucketByModel     GuardrailCapacityPolicyConfigBucketBy = "model"
 )
 
-func (e BucketBy) ToPointer() *BucketBy {
+func (e GuardrailCapacityPolicyConfigBucketBy) ToPointer() *GuardrailCapacityPolicyConfigBucketBy {
 	return &e
 }
-func (e *BucketBy) UnmarshalJSON(data []byte) error {
+func (e *GuardrailCapacityPolicyConfigBucketBy) UnmarshalJSON(data []byte) error {
 	var v string
 	if err := json.Unmarshal(data, &v); err != nil {
 		return err
@@ -33,23 +33,23 @@ func (e *BucketBy) UnmarshalJSON(data []byte) error {
 	case "api_key":
 		fallthrough
 	case "model":
-		*e = BucketBy(v)
+		*e = GuardrailCapacityPolicyConfigBucketBy(v)
 		return nil
 	default:
-		return fmt.Errorf("invalid value for BucketBy: %v", v)
+		return fmt.Errorf("invalid value for GuardrailCapacityPolicyConfigBucketBy: %v", v)
 	}
 }
 
 type GuardrailCapacityPolicyConfig struct {
 	// Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.
-	BucketBy []BucketBy `json:"bucket_by"`
+	BucketBy []GuardrailCapacityPolicyConfigBucketBy `json:"bucket_by"`
 	// One or more per-minute token or request limits (up to 200 entries and 200 listed models total).
 	Limits []GuardrailCapacityLimit `json:"limits"`
 }
 
-func (g *GuardrailCapacityPolicyConfig) GetBucketBy() []BucketBy {
+func (g *GuardrailCapacityPolicyConfig) GetBucketBy() []GuardrailCapacityPolicyConfigBucketBy {
 	if g == nil {
-		return []BucketBy{}
+		return []GuardrailCapacityPolicyConfigBucketBy{}
 	}
 	return g.BucketBy
 }
