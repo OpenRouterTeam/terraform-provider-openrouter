@@ -42,21 +42,21 @@ type GuardrailPolicyCapacityResource struct {
 
 // GuardrailPolicyCapacityResourceModel describes the resource data model.
 type GuardrailPolicyCapacityResourceModel struct {
-	APIKeyHashes            []types.String                         `tfsdk:"api_key_hashes"`
-	Config                  *tfTypes.GuardrailCapacityPolicyConfig `tfsdk:"config"`
-	ID                      types.String                           `tfsdk:"id"`
-	IsWorkspaceDefault      types.Bool                             `tfsdk:"is_workspace_default"`
-	MemberIds               []types.String                         `tfsdk:"member_ids"`
-	MoveExistingAssignments types.Bool                             `tfsdk:"move_existing_assignments"`
-	Name                    types.String                           `tfsdk:"name"`
-	OptedOutAPIKeyHashes    []types.String                         `tfsdk:"opted_out_api_key_hashes"`
-	OptedOutMemberIds       []types.String                         `tfsdk:"opted_out_member_ids"`
-	OverriddenAPIKeyHashes  []types.String                         `tfsdk:"overridden_api_key_hashes"`
-	OverriddenMemberIds     []types.String                         `tfsdk:"overridden_member_ids"`
-	PolicyType              types.String                           `tfsdk:"policy_type"`
-	Reference               types.String                           `tfsdk:"reference"`
-	UpdatedAt               types.String                           `tfsdk:"updated_at"`
-	WorkspaceID             types.String                           `tfsdk:"workspace_id"`
+	APIKeyHashes            []types.String                                  `tfsdk:"api_key_hashes"`
+	Config                  *tfTypes.GuardrailCapacityPolicyAuthoringConfig `tfsdk:"config"`
+	ID                      types.String                                    `tfsdk:"id"`
+	IsWorkspaceDefault      types.Bool                                      `tfsdk:"is_workspace_default"`
+	MemberIds               []types.String                                  `tfsdk:"member_ids"`
+	MoveExistingAssignments types.Bool                                      `tfsdk:"move_existing_assignments"`
+	Name                    types.String                                    `tfsdk:"name"`
+	OptedOutAPIKeyHashes    []types.String                                  `tfsdk:"opted_out_api_key_hashes"`
+	OptedOutMemberIds       []types.String                                  `tfsdk:"opted_out_member_ids"`
+	OverriddenAPIKeyHashes  []types.String                                  `tfsdk:"overridden_api_key_hashes"`
+	OverriddenMemberIds     []types.String                                  `tfsdk:"overridden_member_ids"`
+	PolicyType              types.String                                    `tfsdk:"policy_type"`
+	Reference               types.String                                    `tfsdk:"reference"`
+	UpdatedAt               types.String                                    `tfsdk:"updated_at"`
+	WorkspaceID             types.String                                    `tfsdk:"workspace_id"`
 }
 
 func (r *GuardrailPolicyCapacityResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -97,7 +97,7 @@ func (r *GuardrailPolicyCapacityResource) Schema(ctx context.Context, req resour
 									Description: `Bucket capacity and per-minute refill rate. Not Null`,
 									Validators: []validator.Int64{
 										speakeasy_int64validators.NotNull(),
-										int64validator.AtLeast(1),
+										int64validator.Between(1, 1000000000),
 									},
 								},
 								"models": schema.SingleNestedAttribute{
@@ -109,20 +109,26 @@ func (r *GuardrailPolicyCapacityResource) Schema(ctx context.Context, req resour
 											ElementType: types.StringType,
 											Validators: []validator.List{
 												listvalidator.ConflictsWith(path.Expressions{
-													path.MatchRelative().AtParent().AtName("models_enum"),
+													path.MatchRelative().AtParent().AtName("guardrail_capacity_authoring_limit_models_enum"),
+													path.MatchRelative().AtParent().AtName("guardrail_capacity_limit_models_enum"),
 												}...),
 												listvalidator.SizeAtLeast(1),
 											},
 										},
-										"models_enum": schema.StringAttribute{
+										"guardrail_capacity_authoring_limit_models_enum": schema.StringAttribute{
 											Optional:    true,
 											Description: `Apply this limit to every model. must be "all"`,
 											Validators: []validator.String{
 												stringvalidator.ConflictsWith(path.Expressions{
 													path.MatchRelative().AtParent().AtName("array_of_str"),
+													path.MatchRelative().AtParent().AtName("guardrail_capacity_limit_models_enum"),
 												}...),
 												stringvalidator.OneOf("all"),
 											},
+										},
+										"guardrail_capacity_limit_models_enum": schema.StringAttribute{
+											Computed:    true,
+											Description: `Apply this limit to every model.`,
 										},
 									},
 									Description: `Either ` + "`" + `"all"` + "`" + ` to cover every model or a non-empty list of exact model slugs. Not Null`,
