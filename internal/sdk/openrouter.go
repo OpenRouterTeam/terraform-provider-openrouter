@@ -90,6 +90,8 @@ type OpenRouter struct {
 	// Endpoint information
 	Endpoints     *Endpoints
 	ExternalUsers *ExternalUsers
+	// Submit product feedback about OpenRouter.
+	Feedback *Feedback
 	// Files endpoints
 	Files *Files
 	// Generation history endpoints
@@ -253,6 +255,7 @@ func New(opts ...SDKOption) *OpenRouter {
 	sdk.Embeddings = newEmbeddings(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Endpoints = newEndpoints(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.ExternalUsers = newExternalUsers(sdk, sdk.sdkConfiguration, sdk.hooks)
+	sdk.Feedback = newFeedback(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Files = newFiles(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Generations = newGenerations(sdk, sdk.sdkConfiguration, sdk.hooks)
 	sdk.Guardrails = newGuardrails(sdk, sdk.sdkConfiguration, sdk.hooks)
