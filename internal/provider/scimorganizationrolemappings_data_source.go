@@ -62,7 +62,7 @@ func (r *ScimOrganizationRoleMappingsDataSource) Schema(ctx context.Context, req
 						},
 						"role": schema.StringAttribute{
 							Computed:    true,
-							Description: `Organization role granted to members of the mapped SCIM group.`,
+							Description: `Organization role granted to members of the mapped SCIM group. ` + "`" + `viewer` + "`" + ` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.`,
 						},
 						"scim_group_display_name": schema.StringAttribute{
 							Computed: true,
