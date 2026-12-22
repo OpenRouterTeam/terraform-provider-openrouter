@@ -11537,7 +11537,7 @@ components:
             type: 'string'
           type: 'array'
         config:
-          $ref: '#/components/schemas/GuardrailCapacityPolicyConfig'
+          $ref: '#/components/schemas/GuardrailCapacityPolicyAuthoringConfig'
         is_workspace_default:
           description: 'Make this the workspace default for its policy type. Defaults to `false`.'
           type: 'boolean'
@@ -13017,7 +13017,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
@@ -15274,7 +15274,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
@@ -16287,7 +16287,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
@@ -18891,6 +18891,44 @@ components:
         reset_interval:
           $ref: '#/components/schemas/GuardrailInterval'
       type: 'object'
+    GuardrailCapacityAuthoringLimit:
+      additionalProperties: false
+      properties:
+        limit:
+          description: 'Bucket capacity and per-minute refill rate.'
+          example: 100000
+          maximum: 1000000000
+          minimum: 1
+          type: 'integer'
+        models:
+          anyOf:
+            - description: 'Apply this limit to every model.'
+              enum:
+                - 'all'
+              type: 'string'
+            - description: 'Exact model slugs covered by this limit (wildcards are not supported).'
+              example:
+                - 'openai/gpt-4o'
+              items:
+                maxLength: 255
+                minLength: 1
+                type: 'string'
+              minItems: 1
+              type: 'array'
+          description: 'Either `"all"` to cover every model or a non-empty list of exact model slugs.'
+          example: 'all'
+        unit:
+          description: 'Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).'
+          enum:
+            - 'tokens'
+            - 'requests'
+          example: 'tokens'
+          type: 'string'
+      required:
+        - 'unit'
+        - 'limit'
+        - 'models'
+      type: 'object'
     GuardrailCapacityLimit:
       additionalProperties: false
       properties:
@@ -18927,6 +18965,42 @@ components:
         - 'unit'
         - 'limit'
         - 'models'
+      type: 'object'
+    GuardrailCapacityPolicyAuthoringConfig:
+      additionalProperties: false
+      example:
+        bucket_by:
+          - 'member'
+          - 'model'
+        limits:
+          - limit: 100000
+            models: 'all'
+            unit: 'tokens'
+      properties:
+        bucket_by:
+          description: 'Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.'
+          example:
+            - 'member'
+            - 'model'
+          items:
+            enum:
+              - 'workspace'
+              - 'member'
+              - 'api_key'
+              - 'model'
+            type: 'string'
+          minItems: 1
+          type: 'array'
+        limits:
+          description: 'One or more per-minute token or request limits (up to 200 entries and 200 listed models total).'
+          items:
+            $ref: '#/components/schemas/GuardrailCapacityAuthoringLimit'
+          maxItems: 200
+          minItems: 1
+          type: 'array'
+      required:
+        - 'bucket_by'
+        - 'limits'
       type: 'object'
     GuardrailCapacityPolicyConfig:
       additionalProperties: false
@@ -19688,7 +19762,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
@@ -34153,6 +34227,8 @@ components:
           $ref: '#/components/schemas/Extractions'
         image_generation:
           $ref: '#/components/schemas/ImageGeneration'
+        realtime:
+          $ref: '#/components/schemas/Realtime'
         rerank:
           $ref: '#/components/schemas/Rerank'
         stt:
@@ -37365,6 +37441,26 @@ components:
         - 'data'
         - 'meta'
       type: 'object'
+    Realtime:
+      properties:
+        latency:
+          allOf:
+            - $ref: '#/components/schemas/PercentileStats'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
+        request_count:
+          description: 'Total requests admitted for this workload in the window.'
+          type:
+            - 'integer'
+            - 'null'
+        throughput:
+          allOf:
+            - $ref: '#/components/schemas/PercentileStats'
+            - description: 'Throughput percentiles in tokens per second; pN is the speed that N% of requests reached or exceeded, so p90 is lower than p50. Only meaningful for text generation; null for workloads without token throughput.'
+      required:
+        - 'latency'
+        - 'throughput'
+        - 'request_count'
+      type: 'object'
     ReasoningConfig:
       anyOf:
         - allOf:
@@ -37827,7 +37923,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
@@ -41345,7 +41441,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
@@ -42251,7 +42347,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
@@ -42271,7 +42367,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total 3D generation rows that qualify for the endpoint performance rollup in the window, not all accepted 3D jobs.'
           type:
@@ -42852,7 +42948,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
@@ -43498,7 +43594,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
@@ -43763,7 +43859,7 @@ components:
             type: 'string'
           type: 'array'
         config:
-          $ref: '#/components/schemas/GuardrailCapacityPolicyConfig'
+          $ref: '#/components/schemas/GuardrailCapacityPolicyAuthoringConfig'
         is_workspace_default:
           description: 'Omit to keep the stored default status; `false` unsets the policy as the workspace default.'
           type: 'boolean'
@@ -45648,7 +45744,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
