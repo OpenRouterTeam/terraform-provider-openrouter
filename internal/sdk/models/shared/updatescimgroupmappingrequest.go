@@ -8,7 +8,7 @@ import (
 	"fmt"
 )
 
-// UpdateScimGroupMappingRequestRole - Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+// UpdateScimGroupMappingRequestRole - Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restricted_viewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
 type UpdateScimGroupMappingRequestRole string
 
 const (
@@ -42,7 +42,7 @@ func (e *UpdateScimGroupMappingRequestRole) UnmarshalJSON(data []byte) error {
 }
 
 type UpdateScimGroupMappingRequest struct {
-	// Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).
+	// Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restricted_viewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.
 	Role UpdateScimGroupMappingRequestRole `json:"role"`
 }
 
