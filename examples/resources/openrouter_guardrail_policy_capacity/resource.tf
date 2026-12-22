@@ -11,7 +11,7 @@ resource "openrouter_guardrail_policy_capacity" "my_guardrailpolicycapacity" {
       {
         limit = 100000
         models = {
-          models_enum = "all"
+          guardrail_capacity_authoring_limit_models_enum = "all"
         }
         unit = "tokens"
       }
