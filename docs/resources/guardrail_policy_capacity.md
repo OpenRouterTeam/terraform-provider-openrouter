@@ -35,7 +35,7 @@ resource "openrouter_guardrail_policy_capacity" "my_guardrailpolicycapacity" {
       {
         limit = 100000
         models = {
-          models_enum = "all"
+          guardrail_capacity_authoring_limit_models_enum = "all"
         }
         unit = "tokens"
       }
@@ -108,7 +108,11 @@ Optional:
 Optional:
 
 - `array_of_str` (List of String)
-- `models_enum` (String) Apply this limit to every model. must be "all"
+- `guardrail_capacity_authoring_limit_models_enum` (String) Apply this limit to every model. must be "all"
+
+Read-Only:
+
+- `guardrail_capacity_limit_models_enum` (String) Apply this limit to every model.
 
 ## Import
 
