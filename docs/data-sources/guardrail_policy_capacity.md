@@ -65,4 +65,4 @@ Read-Only:
 Read-Only:
 
 - `array_of_str` (List of String)
-- `models_enum` (String) Apply this limit to every model.
+- `guardrail_capacity_limit_models_enum` (String) Apply this limit to every model.
