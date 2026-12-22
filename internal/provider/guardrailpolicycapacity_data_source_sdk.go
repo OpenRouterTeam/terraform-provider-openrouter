@@ -24,20 +24,20 @@ func (r *GuardrailPolicyCapacityDataSourceModel) RefreshFromSharedCapacityGuardr
 	for _, v := range resp.Config.BucketBy {
 		r.Config.BucketBy = append(r.Config.BucketBy, types.StringValue(string(v)))
 	}
-	r.Config.Limits = []tfTypes.GuardrailCapacityLimit{}
+	r.Config.Limits = []tfTypes.GuardrailCapacityLimit1{}
 
 	for _, limitsItem := range resp.Config.Limits {
-		var limits tfTypes.GuardrailCapacityLimit
+		var limits tfTypes.GuardrailCapacityLimit1
 
 		limits.Limit = types.Int64Value(limitsItem.Limit)
 		if limits.Models == nil {
-			limits.Models = &tfTypes.Models{}
+			limits.Models = &tfTypes.GuardrailCapacityLimitModelsUnion{}
 		}
-		if limitsItem.Models.ModelsEnum != nil {
-			if limitsItem.Models.ModelsEnum != nil {
-				limits.Models.ModelsEnum = types.StringValue(string(*limitsItem.Models.ModelsEnum))
+		if limitsItem.Models.GuardrailCapacityLimitModelsEnum != nil {
+			if limitsItem.Models.GuardrailCapacityLimitModelsEnum != nil {
+				limits.Models.GuardrailCapacityLimitModelsEnum = types.StringValue(string(*limitsItem.Models.GuardrailCapacityLimitModelsEnum))
 			} else {
-				limits.Models.ModelsEnum = types.StringNull()
+				limits.Models.GuardrailCapacityLimitModelsEnum = types.StringNull()
 			}
 		}
 		if limitsItem.Models.ArrayOfStr != nil {
@@ -105,9 +105,12 @@ func (r *GuardrailPolicyCapacityDataSourceModel) ToOperationsGetCapacityPolicyRe
 	var id string
 	id = r.ID.ValueString()
 
-	var workspaceID string
-	workspaceID = r.WorkspaceID.ValueString()
-
+	workspaceID := new(string)
+	if !r.WorkspaceID.IsUnknown() && !r.WorkspaceID.IsNull() {
+		*workspaceID = r.WorkspaceID.ValueString()
+	} else {
+		workspaceID = nil
+	}
 	out := operations.GetCapacityPolicyRequest{
 		ID:          id,
 		WorkspaceID: workspaceID,
