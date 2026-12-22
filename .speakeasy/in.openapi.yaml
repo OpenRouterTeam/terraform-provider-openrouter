@@ -8272,7 +8272,7 @@ components:
           format: 'uuid'
           type: 'string'
         policy_type:
-          description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.'
+          description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.'
           enum:
             - 'budget'
             - 'model_availability'
@@ -11526,7 +11526,7 @@ components:
             type: 'string'
           type: 'array'
         config:
-          $ref: '#/components/schemas/GuardrailCapacityPolicyConfig'
+          $ref: '#/components/schemas/GuardrailCapacityPolicyAuthoringConfig'
         is_workspace_default:
           description: 'Make this the workspace default for its policy type. Defaults to `false`.'
           type: 'boolean'
@@ -11571,7 +11571,7 @@ components:
             - 'rate_limit'
           type: 'string'
         workspace_id:
-          description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+          description: 'Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.'
           example: '0df9e665-d932-5740-b2c7-b52af166bc11'
           format: 'uuid'
           type: 'string'
@@ -11579,7 +11579,6 @@ components:
         - 'name'
         - 'policy_type'
         - 'config'
-        - 'workspace_id'
       type: 'object'
     CreateCreditPurchaseRequest:
       properties:
@@ -12338,7 +12337,7 @@ components:
     CreateScimGroupMappingRequest:
       properties:
         role:
-          description: 'Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).'
+          description: 'Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restricted_viewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.'
           enum:
             - 'admin'
             - 'member'
@@ -12366,10 +12365,11 @@ components:
     CreateScimOrganizationRoleMappingRequest:
       properties:
         role:
-          description: 'Organization role granted to members of the mapped SCIM group.'
+          description: 'Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.'
           enum:
             - 'admin'
             - 'member'
+            - 'viewer'
           example: 'member'
           type: 'string'
         scim_group_id:
@@ -12972,7 +12972,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
@@ -15229,7 +15229,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
@@ -16242,7 +16242,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
@@ -18845,6 +18845,44 @@ components:
         reset_interval:
           $ref: '#/components/schemas/GuardrailInterval'
       type: 'object'
+    GuardrailCapacityAuthoringLimit:
+      additionalProperties: false
+      properties:
+        limit:
+          description: 'Bucket capacity and per-minute refill rate.'
+          example: 100000
+          maximum: 1000000000
+          minimum: 1
+          type: 'integer'
+        models:
+          anyOf:
+            - description: 'Apply this limit to every model.'
+              enum:
+                - 'all'
+              type: 'string'
+            - description: 'Exact model slugs covered by this limit (wildcards are not supported).'
+              example:
+                - 'openai/gpt-4o'
+              items:
+                maxLength: 255
+                minLength: 1
+                type: 'string'
+              minItems: 1
+              type: 'array'
+          description: 'Either `"all"` to cover every model or a non-empty list of exact model slugs.'
+          example: 'all'
+        unit:
+          description: 'Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).'
+          enum:
+            - 'tokens'
+            - 'requests'
+          example: 'tokens'
+          type: 'string'
+      required:
+        - 'unit'
+        - 'limit'
+        - 'models'
+      type: 'object'
     GuardrailCapacityLimit:
       additionalProperties: false
       properties:
@@ -18881,6 +18919,42 @@ components:
         - 'unit'
         - 'limit'
         - 'models'
+      type: 'object'
+    GuardrailCapacityPolicyAuthoringConfig:
+      additionalProperties: false
+      example:
+        bucket_by:
+          - 'member'
+          - 'model'
+        limits:
+          - limit: 100000
+            models: 'all'
+            unit: 'tokens'
+      properties:
+        bucket_by:
+          description: 'Distinct dimensions defining each rate-limit bucket. Must include `member` or `api_key` and end with `model`.'
+          example:
+            - 'member'
+            - 'model'
+          items:
+            enum:
+              - 'workspace'
+              - 'member'
+              - 'api_key'
+              - 'model'
+            type: 'string'
+          minItems: 1
+          type: 'array'
+        limits:
+          description: 'One or more per-minute token or request limits (up to 200 entries and 200 listed models total).'
+          items:
+            $ref: '#/components/schemas/GuardrailCapacityAuthoringLimit'
+          maxItems: 200
+          minItems: 1
+          type: 'array'
+      required:
+        - 'bucket_by'
+        - 'limits'
       type: 'object'
     GuardrailCapacityPolicyConfig:
       additionalProperties: false
@@ -19639,7 +19713,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
@@ -25930,6 +26004,25 @@ components:
                   type: 'object'
                 max_content_size_bytes:
                   additionalProperties: false
+                  description: 'Largest accepted size of each decoded image'
+                  properties:
+                    unit:
+                      enum:
+                        - 'second'
+                        - 'pixel'
+                        - 'byte'
+                        - 'token'
+                        - 'character'
+                      type: 'string'
+                    value:
+                      minimum: 1
+                      type: 'integer'
+                  required:
+                    - 'value'
+                  type: 'object'
+                max_total_content_size_bytes:
+                  additionalProperties: false
+                  description: 'Largest accepted combined size of all decoded images in one request'
                   properties:
                     unit:
                       enum:
@@ -25985,6 +26078,29 @@ components:
                   required:
                     - 'type'
                     - 'values'
+                  type: 'object'
+                side_length:
+                  additionalProperties: false
+                  description: 'Accepted width and height of each image; both sides must be in range'
+                  properties:
+                    max:
+                      type: 'integer'
+                    min:
+                      type: 'integer'
+                    type:
+                      enum:
+                        - 'integer'
+                      type: 'string'
+                    unit:
+                      enum:
+                        - 'second'
+                        - 'pixel'
+                        - 'byte'
+                        - 'token'
+                        - 'character'
+                      type: 'string'
+                  required:
+                    - 'type'
                   type: 'object'
                 sources:
                   additionalProperties: false
@@ -34099,6 +34215,8 @@ components:
           $ref: '#/components/schemas/Extractions'
         image_generation:
           $ref: '#/components/schemas/ImageGeneration'
+        realtime:
+          $ref: '#/components/schemas/Realtime'
         rerank:
           $ref: '#/components/schemas/Rerank'
         stt:
@@ -35368,6 +35486,156 @@ components:
         - 'display_name'
         - 'base_url'
         - 'created_at'
+      type: 'object'
+    ProductFeedbackBadRequest:
+      properties:
+        code:
+          description: 'For field validation errors, this is validation_failed.'
+          type: 'string'
+        detail:
+          type: 'string'
+        doc_url:
+          type: 'string'
+        error:
+          $ref: '#/components/schemas/BadRequestResponseErrorData'
+        errors:
+          items:
+            properties:
+              allowed_values:
+                items:
+                  anyOf:
+                    - type: 'string'
+                    - format: 'double'
+                      type: 'number'
+                    - type: 'boolean'
+                    - type: 'null'
+                type: 'array'
+              code:
+                type: 'string'
+              expected:
+                type: 'string'
+              location:
+                type: 'string'
+              path:
+                description: 'JSON Pointer to the invalid field.'
+                type: 'string'
+            required:
+              - 'location'
+              - 'path'
+              - 'code'
+              - 'expected'
+            type: 'object'
+          type: 'array'
+        example:
+          $ref: '#/components/schemas/ProductFeedbackRequest'
+        retryable:
+          const: false
+          type: 'boolean'
+        status:
+          type: 'integer'
+        title:
+          type: 'string'
+        type:
+          type: 'string'
+      required:
+        - 'error'
+      type: 'object'
+    ProductFeedbackReceipt:
+      additionalProperties: false
+      properties:
+        data:
+          additionalProperties: false
+          properties:
+            feedback_item_id:
+              format: 'uuid'
+              type: 'string'
+            review_required:
+              const: true
+              type: 'boolean'
+            success:
+              const: true
+              type: 'boolean'
+          required:
+            - 'success'
+            - 'review_required'
+            - 'feedback_item_id'
+          type: 'object'
+      required:
+        - 'data'
+      type: 'object'
+    ProductFeedbackRequest:
+      additionalProperties: false
+      properties:
+        actual:
+          description: 'What happened instead. Up to 500 characters after trimming.'
+          pattern: '\S'
+          type: 'string'
+        details:
+          description: 'Explain what happened without including secrets or personal data. Placeholders such as "test" or "n/a" are rejected. Up to 2180 characters after trimming.'
+          pattern: '\S'
+          type: 'string'
+        expected:
+          description: 'What you expected to happen. Up to 500 characters after trimming.'
+          pattern: '\S'
+          type: 'string'
+        impact:
+          enum:
+            - 'blocked'
+            - 'worked_around'
+            - 'friction'
+            - 'none'
+          type: 'string'
+        other_type:
+          description: 'A custom category of one to three whitespace-separated words after trimming. Up to 40 characters after trimming.'
+          pattern: '\S'
+          type: 'string'
+        source:
+          default: 'api'
+          description: 'The surface the feedback came from; defaults to api.'
+          enum:
+            - 'api'
+            - 'ori'
+            - 'web'
+          type: 'string'
+        submission_id:
+          description: 'Idempotency UUID'
+          format: 'uuid'
+          type: 'string'
+        summary:
+          description: 'Summarize your feedback. Placeholders such as "test" or "n/a" are rejected. Up to 300 characters after trimming.'
+          pattern: '\S'
+          type: 'string'
+        task:
+          description: 'What you were trying to do. Up to 300 characters after trimming.'
+          pattern: '\S'
+          type: 'string'
+        tool:
+          description: 'A tool name or API path, up to 120 characters after trimming.'
+          pattern: '^\s*[a-zA-Z0-9_./:{}-]{1,120}\s*$'
+          type: 'string'
+        topic:
+          description: 'Use ori for Ori feedback. Other or omitted topics go to general product review.'
+          maxLength: 32
+          pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$'
+          type: 'string'
+        type:
+          enum:
+            - 'bug'
+            - 'friction'
+            - 'feature'
+            - 'docs'
+            - 'praise'
+            - 'other'
+          type: 'string'
+        user_consented:
+          const: true
+          description: 'Legacy explicit consent flag'
+          type: 'boolean'
+      required:
+        - 'type'
+        - 'impact'
+        - 'summary'
+        - 'details'
       type: 'object'
     PromptCacheBreakpoint:
       description: 'Marks an explicit prompt-cache boundary on this content block (OpenAI-style). Everything through the block carrying this marker is part of the candidate cached prefix. Supported natively by OpenAI GPT-5.6 and newer; on providers that use Anthropic-style `cache_control`, OpenRouter converts the marker to that format automatically. `ttl` ("30m" or "12h") overrides the request-level `prompt_cache_options.ttl` for this boundary; 12h writes bill at the higher cache-write rate.'
@@ -37302,6 +37570,26 @@ components:
         - 'data'
         - 'meta'
       type: 'object'
+    Realtime:
+      properties:
+        latency:
+          allOf:
+            - $ref: '#/components/schemas/PercentileStats'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
+        request_count:
+          description: 'Total requests admitted for this workload in the window.'
+          type:
+            - 'integer'
+            - 'null'
+        throughput:
+          allOf:
+            - $ref: '#/components/schemas/PercentileStats'
+            - description: 'Throughput percentiles in tokens per second; pN is the speed that N% of requests reached or exceeded, so p90 is lower than p50. Only meaningful for text generation; null for workloads without token throughput.'
+      required:
+        - 'latency'
+        - 'throughput'
+        - 'request_count'
+      type: 'object'
     ReasoningConfig:
       anyOf:
         - allOf:
@@ -37764,7 +38052,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
@@ -38620,7 +38908,7 @@ components:
         organization_id:
           type: 'string'
         role:
-          description: 'Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).'
+          description: 'Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restricted_viewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.'
           enum:
             - 'admin'
             - 'member'
@@ -38734,10 +39022,11 @@ components:
           description: 'Resolution order when a user is in several mapped groups; lower wins.'
           type: 'integer'
         role:
-          description: 'Organization role granted to members of the mapped SCIM group.'
+          description: 'Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.'
           enum:
             - 'admin'
             - 'member'
+            - 'viewer'
           example: 'member'
           type: 'string'
         scim_group_display_name:
@@ -41280,7 +41569,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
@@ -42186,7 +42475,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
@@ -42206,7 +42495,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total 3D generation rows that qualify for the endpoint performance rollup in the window, not all accepted 3D jobs.'
           type:
@@ -42787,7 +43076,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
@@ -43433,7 +43722,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
@@ -43695,7 +43984,7 @@ components:
             type: 'string'
           type: 'array'
         config:
-          $ref: '#/components/schemas/GuardrailCapacityPolicyConfig'
+          $ref: '#/components/schemas/GuardrailCapacityPolicyAuthoringConfig'
         is_workspace_default:
           description: 'Omit to keep the stored default status; `false` unsets the policy as the workspace default.'
           type: 'boolean'
@@ -43733,14 +44022,13 @@ components:
             type: 'string'
           type: 'array'
         workspace_id:
-          description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+          description: 'Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.'
           example: '0df9e665-d932-5740-b2c7-b52af166bc11'
           format: 'uuid'
           type: 'string'
       required:
         - 'name'
         - 'config'
-        - 'workspace_id'
       type: 'object'
     UpdateExternalUserRequest:
       additionalProperties: false
@@ -44609,7 +44897,7 @@ components:
     UpdateScimGroupMappingRequest:
       properties:
         role:
-          description: 'Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity).'
+          description: 'Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restricted_viewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.'
           enum:
             - 'admin'
             - 'member'
@@ -45568,7 +45856,7 @@ components:
         latency:
           allOf:
             - $ref: '#/components/schemas/PercentileStats'
-            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Other workloads report time to first token or result.'
+            - description: 'Latency percentiles in milliseconds for this workload. Image and video report end-to-end generation time. 3D measures time from job admission to artifact storage, excluding download. Realtime reports time to first audio. Other workloads report time to first token or result.'
         request_count:
           description: 'Total requests admitted for this workload in the window.'
           type:
@@ -45816,7 +46104,7 @@ components:
             - 'finalizing'
           type: 'string'
         unsigned_urls:
-          description: 'Absolute URLs on the job’s OpenRouter regional host, one per output. Use the selected URL as returned with your API key in the `Authorization` header. It works while the output is available.'
+          description: 'Absolute URLs on the job’s OpenRouter regional host, one per output. Use the selected URL as returned with your API key in the `Authorization` header. It works while the output is available. Absent when your key or account may see the job’s status but not download its output.'
           items:
             type: 'string'
           type: 'array'
@@ -54822,6 +55110,95 @@ paths:
         - 'External Users'
       x-speakeasy-group: 'externalUsers'
       x-speakeasy-name-override: 'update'
+  /feedback:
+    post:
+      description: 'Send feedback about OpenRouter. No API key is required. You can include a personal API key to associate the report with your account. HIPAA workspaces are not supported. Do not include personal data, patient information, or secrets. If you retry the same report, reuse its `submission_id`.'
+      operationId: 'submitProductFeedback'
+      requestBody:
+        content:
+          application/json:
+            example:
+              details: 'I expected a filter in settings.'
+              impact: 'worked_around'
+              summary: 'Missing filter'
+              type: 'friction'
+            schema:
+              $ref: '#/components/schemas/ProductFeedbackRequest'
+        required: true
+      responses:
+        '200':
+          content:
+            application/json:
+              example:
+                data:
+                  feedback_item_id: '9773cfad-42de-446b-b1b0-f3370d5e18e3'
+                  review_required: true
+                  success: true
+              schema:
+                $ref: '#/components/schemas/ProductFeedbackReceipt'
+          description: 'Submission receipt. It does not confirm that the report passed review or was delivered.'
+        '400':
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProductFeedbackBadRequest'
+          description: 'The request is invalid. When an `errors` array is present, it lists what to correct.'
+        '401':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 401
+                  message: 'Invalid credentials'
+              schema:
+                $ref: '#/components/schemas/UnauthorizedResponse'
+          description: 'The supplied credential is invalid.'
+        '403':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 403
+                  message: 'Could not identify the authenticated account.'
+              schema:
+                $ref: '#/components/schemas/ForbiddenResponse'
+          description: 'Feedback is not available to this caller.'
+        '413':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 413
+                  message: 'Request payload too large'
+              schema:
+                $ref: '#/components/schemas/PayloadTooLargeResponse'
+          description: 'Payload Too Large - Request payload exceeds size limits'
+        '429':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 429
+                  message: 'Rate limit exceeded'
+              schema:
+                $ref: '#/components/schemas/TooManyRequestsResponse'
+          description: 'Feedback is limited to 4 requests per minute and 20 requests per day per user, organization, or anonymous IP.'
+        '503':
+          content:
+            application/json:
+              example:
+                error:
+                  code: 503
+                  message: 'Service temporarily unavailable'
+              schema:
+                $ref: '#/components/schemas/ServiceUnavailableResponse'
+          description: 'Service Unavailable - Service temporarily unavailable'
+      security:
+        - {}
+        - apiKey: []
+      summary: 'Submit product feedback'
+      tags:
+        - 'Feedback'
   /files:
     get:
       description: 'Lists files belonging to the workspace of the authenticating API key.'
@@ -57715,12 +58092,12 @@ paths:
             example: '0df9e665-d932-5740-b2c7-b52af166bc11'
             format: 'uuid'
             type: 'string'
-        - description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.'
+        - description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.'
           in: 'query'
           name: 'policy_type'
           required: true
           schema:
-            description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.'
+            description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.'
             enum:
               - 'budget'
               - 'model_availability'
@@ -57902,12 +58279,12 @@ paths:
             example: '0df9e665-d932-5740-b2c7-b52af166bc11'
             format: 'uuid'
             type: 'string'
-        - description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.'
+        - description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.'
           in: 'query'
           name: 'policy_type'
           required: true
           schema:
-            description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature and requires an organization-scoped management key and an explicit `workspace_id`.'
+            description: 'Policy type the assignment is read or changed for. `rate_limit` is an Enterprise private beta feature.'
             enum:
               - 'budget'
               - 'model_availability'
@@ -58961,12 +59338,12 @@ paths:
             maximum: 100
             minimum: 1
             type: 'integer'
-        - description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+        - description: 'Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.'
           in: 'query'
           name: 'workspace_id'
-          required: true
+          required: false
           schema:
-            description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+            description: 'Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.'
             example: '0df9e665-d932-5740-b2c7-b52af166bc11'
             format: 'uuid'
             type: 'string'
@@ -59136,12 +59513,12 @@ paths:
             example: '550e8400-e29b-41d4-a716-446655440000'
             format: 'uuid'
             type: 'string'
-        - description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+        - description: 'Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.'
           in: 'query'
           name: 'workspace_id'
-          required: true
+          required: false
           schema:
-            description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+            description: 'Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.'
             example: '0df9e665-d932-5740-b2c7-b52af166bc11'
             format: 'uuid'
             type: 'string'
@@ -59229,12 +59606,12 @@ paths:
             example: '550e8400-e29b-41d4-a716-446655440000'
             format: 'uuid'
             type: 'string'
-        - description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+        - description: 'Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.'
           in: 'query'
           name: 'workspace_id'
-          required: true
+          required: false
           schema:
-            description: 'Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.'
+            description: 'Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.'
             example: '0df9e665-d932-5740-b2c7-b52af166bc11'
             format: 'uuid'
             type: 'string'
@@ -74881,6 +75258,8 @@ tags:
     name: 'Endpoints'
   - description: 'External Users endpoints'
     name: 'External Users'
+  - description: 'Submit product feedback about OpenRouter.'
+    name: 'Feedback'
   - description: 'Files endpoints'
     name: 'Files'
   - description: 'Generation history endpoints'
