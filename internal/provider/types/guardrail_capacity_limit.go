@@ -8,7 +8,7 @@ import (
 )
 
 type GuardrailCapacityLimit struct {
-	Limit  types.Int64  `tfsdk:"limit"`
-	Models *Models      `tfsdk:"models"`
-	Unit   types.String `tfsdk:"unit"`
+	Limit  types.Int64                                 `tfsdk:"limit"`
+	Models *GuardrailCapacityAuthoringLimitModelsUnion `tfsdk:"models"`
+	Unit   types.String                                `tfsdk:"unit"`
 }
