@@ -31,7 +31,7 @@ resource "openrouter_scim_group_mapping" "my_scimgroupmapping" {
 
 ### Required
 
-- `role` (String) Workspace role granted to members of the SCIM group. `viewer` and `restricted_viewer` are coming soon and not yet available (`viewer` is read-only for the whole workspace; `restricted_viewer` is read-only for the member’s own activity). must be one of ["admin", "member", "viewer", "restricted_viewer"]
+- `role` (String) Workspace role granted to members of the SCIM group. `viewer` is read-only for the whole workspace and `restricted_viewer` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error. must be one of ["admin", "member", "viewer", "restricted_viewer"]
 - `scim_group_id` (String) Requires replacement if changed.
 - `workspace_id` (String) Requires replacement if changed.
 

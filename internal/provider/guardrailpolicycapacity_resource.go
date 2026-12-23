@@ -42,21 +42,21 @@ type GuardrailPolicyCapacityResource struct {
 
 // GuardrailPolicyCapacityResourceModel describes the resource data model.
 type GuardrailPolicyCapacityResourceModel struct {
-	APIKeyHashes            []types.String                         `tfsdk:"api_key_hashes"`
-	Config                  *tfTypes.GuardrailCapacityPolicyConfig `tfsdk:"config"`
-	ID                      types.String                           `tfsdk:"id"`
-	IsWorkspaceDefault      types.Bool                             `tfsdk:"is_workspace_default"`
-	MemberIds               []types.String                         `tfsdk:"member_ids"`
-	MoveExistingAssignments types.Bool                             `tfsdk:"move_existing_assignments"`
-	Name                    types.String                           `tfsdk:"name"`
-	OptedOutAPIKeyHashes    []types.String                         `tfsdk:"opted_out_api_key_hashes"`
-	OptedOutMemberIds       []types.String                         `tfsdk:"opted_out_member_ids"`
-	OverriddenAPIKeyHashes  []types.String                         `tfsdk:"overridden_api_key_hashes"`
-	OverriddenMemberIds     []types.String                         `tfsdk:"overridden_member_ids"`
-	PolicyType              types.String                           `tfsdk:"policy_type"`
-	Reference               types.String                           `tfsdk:"reference"`
-	UpdatedAt               types.String                           `tfsdk:"updated_at"`
-	WorkspaceID             types.String                           `tfsdk:"workspace_id"`
+	APIKeyHashes            []types.String                                  `tfsdk:"api_key_hashes"`
+	Config                  *tfTypes.GuardrailCapacityPolicyAuthoringConfig `tfsdk:"config"`
+	ID                      types.String                                    `tfsdk:"id"`
+	IsWorkspaceDefault      types.Bool                                      `tfsdk:"is_workspace_default"`
+	MemberIds               []types.String                                  `tfsdk:"member_ids"`
+	MoveExistingAssignments types.Bool                                      `tfsdk:"move_existing_assignments"`
+	Name                    types.String                                    `tfsdk:"name"`
+	OptedOutAPIKeyHashes    []types.String                                  `tfsdk:"opted_out_api_key_hashes"`
+	OptedOutMemberIds       []types.String                                  `tfsdk:"opted_out_member_ids"`
+	OverriddenAPIKeyHashes  []types.String                                  `tfsdk:"overridden_api_key_hashes"`
+	OverriddenMemberIds     []types.String                                  `tfsdk:"overridden_member_ids"`
+	PolicyType              types.String                                    `tfsdk:"policy_type"`
+	Reference               types.String                                    `tfsdk:"reference"`
+	UpdatedAt               types.String                                    `tfsdk:"updated_at"`
+	WorkspaceID             types.String                                    `tfsdk:"workspace_id"`
 }
 
 func (r *GuardrailPolicyCapacityResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -65,7 +65,7 @@ func (r *GuardrailPolicyCapacityResource) Metadata(ctx context.Context, req reso
 
 func (r *GuardrailPolicyCapacityResource) Schema(ctx context.Context, req resource.SchemaRequest, resp *resource.SchemaResponse) {
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "A workspace capacity policy: per-minute token or request limits on a workspace's traffic, bucketed by workspace, member, API key and model. Enterprise private beta: the routes answer 403 unless the organization has the capacity limits entitlement. `policy_type` must be `rate_limit`.\n\n`config` is required, and the provider sends it whole on every update. `bucket_by` lists the dimensions that define each bucket: it must include `member` or `api_key` and end with `model`. Each entry in `limits` sets a `unit` (`tokens` or `requests`), a `limit` that is both the bucket capacity and its per-minute refill rate, and `models`, which holds either `models_enum = \"all\"` to cover every model or `array_of_str`, a non-empty list of exact model slugs.\n\n`member_ids` and `api_key_hashes` are the policy's assignments, and the route takes them both or neither: name both to replace them, both as `[]` to clear them, and neither to keep whatever the policy holds when the update is applied. Name both lists whenever you name either. `is_workspace_default` is optional, and omitting it keeps the stored status while `false` unsets the policy as the workspace default. Only one policy of a type can hold that status, so setting it on a second policy of the same type unsets it on the first.\n\n`workspace_id` is required, because capacity policies need an organization management key; a workspace-scoped key is refused. It is a UUID, and a policy cannot be moved between workspaces: a change plans a replacement. Import takes `<workspace_id>/<policy_id>`.",
+		MarkdownDescription: "A workspace capacity policy: per-minute token or request limits on a workspace's traffic, bucketed by workspace, member, API key and model. Requires capacity policy access, which is included with the Enterprise plan: the routes answer 403 for an organization without it. `policy_type` must be `rate_limit`.\n\n`config` is required, and the provider sends it whole on every update. `bucket_by` lists the dimensions that define each bucket: it must include `member` or `api_key` and end with `model`. Each entry in `limits` sets a `unit` (`tokens` or `requests`), a `limit` that is both the bucket capacity and its per-minute refill rate, and `models`, which holds either `models_enum = \"all\"` to cover every model or `array_of_str`, a non-empty list of exact model slugs.\n\n`member_ids` and `api_key_hashes` are the policy's assignments, and the route takes them both or neither: name both to replace them, both as `[]` to clear them, and neither to keep whatever the policy holds when the update is applied. Name both lists whenever you name either. `is_workspace_default` is optional, and omitting it keeps the stored status while `false` unsets the policy as the workspace default. Only one policy of a type can hold that status, so setting it on a second policy of the same type unsets it on the first.\n\n`workspace_id` is required for an organization management key and may be omitted for a workspace-scoped key, which defaults to its own workspace. It is a UUID, and a policy cannot be moved between workspaces: where state records the policy's workspace, a change plans a replacement, and removing `workspace_id` from configuration is refused at plan time. Import takes `<workspace_id>/<policy_id>` for an organization management key and the policy id alone for a workspace-scoped key.",
 		Attributes: map[string]schema.Attribute{
 			"api_key_hashes": schema.ListAttribute{
 				Computed:    true,
@@ -97,7 +97,7 @@ func (r *GuardrailPolicyCapacityResource) Schema(ctx context.Context, req resour
 									Description: `Bucket capacity and per-minute refill rate. Not Null`,
 									Validators: []validator.Int64{
 										speakeasy_int64validators.NotNull(),
-										int64validator.AtLeast(1),
+										int64validator.Between(1, 1000000000),
 									},
 								},
 								"models": schema.SingleNestedAttribute{
@@ -224,8 +224,8 @@ func (r *GuardrailPolicyCapacityResource) Schema(ctx context.Context, req resour
 				Computed: true,
 			},
 			"workspace_id": schema.StringAttribute{
-				Required:    true,
-				Description: `Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.`,
+				Optional:    true,
+				Description: `Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.`,
 				PlanModifiers: []planmodifier.String{
 					speakeasy_stringplanmodifier.GuardrailPolicyWorkspaceImmutable(),
 				},
