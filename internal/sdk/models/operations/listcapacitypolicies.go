@@ -14,8 +14,8 @@ type ListCapacityPoliciesRequest struct {
 	Offset *int64 `queryParam:"style=form,explode=true,name=offset"`
 	// Maximum number of records to return (max 100). When both offset and limit are omitted, the full list is returned
 	Limit *int64 `queryParam:"style=form,explode=true,name=limit"`
-	// Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
-	WorkspaceID string `queryParam:"style=form,explode=true,name=workspace_id"`
+	// Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
+	WorkspaceID *string `queryParam:"style=form,explode=true,name=workspace_id"`
 }
 
 func (l *ListCapacityPoliciesRequest) GetOffset() *int64 {
@@ -32,9 +32,9 @@ func (l *ListCapacityPoliciesRequest) GetLimit() *int64 {
 	return l.Limit
 }
 
-func (l *ListCapacityPoliciesRequest) GetWorkspaceID() string {
+func (l *ListCapacityPoliciesRequest) GetWorkspaceID() *string {
 	if l == nil {
-		return ""
+		return nil
 	}
 	return l.WorkspaceID
 }
@@ -52,7 +52,7 @@ type ListCapacityPoliciesResponse struct {
 	BadRequestResponse *shared.BadRequestResponse
 	// Unauthorized - Authentication required or invalid credentials
 	UnauthorizedResponse *shared.UnauthorizedResponse
-	// Forbidden - Insufficient permissions, or the organization does not have access to the Enterprise private beta
+	// Forbidden - Insufficient permissions, or the organization does not have capacity policy access
 	ForbiddenResponse *shared.ForbiddenResponse
 	// Not Found - Resource does not exist
 	NotFoundResponse *shared.NotFoundResponse
