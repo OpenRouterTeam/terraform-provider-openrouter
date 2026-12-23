@@ -5,131 +5,8 @@ package shared
 
 import (
 	"encoding/json"
-	"errors"
 	"fmt"
-	"github.com/OpenRouterTeam/terraform-provider-openrouter/internal/sdk/internal/utils"
 )
-
-// ModelsEnum - Apply this limit to every model.
-type ModelsEnum string
-
-const (
-	ModelsEnumAll ModelsEnum = "all"
-)
-
-func (e ModelsEnum) ToPointer() *ModelsEnum {
-	return &e
-}
-func (e *ModelsEnum) UnmarshalJSON(data []byte) error {
-	var v string
-	if err := json.Unmarshal(data, &v); err != nil {
-		return err
-	}
-	switch v {
-	case "all":
-		*e = ModelsEnum(v)
-		return nil
-	default:
-		return fmt.Errorf("invalid value for ModelsEnum: %v", v)
-	}
-}
-
-type ModelsType string
-
-const (
-	ModelsTypeModelsEnum ModelsType = "models_enum"
-	ModelsTypeArrayOfStr ModelsType = "arrayOfStr"
-)
-
-// Models - Either `"all"` to cover every model or a non-empty list of exact model slugs.
-type Models struct {
-	ModelsEnum *ModelsEnum `queryParam:"inline" union:"member"`
-	ArrayOfStr []string    `queryParam:"inline" union:"member"`
-
-	Type ModelsType
-}
-
-func CreateModelsModelsEnum(modelsEnum ModelsEnum) Models {
-	typ := ModelsTypeModelsEnum
-
-	return Models{
-		ModelsEnum: &modelsEnum,
-		Type:       typ,
-	}
-}
-
-func CreateModelsArrayOfStr(arrayOfStr []string) Models {
-	typ := ModelsTypeArrayOfStr
-
-	return Models{
-		ArrayOfStr: arrayOfStr,
-		Type:       typ,
-	}
-}
-
-func (u *Models) UnmarshalJSON(data []byte) (err error) {
-	previous := *u
-	*u = Models{}
-	defer func() {
-		if err != nil {
-			*u = previous
-		}
-	}()
-
-	var candidates []utils.UnionCandidate
-
-	// Collect all valid candidates
-	var modelsEnum ModelsEnum = ModelsEnum("")
-	if err := utils.UnmarshalJSON(data, &modelsEnum, "", true, nil); err == nil {
-		candidates = append(candidates, utils.UnionCandidate{
-			Type:  ModelsTypeModelsEnum,
-			Value: &modelsEnum,
-		})
-	}
-
-	var arrayOfStr []string = []string{}
-	if err := utils.UnmarshalJSON(data, &arrayOfStr, "", true, nil); err == nil {
-		candidates = append(candidates, utils.UnionCandidate{
-			Type:  ModelsTypeArrayOfStr,
-			Value: arrayOfStr,
-		})
-	}
-
-	if len(candidates) == 0 {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for Models", string(data))
-	}
-
-	// Pick the best candidate using multi-stage filtering
-	best := utils.PickBestUnionCandidate(candidates, data)
-	if best == nil {
-		return fmt.Errorf("could not unmarshal `%s` into any supported union types for Models", string(data))
-	}
-
-	// Set the union type and value based on the best candidate
-	u.Type = best.Type.(ModelsType)
-	switch best.Type {
-	case ModelsTypeModelsEnum:
-		u.ModelsEnum = best.Value.(*ModelsEnum)
-		return nil
-	case ModelsTypeArrayOfStr:
-		u.ArrayOfStr = best.Value.([]string)
-		return nil
-	}
-
-	return fmt.Errorf("could not unmarshal `%s` into any supported union types for Models", string(data))
-}
-
-func (u Models) MarshalJSON() ([]byte, error) {
-	if u.ModelsEnum != nil {
-		return utils.MarshalJSON(u.ModelsEnum, "", true)
-	}
-
-	if u.ArrayOfStr != nil {
-		return utils.MarshalJSON(u.ArrayOfStr, "", true)
-	}
-
-	return nil, errors.New("could not marshal union type Models: all fields are null")
-}
 
 // GuardrailCapacityLimitUnit - Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
 type GuardrailCapacityLimitUnit string
@@ -162,7 +39,7 @@ type GuardrailCapacityLimit struct {
 	// Bucket capacity and per-minute refill rate.
 	Limit int64 `json:"limit"`
 	// Either `"all"` to cover every model or a non-empty list of exact model slugs.
-	Models Models `json:"models"`
+	Models GuardrailCapacityLimitModels `json:"models"`
 	// Rate-limit unit: per-minute tokens (`tokens`) or requests (`requests`).
 	Unit GuardrailCapacityLimitUnit `json:"unit"`
 }
@@ -174,9 +51,9 @@ func (g *GuardrailCapacityLimit) GetLimit() int64 {
 	return g.Limit
 }
 
-func (g *GuardrailCapacityLimit) GetModels() Models {
+func (g *GuardrailCapacityLimit) GetModels() GuardrailCapacityLimitModels {
 	if g == nil {
-		return Models{}
+		return GuardrailCapacityLimitModels{}
 	}
 	return g.Models
 }
