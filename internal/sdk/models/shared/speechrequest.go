@@ -443,9 +443,11 @@ func (s *SpeechRequestProvider) GetZdr() *bool {
 type SpeechRequestResponseFormat string
 
 const (
-	SpeechRequestResponseFormatMp3 SpeechRequestResponseFormat = "mp3"
-	SpeechRequestResponseFormatPcm SpeechRequestResponseFormat = "pcm"
-	SpeechRequestResponseFormatWav SpeechRequestResponseFormat = "wav"
+	SpeechRequestResponseFormatMp3  SpeechRequestResponseFormat = "mp3"
+	SpeechRequestResponseFormatPcm  SpeechRequestResponseFormat = "pcm"
+	SpeechRequestResponseFormatWav  SpeechRequestResponseFormat = "wav"
+	SpeechRequestResponseFormatOpus SpeechRequestResponseFormat = "opus"
+	SpeechRequestResponseFormatFlac SpeechRequestResponseFormat = "flac"
 )
 
 func (e SpeechRequestResponseFormat) ToPointer() *SpeechRequestResponseFormat {
@@ -462,6 +464,10 @@ func (e *SpeechRequestResponseFormat) UnmarshalJSON(data []byte) error {
 	case "pcm":
 		fallthrough
 	case "wav":
+		fallthrough
+	case "opus":
+		fallthrough
+	case "flac":
 		*e = SpeechRequestResponseFormat(v)
 		return nil
 	default:
