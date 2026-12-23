@@ -39,19 +39,21 @@ func (e *ObservabilityFilterRuleGroupLogic) UnmarshalJSON(data []byte) error {
 type ObservabilityFilterRuleGroupField string
 
 const (
-	ObservabilityFilterRuleGroupFieldModel            ObservabilityFilterRuleGroupField = "model"
-	ObservabilityFilterRuleGroupFieldProvider         ObservabilityFilterRuleGroupField = "provider"
-	ObservabilityFilterRuleGroupFieldSessionID        ObservabilityFilterRuleGroupField = "session_id"
-	ObservabilityFilterRuleGroupFieldUserID           ObservabilityFilterRuleGroupField = "user_id"
-	ObservabilityFilterRuleGroupFieldAPIKeyName       ObservabilityFilterRuleGroupField = "api_key_name"
-	ObservabilityFilterRuleGroupFieldFinishReason     ObservabilityFilterRuleGroupField = "finish_reason"
-	ObservabilityFilterRuleGroupFieldZdrEnforced      ObservabilityFilterRuleGroupField = "zdr_enforced"
-	ObservabilityFilterRuleGroupFieldInput            ObservabilityFilterRuleGroupField = "input"
-	ObservabilityFilterRuleGroupFieldOutput           ObservabilityFilterRuleGroupField = "output"
-	ObservabilityFilterRuleGroupFieldTotalCost        ObservabilityFilterRuleGroupField = "total_cost"
-	ObservabilityFilterRuleGroupFieldTotalTokens      ObservabilityFilterRuleGroupField = "total_tokens"
-	ObservabilityFilterRuleGroupFieldPromptTokens     ObservabilityFilterRuleGroupField = "prompt_tokens"
-	ObservabilityFilterRuleGroupFieldCompletionTokens ObservabilityFilterRuleGroupField = "completion_tokens"
+	ObservabilityFilterRuleGroupFieldModel                     ObservabilityFilterRuleGroupField = "model"
+	ObservabilityFilterRuleGroupFieldProvider                  ObservabilityFilterRuleGroupField = "provider"
+	ObservabilityFilterRuleGroupFieldSessionID                 ObservabilityFilterRuleGroupField = "session_id"
+	ObservabilityFilterRuleGroupFieldUserID                    ObservabilityFilterRuleGroupField = "user_id"
+	ObservabilityFilterRuleGroupFieldAPIKeyName                ObservabilityFilterRuleGroupField = "api_key_name"
+	ObservabilityFilterRuleGroupFieldFinishReason              ObservabilityFilterRuleGroupField = "finish_reason"
+	ObservabilityFilterRuleGroupFieldZdrEnforced               ObservabilityFilterRuleGroupField = "zdr_enforced"
+	ObservabilityFilterRuleGroupFieldStorageRestricted         ObservabilityFilterRuleGroupField = "storage_restricted"
+	ObservabilityFilterRuleGroupFieldStorageRestrictionReasons ObservabilityFilterRuleGroupField = "storage_restriction_reasons"
+	ObservabilityFilterRuleGroupFieldInput                     ObservabilityFilterRuleGroupField = "input"
+	ObservabilityFilterRuleGroupFieldOutput                    ObservabilityFilterRuleGroupField = "output"
+	ObservabilityFilterRuleGroupFieldTotalCost                 ObservabilityFilterRuleGroupField = "total_cost"
+	ObservabilityFilterRuleGroupFieldTotalTokens               ObservabilityFilterRuleGroupField = "total_tokens"
+	ObservabilityFilterRuleGroupFieldPromptTokens              ObservabilityFilterRuleGroupField = "prompt_tokens"
+	ObservabilityFilterRuleGroupFieldCompletionTokens          ObservabilityFilterRuleGroupField = "completion_tokens"
 )
 
 func (e ObservabilityFilterRuleGroupField) ToPointer() *ObservabilityFilterRuleGroupField {
@@ -76,6 +78,10 @@ func (e *ObservabilityFilterRuleGroupField) UnmarshalJSON(data []byte) error {
 	case "finish_reason":
 		fallthrough
 	case "zdr_enforced":
+		fallthrough
+	case "storage_restricted":
+		fallthrough
+	case "storage_restriction_reasons":
 		fallthrough
 	case "input":
 		fallthrough
