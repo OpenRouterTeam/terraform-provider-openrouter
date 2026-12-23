@@ -75,4 +75,3 @@ If a release is cut wrongly, do not delete tags or releases without checking wit
 - Who owns the `openrouter-docs-sync` app, the GPG key and `SPEAKEASY_API_KEY` day to day, and how they are rotated.
 - Whether the Terraform Registry webhook or manual "resync" ever needs a manual step after a release; the workflows do not do one.
 - Answered: hand-written changes are Speakeasy custom code, not patch files. `.speakeasy/patches/workspace-budget-byok.patch` is the one remaining patch and is scheduled for conversion; do not add new ones.
-- [#639](https://github.com/OpenRouterTeam/terraform-provider-openrouter/pull/639) replaces the post-merge `Generate` workflows and the auto-merge workflows named above. Revise the workflow names here when it merges.
