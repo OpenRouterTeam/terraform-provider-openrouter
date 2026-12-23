@@ -185,11 +185,12 @@ func (e *Distillable) UnmarshalJSON(data []byte) error {
 	}
 }
 
-// Zdr - When set to "true", return only models with zero data retention endpoints.
+// Zdr - Filter to models with zero data retention endpoints. "true" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; "strict" excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region.
 type Zdr string
 
 const (
-	ZdrTrue Zdr = "true"
+	ZdrTrue   Zdr = "true"
+	ZdrStrict Zdr = "strict"
 )
 
 func (e Zdr) ToPointer() *Zdr {
@@ -202,6 +203,8 @@ func (e *Zdr) UnmarshalJSON(data []byte) error {
 	}
 	switch v {
 	case "true":
+		fallthrough
+	case "strict":
 		*e = Zdr(v)
 		return nil
 	default:
@@ -273,7 +276,7 @@ type GetModelsRequest struct {
 	Providers *string `queryParam:"style=form,explode=true,name=providers"`
 	// Filter by distillation capability. "true" returns only distillable models, "false" excludes them.
 	Distillable *Distillable `queryParam:"style=form,explode=true,name=distillable"`
-	// When set to "true", return only models with zero data retention endpoints.
+	// Filter to models with zero data retention endpoints. "true" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; "strict" excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region.
 	Zdr *Zdr `queryParam:"style=form,explode=true,name=zdr"`
 	// Filter to models with endpoints in the given data region ("eu" or "us").
 	Region *Region `queryParam:"style=form,explode=true,name=region"`
