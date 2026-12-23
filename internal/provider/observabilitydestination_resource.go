@@ -713,7 +713,7 @@ func (r *ObservabilityDestinationResource) Schema(ctx context.Context, req resou
 										Attributes: map[string]schema.Attribute{
 											"field": schema.StringAttribute{
 												Required:    true,
-												Description: `must be one of ["model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "zdr_enforced", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens"]`,
+												Description: `must be one of ["model", "provider", "session_id", "user_id", "api_key_name", "finish_reason", "zdr_enforced", "storage_restricted", "storage_restriction_reasons", "input", "output", "total_cost", "total_tokens", "prompt_tokens", "completion_tokens"]`,
 												Validators: []validator.String{
 													stringvalidator.OneOf(
 														"model",
@@ -723,6 +723,8 @@ func (r *ObservabilityDestinationResource) Schema(ctx context.Context, req resou
 														"api_key_name",
 														"finish_reason",
 														"zdr_enforced",
+														"storage_restricted",
+														"storage_restriction_reasons",
 														"input",
 														"output",
 														"total_cost",
