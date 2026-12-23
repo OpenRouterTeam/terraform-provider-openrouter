@@ -15,7 +15,7 @@ import (
 func (r *GuardrailPolicyCapacityResourceModel) RefreshFromSharedCapacityGuardrailPolicy(ctx context.Context, resp *shared.CapacityGuardrailPolicy) diag.Diagnostics {
 	var diags diag.Diagnostics
 
-	r.Config = &tfTypes.GuardrailCapacityPolicyConfig{}
+	r.Config = &tfTypes.GuardrailCapacityPolicyAuthoringConfig{}
 	r.Config.BucketBy = make([]types.String, 0, len(resp.Config.BucketBy))
 	for _, v := range resp.Config.BucketBy {
 		r.Config.BucketBy = append(r.Config.BucketBy, types.StringValue(string(v)))
@@ -27,19 +27,19 @@ func (r *GuardrailPolicyCapacityResourceModel) RefreshFromSharedCapacityGuardrai
 
 		limits.Limit = types.Int64Value(limitsItem.Limit)
 		if limits.Models == nil {
-			limits.Models = &tfTypes.Models{}
+			limits.Models = &tfTypes.GuardrailCapacityLimitModels{}
+		}
+		if limitsItem.Models.ArrayOfStr != nil {
+			limits.Models.ArrayOfStr = make([]types.String, 0, len(limitsItem.Models.ArrayOfStr))
+			for _, v := range limitsItem.Models.ArrayOfStr {
+				limits.Models.ArrayOfStr = append(limits.Models.ArrayOfStr, types.StringValue(v))
+			}
 		}
 		if limitsItem.Models.ModelsEnum != nil {
 			if limitsItem.Models.ModelsEnum != nil {
 				limits.Models.ModelsEnum = types.StringValue(string(*limitsItem.Models.ModelsEnum))
 			} else {
 				limits.Models.ModelsEnum = types.StringNull()
-			}
-		}
-		if limitsItem.Models.ArrayOfStr != nil {
-			limits.Models.ArrayOfStr = make([]types.String, 0, len(limitsItem.Models.ArrayOfStr))
-			for _, v := range limitsItem.Models.ArrayOfStr {
-				limits.Models.ArrayOfStr = append(limits.Models.ArrayOfStr, types.StringValue(v))
 			}
 		}
 		limits.Unit = types.StringValue(string(limitsItem.Unit))
@@ -60,7 +60,7 @@ func (r *GuardrailPolicyCapacityResourceModel) RefreshFromSharedCapacityGuardrai
 	for _, v := range resp.APIKeyHashes {
 		r.APIKeyHashes = append(r.APIKeyHashes, types.StringValue(v))
 	}
-	r.Config = &tfTypes.GuardrailCapacityPolicyConfig{}
+	r.Config = &tfTypes.GuardrailCapacityPolicyAuthoringConfig{}
 	r.Config.BucketBy = make([]types.String, 0, len(resp.Config.BucketBy))
 	for _, v := range resp.Config.BucketBy {
 		r.Config.BucketBy = append(r.Config.BucketBy, types.StringValue(string(v)))
@@ -72,19 +72,19 @@ func (r *GuardrailPolicyCapacityResourceModel) RefreshFromSharedCapacityGuardrai
 
 		limits.Limit = types.Int64Value(limitsItem.Limit)
 		if limits.Models == nil {
-			limits.Models = &tfTypes.Models{}
+			limits.Models = &tfTypes.GuardrailCapacityLimitModels{}
+		}
+		if limitsItem.Models.ArrayOfStr != nil {
+			limits.Models.ArrayOfStr = make([]types.String, 0, len(limitsItem.Models.ArrayOfStr))
+			for _, v := range limitsItem.Models.ArrayOfStr {
+				limits.Models.ArrayOfStr = append(limits.Models.ArrayOfStr, types.StringValue(v))
+			}
 		}
 		if limitsItem.Models.ModelsEnum != nil {
 			if limitsItem.Models.ModelsEnum != nil {
 				limits.Models.ModelsEnum = types.StringValue(string(*limitsItem.Models.ModelsEnum))
 			} else {
 				limits.Models.ModelsEnum = types.StringNull()
-			}
-		}
-		if limitsItem.Models.ArrayOfStr != nil {
-			limits.Models.ArrayOfStr = make([]types.String, 0, len(limitsItem.Models.ArrayOfStr))
-			for _, v := range limitsItem.Models.ArrayOfStr {
-				limits.Models.ArrayOfStr = append(limits.Models.ArrayOfStr, types.StringValue(v))
 			}
 		}
 		limits.Unit = types.StringValue(string(limitsItem.Unit))
@@ -161,9 +161,12 @@ func (r *GuardrailPolicyCapacityResourceModel) ToOperationsDeleteCapacityPolicyR
 	var id string
 	id = r.ID.ValueString()
 
-	var workspaceID string
-	workspaceID = r.WorkspaceID.ValueString()
-
+	workspaceID := new(string)
+	if !r.WorkspaceID.IsUnknown() && !r.WorkspaceID.IsNull() {
+		*workspaceID = r.WorkspaceID.ValueString()
+	} else {
+		workspaceID = nil
+	}
 	out := operations.DeleteCapacityPolicyRequest{
 		ID:          id,
 		WorkspaceID: workspaceID,
@@ -178,9 +181,12 @@ func (r *GuardrailPolicyCapacityResourceModel) ToOperationsGetCapacityPolicyRequ
 	var id string
 	id = r.ID.ValueString()
 
-	var workspaceID string
-	workspaceID = r.WorkspaceID.ValueString()
-
+	workspaceID := new(string)
+	if !r.WorkspaceID.IsUnknown() && !r.WorkspaceID.IsNull() {
+		*workspaceID = r.WorkspaceID.ValueString()
+	} else {
+		workspaceID = nil
+	}
 	out := operations.GetCapacityPolicyRequest{
 		ID:          id,
 		WorkspaceID: workspaceID,
@@ -217,16 +223,16 @@ func (r *GuardrailPolicyCapacityResourceModel) ToSharedCreateCapacityGuardrailPo
 	for apiKeyHashesIndex := range r.APIKeyHashes {
 		apiKeyHashes = append(apiKeyHashes, r.APIKeyHashes[apiKeyHashesIndex].ValueString())
 	}
-	bucketBy := make([]shared.BucketBy, 0, len(r.Config.BucketBy))
+	bucketBy := make([]shared.GuardrailCapacityPolicyAuthoringConfigBucketBy, 0, len(r.Config.BucketBy))
 	for _, bucketByItem := range r.Config.BucketBy {
-		bucketBy = append(bucketBy, shared.BucketBy(bucketByItem.ValueString()))
+		bucketBy = append(bucketBy, shared.GuardrailCapacityPolicyAuthoringConfigBucketBy(bucketByItem.ValueString()))
 	}
-	limits := make([]shared.GuardrailCapacityLimit, 0, len(r.Config.Limits))
+	limits := make([]shared.GuardrailCapacityAuthoringLimit, 0, len(r.Config.Limits))
 	for limitsIndex := range r.Config.Limits {
 		var limit int64
 		limit = r.Config.Limits[limitsIndex].Limit.ValueInt64()
 
-		var models shared.Models
+		var models shared.GuardrailCapacityLimitModels
 		modelsEnum := new(shared.ModelsEnum)
 		if !r.Config.Limits[limitsIndex].Models.ModelsEnum.IsUnknown() && !r.Config.Limits[limitsIndex].Models.ModelsEnum.IsNull() {
 			*modelsEnum = shared.ModelsEnum(r.Config.Limits[limitsIndex].Models.ModelsEnum.ValueString())
@@ -234,7 +240,7 @@ func (r *GuardrailPolicyCapacityResourceModel) ToSharedCreateCapacityGuardrailPo
 			modelsEnum = nil
 		}
 		if modelsEnum != nil {
-			models = shared.Models{
+			models = shared.GuardrailCapacityLimitModels{
 				ModelsEnum: modelsEnum,
 			}
 		}
@@ -246,18 +252,18 @@ func (r *GuardrailPolicyCapacityResourceModel) ToSharedCreateCapacityGuardrailPo
 			}
 		}
 		if arrayOfStr != nil {
-			models = shared.Models{
+			models = shared.GuardrailCapacityLimitModels{
 				ArrayOfStr: arrayOfStr,
 			}
 		}
-		unit := shared.GuardrailCapacityLimitUnit(r.Config.Limits[limitsIndex].Unit.ValueString())
-		limits = append(limits, shared.GuardrailCapacityLimit{
+		unit := shared.GuardrailCapacityAuthoringLimitUnit(r.Config.Limits[limitsIndex].Unit.ValueString())
+		limits = append(limits, shared.GuardrailCapacityAuthoringLimit{
 			Limit:  limit,
 			Models: models,
 			Unit:   unit,
 		})
 	}
-	config := shared.GuardrailCapacityPolicyConfig{
+	config := shared.GuardrailCapacityPolicyAuthoringConfig{
 		BucketBy: bucketBy,
 		Limits:   limits,
 	}
@@ -289,9 +295,12 @@ func (r *GuardrailPolicyCapacityResourceModel) ToSharedCreateCapacityGuardrailPo
 		optedOutMemberIds = append(optedOutMemberIds, r.OptedOutMemberIds[optedOutMemberIdsIndex].ValueString())
 	}
 	policyType := shared.CreateCapacityGuardrailPolicyRequestPolicyType(r.PolicyType.ValueString())
-	var workspaceID string
-	workspaceID = r.WorkspaceID.ValueString()
-
+	workspaceID := new(string)
+	if !r.WorkspaceID.IsUnknown() && !r.WorkspaceID.IsNull() {
+		*workspaceID = r.WorkspaceID.ValueString()
+	} else {
+		workspaceID = nil
+	}
 	out := shared.CreateCapacityGuardrailPolicyRequest{
 		APIKeyHashes:            apiKeyHashes,
 		Config:                  config,
@@ -315,16 +324,16 @@ func (r *GuardrailPolicyCapacityResourceModel) ToSharedUpdateCapacityGuardrailPo
 	for apiKeyHashesIndex := range r.APIKeyHashes {
 		apiKeyHashes = append(apiKeyHashes, r.APIKeyHashes[apiKeyHashesIndex].ValueString())
 	}
-	bucketBy := make([]shared.BucketBy, 0, len(r.Config.BucketBy))
+	bucketBy := make([]shared.GuardrailCapacityPolicyAuthoringConfigBucketBy, 0, len(r.Config.BucketBy))
 	for _, bucketByItem := range r.Config.BucketBy {
-		bucketBy = append(bucketBy, shared.BucketBy(bucketByItem.ValueString()))
+		bucketBy = append(bucketBy, shared.GuardrailCapacityPolicyAuthoringConfigBucketBy(bucketByItem.ValueString()))
 	}
-	limits := make([]shared.GuardrailCapacityLimit, 0, len(r.Config.Limits))
+	limits := make([]shared.GuardrailCapacityAuthoringLimit, 0, len(r.Config.Limits))
 	for limitsIndex := range r.Config.Limits {
 		var limit int64
 		limit = r.Config.Limits[limitsIndex].Limit.ValueInt64()
 
-		var models shared.Models
+		var models shared.GuardrailCapacityLimitModels
 		modelsEnum := new(shared.ModelsEnum)
 		if !r.Config.Limits[limitsIndex].Models.ModelsEnum.IsUnknown() && !r.Config.Limits[limitsIndex].Models.ModelsEnum.IsNull() {
 			*modelsEnum = shared.ModelsEnum(r.Config.Limits[limitsIndex].Models.ModelsEnum.ValueString())
@@ -332,7 +341,7 @@ func (r *GuardrailPolicyCapacityResourceModel) ToSharedUpdateCapacityGuardrailPo
 			modelsEnum = nil
 		}
 		if modelsEnum != nil {
-			models = shared.Models{
+			models = shared.GuardrailCapacityLimitModels{
 				ModelsEnum: modelsEnum,
 			}
 		}
@@ -344,18 +353,18 @@ func (r *GuardrailPolicyCapacityResourceModel) ToSharedUpdateCapacityGuardrailPo
 			}
 		}
 		if arrayOfStr != nil {
-			models = shared.Models{
+			models = shared.GuardrailCapacityLimitModels{
 				ArrayOfStr: arrayOfStr,
 			}
 		}
-		unit := shared.GuardrailCapacityLimitUnit(r.Config.Limits[limitsIndex].Unit.ValueString())
-		limits = append(limits, shared.GuardrailCapacityLimit{
+		unit := shared.GuardrailCapacityAuthoringLimitUnit(r.Config.Limits[limitsIndex].Unit.ValueString())
+		limits = append(limits, shared.GuardrailCapacityAuthoringLimit{
 			Limit:  limit,
 			Models: models,
 			Unit:   unit,
 		})
 	}
-	config := shared.GuardrailCapacityPolicyConfig{
+	config := shared.GuardrailCapacityPolicyAuthoringConfig{
 		BucketBy: bucketBy,
 		Limits:   limits,
 	}
@@ -380,9 +389,12 @@ func (r *GuardrailPolicyCapacityResourceModel) ToSharedUpdateCapacityGuardrailPo
 	for optedOutMemberIdsIndex := range r.OptedOutMemberIds {
 		optedOutMemberIds = append(optedOutMemberIds, r.OptedOutMemberIds[optedOutMemberIdsIndex].ValueString())
 	}
-	var workspaceID string
-	workspaceID = r.WorkspaceID.ValueString()
-
+	workspaceID := new(string)
+	if !r.WorkspaceID.IsUnknown() && !r.WorkspaceID.IsNull() {
+		*workspaceID = r.WorkspaceID.ValueString()
+	} else {
+		workspaceID = nil
+	}
 	out := shared.UpdateCapacityGuardrailPolicyRequest{
 		APIKeyHashes:         apiKeyHashes,
 		Config:               config,

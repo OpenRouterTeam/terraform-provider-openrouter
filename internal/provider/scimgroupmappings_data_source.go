@@ -60,7 +60,7 @@ func (r *ScimGroupMappingsDataSource) Schema(ctx context.Context, req datasource
 						},
 						"role": schema.StringAttribute{
 							Computed:    true,
-							Description: `Workspace role granted to members of the SCIM group. ` + "`" + `viewer` + "`" + ` and ` + "`" + `restricted_viewer` + "`" + ` are coming soon and not yet available (` + "`" + `viewer` + "`" + ` is read-only for the whole workspace; ` + "`" + `restricted_viewer` + "`" + ` is read-only for the member’s own activity).`,
+							Description: `Workspace role granted to members of the SCIM group. ` + "`" + `viewer` + "`" + ` is read-only for the whole workspace and ` + "`" + `restricted_viewer` + "`" + ` is read-only for the member’s own activity; both are available only to organizations with viewer roles enabled, and other organizations receive a 403 error.`,
 						},
 						"scim_group_id": schema.StringAttribute{
 							Computed: true,
