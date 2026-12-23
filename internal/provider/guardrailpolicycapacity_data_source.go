@@ -149,8 +149,8 @@ func (r *GuardrailPolicyCapacityDataSource) Schema(ctx context.Context, req data
 				Computed: true,
 			},
 			"workspace_id": schema.StringAttribute{
-				Required:    true,
-				Description: `Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.`,
+				Optional:    true,
+				Description: `Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.`,
 			},
 		},
 	}

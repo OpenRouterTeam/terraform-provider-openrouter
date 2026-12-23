@@ -907,9 +907,12 @@ func (r *ModelsDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 			},
 			"zdr": schema.StringAttribute{
 				Optional:    true,
-				Description: `When set to "true", return only models with zero data retention endpoints. must be "true"`,
+				Description: `Filter to models with zero data retention endpoints. "true" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; "strict" excludes them. Combined with ` + "`" + `region` + "`" + `, a single endpoint must be both ZDR and in that region. must be one of ["true", "strict"]`,
 				Validators: []validator.String{
-					stringvalidator.OneOf("true"),
+					stringvalidator.OneOf(
+						"true",
+						"strict",
+					),
 				},
 			},
 		},
