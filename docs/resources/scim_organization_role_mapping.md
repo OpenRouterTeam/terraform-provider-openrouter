@@ -3,16 +3,16 @@
 page_title: "openrouter_scim_organization_role_mapping Resource - terraform-provider-openrouter"
 subcategory: ""
 description: |-
-  Maps a SCIM group to an organization role (admin or member).
-  Members of the group receive that organization role on their next SCIM sync. Organization role mapping must be enabled for the SCIM directory in the dashboard before creating or deleting mappings; otherwise writes return 409.
+  Maps a SCIM group to an organization role (admin, member or viewer).
+  Members of the group receive that organization role on their next SCIM sync. viewer grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Organization role mapping must be enabled for the SCIM directory in the dashboard before creating or deleting mappings; otherwise writes return 409.
   Changing scim_group_id or role replaces the resource. Destroying the last admin mapping returns 409; when rotating the sole admin mapping to a different SCIM group, create the new admin mapping before removing the old one (or set lifecycle { create_before_destroy = true }).
 ---
 
 # openrouter_scim_organization_role_mapping (Resource)
 
-Maps a SCIM group to an organization role (`admin` or `member`).
+Maps a SCIM group to an organization role (`admin`, `member` or `viewer`).
 
-Members of the group receive that organization role on their next SCIM sync. Organization role mapping must be enabled for the SCIM directory in the dashboard before creating or deleting mappings; otherwise writes return `409`.
+Members of the group receive that organization role on their next SCIM sync. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a `400` error. Organization role mapping must be enabled for the SCIM directory in the dashboard before creating or deleting mappings; otherwise writes return `409`.
 
 Changing `scim_group_id` or `role` replaces the resource. Destroying the last `admin` mapping returns `409`; when rotating the sole `admin` mapping to a different SCIM group, create the new `admin` mapping before removing the old one (or set `lifecycle { create_before_destroy = true }`).
 
@@ -34,7 +34,7 @@ resource "openrouter_scim_organization_role_mapping" "admins" {
 
 ### Required
 
-- `role` (String) Organization role granted to members of the mapped SCIM group. Must be one of `admin` or `member`. Requires replacement if changed.
+- `role` (String) Organization role granted to members of the mapped SCIM group. Must be one of `admin`, `member` or `viewer`. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.
 - `scim_group_id` (String) ID of the SCIM group (from `data.openrouter_scim_groups`). Requires replacement if changed.
 
 ### Read-Only

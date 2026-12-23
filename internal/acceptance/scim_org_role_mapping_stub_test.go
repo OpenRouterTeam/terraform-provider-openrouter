@@ -20,6 +20,7 @@ import (
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
+	"github.com/hashicorp/terraform-plugin-testing/plancheck"
 )
 
 type scimOrgRoleMappingStub struct {
@@ -285,6 +286,38 @@ resource "openrouter_scim_organization_role_mapping" "test" {
 					resource.TestCheckResourceAttr("openrouter_scim_organization_role_mapping.test", "role", "admin"),
 				),
 			},
+			// viewer passes the validator, and both the resource read and the
+			// data source decode it. The data source sees one mapping, so the
+			// replaced admin mapping was deleted.
+			{
+				Config: fmt.Sprintf(`
+provider "openrouter" {
+  api_key    = "sk-or-mgmt-stub"
+  server_url = %q
+}
+
+resource "openrouter_scim_organization_role_mapping" "test" {
+  scim_group_id = "group_stub_1"
+  role          = "viewer"
+}
+
+data "openrouter_scim_organization_role_mappings" "all" {
+  depends_on = [openrouter_scim_organization_role_mapping.test]
+}
+`, srv.URL),
+				ConfigPlanChecks: resource.ConfigPlanChecks{
+					PreApply: []plancheck.PlanCheck{
+						plancheck.ExpectResourceAction("openrouter_scim_organization_role_mapping.test", plancheck.ResourceActionDestroyBeforeCreate),
+					},
+				},
+				Check: resource.ComposeAggregateTestCheckFunc(
+					resource.TestCheckResourceAttr("openrouter_scim_organization_role_mapping.test", "id", "orm_stub_3"),
+					resource.TestCheckResourceAttr("openrouter_scim_organization_role_mapping.test", "role", "viewer"),
+					resource.TestCheckResourceAttr("data.openrouter_scim_organization_role_mappings.all", "data.#", "1"),
+					resource.TestCheckResourceAttr("data.openrouter_scim_organization_role_mappings.all", "data.0.id", "orm_stub_3"),
+					resource.TestCheckResourceAttr("data.openrouter_scim_organization_role_mappings.all", "data.0.role", "viewer"),
+				),
+			},
 		},
 	})
 
@@ -292,6 +325,38 @@ resource "openrouter_scim_organization_role_mapping" "test" {
 	defer stub.mu.Unlock()
 	if len(stub.mappings) != 0 {
 		t.Fatalf("expected all mappings to be deleted on destroy, got %d remaining", len(stub.mappings))
+	}
+}
+
+func TestStubScimOrganizationRoleMappingRejectsUnknownRoleAtPlan(t *testing.T) {
+	t.Setenv("TF_ACC", "1")
+	srv, stub := newScimOrgRoleMappingStub(t)
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{
+			{
+				Config: fmt.Sprintf(`
+provider "openrouter" {
+  api_key    = "sk-or-mgmt-stub"
+  server_url = %q
+}
+
+resource "openrouter_scim_organization_role_mapping" "test" {
+  scim_group_id = "group_stub_1"
+  role          = "owner"
+}
+`, srv.URL),
+				PlanOnly:    true,
+				ExpectError: regexp.MustCompile(`Attribute role value must be one of`),
+			},
+		},
+	})
+
+	stub.mu.Lock()
+	defer stub.mu.Unlock()
+	if stub.nextID != 1 {
+		t.Fatalf("want no create for an invalid role, got %d", stub.nextID-1)
 	}
 }
 

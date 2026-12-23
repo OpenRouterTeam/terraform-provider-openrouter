@@ -53,8 +53,9 @@ func (r *ScimOrganizationRoleMappingResource) Schema(ctx context.Context, req re
 	computedInt64 := []planmodifier.Int64{int64planmodifier.UseStateForUnknown()}
 
 	resp.Schema = schema.Schema{
-		MarkdownDescription: "Maps a SCIM group to an organization role (`admin` or `member`).\n\n" +
+		MarkdownDescription: "Maps a SCIM group to an organization role (`admin`, `member` or `viewer`).\n\n" +
 			"Members of the group receive that organization role on their next SCIM sync. " +
+			"`viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a `400` error. " +
 			"Organization role mapping must be enabled for the SCIM directory in the dashboard before creating or deleting mappings; otherwise writes return `409`.\n\n" +
 			"Changing `scim_group_id` or `role` replaces the resource. Destroying the last `admin` mapping returns `409`; when rotating the sole `admin` mapping to a different SCIM group, create the new `admin` mapping before removing the old one (or set `lifecycle { create_before_destroy = true }`).",
 		Attributes: map[string]schema.Attribute{
@@ -76,8 +77,12 @@ func (r *ScimOrganizationRoleMappingResource) Schema(ctx context.Context, req re
 			"role": schema.StringAttribute{
 				Required:      true,
 				PlanModifiers: identity,
-				Validators:    []validator.String{stringvalidator.OneOf("admin", "member")},
-				Description:   "Organization role granted to members of the mapped SCIM group. Must be one of `admin` or `member`. Requires replacement if changed.",
+				Validators: []validator.String{stringvalidator.OneOf(
+					string(shared.CreateScimOrganizationRoleMappingRequestRoleAdmin),
+					string(shared.CreateScimOrganizationRoleMappingRequestRoleMember),
+					string(shared.CreateScimOrganizationRoleMappingRequestRoleViewer),
+				)},
+				Description: "Organization role granted to members of the mapped SCIM group. Must be one of `admin`, `member` or `viewer`. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error. Requires replacement if changed.",
 			},
 			"precedence": schema.Int64Attribute{
 				Computed:      true,
