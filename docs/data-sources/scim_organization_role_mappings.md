@@ -34,7 +34,7 @@ Read-Only:
 - `created_at` (String)
 - `id` (String)
 - `precedence` (Number) Resolution order when a user is in several mapped groups; lower wins.
-- `role` (String) Organization role granted to members of the mapped SCIM group.
+- `role` (String) Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
 - `scim_group_display_name` (String)
 - `scim_group_id` (String) ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
 - `updated_at` (String)

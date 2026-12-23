@@ -25,7 +25,10 @@ data "openrouter_guardrail_policy_capacity" "my_guardrailpolicycapacity" {
 ### Required
 
 - `id` (String) Policy ID
-- `workspace_id` (String) Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
+
+### Optional
+
+- `workspace_id` (String) Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
 
 ### Read-Only
 

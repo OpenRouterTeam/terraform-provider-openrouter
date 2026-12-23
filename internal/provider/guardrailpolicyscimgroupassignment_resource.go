@@ -89,7 +89,7 @@ func (r *GuardrailPolicyScimGroupAssignmentResource) Schema(ctx context.Context,
 			"rate_limit": schema.StringAttribute{
 				Optional:    true,
 				Validators:  []validator.String{stringvalidator.LengthAtLeast(1)},
-				Description: "ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.",
+				Description: "ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (included with the Enterprise plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.",
 			},
 			"scim_group_id": schema.StringAttribute{
 				Computed: true,

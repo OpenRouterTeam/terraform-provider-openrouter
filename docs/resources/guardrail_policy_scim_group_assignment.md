@@ -45,7 +45,7 @@ resource "openrouter_guardrail_policy_scim_group_assignment" "engineering" {
 - `budget` (String) ID of the budget guardrail policy (`openrouter_guardrail_policy_budget`) to attach to this SCIM group mapping. Omit or set to `null` to clear.
 - `model_availability` (String) ID of the model availability guardrail policy (`openrouter_guardrail_policy_model_availability`) to attach to this SCIM group mapping. Omit or set to `null` to clear.
 - `moderation` (String) ID of the moderation guardrail policy (`openrouter_guardrail_policy_moderation`) to attach to this SCIM group mapping. Omit or set to `null` to clear.
-- `rate_limit` (String) ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (a custom plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
+- `rate_limit` (String) ID of the capacity (`rate_limit`) guardrail policy to attach to this SCIM group mapping. Enterprise private beta feature that also requires capacity policies to be enabled for the organization (included with the Enterprise plan); the API answers `403` otherwise. Only sent when configured or when clearing a previously set value.
 
 ### Read-Only
 

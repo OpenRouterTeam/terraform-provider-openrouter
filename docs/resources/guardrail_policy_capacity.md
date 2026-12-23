@@ -3,21 +3,21 @@
 page_title: "openrouter_guardrail_policy_capacity Resource - terraform-provider-openrouter"
 subcategory: ""
 description: |-
-  A workspace capacity policy: per-minute token or request limits on a workspace's traffic, bucketed by workspace, member, API key and model. Enterprise private beta: the routes answer 403 unless the organization has the capacity limits entitlement. policy_type must be rate_limit.
+  A workspace capacity policy: per-minute token or request limits on a workspace's traffic, bucketed by workspace, member, API key and model. Requires capacity policy access, which is included with the Enterprise plan: the routes answer 403 for an organization without it. policy_type must be rate_limit.
   config is required, and the provider sends it whole on every update. bucket_by lists the dimensions that define each bucket: it must include member or api_key and end with model. Each entry in limits sets a unit (tokens or requests), a limit that is both the bucket capacity and its per-minute refill rate, and models, which holds either models_enum = "all" to cover every model or array_of_str, a non-empty list of exact model slugs.
   member_ids and api_key_hashes are the policy's assignments, and the route takes them both or neither: name both to replace them, both as [] to clear them, and neither to keep whatever the policy holds when the update is applied. Name both lists whenever you name either. is_workspace_default is optional, and omitting it keeps the stored status while false unsets the policy as the workspace default. Only one policy of a type can hold that status, so setting it on a second policy of the same type unsets it on the first.
-  workspace_id is required, because capacity policies need an organization management key; a workspace-scoped key is refused. It is a UUID, and a policy cannot be moved between workspaces: a change plans a replacement. Import takes <workspace_id>/<policy_id>.
+  workspace_id is required for an organization management key and may be omitted for a workspace-scoped key, which defaults to its own workspace. It is a UUID, and a policy cannot be moved between workspaces: where state records the policy's workspace, a change plans a replacement, and removing workspace_id from configuration is refused at plan time. Import takes <workspace_id>/<policy_id> for an organization management key and the policy id alone for a workspace-scoped key.
 ---
 
 # openrouter_guardrail_policy_capacity (Resource)
 
-A workspace capacity policy: per-minute token or request limits on a workspace's traffic, bucketed by workspace, member, API key and model. Enterprise private beta: the routes answer 403 unless the organization has the capacity limits entitlement. `policy_type` must be `rate_limit`.
+A workspace capacity policy: per-minute token or request limits on a workspace's traffic, bucketed by workspace, member, API key and model. Requires capacity policy access, which is included with the Enterprise plan: the routes answer 403 for an organization without it. `policy_type` must be `rate_limit`.
 
 `config` is required, and the provider sends it whole on every update. `bucket_by` lists the dimensions that define each bucket: it must include `member` or `api_key` and end with `model`. Each entry in `limits` sets a `unit` (`tokens` or `requests`), a `limit` that is both the bucket capacity and its per-minute refill rate, and `models`, which holds either `models_enum = "all"` to cover every model or `array_of_str`, a non-empty list of exact model slugs.
 
 `member_ids` and `api_key_hashes` are the policy's assignments, and the route takes them both or neither: name both to replace them, both as `[]` to clear them, and neither to keep whatever the policy holds when the update is applied. Name both lists whenever you name either. `is_workspace_default` is optional, and omitting it keeps the stored status while `false` unsets the policy as the workspace default. Only one policy of a type can hold that status, so setting it on a second policy of the same type unsets it on the first.
 
-`workspace_id` is required, because capacity policies need an organization management key; a workspace-scoped key is refused. It is a UUID, and a policy cannot be moved between workspaces: a change plans a replacement. Import takes `<workspace_id>/<policy_id>`.
+`workspace_id` is required for an organization management key and may be omitted for a workspace-scoped key, which defaults to its own workspace. It is a UUID, and a policy cannot be moved between workspaces: where state records the policy's workspace, a change plans a replacement, and removing `workspace_id` from configuration is refused at plan time. Import takes `<workspace_id>/<policy_id>` for an organization management key and the policy id alone for a workspace-scoped key.
 
 ## Example Usage
 
@@ -35,7 +35,9 @@ resource "openrouter_guardrail_policy_capacity" "my_guardrailpolicycapacity" {
       {
         limit = 100000
         models = {
-          models_enum = "all"
+          array_of_str = [
+            "openai/gpt-4o",
+          ]
         }
         unit = "tokens"
       }
@@ -66,7 +68,6 @@ resource "openrouter_guardrail_policy_capacity" "my_guardrailpolicycapacity" {
 - `config` (Attributes) (see [below for nested schema](#nestedatt--config))
 - `name` (String) Policy name
 - `policy_type` (String) must be "rate_limit"; Requires replacement if changed.
-- `workspace_id` (String) Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
 
 ### Optional
 
@@ -76,6 +77,7 @@ resource "openrouter_guardrail_policy_capacity" "my_guardrailpolicycapacity" {
 - `move_existing_assignments` (Boolean) When creating a new workspace default, also move the replaced default policy's explicit member and API key assignments onto this policy. Defaults to `false`. Requires replacement if changed.
 - `opted_out_api_key_hashes` (List of String) API keys that should not inherit the policy when it is the workspace default
 - `opted_out_member_ids` (List of String) Members that should not inherit the policy when it is the workspace default
+- `workspace_id` (String) Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
 
 ### Read-Only
 
@@ -126,6 +128,6 @@ import {
 The [`terraform import` command](https://developer.hashicorp.com/terraform/cli/commands/import) can be used, for example:
 
 ```shell
-# The import ID is <workspace_id>/<policy_id>. Capacity policies require an organization management key.
+# The import ID is <workspace_id>/<policy_id> for an organization management key, or <policy_id> for a workspace-scoped key.
 terraform import openrouter_guardrail_policy_capacity.my_openrouter_guardrail_policy_capacity "3f7c2a4e-9b1d-4c6e-8a2f-5d0e1b7c9a31/550e8400-e29b-41d4-a716-446655440000"
 ```

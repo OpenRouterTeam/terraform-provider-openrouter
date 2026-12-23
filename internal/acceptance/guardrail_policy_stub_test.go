@@ -1285,6 +1285,13 @@ func TestStubGuardrailPolicyWorkspaceChangeForcesReplacement(t *testing.T) {
 			policyType: "model_availability",
 			attrs:      "  config = {}\n",
 		},
+		{
+			name:       "capacity",
+			slug:       "capacity",
+			pathSlug:   "capacity",
+			policyType: "rate_limit",
+			attrs:      capacityPolicyAttrs,
+		},
 	} {
 		t.Run(tc.name, func(t *testing.T) {
 			srv, stub := newGuardrailPolicyStub(t)

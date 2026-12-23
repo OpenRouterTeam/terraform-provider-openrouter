@@ -125,7 +125,7 @@ data "openrouter_models" "my_models" {
 - `supported_parameters` (String) Filter models by supported parameter (comma-separated)
 - `use_rss` (String) Return results as RSS feed
 - `use_rss_chat_links` (String) Use chat links in RSS feed items
-- `zdr` (String) When set to "true", return only models with zero data retention endpoints. must be "true"
+- `zdr` (String) Filter to models with zero data retention endpoints. "true" includes Safety Retention endpoints, which may keep safety-flagged prompts for abuse monitoring; "strict" excludes them. Combined with `region`, a single endpoint must be both ZDR and in that region. must be one of ["true", "strict"]
 
 ### Read-Only
 
