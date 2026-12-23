@@ -4,9 +4,7 @@
 package provider
 
 import (
-	"bytes"
 	"context"
-	"encoding/json"
 	"fmt"
 	speakeasy_stringplanmodifier "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/planmodifiers/stringplanmodifier"
 	tfTypes "github.com/OpenRouterTeam/terraform-provider-openrouter/internal/provider/types"
@@ -44,21 +42,21 @@ type GuardrailPolicyCapacityResource struct {
 
 // GuardrailPolicyCapacityResourceModel describes the resource data model.
 type GuardrailPolicyCapacityResourceModel struct {
-	APIKeyHashes            []types.String                         `tfsdk:"api_key_hashes"`
-	Config                  *tfTypes.GuardrailCapacityPolicyConfig `tfsdk:"config"`
-	ID                      types.String                           `tfsdk:"id"`
-	IsWorkspaceDefault      types.Bool                             `tfsdk:"is_workspace_default"`
-	MemberIds               []types.String                         `tfsdk:"member_ids"`
-	MoveExistingAssignments types.Bool                             `tfsdk:"move_existing_assignments"`
-	Name                    types.String                           `tfsdk:"name"`
-	OptedOutAPIKeyHashes    []types.String                         `tfsdk:"opted_out_api_key_hashes"`
-	OptedOutMemberIds       []types.String                         `tfsdk:"opted_out_member_ids"`
-	OverriddenAPIKeyHashes  []types.String                         `tfsdk:"overridden_api_key_hashes"`
-	OverriddenMemberIds     []types.String                         `tfsdk:"overridden_member_ids"`
-	PolicyType              types.String                           `tfsdk:"policy_type"`
-	Reference               types.String                           `tfsdk:"reference"`
-	UpdatedAt               types.String                           `tfsdk:"updated_at"`
-	WorkspaceID             types.String                           `tfsdk:"workspace_id"`
+	APIKeyHashes            []types.String                                  `tfsdk:"api_key_hashes"`
+	Config                  *tfTypes.GuardrailCapacityPolicyAuthoringConfig `tfsdk:"config"`
+	ID                      types.String                                    `tfsdk:"id"`
+	IsWorkspaceDefault      types.Bool                                      `tfsdk:"is_workspace_default"`
+	MemberIds               []types.String                                  `tfsdk:"member_ids"`
+	MoveExistingAssignments types.Bool                                      `tfsdk:"move_existing_assignments"`
+	Name                    types.String                                    `tfsdk:"name"`
+	OptedOutAPIKeyHashes    []types.String                                  `tfsdk:"opted_out_api_key_hashes"`
+	OptedOutMemberIds       []types.String                                  `tfsdk:"opted_out_member_ids"`
+	OverriddenAPIKeyHashes  []types.String                                  `tfsdk:"overridden_api_key_hashes"`
+	OverriddenMemberIds     []types.String                                  `tfsdk:"overridden_member_ids"`
+	PolicyType              types.String                                    `tfsdk:"policy_type"`
+	Reference               types.String                                    `tfsdk:"reference"`
+	UpdatedAt               types.String                                    `tfsdk:"updated_at"`
+	WorkspaceID             types.String                                    `tfsdk:"workspace_id"`
 }
 
 func (r *GuardrailPolicyCapacityResource) Metadata(ctx context.Context, req resource.MetadataRequest, resp *resource.MetadataResponse) {
@@ -99,7 +97,7 @@ func (r *GuardrailPolicyCapacityResource) Schema(ctx context.Context, req resour
 									Description: `Bucket capacity and per-minute refill rate. Not Null`,
 									Validators: []validator.Int64{
 										speakeasy_int64validators.NotNull(),
-										int64validator.AtLeast(1),
+										int64validator.Between(1, 1000000000),
 									},
 								},
 								"models": schema.SingleNestedAttribute{
@@ -226,8 +224,8 @@ func (r *GuardrailPolicyCapacityResource) Schema(ctx context.Context, req resour
 				Computed: true,
 			},
 			"workspace_id": schema.StringAttribute{
-				Required:    true,
-				Description: `Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.`,
+				Optional:    true,
+				Description: `Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.`,
 			},
 		},
 	}
@@ -555,26 +553,5 @@ func (r *GuardrailPolicyCapacityResource) Delete(ctx context.Context, req resour
 }
 
 func (r *GuardrailPolicyCapacityResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
-	dec := json.NewDecoder(bytes.NewReader([]byte(req.ID)))
-	dec.DisallowUnknownFields()
-	var data struct {
-		ID          string `json:"id"`
-		WorkspaceID string `json:"workspace_id"`
-	}
-
-	if err := dec.Decode(&data); err != nil {
-		resp.Diagnostics.AddError("Invalid ID", `The import ID is not valid. It is expected to be a JSON object string with the format: '{"id": "550e8400-e29b-41d4-a716-446655440000", "workspace_id": "0df9e665-d932-5740-b2c7-b52af166bc11"}': `+err.Error())
-		return
-	}
-
-	if len(data.ID) == 0 {
-		resp.Diagnostics.AddError("Missing required field", `The field id is required but was not found in the json encoded ID. It's expected to be a value alike '"550e8400-e29b-41d4-a716-446655440000"'`)
-		return
-	}
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), data.ID)...)
-	if len(data.WorkspaceID) == 0 {
-		resp.Diagnostics.AddError("Missing required field", `The field workspace_id is required but was not found in the json encoded ID. It's expected to be a value alike '"0df9e665-d932-5740-b2c7-b52af166bc11"'`)
-		return
-	}
-	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("workspace_id"), data.WorkspaceID)...)
+	resp.Diagnostics.Append(resp.State.SetAttribute(ctx, path.Root("id"), req.ID)...)
 }
