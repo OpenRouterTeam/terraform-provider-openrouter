@@ -11,7 +11,9 @@ resource "openrouter_guardrail_policy_capacity" "my_guardrailpolicycapacity" {
       {
         limit = 100000
         models = {
-          models_enum = "all"
+          array_of_str = [
+            "openai/gpt-4o",
+          ]
         }
         unit = "tokens"
       }

@@ -34,8 +34,8 @@ func (e *CreateCapacityGuardrailPolicyRequestPolicyType) UnmarshalJSON(data []by
 
 type CreateCapacityGuardrailPolicyRequest struct {
 	// API key hashes
-	APIKeyHashes []string                      `json:"api_key_hashes,omitzero"`
-	Config       GuardrailCapacityPolicyConfig `json:"config"`
+	APIKeyHashes []string                               `json:"api_key_hashes,omitzero"`
+	Config       GuardrailCapacityPolicyAuthoringConfig `json:"config"`
 	// Make this the workspace default for its policy type. Defaults to `false`.
 	IsWorkspaceDefault *bool `json:"is_workspace_default,omitzero"`
 	// Organization member user IDs
@@ -49,8 +49,8 @@ type CreateCapacityGuardrailPolicyRequest struct {
 	// Members that should not inherit the policy when it is the workspace default
 	OptedOutMemberIds []string                                       `json:"opted_out_member_ids,omitzero"`
 	PolicyType        CreateCapacityGuardrailPolicyRequestPolicyType `json:"policy_type"`
-	// Workspace the capacity policy belongs to. Capacity policies require an organization-scoped management key.
-	WorkspaceID string `json:"workspace_id"`
+	// Workspace the policy belongs to. Required for an organization management key; a workspace-scoped key defaults to its own workspace and gets 403 for any other.
+	WorkspaceID *string `json:"workspace_id,omitzero"`
 }
 
 func (c CreateCapacityGuardrailPolicyRequest) MarshalJSON() ([]byte, error) {
@@ -71,9 +71,9 @@ func (c *CreateCapacityGuardrailPolicyRequest) GetAPIKeyHashes() []string {
 	return c.APIKeyHashes
 }
 
-func (c *CreateCapacityGuardrailPolicyRequest) GetConfig() GuardrailCapacityPolicyConfig {
+func (c *CreateCapacityGuardrailPolicyRequest) GetConfig() GuardrailCapacityPolicyAuthoringConfig {
 	if c == nil {
-		return GuardrailCapacityPolicyConfig{}
+		return GuardrailCapacityPolicyAuthoringConfig{}
 	}
 	return c.Config
 }
@@ -127,9 +127,9 @@ func (c *CreateCapacityGuardrailPolicyRequest) GetPolicyType() CreateCapacityGua
 	return c.PolicyType
 }
 
-func (c *CreateCapacityGuardrailPolicyRequest) GetWorkspaceID() string {
+func (c *CreateCapacityGuardrailPolicyRequest) GetWorkspaceID() *string {
 	if c == nil {
-		return ""
+		return nil
 	}
 	return c.WorkspaceID
 }
