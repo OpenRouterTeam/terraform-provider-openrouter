@@ -17,7 +17,7 @@ resource "openrouter_observability_destination" "my_observabilitydestination" {
         logic = "and"
         rules = [
           {
-            field    = "session_id"
+            field    = "user_id"
             operator = "gt"
             value = {
               str = "...my_str..."
