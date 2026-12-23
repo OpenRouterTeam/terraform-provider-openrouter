@@ -15,7 +15,9 @@ package acceptance
 //   - both forms of models reach the wire as the union the route takes: the
 //     string "all" or a list of slugs.
 //   - create, update, import by <workspace_id>/<policy_id> and destroy work
-//     with an organization key, the only key the route accepts.
+//     with an organization key, which has to name the workspace.
+//   - the same lifecycle works without workspace_id, and imports by the policy
+//     id alone, for a workspace-scoped key.
 //   - the private-beta 403 reaches the user with the route's message, rather
 //     than a bare status code.
 //
@@ -23,6 +25,7 @@ package acceptance
 
 import (
 	"fmt"
+	"net/url"
 	"reflect"
 	"regexp"
 	"strings"
@@ -31,10 +34,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 )
 
-// capacityPolicyConfig renders a capacity policy with one limit of each models
-// form.
-func capacityPolicyConfig(serverURL, name string) string {
-	return guardrailPolicyStubConfig(serverURL, "capacity", "rate_limit", fmt.Sprintf(`
+// capacityPolicyAttrs is a capacity config with one limit of each models form.
+const capacityPolicyAttrs = `
   config = {
     bucket_by = ["member", "model"]
     limits = [
@@ -42,6 +43,11 @@ func capacityPolicyConfig(serverURL, name string) string {
       { unit = "requests", limit = 60, models = { array_of_str = ["openai/gpt-4o"] } },
     ]
   }
+`
+
+// capacityPolicyConfig renders a capacity policy for an organization key.
+func capacityPolicyConfig(serverURL, name string) string {
+	return guardrailPolicyStubConfig(serverURL, "capacity", "rate_limit", capacityPolicyAttrs+fmt.Sprintf(`
   name         = %q
   workspace_id = %q
 `, name, stubWorkspaceID))
@@ -108,6 +114,58 @@ func TestStubGuardrailPolicyCapacityLifecycle(t *testing.T) {
 	}
 	if got := stub.deleteCount("capacity"); got == 0 {
 		t.Error("destroy sent no DELETE to the stub, so the policy was never destroyed")
+	}
+}
+
+// A workspace-scoped key omits workspace_id. No request may then carry an empty
+// one, which the route refuses as an invalid UUID.
+func TestStubGuardrailPolicyCapacityWithoutWorkspaceID(t *testing.T) {
+	t.Setenv("TF_ACC", "1")
+
+	srv, stub := newGuardrailPolicyStub(t)
+	const res = "openrouter_guardrail_policy_capacity.test"
+	config := func(name string) string {
+		return guardrailPolicyStubConfig(srv.URL, "capacity", "rate_limit",
+			capacityPolicyAttrs+fmt.Sprintf("  name = %q\n", name))
+	}
+
+	resource.Test(t, resource.TestCase{
+		ProtoV6ProviderFactories: protoV6ProviderFactories(),
+		Steps: []resource.TestStep{
+			{
+				Config: config("stub capacity policy"),
+				Check:  resource.TestCheckNoResourceAttr(res, "workspace_id"),
+			},
+			{
+				Config: config("renamed capacity policy"),
+				Check:  resource.TestCheckResourceAttr(res, "name", "renamed capacity policy"),
+			},
+			{
+				ResourceName:      res,
+				ImportState:       true,
+				ImportStateId:     stubPolicyID,
+				ImportStateVerify: true,
+			},
+		},
+	})
+
+	for what, body := range map[string]map[string]any{
+		"create": stub.lastCreate(t, "capacity"),
+		"update": stub.lastUpdate(t, "capacity"),
+	} {
+		if got, present := body["workspace_id"]; present {
+			t.Errorf("%s sent workspace_id=%v, want it omitted", what, got)
+		}
+	}
+	if got := stub.deleteCount("capacity"); got == 0 {
+		t.Error("destroy sent no DELETE to the stub, so the policy was never destroyed")
+	}
+	stub.mu.Lock()
+	defer stub.mu.Unlock()
+	for _, q := range append(append([]url.Values(nil), stub.getQueries...), stub.deleteQueries...) {
+		if q.Has("workspace_id") {
+			t.Errorf("a read or delete sent workspace_id=%q, want it omitted", q.Get("workspace_id"))
+		}
 	}
 }
 
