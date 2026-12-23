@@ -34,7 +34,7 @@ generation:
     generateNewTests: true
     skipResponseBodyAssertions: false
 terraform:
-  version: 0.3.508
+  version: 0.3.509
   additionalActions: []
   additionalDataSources:
     - datasource: NewProviderRoutingConfigDataSource
