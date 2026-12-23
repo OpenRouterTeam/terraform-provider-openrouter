@@ -227,10 +227,15 @@ jobs:
 
       - name: Run acceptance tests
         if: steps.head.outputs.stale != 'true'
-        # Do NOT set TF_LOG / TF_LOG_PROVIDER here: internal/provider/utils.go
-        # redacts only the Authorization header, not response bodies -- debug
-        # logging would leak full HTTP responses (e.g. new key material) into
-        # the acceptance.log artifact uploaded below on every run.
+        # Do NOT set TF_LOG / TF_LOG_PROVIDER here: a debug log would put full
+        # request and response bodies (e.g. new key material) into the
+        # acceptance.log artifact uploaded below on every run. The transport
+        # masks the Authorization header, masks bodies for the operations whose
+        # spec marks a value sensitive (x-speakeasy-param-sensitive), scrubs
+        # known sensitive config/plan/state values, and masks observability
+        # destination `config` objects structurally -- but body masking is
+        # per-operation, so an operation with nothing marked is logged as sent,
+        # minus only the values already known to be sensitive.
         env:
           TF_ACC: "1"
           OPENROUTER_MANAGEMENT_KEY: ${{ secrets.OPENROUTER_MANAGEMENT_KEY }}
