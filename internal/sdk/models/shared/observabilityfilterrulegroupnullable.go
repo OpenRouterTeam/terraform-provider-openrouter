@@ -39,19 +39,21 @@ func (e *ObservabilityFilterRuleGroupNullableLogic) UnmarshalJSON(data []byte) e
 type ObservabilityFilterRuleGroupNullableField string
 
 const (
-	ObservabilityFilterRuleGroupNullableFieldModel            ObservabilityFilterRuleGroupNullableField = "model"
-	ObservabilityFilterRuleGroupNullableFieldProvider         ObservabilityFilterRuleGroupNullableField = "provider"
-	ObservabilityFilterRuleGroupNullableFieldSessionID        ObservabilityFilterRuleGroupNullableField = "session_id"
-	ObservabilityFilterRuleGroupNullableFieldUserID           ObservabilityFilterRuleGroupNullableField = "user_id"
-	ObservabilityFilterRuleGroupNullableFieldAPIKeyName       ObservabilityFilterRuleGroupNullableField = "api_key_name"
-	ObservabilityFilterRuleGroupNullableFieldFinishReason     ObservabilityFilterRuleGroupNullableField = "finish_reason"
-	ObservabilityFilterRuleGroupNullableFieldZdrEnforced      ObservabilityFilterRuleGroupNullableField = "zdr_enforced"
-	ObservabilityFilterRuleGroupNullableFieldInput            ObservabilityFilterRuleGroupNullableField = "input"
-	ObservabilityFilterRuleGroupNullableFieldOutput           ObservabilityFilterRuleGroupNullableField = "output"
-	ObservabilityFilterRuleGroupNullableFieldTotalCost        ObservabilityFilterRuleGroupNullableField = "total_cost"
-	ObservabilityFilterRuleGroupNullableFieldTotalTokens      ObservabilityFilterRuleGroupNullableField = "total_tokens"
-	ObservabilityFilterRuleGroupNullableFieldPromptTokens     ObservabilityFilterRuleGroupNullableField = "prompt_tokens"
-	ObservabilityFilterRuleGroupNullableFieldCompletionTokens ObservabilityFilterRuleGroupNullableField = "completion_tokens"
+	ObservabilityFilterRuleGroupNullableFieldModel                     ObservabilityFilterRuleGroupNullableField = "model"
+	ObservabilityFilterRuleGroupNullableFieldProvider                  ObservabilityFilterRuleGroupNullableField = "provider"
+	ObservabilityFilterRuleGroupNullableFieldSessionID                 ObservabilityFilterRuleGroupNullableField = "session_id"
+	ObservabilityFilterRuleGroupNullableFieldUserID                    ObservabilityFilterRuleGroupNullableField = "user_id"
+	ObservabilityFilterRuleGroupNullableFieldAPIKeyName                ObservabilityFilterRuleGroupNullableField = "api_key_name"
+	ObservabilityFilterRuleGroupNullableFieldFinishReason              ObservabilityFilterRuleGroupNullableField = "finish_reason"
+	ObservabilityFilterRuleGroupNullableFieldZdrEnforced               ObservabilityFilterRuleGroupNullableField = "zdr_enforced"
+	ObservabilityFilterRuleGroupNullableFieldStorageRestricted         ObservabilityFilterRuleGroupNullableField = "storage_restricted"
+	ObservabilityFilterRuleGroupNullableFieldStorageRestrictionReasons ObservabilityFilterRuleGroupNullableField = "storage_restriction_reasons"
+	ObservabilityFilterRuleGroupNullableFieldInput                     ObservabilityFilterRuleGroupNullableField = "input"
+	ObservabilityFilterRuleGroupNullableFieldOutput                    ObservabilityFilterRuleGroupNullableField = "output"
+	ObservabilityFilterRuleGroupNullableFieldTotalCost                 ObservabilityFilterRuleGroupNullableField = "total_cost"
+	ObservabilityFilterRuleGroupNullableFieldTotalTokens               ObservabilityFilterRuleGroupNullableField = "total_tokens"
+	ObservabilityFilterRuleGroupNullableFieldPromptTokens              ObservabilityFilterRuleGroupNullableField = "prompt_tokens"
+	ObservabilityFilterRuleGroupNullableFieldCompletionTokens          ObservabilityFilterRuleGroupNullableField = "completion_tokens"
 )
 
 func (e ObservabilityFilterRuleGroupNullableField) ToPointer() *ObservabilityFilterRuleGroupNullableField {
@@ -76,6 +78,10 @@ func (e *ObservabilityFilterRuleGroupNullableField) UnmarshalJSON(data []byte) e
 	case "finish_reason":
 		fallthrough
 	case "zdr_enforced":
+		fallthrough
+	case "storage_restricted":
+		fallthrough
+	case "storage_restriction_reasons":
 		fallthrough
 	case "input":
 		fallthrough
