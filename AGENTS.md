@@ -163,7 +163,7 @@ For an approved live run with the test organization's management key already sup
 TF_ACC=1 go test ./internal/acceptance/... -v -parallel 4 -timeout 30m
 ```
 
-- **Never enable `TF_LOG` or `TF_LOG_PROVIDER` in CI workflows:** the generated HTTP transport only redacts the `Authorization` header, not response bodies, which would leak newly created secrets into workflow artifacts.
+- **Never enable `TF_LOG` or `TF_LOG_PROVIDER` in CI workflows:** a debug log would put full request and response bodies into the `acceptance.log` artifact uploaded on every run. The transport does mask the `Authorization` header, masks bodies for the operations whose spec marks a value sensitive (`x-speakeasy-param-sensitive`), scrubs known sensitive config, plan and state values, and masks observability destination `config` objects structurally; but body masking is per-operation, so an operation with nothing marked in the spec is logged as sent, minus only the values the transport already knows are sensitive. Coverage therefore moves with the spec, which is why the rule holds regardless.
 - See [`CONTRIBUTING.md`](CONTRIBUTING.md#running-the-acceptance-tests) for optional env vars (`OPENROUTER_BASE_URL`, `OPENROUTER_PRIVATE_ENDPOINT_*`, local provider routing test).
 
 ---
