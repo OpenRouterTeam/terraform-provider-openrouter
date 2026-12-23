@@ -31,19 +31,19 @@ func (r *GuardrailPolicyCapacityDataSourceModel) RefreshFromSharedCapacityGuardr
 
 		limits.Limit = types.Int64Value(limitsItem.Limit)
 		if limits.Models == nil {
-			limits.Models = &tfTypes.Models{}
+			limits.Models = &tfTypes.GuardrailCapacityLimitModels{}
+		}
+		if limitsItem.Models.ArrayOfStr != nil {
+			limits.Models.ArrayOfStr = make([]types.String, 0, len(limitsItem.Models.ArrayOfStr))
+			for _, v := range limitsItem.Models.ArrayOfStr {
+				limits.Models.ArrayOfStr = append(limits.Models.ArrayOfStr, types.StringValue(v))
+			}
 		}
 		if limitsItem.Models.ModelsEnum != nil {
 			if limitsItem.Models.ModelsEnum != nil {
 				limits.Models.ModelsEnum = types.StringValue(string(*limitsItem.Models.ModelsEnum))
 			} else {
 				limits.Models.ModelsEnum = types.StringNull()
-			}
-		}
-		if limitsItem.Models.ArrayOfStr != nil {
-			limits.Models.ArrayOfStr = make([]types.String, 0, len(limitsItem.Models.ArrayOfStr))
-			for _, v := range limitsItem.Models.ArrayOfStr {
-				limits.Models.ArrayOfStr = append(limits.Models.ArrayOfStr, types.StringValue(v))
 			}
 		}
 		limits.Unit = types.StringValue(string(limitsItem.Unit))
@@ -105,9 +105,12 @@ func (r *GuardrailPolicyCapacityDataSourceModel) ToOperationsGetCapacityPolicyRe
 	var id string
 	id = r.ID.ValueString()
 
-	var workspaceID string
-	workspaceID = r.WorkspaceID.ValueString()
-
+	workspaceID := new(string)
+	if !r.WorkspaceID.IsUnknown() && !r.WorkspaceID.IsNull() {
+		*workspaceID = r.WorkspaceID.ValueString()
+	} else {
+		workspaceID = nil
+	}
 	out := operations.GetCapacityPolicyRequest{
 		ID:          id,
 		WorkspaceID: workspaceID,
