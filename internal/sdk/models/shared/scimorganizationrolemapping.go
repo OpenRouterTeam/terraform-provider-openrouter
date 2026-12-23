@@ -8,12 +8,13 @@ import (
 	"fmt"
 )
 
-// ScimOrganizationRoleMappingRole - Organization role granted to members of the mapped SCIM group.
+// ScimOrganizationRoleMappingRole - Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
 type ScimOrganizationRoleMappingRole string
 
 const (
 	ScimOrganizationRoleMappingRoleAdmin  ScimOrganizationRoleMappingRole = "admin"
 	ScimOrganizationRoleMappingRoleMember ScimOrganizationRoleMappingRole = "member"
+	ScimOrganizationRoleMappingRoleViewer ScimOrganizationRoleMappingRole = "viewer"
 )
 
 func (e ScimOrganizationRoleMappingRole) ToPointer() *ScimOrganizationRoleMappingRole {
@@ -28,6 +29,8 @@ func (e *ScimOrganizationRoleMappingRole) UnmarshalJSON(data []byte) error {
 	case "admin":
 		fallthrough
 	case "member":
+		fallthrough
+	case "viewer":
 		*e = ScimOrganizationRoleMappingRole(v)
 		return nil
 	default:
@@ -40,7 +43,7 @@ type ScimOrganizationRoleMapping struct {
 	ID        string `json:"id"`
 	// Resolution order when a user is in several mapped groups; lower wins.
 	Precedence int64 `json:"precedence"`
-	// Organization role granted to members of the mapped SCIM group.
+	// Organization role granted to members of the mapped SCIM group. `viewer` grants read-only organization access and is available only to organizations with viewer roles enabled; other organizations receive a 400 error.
 	Role                 ScimOrganizationRoleMappingRole `json:"role"`
 	ScimGroupDisplayName string                          `json:"scim_group_display_name"`
 	// ID of the SCIM group (from `GET /scim/groups`). `null` when the identity provider group has not been synced yet.
