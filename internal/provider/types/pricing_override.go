@@ -15,6 +15,7 @@ type PricingOverride struct {
 	InputCacheWrite   types.String   `tfsdk:"input_cache_write"`
 	InputCacheWrite1h types.String   `tfsdk:"input_cache_write_1h"`
 	MinPromptTokens   types.Float64  `tfsdk:"min_prompt_tokens"`
+	MinUnitIndex      types.Float64  `tfsdk:"min_unit_index"`
 	Prompt            types.String   `tfsdk:"prompt"`
 	UtcDays           []types.String `tfsdk:"utc_days"`
 	UtcEnd            types.Float64  `tfsdk:"utc_end"`
