@@ -156,6 +156,7 @@ func (r *ModelsDataSourceModel) RefreshFromSharedModelsListResponse(ctx context.
 				overrides.InputCacheWrite = types.StringPointerValue(overridesItem.InputCacheWrite)
 				overrides.InputCacheWrite1h = types.StringPointerValue(overridesItem.InputCacheWrite1h)
 				overrides.MinPromptTokens = types.Float64PointerValue(overridesItem.MinPromptTokens)
+				overrides.MinUnitIndex = types.Float64PointerValue(overridesItem.MinUnitIndex)
 				overrides.Prompt = types.StringPointerValue(overridesItem.Prompt)
 				if overrides.UtcDays == nil {
 					overrides.UtcDays = make([]types.String, 0, len(overridesItem.UtcDays))
