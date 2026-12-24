@@ -453,6 +453,10 @@ func (r *ModelsDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 												Computed:    true,
 												Description: `Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold`,
 											},
+											"min_unit_index": schema.Float64Attribute{
+												Computed:    true,
+												Description: `Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, ` + "`" + `min_unit_index: 200000` + "`" + ` with a ` + "`" + `prompt` + "`" + ` price charges the first 200,000 prompt tokens at the base price and the rest at this price.`,
+											},
 											"prompt": schema.StringAttribute{
 												Computed:    true,
 												Description: `Overridden price in USD per token for prompt (input) processing`,
@@ -472,7 +476,7 @@ func (r *ModelsDataSource) Schema(ctx context.Context, req datasource.SchemaRequ
 											},
 										},
 									},
-									Description: `Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.`,
+									Description: `Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with min_unit_index reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions.`,
 								},
 								"prompt": schema.StringAttribute{
 									Computed:    true,

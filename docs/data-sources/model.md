@@ -169,7 +169,7 @@ Read-Only:
 - `input_cache_write` (String) Price per cache-write token, in USD per token. For providers with multiple cache TTLs (e.g. Anthropic), this is the default (5-minute) cache-write rate.
 - `input_cache_write_1h` (String) Price per 1-hour cache-write token, in USD per token. Only present for providers that price an extended (1-hour) cache TTL separately, such as Anthropic.
 - `internal_reasoning` (String) Price in USD per internal reasoning token
-- `overrides` (Attributes List) Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions. (see [below for nested schema](#nestedatt--data--pricing--overrides))
+- `overrides` (Attributes List) Conditional overrides of the base pricing (e.g. long-context or time-based pricing). An entry applies when all of its condition fields (e.g. min_prompt_tokens, or the utc_start/utc_end time window) match the request; applicable entries without min_prompt_tokens apply in order, then only the applicable entry with the highest min_prompt_tokens; an entry with min_unit_index reprices only the units from that position on, beside the base price; price keys absent from an entry inherit the base price. The top-level pricing keys always reflect the price that applies under default conditions. (see [below for nested schema](#nestedatt--data--pricing--overrides))
 - `prompt` (String) Price in USD per token for prompt (input) processing
 - `request` (String) Price in USD per request. For rerank endpoints priced by search unit, this is the price in USD per search unit. How search units are counted depends on the provider. For Amazon Bedrock rerank, OpenRouter counts 500-token chunks (512-token chunks for Amazon Rerank) based on the estimated token count of each query-document pair, with up to 100 chunks per search unit.
 - `web_search` (String) Price in USD per web search
@@ -186,6 +186,7 @@ Read-Only:
 - `input_cache_write` (String) Overridden price in USD per cache-write token
 - `input_cache_write_1h` (String) Overridden price in USD per 1-hour cache-write token
 - `min_prompt_tokens` (Number) Condition: the entry applies when the total prompt tokens of a request are strictly greater than this threshold
+- `min_unit_index` (Number) Condition: the prices in this entry apply only to the units from this position on, counted from 0 within the request. Earlier units keep the base price. For example, `min_unit_index: 200000` with a `prompt` price charges the first 200,000 prompt tokens at the base price and the rest at this price.
 - `prompt` (String) Overridden price in USD per token for prompt (input) processing
 - `utc_days` (List of String) Condition: UTC weekdays the entry applies on, evaluated at the request instant. Scopes the utc_start/utc_end window (or, without a window, the whole UTC day) to the listed days. Absent means every day.
 - `utc_end` (Number) Condition: exclusive end of a daily UTC time window as an HHMM clock number (e.g. 400 = 04:00)
