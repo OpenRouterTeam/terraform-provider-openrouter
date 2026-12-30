@@ -1,21 +1,21 @@
 lockVersion: 2.0.0
 id: 99eb0f12-1284-4d88-8f4f-1768f3247814
 management:
-  docChecksum: 35c1b7838e52ab8e7e6178a5a419bb01
+  docChecksum: 0883d800841228fef3eb2eb1be30016c
   docVersion: 1.0.0
   speakeasyVersion: 1.803.1
   generationVersion: 2.950.2
-  releaseVersion: 0.3.521
-  configChecksum: fb1ca84b624abbf336fa291c30d0fd56
+  releaseVersion: 0.3.522
+  configChecksum: c339612a502635ddc92f30e1a8b01198
   repoURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter.git
   installationURL: https://github.com/OpenRouterTeam/terraform-provider-openrouter
   generation_id: df6e72ea-1ae5-472c-8da9-34d86c5b6768
   pristine_commit_hash: 7bd19e647a10dab60fd50537eab58a99f4eb5e64
   pristine_tree_hash: cc8adbdb55e1549f6f9d66b7fbae10f62575ed71
 persistentEdits:
-  generation_id: 942a152e-21fb-4556-91db-c32d856b7fba
-  pristine_commit_hash: ef43f63f29f0a659296f7901c09d5f9cf606cf5c
-  pristine_tree_hash: 96e33a9a05391a87fc959ee17d74062ba8aeaf1b
+  generation_id: 7d0f8b7c-6180-4b55-bf48-4bd48a069b4b
+  pristine_commit_hash: 31d733a6c4a43cd027dcac5fa8b94ace2a3ec48d
+  pristine_tree_hash: c7adafcdcc8fcd2a09ec47b3c6a029b4fa07c683
 features:
   terraform:
     additionalDependencies: 0.1.0
@@ -189,8 +189,8 @@ trackedFiles:
     pristine_git_object: 07c8babc3926caa4112b661a7363984702415bd5
   examples/provider/provider.tf:
     id: 954e955c0240
-    last_write_checksum: sha1:93fb0ba5fba6b148071bd884c249ea8fed627ef1
-    pristine_git_object: bdc0a900fa0e578d4d9c7285f761e65b7188603c
+    last_write_checksum: sha1:57bdf83e21383e7a3905161926a2b7c18eb86dce
+    pristine_git_object: 0bafd1200fbb5cfdd6a0ce46c99b101f44d74495
   examples/resources/openrouter_api_key/import-by-string-id.tf:
     id: 022a3f19241f
     last_write_checksum: sha1:9b04e5d7a906e203dc22974245a1f3118943b469
@@ -3841,8 +3841,8 @@ trackedFiles:
     pristine_git_object: 1d2242c486ad21a7c7f90ad2ddff554a1ef9c9f9
   internal/sdk/models/shared/createprivateproviderrequest.go:
     id: 655d9c66c7d5
-    last_write_checksum: sha1:f690043a1daaaceb95edbf0c5fc88bea3cf1ca3f
-    pristine_git_object: 7ca2c86296094e27b3bea176eb2ee9309a41c925
+    last_write_checksum: sha1:fbe73da10d4e04f5e6a0340d00f28db719d6d349
+    pristine_git_object: eecddd47f0a8a0ece42edd9861834e0878462b2d
   internal/sdk/models/shared/createscimgroupmappingrequest.go:
     id: 848b3abcf061
     last_write_checksum: sha1:237216d7dc4edd59438569ad7327f1b421bea6f4
@@ -6569,8 +6569,8 @@ trackedFiles:
     pristine_git_object: 5392551f88dbbd98fece88ceb18cadd9aa8ab597
   internal/sdk/models/shared/updateprivateproviderrequest.go:
     id: 47bf55019cce
-    last_write_checksum: sha1:8212dab07f82ba394d162fcb7cb341ce9736ac0c
-    pristine_git_object: 4200fd926fe7577e6bf3a05b15e1478561a51de8
+    last_write_checksum: sha1:cc8618ee3fec9bcf5d614bb0a176f585e95d8b99
+    pristine_git_object: 5a84c1846069741d54bf1e44bb9c0c5140e51436
   internal/sdk/models/shared/updateproviderroutingconfigrequest.go:
     id: 5929098bdc62
     last_write_checksum: sha1:673e6867e6c5b216207a9889f95520103e9eb812
@@ -6813,8 +6813,8 @@ trackedFiles:
     pristine_git_object: 6eaea1ae242b30b0fc668a7513137da300aaae4d
   internal/sdk/openrouter.go:
     id: 8071f4a0e7d5
-    last_write_checksum: sha1:c95d3e4a5a694ef7e12180335504818d145d3ec6
-    pristine_git_object: 201303f1e49dd9ffb7e8cb391f295a080258f810
+    last_write_checksum: sha1:94b2309489f77605bb7ef15fe880ea354ebc097f
+    pristine_git_object: 227012a61243b6724403d0f0206fc70a58e56f25
   internal/sdk/optionalnullable/optionalnullable.go:
     id: 4b83aa3f3df3
     last_write_checksum: sha1:35ac10956c16852cc4dcbec54e30be1fe828794e
@@ -11526,7 +11526,7 @@ examples:
         path:
           slug: "acme"
       requestBody:
-        application/json: {"base_url": "https://inference.example.com/v1", "display_name": "Acme"}
+        application/json: {"base_url": "https://inference.example.com/v1", "display_name": "Acme", "extra_upstream_headers": {"X-Tenant-Id": "acme-prod"}}
       responses:
         "200":
           application/json: {"data": {"base_url": "https://inference.example.com/v1", "created_at": "2026-10-06T12:00:00.000Z", "display_name": "Acme", "name": "Acme", "slug": "acme"}}
