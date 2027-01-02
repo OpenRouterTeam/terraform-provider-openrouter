@@ -44,3 +44,28 @@ func omitUnconfiguredSubjectLists(ctx context.Context, config tfsdk.Config, memb
 
 	return diags
 }
+
+// keepAssignmentOrder preserves the state's ordering of member_ids or
+// api_key_hashes when a policy read returns the same assignments in a
+// different order. Keep the API result on import or actual membership drift.
+func keepAssignmentOrder(prior, refreshed []types.String) []types.String {
+	if len(prior) != len(refreshed) || equalStringLists(prior, refreshed) {
+		return refreshed
+	}
+
+	// Count occurrences so a duplicate cannot hide a missing assignment.
+	counts := make(map[string]int, len(prior))
+	for _, id := range prior {
+		if id.IsNull() || id.IsUnknown() {
+			return refreshed
+		}
+		counts[id.ValueString()]++
+	}
+	for _, id := range refreshed {
+		if id.IsNull() || id.IsUnknown() || counts[id.ValueString()] == 0 {
+			return refreshed
+		}
+		counts[id.ValueString()]--
+	}
+	return prior
+}
